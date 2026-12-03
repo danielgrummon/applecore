@@ -1,0 +1,2809 @@
+Question,Correct Answer,Wrong Answer 1,Wrong Answer 2,Wrong Answer 3
+Which class is the direct superclass of both Exception and Error?,Throwable,Object,RuntimeException,Throws
+Which exceptions are unchecked?,"RuntimeException, Error and their subclasses",Only RuntimeException and its subclasses,Exception and all its subclasses,Only Error and its subclasses
+Which of these is a checked exception?,IOException,NullPointerException,IllegalArgumentException,ArithmeticException
+Which of these exceptions must be caught or declared when a method can throw it?,InterruptedException,ClassCastException,NumberFormatException,IllegalStateException
+Which of these is an Error rather than an Exception?,StackOverflowError,IllegalStateException,UnsupportedOperationException,CloneNotSupportedException
+What is the superclass of NumberFormatException?,IllegalArgumentException,RuntimeException directly,IOException,ArithmeticException
+Which is a correct pair of a subclass and its superclass?,FileNotFoundException extends IOException,IOException extends RuntimeException,ArrayIndexOutOfBoundsException extends IllegalArgumentException,NullPointerException extends Error
+Which statement about the handle-or-declare rule is true?,A checked exception must be caught or declared in the method's throws clause; unchecked exceptions need neither,Every exception must be caught or declared,Only Errors must be declared,Unchecked exceptions must be declared but checked ones need not be
+Which statement about catching Error is true?,"It compiles, but programs usually should not catch Errors because they indicate serious problems the application cannot reasonably handle",Catching an Error is a compilation error,Errors can only be caught in main(),Errors are checked exceptions
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = null;
+        System.out.println(s.length());
+    }
+}
+
+What is the result?",A NullPointerException is thrown,0,null,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = ""text"";
+        Integer i = (Integer) o;
+    }
+}
+
+What is the result?",A ClassCastException is thrown,Compilation error,i is null,A NumberFormatException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = ""text"";
+        Integer i = (Integer) s;
+    }
+}
+
+What is the result?",Compilation error,A ClassCastException is thrown,i is null,A NumberFormatException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = Integer.parseInt(""12a"");
+    }
+}
+
+What is the result?",A NumberFormatException is thrown,x is 12,Compilation error,An ArithmeticException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = new int[2];
+        System.out.println(a[-1]);
+    }
+}
+
+What is the result?",An ArrayIndexOutOfBoundsException is thrown,0,Compilation error,A NegativeArraySizeException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = ""abc"";
+        System.out.println(s.charAt(5));
+    }
+}
+
+What is the result?",A StringIndexOutOfBoundsException is thrown,An ArrayIndexOutOfBoundsException is thrown,An empty character is printed,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(5 / 0);
+    }
+}
+
+What is the result?",An ArithmeticException is thrown,Infinity,0,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Iterator<String> it = List.of(""a"").iterator();
+        it.next();
+        it.next();
+    }
+}
+
+What is the result?",A NoSuchElementException is thrown,null is returned,An IndexOutOfBoundsException is thrown,Compilation error
+"Given:
+public class Test {
+    static int depth(int n) { return depth(n + 1); }
+    public static void main(String[] args) {
+        try {
+            depth(0);
+        } catch (StackOverflowError e) {
+            System.out.println(""Overflow"");
+        }
+    }
+}
+
+What is the result?",Overflow,The program never ends,A StackOverflowError stack trace is printed,Compilation error
+"Given:
+public class Test {
+    static int value = Integer.parseInt(""x"");
+    public static void main(String[] args) {
+        System.out.println(value);
+    }
+}
+
+What is the result?","An ExceptionInInitializerError is thrown, caused by a NumberFormatException",0,A NumberFormatException is thrown directly from main,Compilation error
+"Given:
+public class Test {
+    static class Holder {
+        static final int X;
+        static { if (true) throw new RuntimeException(""boom""); X = 1; }
+    }
+    public static void main(String[] args) {
+        System.out.println(Holder.X);
+    }
+}
+
+What is the result?","An ExceptionInInitializerError is thrown, caused by RuntimeException: boom",Compilation error because X might not be assigned,1,0
+"Given:
+public class Test {
+    static String name;
+    public static void main(String[] args) {
+        try {
+            name.toUpperCase();
+        } catch (NullPointerException e) {
+            System.out.println(e.getMessage().contains(""name""));
+        }
+    }
+}
+
+What is the result?","true, because the helpful NullPointerException message names the null field","false, because getMessage() returns null",A NullPointerException is thrown by getMessage(),Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            throw new Exception();
+        } catch (RuntimeException e) {
+            System.out.println(""Caught"");
+        }
+    }
+}
+
+What is the result?",Compilation error,Caught,An Exception is thrown at runtime,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            System.out.println(""Try"");
+        } catch (java.io.IOException e) {
+            System.out.println(""IO"");
+        }
+    }
+}
+
+What is the result?",Compilation error,Try,Try then IO,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            System.out.println(""Try"");
+        } catch (Exception e) {
+            System.out.println(""Ex"");
+        }
+    }
+}
+
+What is the result?",Try,Compilation error: Exception is never thrown in the try block,Try then Ex,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            System.out.println(""Try"");
+        } catch (InterruptedException e) {
+            System.out.println(""Int"");
+        }
+    }
+}
+
+What is the result?",Compilation error,Try,Try then Int,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            System.out.println(""Try"");
+        } catch (Error e) {
+            System.out.println(""Err"");
+        }
+    }
+}
+
+What is the result?",Try,Compilation error,Try then Err,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        throw new RuntimeException(""stop"");
+        System.out.println(""After"");
+    }
+}
+
+What is the result?",Compilation error because the println statement is unreachable,A RuntimeException is thrown,After,stop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        RuntimeException e = null;
+        throw e;
+    }
+}
+
+What is the result?",A NullPointerException is thrown,Compilation error,Nothing happens,A RuntimeException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            throw new IllegalStateException(""bad state"");
+        } catch (RuntimeException e) {
+            System.out.println(e.getMessage() + "" | "" + e);
+        }
+    }
+}
+
+What is the result?",bad state | java.lang.IllegalStateException: bad state,bad state | bad state,bad state | IllegalStateException,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            throw new RuntimeException();
+        } catch (RuntimeException e) {
+            System.out.println(e.getMessage() + "" "" + e);
+        }
+    }
+}
+
+What is the result?",null java.lang.RuntimeException,An empty line,null null,A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = List.of(1);
+        try {
+            String s = (String) o;
+        } catch (ClassCastException | NullPointerException e) {
+            System.out.println(e.getClass().getSimpleName());
+        }
+    }
+}
+
+What is the result?",ClassCastException,NullPointerException,Compilation error,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = List.of(1, 2);
+        try {
+            list.add(3);
+        } catch (UnsupportedOperationException e) {
+            System.out.println(""Immutable "" + (e instanceof RuntimeException));
+        }
+    }
+}
+
+What is the result?",Immutable true,Immutable false,Compilation error,"The list becomes [1, 2, 3]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            Thread.sleep(10);
+        } catch (InterruptedException e) {
+        }
+        System.out.println(""Done"");
+    }
+}
+
+What is the result?",Done,Compilation error: InterruptedException must be declared,No output,An InterruptedException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Thread.sleep(10);
+        System.out.println(""Done"");
+    }
+}
+
+What is the result?",Compilation error,Done,An InterruptedException is thrown,No output
+"Given:
+public class Test {
+    public static void main(String[] args) throws Exception {
+        throw new Exception(""from main"");
+    }
+}
+
+What is the result?",The program terminates and prints a stack trace for java.lang.Exception: from main,Compilation error: main cannot declare throws,No output,from main is printed to standard output
+What is printed by default when an exception is not caught by any method?,"The exception's class name, message and stack trace are printed to System.err by the thread's default handler",Nothing; the program ends silently,"Only the message, to System.out",The program waits for user input
+Which method returns the description of a Throwable that was passed to its constructor?,getMessage(),getDescription(),toString() only,getText()
+What does printStackTrace() do?,"It prints the Throwable and its stack trace, including any causes and suppressed exceptions, to System.err",It returns the stack trace as a String,It clears the stack trace,It rethrows the exception
+What does Throwable.toString() return?,"The fully qualified class name, followed by "": "" and the message if the message is not null",Only the message,Only the simple class name,The complete stack trace
+Which exception is typically thrown by a method when an argument value is invalid?,IllegalArgumentException,IllegalStateException,UnsupportedOperationException,ClassCastException
+Which exception is typically thrown when an object is not in the right state for the requested operation?,IllegalStateException,IllegalArgumentException,NumberFormatException,ArrayStoreException
+"Which exception does Objects.requireNonNull(x, ""x"") throw when x is null?",NullPointerException with the message x,IllegalArgumentException,NoSuchElementException,It returns null
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = Objects.requireNonNull(null, ""name must not be null"");
+    }
+}
+
+What is the result?",A NullPointerException with the message name must not be null is thrown,s is null,An IllegalArgumentException is thrown,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Optional<String> o = Optional.empty();
+        String s = o.orElseThrow();
+    }
+}
+
+What is the result?",A NoSuchElementException is thrown,s is null,A NullPointerException is thrown,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Optional<String> o = Optional.empty();
+        String s = o.orElseThrow(() -> new IllegalStateException(""missing""));
+    }
+}
+
+What is the result?",An IllegalStateException with the message missing is thrown,A NoSuchElementException is thrown,s is null,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            System.out.print(""A"");
+            throw new RuntimeException();
+        } catch (RuntimeException e) {
+            System.out.print(""B"");
+        } finally {
+            System.out.print(""C"");
+        }
+        System.out.println(""D"");
+    }
+}
+
+What is the result?",ABCD,ACD,ABD,AB then the exception stops the program
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            System.out.print(""A"");
+        } catch (RuntimeException e) {
+            System.out.print(""B"");
+        } finally {
+            System.out.print(""C"");
+        }
+        System.out.println(""D"");
+    }
+}
+
+What is the result?",ACD,ABCD,AD,ABD
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            System.out.print(""A"");
+            throw new IllegalStateException();
+        } catch (IllegalArgumentException e) {
+            System.out.print(""B"");
+        } finally {
+            System.out.print(""C"");
+        }
+        System.out.println(""D"");
+    }
+}
+
+What is the result?","AC is printed, then an IllegalStateException is thrown and D is not printed",ABCD,ACD,ABC
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            System.out.println(""Try"");
+        }
+    }
+}
+
+What is the result?",Compilation error,Try,No output,A runtime exception is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            System.out.print(""Try "");
+        } finally {
+            System.out.println(""Finally"");
+        }
+    }
+}
+
+What is the result?",Try Finally,Compilation error: a catch block is required,Try,Finally
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            System.out.print(""A"");
+        } finally {
+            System.out.print(""B"");
+        } catch (Exception e) {
+            System.out.print(""C"");
+        }
+    }
+}
+
+What is the result?",Compilation error,AB,ABC,AC
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            throw new java.io.FileNotFoundException();
+        } catch (java.io.IOException e) {
+            System.out.println(""IO"");
+        } catch (java.io.FileNotFoundException e) {
+            System.out.println(""FNF"");
+        }
+    }
+}
+
+What is the result?",Compilation error because the second catch block is unreachable,IO,FNF,IO then FNF
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            throw new java.io.FileNotFoundException();
+        } catch (java.io.FileNotFoundException e) {
+            System.out.println(""FNF"");
+        } catch (java.io.IOException e) {
+            System.out.println(""IO"");
+        }
+    }
+}
+
+What is the result?",FNF,IO,FNF then IO,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            throw new NumberFormatException();
+        } catch (IllegalArgumentException e) {
+            System.out.print(""IAE "");
+        } catch (RuntimeException e) {
+            System.out.print(""RE "");
+        }
+        System.out.println(""end"");
+    }
+}
+
+What is the result?",IAE end,RE end,IAE RE end,Compilation error
+"Given:
+public class Test {
+    static int get() {
+        try {
+            return 1;
+        } finally {
+            return 2;
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(get());
+    }
+}
+
+What is the result?",2,1,Compilation error,1 then 2
+"Given:
+public class Test {
+    static int get() {
+        int x = 1;
+        try {
+            return x;
+        } finally {
+            x = 5;
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(get());
+    }
+}
+
+What is the result?",1,5,Compilation error,6
+"Given:
+public class Test {
+    static StringBuilder get() {
+        StringBuilder sb = new StringBuilder(""a"");
+        try {
+            return sb;
+        } finally {
+            sb.append(""b"");
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(get());
+    }
+}
+
+What is the result?",ab,a,b,Compilation error
+"Given:
+public class Test {
+    static String get() {
+        try {
+            throw new RuntimeException(""lost"");
+        } finally {
+            return ""finally"";
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(get());
+    }
+}
+
+What is the result?",finally,A RuntimeException with the message lost is thrown,lost,Compilation error
+"Given:
+public class Test {
+    static void run() {
+        try {
+            throw new IllegalStateException(""first"");
+        } finally {
+            throw new IllegalArgumentException(""second"");
+        }
+    }
+    public static void main(String[] args) {
+        try {
+            run();
+        } catch (RuntimeException e) {
+            System.out.println(e.getMessage() + "" "" + e.getSuppressed().length);
+        }
+    }
+}
+
+What is the result?",second 0,first 0,second 1,first 1
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        try {
+            System.out.print(""A"");
+            System.exit(0);
+        } finally {
+            System.out.print(""B"");
+        }
+    }
+}
+
+What is the result?",A,AB,B,Compilation error
+"Given:
+public class Test {
+    static String test(int n) {
+        String s = """";
+        try {
+            s += ""t"";
+            if (n == 0) return s;
+            s += ""u"";
+        } catch (Exception e) {
+            s += ""c"";
+        } finally {
+            s += ""f"";
+        }
+        return s + ""e"";
+    }
+    public static void main(String[] args) {
+        System.out.println(test(0) + "" "" + test(1));
+    }
+}
+
+What is the result?",t tufe,tf tufe,t tuf,tf tufe f
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++) {
+            try {
+                if (i == 1) continue;
+                if (i == 2) break;
+                System.out.print(""body"" + i + "" "");
+            } finally {
+                System.out.print(""fin"" + i + "" "");
+            }
+        }
+        System.out.println();
+    }
+}
+
+What is the result?",body0 fin0 fin1 fin2,body0 fin0 fin1,body0 fin0 body1 fin1 fin2,body0 fin0
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            try {
+                throw new RuntimeException(""inner"");
+            } finally {
+                System.out.print(""innerFinally "");
+            }
+        } catch (RuntimeException e) {
+            System.out.print(""outerCatch:"" + e.getMessage() + "" "");
+        } finally {
+            System.out.println(""outerFinally"");
+        }
+    }
+}
+
+What is the result?",innerFinally outerCatch:inner outerFinally,outerCatch:inner innerFinally outerFinally,innerFinally outerFinally,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            throw new RuntimeException(""A"");
+        } catch (RuntimeException e) {
+            try {
+                throw new RuntimeException(""B"");
+            } catch (RuntimeException e2) {
+                System.out.println(e.getMessage() + e2.getMessage());
+            }
+        }
+    }
+}
+
+What is the result?",AB,BB,AA,Compilation error because e is already defined
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            throw new RuntimeException(""A"");
+        } catch (RuntimeException e) {
+            try {
+                throw new RuntimeException(""B"");
+            } catch (RuntimeException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+}
+
+What is the result?",Compilation error,B,A,AB
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            throw new RuntimeException(""first"");
+        } catch (RuntimeException e) {
+            throw new IllegalStateException(""second"");
+        } finally {
+            System.out.print(""F "");
+        }
+    }
+}
+
+What is the result?","F is printed, then an IllegalStateException with the message second is thrown",A RuntimeException with the message first is thrown and F is not printed,"F, then both exceptions are thrown",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 0;
+        try {
+            x = 1;
+            throw new Exception();
+        } catch (Exception e) {
+            x = 2;
+        } finally {
+            x = x * 10;
+        }
+        System.out.println(x);
+    }
+}
+
+What is the result?",20,10,2,1
+"Given:
+public class Test {
+    static int count = 0;
+    static int compute() {
+        try {
+            count++;
+            return count;
+        } finally {
+            count += 10;
+        }
+    }
+    public static void main(String[] args) {
+        int r = compute();
+        System.out.println(r + "" "" + count);
+    }
+}
+
+What is the result?",1 11,11 11,1 1,11 1
+"Given:
+public class Test {
+    static int value() {
+        try {
+            throw new RuntimeException();
+        } catch (RuntimeException e) {
+            return 1;
+        } finally {
+            System.out.print(""F "");
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(value());
+    }
+}
+
+What is the result?",F 1,1 F,1,F
+"Given:
+public class Test {
+    static int value() {
+        try {
+            return 1;
+        } catch (Exception e) {
+            return 2;
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(value());
+    }
+}
+
+What is the result?",1,2,Compilation error: missing return statement,1 then 2
+"Given:
+public class Test {
+    static int value() {
+        try {
+            System.out.print("""");
+        } catch (Exception e) {
+            return 2;
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(value());
+    }
+}
+
+What is the result?",Compilation error: missing return statement,2,0,No output
+"Given:
+public class Test {
+    static int value() {
+        while (true) {
+            try {
+                return 1;
+            } finally {
+                break;
+            }
+        }
+        return 2;
+    }
+    public static void main(String[] args) {
+        System.out.println(value());
+    }
+}
+
+What is the result?",2,1,Compilation error,The loop never ends
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            int[] a = new int[2];
+            a[2] = 1;
+            System.out.print(""A"");
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.print(""B"");
+        } catch (Exception e) {
+            System.out.print(""C"");
+        }
+        System.out.println(""D"");
+    }
+}
+
+What is the result?",BD,ABD,BCD,CD
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String result = """";
+        try {
+            result += ""1"";
+            Integer.parseInt(""x"");
+            result += ""2"";
+        } catch (NumberFormatException e) {
+            result += ""3"";
+            throw new RuntimeException(result);
+        } finally {
+            result += ""4"";
+            System.out.println(result);
+        }
+    }
+}
+
+What is the result?","134 is printed, then a RuntimeException with the message 13 is thrown","134, then a RuntimeException with the message 134 is thrown",1234 and no exception,13 then a RuntimeException
+"Given:
+public class Test {
+    static void a() { b(); System.out.print(""a ""); }
+    static void b() { c(); System.out.print(""b ""); }
+    static void c() { throw new IllegalStateException(); }
+    public static void main(String[] args) {
+        try {
+            a();
+        } catch (IllegalStateException e) {
+            System.out.print(""caught "");
+        }
+        System.out.println(""end"");
+    }
+}
+
+What is the result?",caught end,b a caught end,a b caught end,end
+"Given:
+public class Test {
+    static void work() throws java.io.IOException {
+        throw new java.io.IOException(""disk"");
+    }
+    public static void main(String[] args) {
+        try {
+            work();
+        } catch (java.io.IOException e) {
+            System.out.println(""Handled "" + e.getMessage());
+        }
+    }
+}
+
+What is the result?",Handled disk,Compilation error,An IOException stack trace,Handled null
+"Given:
+public class Test {
+    static void work() throws java.io.IOException {
+        throw new java.io.IOException(""disk"");
+    }
+    public static void main(String[] args) {
+        work();
+    }
+}
+
+What is the result?",Compilation error,An IOException is thrown at runtime,No output,disk
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int i = 0;
+        while (true) {
+            try {
+                i++;
+                if (i == 3) throw new RuntimeException(""stop"");
+            } catch (RuntimeException e) {
+                System.out.println(i + "" "" + e.getMessage());
+                break;
+            } finally {
+                System.out.print(""f"" + i + "" "");
+            }
+        }
+    }
+}
+
+What is the result?",f1 f2 3 stop f3,f1 f2 f3 3 stop,3 stop f3,f1 f2 3 stop
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Supplier<Integer> s = () -> {
+            try {
+                return Integer.parseInt(""x"");
+            } catch (NumberFormatException e) {
+                return -1;
+            } finally {
+                System.out.print(""cleanup "");
+            }
+        };
+        System.out.println(s.get());
+    }
+}
+
+What is the result?",cleanup -1,-1 cleanup,A NumberFormatException is thrown,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> inputs = List.of(""1"", ""x"", ""3"");
+        int sum = 0;
+        for (String s : inputs) {
+            try {
+                sum += Integer.parseInt(s);
+            } catch (NumberFormatException e) {
+                System.out.print(""skip:"" + s + "" "");
+            }
+        }
+        System.out.println(sum);
+    }
+}
+
+What is the result?",skip:x 4,4,A NumberFormatException is thrown,skip:x 1
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            List.of(""1"", ""x"").forEach(s -> System.out.print(Integer.parseInt(s) + "" ""));
+        } catch (NumberFormatException e) {
+            System.out.println(""caught"");
+        }
+    }
+}
+
+What is the result?",1 caught,caught,1 then a NumberFormatException stack trace,Compilation error
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Runnable r = () -> { throw new java.io.IOException(); };
+    }
+}
+
+What is the result?",Compilation error,Compiles and runs without output,An IOException is thrown,An UncheckedIOException is thrown
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Callable<String> c = () -> { throw new java.io.IOException(""io""); };
+        try {
+            c.call();
+        } catch (java.io.IOException e) {
+            System.out.println(""caught "" + e.getMessage());
+        }
+    }
+}
+
+What is the result?",caught io,Compilation error,An IOException stack trace,caught null
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = 42;
+        String r = switch (o) {
+            case String s -> s;
+            case Integer i when i > 40 -> throw new IllegalArgumentException(""too big: "" + i);
+            default -> ""other"";
+        };
+        System.out.println(r);
+    }
+}
+
+What is the result?",An IllegalArgumentException with the message too big: 42 is thrown,other,42,Compilation error: throw is not allowed in a switch expression
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        try {
+            System.out.print(""A"");
+            return;
+        } finally {
+            System.out.println(""B"");
+        }
+    }
+}
+
+What is the result?",AB,A,B,Compilation error
+When does the finally block NOT run after the try block starts?,"When the JVM stops, for example because System.exit() is called or the process is killed",When the try block contains a return statement,When an exception is caught by a catch block,When the catch block throws a new exception
+What happens to an exception thrown in a try block when the finally block executes a return statement?,The exception is discarded and the method returns normally with the finally block's value,The exception is rethrown after the return,The code does not compile,The exception is added as a suppressed exception
+What happens when both a try block and its finally block throw exceptions (without try-with-resources)?,The exception from the finally block is thrown and the original exception is lost,The original exception is thrown and the finally exception is suppressed,Both exceptions are thrown,The program does not compile
+Which order of catch blocks compiles?,A subclass exception catch block before its superclass catch block,A superclass exception catch block before its subclass catch block,"Any order, because only the first matching block runs",Catch blocks must be in alphabetical order
+Which statement about a try statement is true?,"A try block must be followed by at least one catch block or a finally block, unless it is a try-with-resources statement",A try block must always have a catch block,A try block can have several finally blocks,A finally block can appear before the catch blocks
+When does the code after a try/catch/finally statement run?,When the try block completes normally or an exception is caught and handled without a new exception or a return,"Always, even when an uncaught exception is propagating",Only when no exception was thrown,Only when the finally block contains a return
+Which statement about a method's return value and finally is true?,"The value of the return expression is evaluated before finally runs, so reassigning a local primitive in finally does not change the returned value",The finally block always changes the returned value,A finally block cannot access local variables,return statements are not allowed in a try block that has a finally block
+Which keyword is used to declare that a method may throw a checked exception?,throws,throw,catch,raises
+What is the difference between throw and throws?,throw raises an exception object in a statement; throws in a method declaration lists exceptions the method may throw,They are synonyms,throws raises an exception; throw declares it,throw is only for checked exceptions
+Which statement about lambda expressions and checked exceptions is true?,"A lambda body can throw a checked exception only if the functional interface method declares it, such as Callable.call()",Lambdas can throw any checked exception,Lambdas can never throw exceptions,Checked exceptions thrown in lambdas are converted to RuntimeException automatically
+Which statement about exception propagation is true?,An uncaught exception propagates up the call stack until a matching catch block is found or the thread terminates,An exception is always handled by the method that threw it,An exception propagates down to the methods called next,Exceptions stop propagating at static methods
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            Object o = ""x"";
+            Integer i = (Integer) o;
+        } catch (ClassCastException | NumberFormatException e) {
+            System.out.println(""Caught "" + e.getClass().getSimpleName());
+        }
+    }
+}
+
+What is the result?",Caught ClassCastException,Caught NumberFormatException,Compilation error,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            Integer.parseInt(""x"");
+        } catch (IllegalArgumentException | NumberFormatException e) {
+            System.out.println(""Caught"");
+        }
+    }
+}
+
+What is the result?",Compilation error because NumberFormatException is a subclass of IllegalArgumentException,Caught,Caught twice,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            Integer.parseInt(""x"");
+        } catch (NumberFormatException | ArithmeticException e) {
+            e = new NumberFormatException(""changed"");
+        }
+    }
+}
+
+What is the result?",Compilation error because a multi-catch parameter is implicitly final,The exception is replaced,A NumberFormatException is thrown,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            Integer.parseInt(""x"");
+        } catch (NumberFormatException e) {
+            e = new NumberFormatException(""changed"");
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+What is the result?",changed,Compilation error because e is final,"For input string: ""x""",No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            Integer.parseInt(""x"");
+        } catch (NumberFormatException e | ArithmeticException e) {
+            System.out.println(""Caught"");
+        }
+    }
+}
+
+What is the result?",Compilation error,Caught,No output,A NumberFormatException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            Integer.parseInt(""x"");
+        } catch (final NumberFormatException | ArithmeticException e) {
+            System.out.println(""Caught"");
+        }
+    }
+}
+
+What is the result?",Caught,Compilation error because final is not allowed,No output,A NumberFormatException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            int[] a = new int[1];
+            a[2] = 5;
+        } catch (ArrayIndexOutOfBoundsException | NullPointerException e) {
+            System.out.print(""A "");
+        } catch (RuntimeException e) {
+            System.out.print(""B "");
+        }
+        System.out.println(""C"");
+    }
+}
+
+What is the result?",A C,B C,A B C,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try {
+            throw new IllegalStateException();
+        } catch (RuntimeException e) {
+            System.out.print(""A "");
+        } catch (IllegalStateException | IllegalArgumentException e) {
+            System.out.print(""B "");
+        }
+    }
+}
+
+What is the result?",Compilation error because the second catch block is unreachable,A,B,A B
+"Given:
+import java.io.*;
+import java.sql.*;
+
+public class Test {
+    static void work(int n) throws IOException, SQLException {
+        if (n == 1) throw new IOException(""io"");
+        throw new SQLException(""sql"");
+    }
+    public static void main(String[] args) {
+        for (int n = 1; n <= 2; n++) {
+            try {
+                work(n);
+            } catch (IOException | SQLException e) {
+                System.out.print(e.getMessage() + "" "");
+            }
+        }
+        System.out.println();
+    }
+}
+
+What is the result?",io sql,io,Compilation error,sql io
+"Given:
+import java.io.*;
+
+public class Test {
+    static void work() throws IOException {
+        throw new FileNotFoundException(""missing"");
+    }
+    static void rethrow() throws FileNotFoundException {
+        try {
+            work();
+        } catch (IOException e) {
+            throw e;
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(""ok"");
+    }
+}
+
+What is the result?",Compilation error,ok,A FileNotFoundException is thrown,An IOException is thrown
+"Given:
+import java.io.*;
+
+public class Test {
+    static void rethrow(boolean b) throws FileNotFoundException, EOFException {
+        try {
+            if (b) throw new FileNotFoundException(""f"");
+            else throw new EOFException(""e"");
+        } catch (IOException e) {
+            throw e;
+        }
+    }
+    public static void main(String[] args) {
+        try {
+            rethrow(true);
+        } catch (FileNotFoundException | EOFException e) {
+            System.out.println(""Precise "" + e.getMessage());
+        }
+    }
+}
+
+What is the result?",Precise f,Compilation error because rethrow() would have to declare IOException,Precise e,An IOException is thrown
+"Given:
+import java.io.*;
+
+public class Test {
+    static void rethrow(boolean b) throws FileNotFoundException, EOFException {
+        try {
+            if (b) throw new FileNotFoundException(""f"");
+            else throw new EOFException(""e"");
+        } catch (IOException e) {
+            e = new IOException(""changed"");
+            throw e;
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(""ok"");
+    }
+}
+
+What is the result?",Compilation error,ok,An IOException is thrown,A FileNotFoundException is thrown
+"Given:
+public class Test {
+    static void process() {
+        try {
+            throw new IllegalStateException(""original"");
+        } catch (Exception e) {
+            throw e;
+        }
+    }
+    public static void main(String[] args) {
+        try {
+            process();
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+What is the result?",original,Compilation error because process() must declare throws Exception,null,An Exception is thrown
+"Given:
+public class Test {
+    static void process() throws Exception {
+        try {
+            throw new IllegalStateException(""original"");
+        } catch (Exception e) {
+            throw new RuntimeException(""wrapped"", e);
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        try {
+            process();
+        } catch (RuntimeException e) {
+            System.out.println(e.getMessage() + "" <- "" + e.getCause().getMessage());
+        }
+    }
+}
+
+What is the result?",wrapped <- original,original <- wrapped,wrapped <- null,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Parent {
+        void read() throws IOException { }
+    }
+    static class Child extends Parent {
+        @Override
+        void read() throws FileNotFoundException { }
+    }
+    public static void main(String[] args) {
+        System.out.println(""ok"");
+    }
+}
+
+What is the result?",ok,Compilation error because the overriding method changes the throws clause,A FileNotFoundException is thrown,No output
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Parent {
+        void read() throws FileNotFoundException { }
+    }
+    static class Child extends Parent {
+        @Override
+        void read() throws IOException { }
+    }
+    public static void main(String[] args) {
+        System.out.println(""ok"");
+    }
+}
+
+What is the result?",Compilation error because an overriding method cannot throw a broader checked exception,ok,An IOException is thrown,No output
+"Given:
+public class Test {
+    static class Parent {
+        void run() { }
+    }
+    static class Child extends Parent {
+        @Override
+        void run() throws IllegalStateException, NullPointerException { }
+    }
+    public static void main(String[] args) {
+        System.out.println(""ok"");
+    }
+}
+
+What is the result?",ok,Compilation error because the overriding method adds exceptions,An IllegalStateException is thrown,No output
+"Given:
+public class Test {
+    static class Parent {
+        void run() { }
+    }
+    static class Child extends Parent {
+        @Override
+        void run() throws Exception { }
+    }
+    public static void main(String[] args) {
+        System.out.println(""ok"");
+    }
+}
+
+What is the result?",Compilation error,ok,An Exception is thrown,No output
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Parent {
+        void read() throws IOException { }
+    }
+    static class Child extends Parent {
+        @Override
+        void read() { System.out.println(""child""); }
+    }
+    public static void main(String[] args) {
+        Parent p = new Child();
+        p.read();
+    }
+}
+
+What is the result?",Compilation error because p.read() may throw IOException according to the Parent type,child,An IOException is thrown,No output
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Parent {
+        void read() throws IOException { }
+    }
+    static class Child extends Parent {
+        @Override
+        void read() { System.out.println(""child""); }
+    }
+    public static void main(String[] args) {
+        Child c = new Child();
+        c.read();
+    }
+}
+
+What is the result?",child,Compilation error because read() may throw IOException,An IOException is thrown,No output
+"Given:
+import java.io.*;
+
+public class Test {
+    interface Reader { String read() throws IOException; }
+    public static void main(String[] args) {
+        Reader r = () -> ""data"";
+        try {
+            System.out.println(r.read());
+        } catch (IOException e) {
+            System.out.println(""error"");
+        }
+    }
+}
+
+What is the result?",data,Compilation error because the lambda does not throw IOException,error,An IOException is thrown
+"Given:
+import java.io.*;
+
+public class Test {
+    Test() throws IOException { throw new IOException(""ctor""); }
+    public static void main(String[] args) {
+        try {
+            new Test();
+        } catch (IOException e) {
+            System.out.println(""Caught "" + e.getMessage());
+        }
+    }
+}
+
+What is the result?",Caught ctor,Compilation error because constructors cannot throw checked exceptions,An IOException stack trace,No output
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Base {
+        Base() throws IOException { }
+    }
+    static class Derived extends Base {
+        Derived() { }
+    }
+    public static void main(String[] args) {
+        System.out.println(""ok"");
+    }
+}
+
+What is the result?",Compilation error because Derived's constructor must handle or declare IOException from super(),ok,An IOException is thrown,No output
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Base {
+        Base() throws IOException { }
+    }
+    static class Derived extends Base {
+        Derived() throws Exception { }
+    }
+    public static void main(String[] args) throws Exception {
+        new Derived();
+        System.out.println(""ok"");
+    }
+}
+
+What is the result?",ok,Compilation error because constructors cannot declare broader exceptions than the superclass constructor,An IOException is thrown,No output
+"Given:
+public class Test {
+    static int parse(String s) {
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(""Bad number: "" + s, e);
+        }
+    }
+    public static void main(String[] args) {
+        try {
+            parse(""4x"");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage() + "" / "" + e.getCause().getClass().getSimpleName());
+        }
+    }
+}
+
+What is the result?",Bad number: 4x / NumberFormatException,"For input string: ""4x"" / IllegalArgumentException",Bad number: 4x / null,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        try {
+            try {
+                throw new IllegalStateException(""A"");
+            } catch (IllegalStateException e) {
+                throw new RuntimeException(""B"", e);
+            }
+        } catch (RuntimeException e) {
+            Throwable t = e;
+            while (t != null) { System.out.print(t.getMessage()); t = t.getCause(); }
+            System.out.println();
+        }
+    }
+}
+
+What is the result?",BA,AB,B,A
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        RuntimeException e = new RuntimeException(""outer"");
+        e.initCause(new IllegalStateException(""inner""));
+        System.out.println(e.getCause().getMessage());
+        e.initCause(new IllegalStateException(""again""));
+    }
+}
+
+What is the result?","inner is printed, then an IllegalStateException is thrown because the cause can be set only once",inner then again,again,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        RuntimeException e = new RuntimeException(new IllegalArgumentException(""root""));
+        System.out.println(e.getMessage());
+    }
+}
+
+What is the result?",java.lang.IllegalArgumentException: root,root,null,Compilation error
+Which rule applies to the exception types in a multi-catch block?,They must not be subclasses of each other,They must all be checked exceptions,They must all share the same direct superclass,There can be at most two types
+Which statement about the parameter of a multi-catch block is true?,It is implicitly final and cannot be reassigned,It can be reassigned to any exception type,It must be declared with var,It has the type of the first exception listed
+Which rule applies to a method that overrides a method declaring throws IOException?,"It may declare IOException, a subclass of IOException, no checked exception, or any unchecked exceptions",It must declare exactly IOException,It may declare Exception,It cannot declare any unchecked exceptions
+What is the 'more precise rethrow' feature?,"When a catch parameter is effectively final and rethrown, the compiler allows the method to declare only the checked exceptions the try block can actually throw",It lets a method rethrow an exception without a throws clause in all cases,It converts checked exceptions to unchecked exceptions,It keeps the original stack trace when a new exception is thrown
+What is exception chaining?,"Wrapping a lower-level exception as the cause of a new exception, available through getCause()",Catching several exceptions in one catch block,Throwing exceptions from a finally block,Declaring several exceptions in a throws clause
+Which Throwable constructor signature supports exception chaining?,"Throwable(String message, Throwable cause)",Throwable(Throwable[] causes),"Throwable(Exception parent, Exception child)","Throwable(String message, String cause)"
+Which statement about catching a checked exception in a catch block is true?,"The compiler reports an error if the try block cannot throw that checked exception, except for Exception and Throwable","Any exception type can be caught, whether or not it can be thrown",Checked exceptions can only be caught in main(),A checked exception must be caught in the method that throws it
+Why is it a good practice to pass the original exception as the cause when wrapping it?,"The stack trace then shows the root cause, which helps debugging",It makes the program run faster,It is required for the code to compile,It prevents the exception from being logged twice
+What does the multi-catch block catch (IOException | SQLException e) allow?,Handling two unrelated exception types with the same code in one block,Catching an IOException that is caused by an SQLException,Catching both exceptions at the same time,Catching any subclass of Exception
+Which statement about constructors and checked exceptions is true?,"A constructor can declare checked exceptions, and a subclass constructor must declare the superclass constructor's checked exceptions or a supertype of them",Constructors cannot throw exceptions,Constructors can only throw unchecked exceptions,A subclass constructor can catch exceptions thrown by super()
+"Given:
+public class Test {
+    static class Res implements AutoCloseable {
+        private final String name;
+        Res(String name) { this.name = name; System.out.print(""open"" + name + "" ""); }
+        @Override public void close() { System.out.print(""close"" + name + "" ""); }
+    }
+    public static void main(String[] args) throws Exception {
+        try (Res a = new Res(""A""); Res b = new Res(""B"")) {
+            System.out.print(""body "");
+        }
+        System.out.println(""end"");
+    }
+}
+
+What is the result?",openA openB body closeB closeA end,openA openB body closeA closeB end,openA body closeA openB closeB end,Compilation error
+"Given:
+public class Test {
+    static class Res implements AutoCloseable {
+        private final String name;
+        Res(String name) { this.name = name; System.out.print(""open"" + name + "" ""); }
+        @Override public void close() { System.out.print(""close"" + name + "" ""); }
+    }
+    public static void main(String[] args) throws Exception {
+        try (Res a = new Res(""A"")) {
+            System.out.print(""body "");
+            throw new RuntimeException(""x"");
+        } catch (RuntimeException e) {
+            System.out.print(""catch "");
+        } finally {
+            System.out.print(""finally "");
+        }
+        System.out.println();
+    }
+}
+
+What is the result?",openA body closeA catch finally,openA body catch closeA finally,openA body catch finally closeA,openA body catch finally
+"Given:
+public class Test {
+    static class Res implements AutoCloseable {
+        private final String name;
+        Res(String name) { this.name = name; System.out.print(""open"" + name + "" ""); }
+        @Override public void close() { System.out.print(""close"" + name + "" ""); }
+    }
+    public static void main(String[] args) throws Exception {
+        try (Res a = new Res(""A"")) {
+        }
+        System.out.println();
+    }
+}
+
+What is the result?",openA closeA,openA,Compilation error because the try block is empty,Compilation error because a catch or finally block is required
+"Given:
+public class Test {
+    static class Res implements AutoCloseable {
+        private final String name;
+        Res(String name) { this.name = name; System.out.print(""open"" + name + "" ""); }
+        @Override public void close() { System.out.print(""close"" + name + "" ""); }
+    }
+    public static void main(String[] args) throws Exception {
+        try (Res a = new Res(""A""); Res b = null) {
+            System.out.print(""body "");
+        }
+        System.out.println();
+    }
+}
+
+What is the result?",openA body closeA,A NullPointerException is thrown when b is closed,Compilation error,openA body
+"Given:
+public class Test {
+    static class Res implements AutoCloseable {
+        private final String name;
+        Res(String name) { this.name = name; System.out.print(""open"" + name + "" ""); }
+        @Override public void close() { System.out.print(""close"" + name + "" ""); }
+    }
+    public static void main(String[] args) throws Exception {
+        Res a = new Res(""A"");
+        try (a) {
+            System.out.print(""body "");
+        }
+        System.out.println();
+    }
+}
+
+What is the result?",openA body closeA,Compilation error because a must be declared in the try,openA body,body closeA
+"Given:
+public class Test {
+    static class Res implements AutoCloseable {
+        private final String name;
+        Res(String name) { this.name = name; System.out.print(""open"" + name + "" ""); }
+        @Override public void close() { System.out.print(""close"" + name + "" ""); }
+    }
+    public static void main(String[] args) throws Exception {
+        Res a = new Res(""A"");
+        a = new Res(""B"");
+        try (a) {
+            System.out.print(""body "");
+        }
+    }
+}
+
+What is the result?",Compilation error because a is not effectively final,openA openB body closeB,openA openB body closeA closeB,openA openB body
+"Given:
+public class Test {
+    static class Res implements AutoCloseable {
+        private final String name;
+        Res(String name) { this.name = name; System.out.print(""open"" + name + "" ""); }
+        @Override public void close() { System.out.print(""close"" + name + "" ""); }
+    }
+    public static void main(String[] args) throws Exception {
+        try (Res a = new Res(""A"")) {
+            a = new Res(""B"");
+        }
+    }
+}
+
+What is the result?",Compilation error because a resource variable is implicitly final,openA openB closeB,openA openB closeA closeB,openA openB closeA
+"Given:
+public class Test {
+    static class Res implements AutoCloseable {
+        private final String name;
+        Res(String name) { this.name = name; System.out.print(""open"" + name + "" ""); }
+        @Override public void close() { System.out.print(""close"" + name + "" ""); }
+    }
+    public static void main(String[] args) throws Exception {
+        try (Res a = new Res(""A"")) {
+            System.out.print(""body "");
+        }
+        a.close();
+    }
+}
+
+What is the result?",Compilation error because a is out of scope after the try,openA body closeA closeA,openA body closeA,An IllegalStateException is thrown
+"Given:
+public class Test {
+    static class Res implements AutoCloseable {
+        private final String name;
+        Res(String name) { this.name = name; System.out.print(""open"" + name + "" ""); }
+        @Override public void close() { System.out.print(""close"" + name + "" ""); }
+    }
+    public static void main(String[] args) throws Exception {
+        try (String s = ""text"") {
+            System.out.println(s);
+        }
+    }
+}
+
+What is the result?",Compilation error because String does not implement AutoCloseable,text,A ClassCastException is thrown,No output
+"Given:
+public class Test {
+    static class Faulty implements AutoCloseable {
+        @Override public void close() throws Exception { throw new Exception(""close failed""); }
+    }
+    public static void main(String[] args) {
+        try (Faulty f = new Faulty()) {
+            System.out.println(""body"");
+        }
+    }
+}
+
+What is the result?",Compilation error because the Exception thrown by close() is neither caught nor declared,body,"body, then an Exception is thrown",No output
+"Given:
+public class Test {
+    static class Faulty implements AutoCloseable {
+        @Override public void close() throws Exception { throw new Exception(""close failed""); }
+    }
+    public static void main(String[] args) {
+        try (Faulty f = new Faulty()) {
+            System.out.print(""body "");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+What is the result?",body close failed,body,close failed,Compilation error
+"Given:
+public class Test {
+    static class Faulty implements AutoCloseable {
+        private final String n;
+        Faulty(String n) { this.n = n; }
+        @Override public void close() { throw new IllegalStateException(""close "" + n); }
+    }
+    public static void main(String[] args) {
+        try (Faulty a = new Faulty(""A""); Faulty b = new Faulty(""B"")) {
+            throw new RuntimeException(""body"");
+        } catch (RuntimeException e) {
+            System.out.print(e.getMessage());
+            for (Throwable s : e.getSuppressed()) System.out.print("" | "" + s.getMessage());
+            System.out.println();
+        }
+    }
+}
+
+What is the result?",body | close B | close A,close A | close B | body,body | close A | close B,close B | body | close A
+"Given:
+public class Test {
+    static class Faulty implements AutoCloseable {
+        @Override public void close() { throw new IllegalStateException(""close""); }
+    }
+    public static void main(String[] args) {
+        try (Faulty f = new Faulty()) {
+            System.out.print(""body "");
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage() + "" "" + e.getSuppressed().length);
+        }
+    }
+}
+
+What is the result?",body close 0,body close 1,body,Compilation error
+"Given:
+public class Test {
+    static class Faulty implements AutoCloseable {
+        @Override public void close() { throw new IllegalStateException(""close""); }
+    }
+    public static void main(String[] args) {
+        try (Faulty f = new Faulty()) {
+            throw new IllegalArgumentException(""body"");
+        } finally {
+            System.out.print(""finally "");
+        }
+    }
+}
+
+What is the result?","finally is printed, then an IllegalArgumentException with the message body is thrown, with the close exception suppressed","finally, then an IllegalStateException with the message close",Compilation error,body close finally
+"Given:
+public class Test {
+    static class Res implements AutoCloseable {
+        Res(String n, boolean fail) {
+            if (fail) throw new IllegalStateException(""cannot open "" + n);
+            System.out.print(""open"" + n + "" "");
+        }
+        @Override public void close() { System.out.print(""close ""); }
+    }
+    public static void main(String[] args) {
+        try (Res a = new Res(""A"", false); Res b = new Res(""B"", true)) {
+            System.out.print(""body "");
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+What is the result?",openA close cannot open B,openA cannot open B,openA body close cannot open B,openA close close cannot open B
+"Given:
+import java.io.*;
+
+public class Test {
+    static class MyRes implements Closeable {
+        @Override public void close() throws IOException { System.out.print(""closed ""); }
+    }
+    public static void main(String[] args) throws IOException {
+        try (MyRes r = new MyRes()) {
+            System.out.print(""use "");
+        }
+        System.out.println(new MyRes() instanceof AutoCloseable);
+    }
+}
+
+What is the result?",use closed true,use closed false,Compilation error,use true
+"Given:
+import java.io.*;
+
+public class Test {
+    static class MyRes implements Closeable {
+        @Override public void close() throws Exception { }
+    }
+    public static void main(String[] args) {
+        System.out.println(""ok"");
+    }
+}
+
+What is the result?",Compilation error because Closeable.close() can only throw IOException,ok,An Exception is thrown,No output
+"Given:
+public class Test {
+    static class Counter implements AutoCloseable {
+        static int closes = 0;
+        @Override public void close() { closes++; }
+    }
+    public static void main(String[] args) {
+        Counter c = new Counter();
+        try (c; Counter d = new Counter()) {
+        }
+        try (c) {
+        }
+        System.out.println(Counter.closes);
+    }
+}
+
+What is the result?",3,2,1,Compilation error
+"Given:
+import java.io.*;
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        Files.writeString(Path.of(""in.txt""), ""line"");
+        try (var reader = Files.newBufferedReader(Path.of(""in.txt""));
+             var writer = Files.newBufferedWriter(Path.of(""out.txt""))) {
+            writer.write(reader.readLine().toUpperCase());
+        }
+        System.out.println(Files.readString(Path.of(""out.txt"")));
+    }
+}
+
+What is the result?",LINE,line,"An empty line, because the writer was not flushed",Compilation error: var cannot be used for resources
+"Given:
+public class Test {
+    static class Res implements AutoCloseable {
+        @Override public void close() { System.out.print(""close ""); }
+    }
+    static int get() {
+        try (Res r = new Res()) {
+            return 1;
+        } finally {
+            System.out.print(""finally "");
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(get());
+    }
+}
+
+What is the result?",close finally 1,finally close 1,1 close finally,close 1 finally
+"Given:
+public class Test {
+    static class Res implements AutoCloseable {
+        @Override public void close() { System.out.print(""close ""); }
+    }
+    public static void main(String[] args) {
+        try (Res r = new Res()) {
+            System.out.print(""A "");
+            System.exit(0);
+        }
+    }
+}
+
+What is the result?",A,A close,close A,Compilation error
+"Given:
+public class Test {
+    static class Res implements AutoCloseable {
+        @Override public void close() { System.out.print(""close ""); }
+    }
+    public static void main(String[] args) {
+        for (int i = 0; i < 2; i++) {
+            try (Res r = new Res()) {
+                if (i == 0) continue;
+                System.out.print(""body "");
+            }
+        }
+        System.out.println();
+    }
+}
+
+What is the result?",close body close,body close,close close,body close close
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        AutoCloseable ac = () -> System.out.print(""lambda-close "");
+        try (ac) {
+            System.out.print(""body "");
+        } catch (Exception e) {
+        }
+        System.out.println();
+    }
+}
+
+What is the result?",body lambda-close,lambda-close body,Compilation error: AutoCloseable is not a functional interface,body
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        AutoCloseable ac = () -> System.out.print(""closed "");
+        try (ac) {
+            System.out.print(""body "");
+        }
+    }
+}
+
+What is the result?",Compilation error because AutoCloseable.close() throws Exception,body closed,closed body,No output
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Exception e = new Exception(""main"");
+        e.addSuppressed(new RuntimeException(""s1""));
+        e.addSuppressed(new IllegalStateException(""s2""));
+        System.out.println(e.getSuppressed().length + "" "" + e.getSuppressed()[1].getMessage());
+    }
+}
+
+What is the result?",2 s2,2 s1,0 s2,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Exception e = new Exception(""main"");
+        e.addSuppressed(e);
+    }
+}
+
+What is the result?",An IllegalArgumentException is thrown because an exception cannot suppress itself,Nothing happens,Compilation error,A StackOverflowError is thrown
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try (Stream<String> s = Stream.of(""a"", ""b"").onClose(() -> System.out.print(""closed ""))) {
+            System.out.print(s.count() + "" "");
+        }
+        System.out.println();
+    }
+}
+
+What is the result?",2 closed,closed 2,2,Compilation error: Stream is not AutoCloseable
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try (Scanner sc = new Scanner(""10 20"")) {
+            System.out.println(sc.nextInt() + sc.nextInt());
+        }
+    }
+}
+
+What is the result?",30,1020,Compilation error,An InputMismatchException is thrown
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Future<String> f;
+        try (ExecutorService es = Executors.newVirtualThreadPerTaskExecutor()) {
+            f = es.submit(() -> ""done"");
+        }
+        System.out.println(f.isDone() + "" "" + f.get());
+    }
+}
+
+What is the result?",true done,false done,Compilation error: ExecutorService is not AutoCloseable,A RejectedExecutionException is thrown
+"Given:
+public class Test {
+    static class Res implements AutoCloseable {
+        @Override public void close() { System.out.print(""close ""); }
+    }
+    public static void main(String[] args) {
+        try (Res r = new Res();) {
+            System.out.print(""body "");
+        }
+        System.out.println();
+    }
+}
+
+What is the result?",body close,Compilation error because of the trailing semicolon,close body,body
+"Given:
+public class Test {
+    static class Res implements AutoCloseable {
+        @Override public void close() { System.out.print(""close ""); }
+    }
+    public static void main(String[] args) {
+        try (new Res()) {
+            System.out.print(""body "");
+        }
+    }
+}
+
+What is the result?",Compilation error,body close,close body,body
+Which interface must a resource implement to be used in a try-with-resources statement?,"AutoCloseable, or a subinterface such as Closeable",Closeable only,Serializable,Runnable
+In which order are resources closed in a try-with-resources statement?,In the reverse order of their declaration,In the order of their declaration,In an unspecified order,Alphabetically by variable name
+When are the resources of a try-with-resources statement closed relative to its catch and finally blocks?,Before any catch or finally block runs,After the finally block runs,After the catch block but before finally,Only if no exception is thrown
+What happens to an exception thrown by close() when the try block has already thrown an exception?,"It is added as a suppressed exception to the exception from the try block, which is the one propagated",It replaces the exception from the try block,It is silently discarded and cannot be retrieved,Both exceptions are propagated separately
+How can you retrieve exceptions that were suppressed during try-with-resources?,By calling getSuppressed() on the exception that was thrown,By calling getCause(),By calling getStackTrace(),They cannot be retrieved
+What is the difference between AutoCloseable.close() and Closeable.close()?,AutoCloseable.close() is declared to throw Exception; Closeable.close() is declared to throw IOException and should be idempotent,Closeable.close() throws Exception; AutoCloseable.close() throws IOException,Only Closeable can be used in try-with-resources,There is no difference
+Which resources can be listed in the parentheses of a try-with-resources statement since Java 9?,New resource declarations and existing variables that are final or effectively final,Only new resource declarations,Any expression that returns an AutoCloseable,Only static fields
+Which statement about a resource variable declared in a try-with-resources statement is true?,It is implicitly final and its scope is limited to the try block,It can be reassigned inside the try block,It is still in scope in the catch and finally blocks,It must be declared with var
+What happens if a resource declared in a try-with-resources statement is initialized to null?,No close() call is made for it and no exception is thrown,A NullPointerException is thrown when closing,The code does not compile,An IllegalStateException is thrown
+What happens if the second resource's constructor throws an exception in try (A a = new A(); B b = new B())?,"The first resource is closed, the try block does not run, and the exception propagates to the catch blocks",Neither resource is closed,The try block runs without b,"Both resources are closed, including the one that was not created"
+Which statement about try-with-resources without catch or finally is true?,It is allowed; the resources are still closed and any exception propagates,It does not compile without a catch block,It does not compile without a finally block,Exceptions thrown in the try block are swallowed
+Which method adds an exception to another exception's list of suppressed exceptions?,addSuppressed(Throwable),suppress(Throwable),initCause(Throwable),setSuppressed(Throwable[])
+"Given:
+public class Test {
+    static class InsufficientFundsException extends Exception {
+        InsufficientFundsException(String message) { super(message); }
+    }
+    static void withdraw(int balance, int amount) throws InsufficientFundsException {
+        if (amount > balance) throw new InsufficientFundsException(""Need "" + (amount - balance) + "" more"");
+        System.out.println(""OK"");
+    }
+    public static void main(String[] args) {
+        try {
+            withdraw(50, 80);
+        } catch (InsufficientFundsException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+What is the result?",Need 30 more,OK,null,Compilation error
+"Given:
+public class Test {
+    static class InsufficientFundsException extends Exception {
+        InsufficientFundsException(String message) { super(message); }
+    }
+    static void withdraw(int balance, int amount) {
+        if (amount > balance) throw new InsufficientFundsException(""No funds"");
+    }
+    public static void main(String[] args) {
+        withdraw(10, 20);
+    }
+}
+
+What is the result?",Compilation error because the checked exception is not declared,An InsufficientFundsException is thrown at runtime,No output,No funds
+"Given:
+public class Test {
+    static class InvalidAgeException extends RuntimeException {
+        InvalidAgeException(int age) { super(""Invalid age: "" + age); }
+    }
+    static void setAge(int age) {
+        if (age < 0) throw new InvalidAgeException(age);
+    }
+    public static void main(String[] args) {
+        setAge(-5);
+    }
+}
+
+What is the result?",An InvalidAgeException with the message Invalid age: -5 is thrown,Compilation error because setAge() must declare the exception,No output,Invalid age: -5 is printed to standard output
+"Given:
+public class Test {
+    static class AppException extends Exception {
+        AppException(String m, Throwable cause) { super(m, cause); }
+    }
+    static void load() throws AppException {
+        try {
+            Integer.parseInt(""abc"");
+        } catch (NumberFormatException e) {
+            throw new AppException(""Config error"", e);
+        }
+    }
+    public static void main(String[] args) {
+        try {
+            load();
+        } catch (AppException e) {
+            System.out.println(e.getMessage() + "" caused by "" + e.getCause().getClass().getSimpleName());
+        }
+    }
+}
+
+What is the result?",Config error caused by NumberFormatException,Config error caused by AppException,"For input string: ""abc"" caused by NumberFormatException",Compilation error
+"Given:
+public class Test {
+    static class MyException extends Exception { }
+    public static void main(String[] args) {
+        try {
+            throw new MyException();
+        } catch (MyException e) {
+            System.out.println(e.getMessage() + "" "" + e);
+        }
+    }
+}
+
+What is the result?",null Test$MyException,null MyException,An empty line,Compilation error because MyException has no constructor
+"Given:
+public class Test {
+    static class MyException extends Exception {
+        MyException(String m) { super(m); }
+    }
+    public static void main(String[] args) {
+        try {
+            throw new MyException();
+        } catch (MyException e) {
+            System.out.println(""caught"");
+        }
+    }
+}
+
+What is the result?",Compilation error because MyException has no no-argument constructor,caught,A runtime exception is thrown,No output
+"Given:
+public class Test {
+    static class ValidationException extends RuntimeException {
+        private final String field;
+        ValidationException(String field, String message) {
+            super(message);
+            this.field = field;
+        }
+        String getField() { return field; }
+    }
+    public static void main(String[] args) {
+        try {
+            throw new ValidationException(""email"", ""must contain @"");
+        } catch (ValidationException e) {
+            System.out.println(e.getField() + "": "" + e.getMessage());
+        }
+    }
+}
+
+What is the result?",email: must contain @,must contain @: email,null: must contain @,Compilation error
+"Given:
+public class Test {
+    static class CodeException extends RuntimeException {
+        private final int code;
+        CodeException(int code) { this.code = code; }
+        @Override public String getMessage() { return ""Error code "" + code; }
+    }
+    public static void main(String[] args) {
+        try {
+            throw new CodeException(404);
+        } catch (CodeException e) {
+            System.out.println(e);
+        }
+    }
+}
+
+What is the result?",Test$CodeException: Error code 404,Error code 404,Test$CodeException,Test$CodeException: null
+"Given:
+public class Test {
+    static class BaseException extends Exception { }
+    static class ChildException extends BaseException { }
+    public static void main(String[] args) {
+        try {
+            throw new ChildException();
+        } catch (BaseException e) {
+            System.out.println(""Base "" + (e instanceof ChildException));
+        }
+    }
+}
+
+What is the result?",Base true,Base false,Compilation error,A ChildException stack trace
+"Given:
+public class Test {
+    static class BaseException extends Exception { }
+    static class ChildException extends BaseException { }
+    public static void main(String[] args) {
+        try {
+            throw new BaseException();
+        } catch (ChildException e) {
+            System.out.println(""Child"");
+        } catch (BaseException e) {
+            System.out.println(""Base"");
+        }
+    }
+}
+
+What is the result?",Base,Child,Child then Base,Compilation error
+"Given:
+public class Test {
+    static class BaseException extends Exception { }
+    static class ChildException extends BaseException { }
+    public static void main(String[] args) {
+        try {
+            throw new ChildException();
+        } catch (BaseException e) {
+            System.out.println(""Base"");
+        } catch (ChildException e) {
+            System.out.println(""Child"");
+        }
+    }
+}
+
+What is the result?",Compilation error because the ChildException catch block is unreachable,Base,Child,Base then Child
+"Given:
+public class Test {
+    static class Box<T> extends Exception { }
+    public static void main(String[] args) {
+        System.out.println(""ok"");
+    }
+}
+
+What is the result?",Compilation error because a generic class cannot extend Throwable,ok,A ClassCastException is thrown,No output
+"Given:
+public class Test {
+    record Problem(String msg) extends RuntimeException { }
+    public static void main(String[] args) {
+        System.out.println(""ok"");
+    }
+}
+
+What is the result?",Compilation error because a record cannot extend a class,ok,A Problem exception is thrown,No output
+"Given:
+public class Test {
+    sealed static abstract class PaymentException extends RuntimeException permits CardDeclined, Timeout {
+        PaymentException(String m) { super(m); }
+    }
+    static final class CardDeclined extends PaymentException { CardDeclined() { super(""declined""); } }
+    static final class Timeout extends PaymentException { Timeout() { super(""timeout""); } }
+
+    static String describe(PaymentException e) {
+        return switch (e) {
+            case CardDeclined c -> ""Card: "" + c.getMessage();
+            case Timeout t -> ""Retry: "" + t.getMessage();
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(describe(new Timeout()));
+    }
+}
+
+What is the result?",Retry: timeout,Card: declined,Compilation error because the switch has no default,Compilation error because exceptions cannot be sealed
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Exception e = new java.io.IOException(""disk"");
+        String msg = switch (e) {
+            case java.io.FileNotFoundException f -> ""missing"";
+            case java.io.IOException io -> ""io: "" + io.getMessage();
+            default -> ""other"";
+        };
+        System.out.println(msg);
+    }
+}
+
+What is the result?",io: disk,missing,other,Compilation error
+"Given:
+public class Test {
+    static <E extends Exception> void fail(E e) throws E {
+        throw e;
+    }
+    public static void main(String[] args) {
+        try {
+            fail(new java.io.IOException(""generic""));
+        } catch (java.io.IOException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+What is the result?",generic,Compilation error because a type parameter cannot be thrown,null,A ClassCastException is thrown
+"Given:
+public class Test {
+    static <E extends Exception> void fail(E e) throws E {
+        throw e;
+    }
+    public static void main(String[] args) {
+        fail(new IllegalStateException(""unchecked""));
+    }
+}
+
+What is the result?",An IllegalStateException with the message unchecked is thrown at runtime,Compilation error because fail() throws E,No output,unchecked is printed
+"Given:
+public class Test {
+    static void level3() { throw new IllegalStateException(""deep""); }
+    static void level2() { level3(); }
+    static void level1() { level2(); }
+    public static void main(String[] args) {
+        try {
+            level1();
+        } catch (IllegalStateException e) {
+            StackTraceElement top = e.getStackTrace()[0];
+            System.out.println(top.getMethodName() + "" "" + e.getStackTrace()[2].getMethodName());
+        }
+    }
+}
+
+What is the result?",level3 level1,main level2,level1 level3,level3 main
+"Given:
+public class Test {
+    static class FastException extends RuntimeException {
+        FastException(String m) { super(m, null, false, false); }
+    }
+    public static void main(String[] args) {
+        FastException e = new FastException(""quick"");
+        e.addSuppressed(new RuntimeException(""ignored""));
+        System.out.println(e.getStackTrace().length + "" "" + e.getSuppressed().length + "" "" + e.getMessage());
+    }
+}
+
+What is the result?",0 0 quick,1 1 quick,0 1 quick,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = -1;
+        assert x >= 0 : ""x is negative"";
+        System.out.println(""Done"");
+    }
+}
+
+What is the result?","Done, because assertions are disabled by default",An AssertionError with the message x is negative is thrown,Compilation error,No output
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        try {
+            throw new AssertionError(""manual"");
+        } catch (Exception e) {
+            System.out.println(""Exception"");
+        } catch (Error e) {
+            System.out.println(""Error "" + e.getMessage());
+        }
+    }
+}
+
+What is the result?",Error manual,Exception,Compilation error,An AssertionError stack trace
+"Given:
+import java.io.*;
+import java.nio.file.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> names = List.of(""missing1.txt"", ""missing2.txt"");
+        try {
+            names.forEach(n -> {
+                try {
+                    Files.readString(Path.of(n));
+                } catch (IOException e) {
+                    throw new UncheckedIOException(e);
+                }
+            });
+        } catch (UncheckedIOException e) {
+            System.out.println(e.getCause().getClass().getSimpleName());
+        }
+    }
+}
+
+What is the result?",NoSuchFileException,UncheckedIOException,IOException,Compilation error
+"Given:
+public class Test {
+    interface Shape {
+        default double area() { throw new UnsupportedOperationException(""area not implemented""); }
+    }
+    static class Blob implements Shape { }
+    public static void main(String[] args) {
+        try {
+            new Blob().area();
+        } catch (UnsupportedOperationException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+What is the result?",area not implemented,0.0,Compilation error because Blob must implement area(),null
+"Given:
+public class Test {
+    static class Account {
+        private int balance;
+        void deposit(int amount) {
+            if (amount <= 0) throw new IllegalArgumentException(""Amount must be positive: "" + amount);
+            balance += amount;
+        }
+    }
+    public static void main(String[] args) {
+        Account a = new Account();
+        a.deposit(10);
+        try {
+            a.deposit(-3);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage() + "" balance="" + a.balance);
+        }
+    }
+}
+
+What is the result?",Amount must be positive: -3 balance=10,Amount must be positive: -3 balance=7,balance=10,Compilation error
+"Given:
+public class Test {
+    static class Resource implements AutoCloseable {
+        @Override public void close() throws ResourceException { throw new ResourceException(""close failed""); }
+    }
+    static class ResourceException extends Exception {
+        ResourceException(String m) { super(m); }
+    }
+    public static void main(String[] args) {
+        try (Resource r = new Resource()) {
+            System.out.print(""work "");
+        } catch (ResourceException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+What is the result?",work close failed,work,Compilation error because close() must throw Exception,close failed
+"Given:
+public class Test {
+    static class Resource implements AutoCloseable {
+        @Override public void close() throws ResourceException { }
+    }
+    static class ResourceException extends Exception { }
+    public static void main(String[] args) {
+        try (Resource r = new Resource()) {
+            System.out.println(""work"");
+        } catch (Exception e) {
+        }
+    }
+}
+
+What is the result?",work,Compilation error,No output,A ResourceException is thrown
+"Given:
+public class Test {
+    static class NotFound extends Exception {
+        NotFound(String id) { super(""Not found: "" + id); }
+    }
+    static String find(String id) throws NotFound {
+        if (!id.equals(""1"")) throw new NotFound(id);
+        return ""Item1"";
+    }
+    public static void main(String[] args) {
+        for (String id : new String[]{""1"", ""2""}) {
+            try {
+                System.out.print(find(id) + "" "");
+            } catch (NotFound e) {
+                System.out.print(e.getMessage() + "" "");
+            }
+        }
+        System.out.println();
+    }
+}
+
+What is the result?",Item1 Not found: 2,Item1,Not found: 1 Not found: 2,Compilation error
+"Given:
+public class Test {
+    static class AppException extends Exception {
+        AppException(Throwable cause) { super(cause); }
+    }
+    public static void main(String[] args) {
+        AppException e = new AppException(new IllegalStateException(""root""));
+        System.out.println(e.getMessage());
+    }
+}
+
+What is the result?",java.lang.IllegalStateException: root,root,null,Test$AppException
+"Given:
+public class Test {
+    static class Checked extends Exception { }
+    static class Unchecked extends RuntimeException { }
+    static void a() throws Unchecked { throw new Unchecked(); }
+    public static void main(String[] args) {
+        try {
+            a();
+        } catch (Checked e) {
+            System.out.println(""checked"");
+        }
+    }
+}
+
+What is the result?",Compilation error because Checked is never thrown in the try block,checked,An Unchecked exception is thrown,No output
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        try {
+            throw new Throwable(""raw"");
+        } catch (Throwable t) {
+            System.out.println(t.getMessage());
+        }
+    }
+}
+
+What is the result?",raw,Compilation error because Throwable cannot be thrown directly,null,A runtime exception is thrown
+"Given:
+public class Test {
+    static class MyError extends Error {
+        MyError(String m) { super(m); }
+    }
+    static void risky() { throw new MyError(""custom error""); }
+    public static void main(String[] args) {
+        try {
+            risky();
+        } catch (Exception e) {
+            System.out.println(""Exception"");
+        }
+    }
+}
+
+What is the result?","A MyError with the message custom error is thrown, because catch (Exception) does not catch Errors",Exception,Compilation error because risky() must declare MyError,No output
+"Given:
+public class Test {
+    static class TempException extends Exception {
+        TempException(String m) { super(m); }
+    }
+    static int attempts = 0;
+    static String call() throws TempException {
+        attempts++;
+        if (attempts < 3) throw new TempException(""try "" + attempts);
+        return ""success"";
+    }
+    public static void main(String[] args) {
+        String result = null;
+        while (result == null) {
+            try {
+                result = call();
+            } catch (TempException e) {
+                System.out.print(e.getMessage() + "" "");
+            }
+        }
+        System.out.println(result);
+    }
+}
+
+What is the result?",try 1 try 2 success,try 1 try 2 try 3 success,success,try 1 success
+"Given:
+public class Test {
+    static class MyException extends Exception {
+        MyException(String m) { super(m); }
+        @Override public String toString() { return ""MyException["" + getMessage() + ""]""; }
+    }
+    public static void main(String[] args) {
+        try {
+            throw new MyException(""custom"");
+        } catch (MyException e) {
+            System.out.println(e);
+        }
+    }
+}
+
+What is the result?",MyException[custom],Test$MyException: custom,custom,Compilation error
+"Given:
+public class Test {
+    static class Outer extends Exception {
+        Outer(String m, Throwable c) { super(m, c); }
+    }
+    public static void main(String[] args) {
+        Throwable root = new IllegalArgumentException(""root"");
+        Throwable mid = new IllegalStateException(""mid"", root);
+        Outer top = new Outer(""top"", mid);
+        Throwable t = top;
+        int depth = 0;
+        while (t.getCause() != null) { t = t.getCause(); depth++; }
+        System.out.println(t.getMessage() + "" "" + depth);
+    }
+}
+
+What is the result?",root 2,top 0,root 3,mid 1
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Exception e = new Exception(""x"");
+        Exception copy = e;
+        System.out.println((e == copy) + "" "" + e.equals(new Exception(""x"")));
+    }
+}
+
+What is the result?",true false,true true,false false,false true
+"Given:
+public class Test {
+    static class Unchecked extends RuntimeException {
+        Unchecked() { super(""unchecked""); }
+    }
+    static void doWork() throws Unchecked {
+        throw new Unchecked();
+    }
+    public static void main(String[] args) {
+        doWork();
+    }
+}
+
+What is the result?",An Unchecked exception with the message unchecked is thrown at runtime,Compilation error because main() does not declare Unchecked,No output,unchecked is printed to standard output
+"Given:
+public class Test {
+    static class InvalidInputException extends IllegalArgumentException {
+        InvalidInputException(String m) { super(m); }
+    }
+    public static void main(String[] args) {
+        try {
+            throw new InvalidInputException(""bad"");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getClass().getSimpleName() + "" "" + (e instanceof RuntimeException));
+        }
+    }
+}
+
+What is the result?",InvalidInputException true,IllegalArgumentException true,InvalidInputException false,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        try {
+            Thread.currentThread().interrupt();
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.out.println(""interrupted "" + Thread.currentThread().isInterrupted());
+        }
+    }
+}
+
+What is the result?",interrupted true,interrupted false,The program sleeps for one second and prints nothing,Compilation error
+How do you create a custom checked exception?,Write a class that extends Exception but not RuntimeException,Write a class that extends RuntimeException,Write a class that implements Throwable,Write a class that extends Error
+How do you create a custom unchecked exception?,Write a class that extends RuntimeException,Write a class that extends Exception,Write a class that implements Serializable,Write a class that extends IOException
+Which constructors are commonly provided in a custom exception class?,"A no-argument constructor, one taking a message, one taking a message and a cause, and one taking a cause",Only a constructor taking an int error code,Only a private constructor,None; exception classes cannot have constructors
+What must a custom exception constructor do to make getMessage() return the message?,Pass the message to the superclass constructor with super(message),Assign the message to a public field called message,Override toString(),Nothing; the message is stored automatically from the class name
+When should a custom exception be checked rather than unchecked?,When callers can reasonably be expected to recover from the condition and should be forced to handle it,When the exception indicates a programming bug,"Always, because unchecked exceptions are deprecated",When the exception should not be documented
+Why can't a generic class such as class MyEx<T> extends Exception be declared?,"Generic types are erased at runtime, so catch blocks could not tell the type arguments apart",Exceptions cannot have fields,Generic classes cannot have constructors,It is allowed since Java 21
+Which statement about records and exceptions is true?,A record cannot extend Exception because records implicitly extend java.lang.Record,Records can extend RuntimeException,Records are automatically exceptions,Records can only be thrown inside switch expressions
+What does the protected Throwable constructor with enableSuppression and writableStackTrace parameters allow?,"Creating an exception that ignores suppressed exceptions and does not fill in a stack trace, which is cheaper to create",Creating an exception that cannot be caught,Creating an exception whose message cannot be changed,Creating a checked exception from an unchecked one
+Which statement about assertions is true?,Assertions are disabled by default and are enabled with the -ea option; a failing assertion throws AssertionError,Assertions are always enabled,"A failing assertion throws AssertionException, a checked exception",assert can only be used in test classes
+Which exception should wrap an IOException thrown inside a lambda that cannot throw checked exceptions?,UncheckedIOException,RuntimeIOException,IOError,IllegalStateException
+Which practice is recommended when catching an exception?,"Catch the most specific type you can handle, and do not silently swallow the exception",Always catch Throwable,Use an empty catch block to hide errors,Catch Exception and ignore it to keep the program running
+What is a good practice after catching InterruptedException when the method cannot rethrow it?,Restore the interrupt status by calling Thread.currentThread().interrupt(),"Ignore it, because the thread is already stopped",Call System.exit(),Throw an Error
+Which statement about Throwable.getStackTrace() is true?,"It returns an array of StackTraceElement, with index 0 being the method where the Throwable was created",It returns a String with the printed stack trace,Index 0 is always main(),It is only available for checked exceptions
+Which statement about sealed exception hierarchies is true?,"An exception class can be sealed so that only the permitted subclasses exist, which lets a switch over them be exhaustive",Exceptions cannot be sealed,Sealed exceptions must be checked,Sealed exceptions cannot be caught
+Which interface does every class that can be thrown implement?,"Serializable, because Throwable implements Serializable",Runnable,AutoCloseable,Comparable
+What is the main purpose of a finally block?,To run cleanup code whether or not an exception occurs,To handle exceptions that were not caught,To declare exceptions,To rethrow the exception
+Which statement about exception handling and performance is true?,"Exceptions should be used for exceptional conditions, not for normal control flow, because creating them and filling the stack trace is relatively expensive",Exceptions are faster than if statements for normal control flow,Throwing an exception has no runtime cost,Unchecked exceptions are always faster than checked ones
+Which statement about catching Exception in main() is true?,"It catches all checked and unchecked exceptions, but not Errors such as OutOfMemoryError","It catches every Throwable, including Errors",It only catches checked exceptions,It only catches RuntimeExceptions
+Which statement about the throws clause of main() is true?,main() can declare throws Exception; an uncaught exception then terminates the program with a stack trace,main() cannot have a throws clause,main() can only declare RuntimeException,Exceptions declared by main() are ignored
+Which statement about the stack trace of a rethrown exception is true?,"Rethrowing the same exception object keeps its original stack trace, which shows where it was created",Rethrowing replaces the stack trace with the location of the throw statement,Rethrowing clears the stack trace,A rethrown exception has no stack trace
+Which statement about exceptions thrown from static initializers is true?,"They are wrapped in an ExceptionInInitializerError, and later attempts to use the class throw NoClassDefFoundError",They are silently ignored,They are rethrown unchanged,Checked exceptions can be declared in a static initializer's throws clause
+Which method of Throwable returns the exception that caused this one?,getCause(),getRoot(),getParent(),getSource()
+Which statement about catching an exception type with no subclass relationship to the thrown type is true?,"The catch block does not run, and the exception keeps propagating",The catch block runs anyway,The JVM converts the exception to the caught type,The program does not compile in any case
+"Given:
+public class Test {
+    static class Parent {
+        Parent() throws Exception { throw new Exception(""parent""); }
+    }
+    static class Child extends Parent {
+        Child() throws Exception {
+            try {
+                super();
+            } catch (Exception e) {
+                System.out.println(""caught"");
+            }
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        new Child();
+    }
+}
+
+What is the result?",Compilation error because super() cannot be placed inside a try block,caught,An Exception with the message parent is thrown,No output
+"Given:
+public class Test {
+    static class Res implements AutoCloseable {
+        private final int id;
+        Res(int id) { this.id = id; }
+        public void close() { System.out.print(""c"" + id + "" ""); }
+    }
+    public static void main(String[] args) {
+        try (Res a = new Res(1)) {
+            try (Res b = new Res(2)) {
+                throw new RuntimeException(""x"");
+            } finally {
+                System.out.print(""f2 "");
+            }
+        } catch (RuntimeException e) {
+            System.out.print(""catch "");
+        } finally {
+            System.out.print(""f1"");
+        }
+        System.out.println();
+    }
+}
+
+What is the result?",c2 f2 c1 catch f1,c2 c1 f2 catch f1,f2 c2 c1 catch f1,c1 c2 f2 catch f1
+"Given:
+public class Test {
+    static String check(Object o) {
+        try {
+            String s = (String) o;
+            return ""String "" + s.length();
+        } catch (ClassCastException e) {
+            return ""Not a string"";
+        } catch (NullPointerException e) {
+            return ""Null"";
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(check(""abc"") + "", "" + check(42) + "", "" + check(null));
+    }
+}
+
+What is the result?","String 3, Not a string, Null","String 3, Not a string, Not a string","String 3, Null, Null",A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> stock = new HashMap<>(Map.of(""apple"", 3));
+        String item = ""pear"";
+        try {
+            int count = stock.get(item);
+            System.out.println(count);
+        } catch (NullPointerException e) {
+            System.out.println(""No stock for "" + item);
+        }
+    }
+}
+
+What is the result?",No stock for pear,0,null,Compilation error
+"Given:
+public class Test {
+    static int depth = 0;
+    static void recurse() {
+        depth++;
+        recurse();
+    }
+    public static void main(String[] args) {
+        try {
+            recurse();
+        } catch (Error e) {
+            System.out.println(e.getClass().getSimpleName() + "" "" + (depth > 100));
+        }
+    }
+}
+
+What is the result?",StackOverflowError true,OutOfMemoryError true,StackOverflowError false,The program never ends
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        try {
+            int[] big = new int[Integer.MAX_VALUE];
+        } catch (OutOfMemoryError e) {
+            System.out.println(""OOM"");
+        }
+    }
+}
+
+What is the result?",OOM,A NegativeArraySizeException is thrown,Compilation error,No output
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String text = null;
+        try {
+            if (text.isEmpty()) System.out.println(""empty"");
+        } catch (RuntimeException e) {
+            System.out.print(""RT "");
+        } finally {
+            text = ""set"";
+        }
+        System.out.println(text);
+    }
+}
+
+What is the result?",RT set,empty set,RT null,A NullPointerException is thrown
+"Given:
+public class Test {
+    static class Validation extends Exception {
+        Validation(String m) { super(m); }
+    }
+    static void validate(String s) throws Validation {
+        if (s == null || s.isBlank()) throw new Validation(""blank"");
+    }
+    public static void main(String[] args) {
+        String[] inputs = {""ok"", "" "", null};
+        int errors = 0;
+        for (String in : inputs) {
+            try {
+                validate(in);
+            } catch (Validation e) {
+                errors++;
+            }
+        }
+        System.out.println(errors);
+    }
+}
+
+What is the result?",2,1,3,A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(1, 2, 3));
+        try {
+            for (Integer i : list) {
+                if (i == 1) list.remove(i);
+            }
+        } catch (ConcurrentModificationException e) {
+            System.out.println(""CME "" + list);
+        }
+    }
+}
+
+What is the result?","CME [2, 3]","CME [1, 2, 3]","[2, 3] with no exception",Compilation error
+"Given:
+public class Test {
+    static int f(int n) {
+        try {
+            if (n < 0) throw new IllegalArgumentException();
+            return n;
+        } catch (IllegalArgumentException e) {
+            return -n;
+        } finally {
+            if (n == 0) return 100;
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(f(5) + "" "" + f(-5) + "" "" + f(0));
+    }
+}
+
+What is the result?",5 5 100,5 -5 0,5 5 0,100 100 100
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        try {
+            throw new Exception(""checked"");
+        } catch (RuntimeException e) {
+            System.out.println(""runtime"");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+What is the result?",checked,runtime,Compilation error,runtime then checked
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try (var in = new BufferedReader(new FileReader(""absent.txt""))) {
+            System.out.println(in.readLine());
+        } catch (FileNotFoundException e) {
+            System.out.println(""not found"");
+        } catch (IOException e) {
+            System.out.println(""io"");
+        }
+    }
+}
+
+What is the result?",not found,io,null,Compilation error

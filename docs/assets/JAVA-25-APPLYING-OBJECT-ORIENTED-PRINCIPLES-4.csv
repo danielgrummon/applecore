@@ -1,0 +1,2138 @@
+Question,Correct Answer,Wrong Answer 1,Wrong Answer 2,Wrong Answer 3
+Which keyword does a class use to adopt an interface?,implements,extends,inherits,uses
+Which keyword does an interface use to inherit from another interface?,extends,implements,inherits,super
+Which modifiers are implicitly applied to a top-level interface declaration?,abstract,final,static,sealed
+Which statement about instantiating an interface is true?,"An interface cannot be instantiated directly, but it can be the type of a variable that refers to an implementing object, lambda or anonymous class",An interface can be instantiated with new if it has no abstract methods,An interface can be instantiated if all its methods are default,Interfaces can be instantiated only inside the same package
+Which members can an interface NOT declare?,Instance fields and constructors,Constants,Static methods,Nested types
+Which statement about a constant declared as int SIZE = 5; in an interface is true?,It is implicitly public static final,It is an instance field of each implementation,It is private by default,It can be changed by implementing classes
+Which access modifiers are allowed on an abstract method declared in an interface?,"Only public, which is also the default",public or protected,Any access modifier,private or public
+Which modifiers can be used on an interface method declaration?,"public, private, abstract, default, static and strictfp, in valid combinations",protected and final,synchronized and final,Any modifier allowed on class methods
+Which statement about a class that implements an interface but does not implement all its abstract methods is true?,The class must be declared abstract,The class compiles and missing methods return default values,The class must be declared final,The missing methods throw an exception at runtime
+What does an interface type let you do that an abstract class does not?,"Let a class have several supertypes, because a class may implement many interfaces but extend only one class",Declare instance fields,Declare constructors,Declare protected methods
+Which statement about a marker interface such as java.io.Serializable is true?,It declares no methods and signals a capability that code can test with instanceof,It must declare exactly one method,It cannot be implemented by records,It is the same as an annotation
+"Given:
+interface Greeter {
+    String greet(String name);
+}
+class Polite implements Greeter {
+    public String greet(String name) { return ""Good day, "" + name; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Greeter g = new Polite();
+        System.out.println(g.greet(""Lee""));
+    }
+}
+
+What is the result?","Good day, Lee","Compilation error, because greet is not public in Greeter",null,Lee
+"Given:
+interface Greeter {
+    String greet(String name);
+}
+public class Test {
+    public static void main(String[] args) {
+        Greeter g = new Greeter();
+    }
+}
+
+What is the result?","Compilation error, because an interface cannot be instantiated",It compiles and runs,An InstantiationException is thrown,g is null
+"Given:
+interface Counter {
+    int count;
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because interface fields must be initialized","It compiles, and count defaults to 0",It compiles and runs,It compiles with a warning
+"Given:
+interface Config {
+    int MAX = 3;
+    String NAME = ""cfg"";
+}
+public class Test implements Config {
+    public static void main(String[] args) {
+        System.out.println(MAX + "" "" + Config.NAME + "" "" + Test.MAX);
+    }
+}
+
+What is the result?",3 cfg 3,"Compilation error, because MAX must be accessed as Config.MAX",0 cfg 0,3 null 3
+"Given:
+interface Config {
+    int MAX = 3;
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(MAX);
+    }
+}
+
+What is the result?","Compilation error, because Test does not implement Config",3,0,A NullPointerException is thrown
+"Given:
+interface Shape {
+    protected double area();
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?",Compilation error,It compiles and runs,"It compiles, and area() is protected",It compiles with a warning
+"Given:
+interface Shape {
+    Shape() { }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because interfaces cannot have constructors",It compiles and runs,"It compiles, and the constructor is implicitly public",It compiles with a warning
+"Given:
+interface Shape {
+    final double area();
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because interface methods cannot be final",It compiles and runs,"It compiles, and area() cannot be overridden",It compiles with a warning
+"Given:
+interface A { String a(); }
+interface B { String b(); }
+class Both implements A, B {
+    public String a() { return ""a""; }
+    public String b() { return ""b""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Both x = new Both();
+        A first = x;
+        B second = x;
+        System.out.println(first.a() + second.b() + (first == (Object) second));
+    }
+}
+
+What is the result?",abtrue,abfalse,"Compilation error, because a class can implement only one interface","Compilation error, because A and B are unrelated"
+"Given:
+interface A { String a(); }
+interface B extends A { String b(); }
+class Impl implements B {
+    public String b() { return ""b""; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because Impl does not implement a() inherited from A",It compiles and runs,"It compiles, because Impl implements B only",It compiles with a warning
+"Given:
+interface A { String a(); }
+interface B { String b(); }
+interface C extends A, B { default String both() { return a() + b(); } }
+public class Test implements C {
+    public String a() { return ""x""; }
+    public String b() { return ""y""; }
+    public static void main(String[] args) {
+        System.out.println(new Test().both());
+    }
+}
+
+What is the result?",xy,"Compilation error, because an interface can extend only one interface",yx,null
+"Given:
+interface A { }
+class X implements A { }
+interface B extends X { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because an interface can only extend interfaces",It compiles and runs,"It compiles, and B inherits X's methods",It compiles with a warning
+"Given:
+interface A { }
+interface B implements A { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because interfaces use extends, not implements",It compiles and runs,It compiles with a warning,A runtime error occurs
+"Given:
+interface Readable { String read(); }
+interface Writable { void write(String s); }
+class Buffer implements Readable, Writable {
+    private String data = """";
+    public String read() { return data; }
+    public void write(String s) { data += s; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Buffer b = new Buffer();
+        Writable w = b;
+        w.write(""hi"");
+        w.write(""!"");
+        System.out.println(((Readable) w).read());
+    }
+}
+
+What is the result?",hi!,"Compilation error, because Writable cannot be cast to Readable",A ClassCastException is thrown,hi
+"Given:
+interface Readable { String read(); }
+class Book { }
+public class Test {
+    public static void main(String[] args) {
+        Book b = new Book();
+        Readable r = (Readable) b;
+    }
+}
+
+What is the result?",A ClassCastException is thrown,Compilation error,"It runs, and r is a Book","It runs, and r is null"
+"Given:
+interface Speaker { String speak(); }
+public class Test {
+    public static void main(String[] args) {
+        Speaker s = new Speaker() {
+            public String speak() { return ""anon""; }
+        };
+        Speaker t = () -> ""lambda"";
+        System.out.println(s.speak() + "" "" + t.speak());
+    }
+}
+
+What is the result?",anon lambda,"Compilation error, because an interface cannot be instantiated",anon anon,lambda lambda
+"Given:
+interface Speaker { String speak(); }
+public class Test {
+    public static void main(String[] args) {
+        Speaker s = new Speaker() {
+            public String speak() { return ""anon""; }
+        };
+        System.out.println((s instanceof Speaker) + "" "" + (s instanceof Object));
+    }
+}
+
+What is the result?",true true,true false,false true,Compilation error
+"Given:
+interface Id { long id(); }
+record User(long id, String name) implements Id { }
+public class Test {
+    public static void main(String[] args) {
+        Id i = new User(7, ""Bo"");
+        System.out.println(i.id());
+    }
+}
+
+What is the result?",7,"Compilation error, because User does not implement id()",0,"User[id=7, name=Bo]"
+"Given:
+interface Priced { double price(); }
+enum Coin implements Priced {
+    PENNY(0.01), DIME(0.10);
+    private final double value;
+    Coin(double v) { value = v; }
+    public double price() { return value; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Priced p = Coin.DIME;
+        System.out.println(p.price());
+    }
+}
+
+What is the result?",0.1,0.10,"Compilation error, because enums cannot implement interfaces",DIME
+"Given:
+import java.util.*;
+interface Animal { String name(); }
+record Dog(String name) implements Animal { }
+record Cat(String name) implements Animal { }
+public class Test {
+    public static void main(String[] args) {
+        List<Animal> zoo = List.of(new Dog(""Rex""), new Cat(""Tom""));
+        StringBuilder sb = new StringBuilder();
+        for (Animal a : zoo) sb.append(a.name()).append(' ');
+        System.out.println(sb.toString().trim());
+    }
+}
+
+What is the result?",Rex Tom,Dog Cat,Compilation error,Dog[name=Rex] Cat[name=Tom]
+"Given:
+interface Shape { double area(); }
+public class Test {
+    static double total(Shape... shapes) {
+        double t = 0;
+        for (Shape s : shapes) t += s.area();
+        return t;
+    }
+    public static void main(String[] args) {
+        System.out.println(total(() -> 1.5, () -> 2.5));
+    }
+}
+
+What is the result?",4.0,"Compilation error, because Shape is not annotated @FunctionalInterface",1.5,0.0
+"Given:
+interface Outer {
+    interface Inner { String hi(); }
+    class Helper implements Inner { public String hi() { return ""helper""; } }
+}
+public class Test {
+    public static void main(String[] args) {
+        Outer.Inner in = new Outer.Helper();
+        System.out.println(in.hi());
+    }
+}
+
+What is the result?",helper,"Compilation error, because interfaces cannot contain classes",null,"Compilation error, because Helper needs an Outer instance"
+"Given:
+public class Test {
+    interface Op { int apply(int a, int b); }
+    public static void main(String[] args) {
+        Op add = (a, b) -> a + b;
+        Op sub = (a, b) -> a - b;
+        System.out.println(add.apply(5, 3) * sub.apply(5, 3));
+    }
+}
+
+What is the result?",16,8,2,"Compilation error, because nested interfaces need an instance"
+"Given:
+interface Validator<T> { boolean valid(T t); }
+class NotBlank implements Validator<String> {
+    public boolean valid(String s) { return s != null && !s.isBlank(); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Validator<String> v = new NotBlank();
+        System.out.println(v.valid("" "") + "" "" + v.valid(""x""));
+    }
+}
+
+What is the result?",false true,true true,false false,"Compilation error, because interfaces cannot be generic"
+"Given:
+interface Validator<T> { boolean valid(T t); }
+class Bad implements Validator<String>, Validator<Integer> {
+    public boolean valid(String s) { return true; }
+    public boolean valid(Integer i) { return true; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a class cannot implement the same generic interface twice with different type arguments",It compiles and runs,It compiles with an unchecked warning,A runtime error occurs
+"Given:
+interface Sized { int size(); }
+abstract class Base implements Sized { }
+class Impl extends Base {
+    public int size() { return 4; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Sized s = new Impl();
+        Base b = new Impl();
+        System.out.println(s.size() + b.size());
+    }
+}
+
+What is the result?",8,"Compilation error, because Base does not implement size()",44,4
+"Given:
+interface Vehicle { int WHEELS = 4; }
+interface Bike { int WHEELS = 2; }
+class Thing implements Vehicle, Bike {
+    int wheels() { return WHEELS; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the reference to WHEELS is ambiguous","It compiles, and wheels() returns 4","It compiles, and wheels() returns 2",It compiles with a warning
+"Given:
+interface Vehicle { int WHEELS = 4; }
+interface Bike { int WHEELS = 2; }
+class Thing implements Vehicle, Bike {
+    int wheels() { return Vehicle.WHEELS + Bike.WHEELS; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Thing().wheels());
+    }
+}
+
+What is the result?",6,"Compilation error, because WHEELS is ambiguous",4,8
+"Given:
+interface Action { void run() throws Exception; }
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Action a = () -> System.out.println(""ran"");
+        a.run();
+    }
+}
+
+What is the result?",ran,"Compilation error, because the lambda does not throw Exception",No output,An Exception is thrown
+"Given:
+interface Printer { void print(String s); }
+class Console implements Printer {
+    public void print(String s) { System.out.println(s); }
+    public void flush() { }
+}
+public class Test {
+    public static void main(String[] args) {
+        Printer p = new Console();
+        p.flush();
+    }
+}
+
+What is the result?","Compilation error, because Printer does not declare flush()",It compiles and runs,A ClassCastException is thrown,A NoSuchMethodError is thrown
+Which statement about interfaces and the java.lang.Object methods is true?,"An interface implicitly declares the public methods of Object, so equals, hashCode and toString can be called on any interface reference",Interface references cannot call toString(),Interfaces extend Object as a class,Interface references must be cast to Object before calling equals
+Which statement about the access level of a member interface declared inside a class is true?,"It can be public, protected, package-private or private, and it is implicitly static",It must be public,It is implicitly an inner (non-static) interface,It cannot be private
+"Which statement about members declared inside an interface body, such as nested classes and interfaces, is true?",They are implicitly public and static,They are implicitly private,They are inner classes that need an instance,They are not allowed
+What is a functional interface?,"An interface with exactly one abstract method, not counting public methods inherited from Object",Any interface with at least one default method,"An interface annotated with @FunctionalInterface, whatever its methods",An interface with no methods
+What does the @FunctionalInterface annotation do?,It makes the compiler report an error if the interface does not have exactly one abstract method,It is required for an interface to be used with lambdas,It turns abstract methods into default methods,It makes the interface sealed
+Which methods do NOT count toward the single abstract method of a functional interface?,"default methods, static methods, private methods, and abstract methods matching public Object methods such as equals(Object)",Only static methods,Methods with no parameters,Methods that return void
+Which of these JDK interfaces is a functional interface?,java.lang.Runnable,java.util.List,java.io.Serializable,java.util.Iterator
+Which group contains only functional interfaces?,"Runnable, Callable, Comparator and Supplier","Runnable, Comparable, List and Supplier","Iterator, Collection, Function and Consumer","Serializable, Cloneable, Predicate and Function"
+Which functional interface's abstract method is boolean test(T t)?,Predicate<T>,"Function<T, Boolean>",Supplier<T>,Consumer<T>
+Which functional interface's abstract method is R apply(T t)?,"Function<T, R>",Supplier<R>,Predicate<T>,UnaryOperator<R>
+Which functional interface's abstract method is void accept(T t)?,Consumer<T>,Supplier<T>,"Function<T, Void>",Runnable
+Which functional interface's abstract method is T get()?,Supplier<T>,Consumer<T>,Callable<T>,"Function<Void, T>"
+Which functional interface takes two arguments of the same type T and returns T?,BinaryOperator<T>,"BiFunction<T, U, R> with different types required",UnaryOperator<T>,"BiConsumer<T, U>"
+Which functional interface represents an operation on a single operand that returns the same type?,UnaryOperator<T>,"Function<T, R> with R always Object",Supplier<T>,BinaryOperator<T>
+Which interface avoids boxing for a function from int to boolean?,IntPredicate,Predicate<Integer>,IntFunction<Boolean>,ToIntFunction<Boolean>
+What is the abstract method of java.util.concurrent.Callable<V>?,V call() throws Exception,void run(),V get(),V call()
+What can a lambda expression or method reference be assigned to?,"A variable, parameter or return type whose target type is a functional interface",Any Object variable,Any interface type,Only Runnable
+"Given:
+@FunctionalInterface
+interface Calc {
+    int apply(int a, int b);
+    default Calc twice() { return (a, b) -> 2 * apply(a, b); }
+    static Calc plus() { return (a, b) -> a + b; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Calc.plus().twice().apply(3, 4));
+    }
+}
+
+What is the result?",14,7,"Compilation error, because a functional interface cannot have default or static methods",28
+"Given:
+@FunctionalInterface
+interface Calc {
+    int apply(int a, int b);
+    int other(int a);
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because Calc has two abstract methods",It compiles and runs,"It compiles, but Calc cannot be used with lambdas",It compiles with a warning
+"Given:
+@FunctionalInterface
+interface Empty { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because Empty has no abstract method",It compiles and runs,"It compiles, and Empty is a marker interface",It compiles with a warning
+"Given:
+@FunctionalInterface
+interface Matcher {
+    boolean matches(String s);
+    boolean equals(Object o);
+    String toString();
+}
+public class Test {
+    public static void main(String[] args) {
+        Matcher m = s -> s.startsWith(""a"");
+        System.out.println(m.matches(""apple""));
+    }
+}
+
+What is the result?","true, because equals and toString match public Object methods and do not count","Compilation error, because Matcher has three abstract methods",false,A runtime error occurs
+"Given:
+@FunctionalInterface
+interface Cloner {
+    Object clone();
+    String name();
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because clone() is protected in Object and counts as an abstract method",It compiles and runs,"It compiles, because clone() is an Object method",It compiles with a warning
+"Given:
+interface Task { void run(); }
+public class Test {
+    public static void main(String[] args) {
+        Task t = () -> System.out.println(""no annotation needed"");
+        t.run();
+    }
+}
+
+What is the result?",no annotation needed,"Compilation error, because Task is not annotated @FunctionalInterface",No output,A runtime error occurs
+"Given:
+interface Parent { void act(); }
+@FunctionalInterface
+interface Child extends Parent { }
+public class Test {
+    public static void main(String[] args) {
+        Child c = () -> System.out.println(""acting"");
+        c.act();
+    }
+}
+
+What is the result?",acting,"Compilation error, because Child declares no abstract method",No output,A runtime error occurs
+"Given:
+interface Parent { void act(); }
+@FunctionalInterface
+interface Child extends Parent { void rest(); }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because Child has two abstract methods",It compiles and runs,"It compiles, because only rest() is declared in Child",It compiles with a warning
+"Given:
+interface Parent { void act(); }
+@FunctionalInterface
+interface Child extends Parent {
+    default void act() { rest(); }
+    void rest();
+}
+public class Test {
+    public static void main(String[] args) {
+        Child c = () -> System.out.println(""resting"");
+        c.act();
+    }
+}
+
+What is the result?",resting,"Compilation error, because Child has two abstract methods",No output,A StackOverflowError is thrown
+"Given:
+interface A { void go(); }
+interface B { void go(); }
+@FunctionalInterface
+interface AB extends A, B { }
+public class Test {
+    public static void main(String[] args) {
+        AB ab = () -> System.out.println(""go"");
+        ab.go();
+    }
+}
+
+What is the result?","go, because both inherited methods have the same signature and count as one","Compilation error, because AB has two abstract methods",go go,No output
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = () -> System.out.println(""hi"");
+    }
+}
+
+What is the result?","Compilation error, because Object is not a functional interface",hi,It compiles and runs with no output,A ClassCastException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = (Runnable) () -> System.out.println(""hi"");
+        ((Runnable) o).run();
+    }
+}
+
+What is the result?",hi,"Compilation error, because a lambda cannot be cast",No output,A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        java.util.function.Predicate<String> empty = String::isEmpty;
+        java.util.function.Predicate<String> notEmpty = empty.negate();
+        System.out.println(notEmpty.test("""") + "" "" + notEmpty.and(s -> s.length() > 2).test(""abc""));
+    }
+}
+
+What is the result?",false true,true true,false false,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        java.util.function.Function<Integer, Integer> plus1 = x -> x + 1;
+        java.util.function.Function<Integer, Integer> times2 = x -> x * 2;
+        System.out.println(plus1.andThen(times2).apply(5) + "" "" + plus1.compose(times2).apply(5));
+    }
+}
+
+What is the result?",12 11,11 12,12 12,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        java.util.function.Supplier<List<String>> make = ArrayList::new;
+        List<String> a = make.get();
+        List<String> b = make.get();
+        a.add(""x"");
+        System.out.println(a.size() + "" "" + b.size() + "" "" + (a == b));
+    }
+}
+
+What is the result?",1 0 false,1 1 true,0 0 false,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        java.util.function.BiFunction<String, Integer, String> rep = String::repeat;
+        System.out.println(rep.apply(""ab"", 3));
+    }
+}
+
+What is the result?",ababab,ab3,"Compilation error, because repeat is an instance method",ab ab ab
+"Given:
+import java.util.*;
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        java.util.function.UnaryOperator<String> up = String::toUpperCase;
+        java.util.function.BinaryOperator<Integer> max = BinaryOperator.maxBy(Comparator.naturalOrder());
+        System.out.println(up.apply(""go"") + "" "" + max.apply(3, 9));
+    }
+}
+
+What is the result?",GO 9,go 9,GO 3,Compilation error
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        IntPredicate even = n -> n % 2 == 0;
+        IntUnaryOperator sq = n -> n * n;
+        ToIntFunction<String> len = String::length;
+        System.out.println(even.test(4) + "" "" + sq.applyAsInt(5) + "" "" + len.applyAsInt(""four""));
+    }
+}
+
+What is the result?",true 25 4,true 10 4,false 25 4,Compilation error
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Consumer<StringBuilder> a = sb -> sb.append(""a"");
+        Consumer<StringBuilder> b = sb -> sb.append(""b"");
+        StringBuilder sb = new StringBuilder();
+        a.andThen(b).andThen(a).accept(sb);
+        System.out.println(sb);
+    }
+}
+
+What is the result?",aba,ab,a,Compilation error
+"Given:
+import java.util.*;
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        BiConsumer<String, Integer> show = (k, v) -> System.out.print(k + ""="" + v + "" "");
+        Map<String, Integer> m = new TreeMap<>(Map.of(""b"", 2, ""a"", 1));
+        m.forEach(show);
+    }
+}
+
+What is the result?",a=1 b=2,b=2 a=1,Compilation error,"{a=1, b=2}"
+"Given:
+import java.util.concurrent.Callable;
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Callable<Integer> c = () -> 6 * 7;
+        Runnable r = () -> System.out.print(""run "");
+        r.run();
+        System.out.println(c.call());
+    }
+}
+
+What is the result?",run 42,42 run,"Compilation error, because Callable is not functional",run
+"Given:
+import java.util.concurrent.Callable;
+public class Test {
+    public static void main(String[] args) {
+        Runnable r = () -> { throw new Exception(""x""); };
+    }
+}
+
+What is the result?","Compilation error, because Runnable.run() cannot throw checked exceptions",It compiles and runs,An Exception is thrown,It compiles with a warning
+"Given:
+import java.util.concurrent.Callable;
+public class Test {
+    public static void main(String[] args) {
+        Callable<String> c = () -> { throw new Exception(""x""); };
+        System.out.println(""created"");
+    }
+}
+
+What is the result?",created,"Compilation error, because the lambda throws a checked exception",An Exception is thrown,No output
+"Given:
+import java.util.function.*;
+public class Test {
+    public static void main(String[] args) {
+        Supplier<String> s = () -> ""x"";
+        Runnable r = s;
+    }
+}
+
+What is the result?","Compilation error, because Supplier and Runnable are different types","It compiles, because both are functional interfaces",It compiles and runs,A ClassCastException is thrown
+"Given:
+import java.util.function.*;
+public class Test {
+    public static void main(String[] args) {
+        Supplier<String> s = () -> ""x"";
+        Runnable r = s::get;
+        r.run();
+        System.out.println(""ok"");
+    }
+}
+
+What is the result?",ok,x ok,"Compilation error, because get() returns a value","Compilation error, because s::get is not a Runnable"
+"Given:
+public class Test {
+    @FunctionalInterface
+    interface TriFunction<A, B, C, R> { R apply(A a, B b, C c); }
+    public static void main(String[] args) {
+        TriFunction<Integer, Integer, Integer, Integer> sum = (a, b, c) -> a + b + c;
+        System.out.println(sum.apply(1, 2, 3));
+    }
+}
+
+What is the result?",6,123,"Compilation error, because generic functional interfaces are not allowed","Compilation error, because lambdas can have at most two parameters"
+"Given:
+public class Test {
+    interface Generic { <T> T id(T t); }
+    public static void main(String[] args) {
+        Generic g = t -> t;
+    }
+}
+
+What is the result?","Compilation error, because a lambda cannot implement a generic method",It compiles and runs,It compiles with an unchecked warning,A ClassCastException is thrown
+"Given:
+public class Test {
+    interface Generic { <T> T id(T t); }
+    static <T> T same(T t) { return t; }
+    public static void main(String[] args) {
+        Generic g = Test::same;
+        System.out.println(g.id(""ref""));
+    }
+}
+
+What is the result?",ref,"Compilation error, because a method reference cannot implement a generic method",null,A ClassCastException is thrown
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        Comparator<String> byLen = Comparator.comparingInt(String::length);
+        List<String> list = new ArrayList<>(List.of(""ccc"", ""a"", ""bb""));
+        list.sort(byLen.reversed());
+        System.out.println(list);
+    }
+}
+
+What is the result?","[ccc, bb, a]","[a, bb, ccc]","[ccc, a, bb]","Compilation error, because Comparator has more than one abstract method"
+Why is Comparator<T> a functional interface even though it declares both compare and equals as abstract?,"equals(Object) matches a public method of Object, so it does not count toward the single abstract method","Because it is annotated with @FunctionalInterface, which overrides the rule",Because equals has a default implementation in Comparator,Comparator is not a functional interface
+Why is Comparable<T> rarely implemented with a lambda although it has one abstract method?,"It is designed to be implemented by the class being compared (natural ordering), not passed around as behavior, though a lambda would compile",Comparable has two abstract methods,A lambda targeting Comparable does not compile,Comparable is a marker interface
+Which statement about lambdas and this is true?,"In a lambda body, this refers to the enclosing instance, whereas in an anonymous class it refers to the anonymous object","In a lambda, this refers to the lambda object",this cannot be used in any lambda,"In an anonymous class, this refers to the enclosing instance"
+Which statement about functional interfaces and checked exceptions is true?,A lambda can throw a checked exception only if the functional interface's abstract method declares it,Lambdas can always throw checked exceptions,Lambdas can never throw any exception,Checked exceptions are converted to unchecked exceptions automatically
+Since which Java version can interfaces declare default and static methods?,Java 8,Java 5,Java 9,Java 11
+Since which Java version can interfaces declare private methods?,Java 9,Java 8,Java 11,Java 17
+Why were default methods added to interfaces?,To let an interface evolve by adding methods with implementations without breaking existing implementing classes,To allow interfaces to declare instance fields,To replace abstract classes completely,To make interfaces instantiable
+Which statement about a default method is true?,"It is implicitly public, has a body, and can be overridden by implementing classes",It is implicitly final and cannot be overridden,It can be declared private,It must be static
+Which statement about a static interface method is true?,"It is called through the interface name, is not inherited by implementing classes or subinterfaces, and is public unless declared private",It can be called through any implementing instance,It can be overridden by implementing classes,It is implicitly default
+Which statement about private interface methods is true?,"They must have a body, are not inherited, and can be called only from other methods in the same interface",They can be abstract,They can be called by implementing classes,They are implicitly default
+Which kinds of interface methods can a private static interface method be called from?,"Any other method of the interface: default, static, private or private static",Only static methods,Only default methods,Only implementing classes
+Which kinds of interface methods can call a private (non-static) interface method?,"default methods and other private instance methods, but not static methods",Only static methods,"Any method, including static ones",Only implementing classes
+Which combination of modifiers is NOT allowed on an interface method?,default and static,private and static,public and static,public and default
+Which combination of modifiers is NOT valid for an interface method?,private and default,private and static,public and abstract,static only
+Which statement about default methods and Object methods is true?,"An interface cannot declare a default method for equals, hashCode or toString",An interface can override toString with a default method,Default methods replace Object methods in implementing classes,Only equals can be defaulted
+Which rule decides between a superclass method and an interface default method with the same signature?,The class (superclass) method always wins over the interface default,The interface default always wins,It is always a compilation error,The method declared first in the source file wins
+What is the syntax for calling a specific superinterface's default method from an overriding method?,InterfaceName.super.methodName(),super.InterfaceName.methodName(),InterfaceName.methodName(),this.InterfaceName.methodName()
+"Given:
+interface Logger {
+    default void log(String m) { System.out.println(prefix() + m); }
+    private String prefix() { return ""["" + level() + ""] ""; }
+    private static String level() { return ""INFO""; }
+}
+public class Test implements Logger {
+    public static void main(String[] args) {
+        new Test().log(""started"");
+    }
+}
+
+What is the result?",[INFO] started,started,"Compilation error, because private methods are not allowed in interfaces","Compilation error, because a private method calls a private static method"
+"Given:
+interface Logger {
+    static void log(String m) { System.out.println(format(m)); }
+    private String format(String m) { return ""> "" + m; }
+}
+public class Test {
+    public static void main(String[] args) { Logger.log(""x""); }
+}
+
+What is the result?","Compilation error, because a static method cannot call a private instance method",> x,x,A NullPointerException is thrown
+"Given:
+interface Logger {
+    static void log(String m) { System.out.println(format(m)); }
+    private static String format(String m) { return ""> "" + m; }
+}
+public class Test {
+    public static void main(String[] args) { Logger.log(""x""); }
+}
+
+What is the result?",> x,Compilation error,x,A NullPointerException is thrown
+"Given:
+interface Logger {
+    private void helper() { }
+}
+public class Test implements Logger {
+    public static void main(String[] args) {
+        new Test().helper();
+    }
+}
+
+What is the result?","Compilation error, because private interface methods are not accessible from implementing classes",It compiles and runs,A NoSuchMethodError is thrown,It compiles with a warning
+"Given:
+interface Logger {
+    private void helper();
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a private interface method must have a body",It compiles and runs,"It compiles, and helper() is abstract",It compiles with a warning
+"Given:
+interface Logger {
+    default void log();
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a default method must have a body",It compiles and runs,"It compiles, and log() is abstract",It compiles with a warning
+"Given:
+interface Logger {
+    void log() { System.out.println(""log""); }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a body requires default, static or private",It compiles and runs,"It compiles, and log() is implicitly default",It compiles with a warning
+"Given:
+interface Logger {
+    default static void log() { }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?",Compilation error,It compiles and runs,"It compiles, and log() is static",It compiles with a warning
+"Given:
+interface Logger {
+    protected default void log() { }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because protected is not allowed on interface methods",It compiles and runs,"It compiles, and log() is protected",It compiles with a warning
+"Given:
+interface Logger {
+    default void log() { System.out.print(""default ""); }
+}
+class FileLogger implements Logger {
+    public void log() { System.out.print(""file ""); Logger.super.log(); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Logger l = new FileLogger();
+        l.log();
+    }
+}
+
+What is the result?",file default,default,file,Compilation error
+"Given:
+interface Logger {
+    default void log() { System.out.print(""default ""); }
+}
+class FileLogger implements Logger {
+    void log() { System.out.print(""file ""); }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the override reduces visibility from public",It compiles and runs,It compiles with a warning,"It compiles, and log() becomes package-private"
+"Given:
+interface Logger {
+    default void log() { System.out.print(""default ""); }
+}
+class Base {
+    public void log() { System.out.print(""base ""); }
+}
+class Child extends Base implements Logger { }
+public class Test {
+    public static void main(String[] args) {
+        Logger l = new Child();
+        l.log();
+    }
+}
+
+What is the result?",base,default,"Compilation error, because log() is inherited twice",base default
+"Given:
+interface Logger {
+    default void log() { System.out.print(""default ""); }
+}
+class Base {
+    void log() { System.out.print(""base ""); }
+}
+class Child extends Base implements Logger { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the inherited package-private log() cannot implement the public interface method","It compiles, and log() prints base","It compiles, and log() prints default",It compiles with a warning
+"Given:
+interface Left { default String who() { return ""Left""; } }
+interface Right { default String who() { return ""Right""; } }
+class Both implements Left, Right {
+    public String who() { return Left.super.who() + Right.super.who(); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Both().who());
+    }
+}
+
+What is the result?",LeftRight,Left,Right,"Compilation error, because who() is inherited twice"
+"Given:
+interface Left { default String who() { return ""Left""; } }
+interface Right { String who(); }
+class Both implements Left, Right { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because Both must resolve the conflict between the default and abstract who()","It compiles, and who() returns Left",It compiles and runs,It compiles with a warning
+"Given:
+interface Base { default String who() { return ""Base""; } }
+interface Left extends Base { }
+interface Right extends Base { }
+class Diamond implements Left, Right { }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Diamond().who());
+    }
+}
+
+What is the result?",Base,"Compilation error, because of the diamond",Left,Right
+"Given:
+interface Base { default String who() { return ""Base""; } }
+interface Left extends Base { default String who() { return ""Left""; } }
+interface Right extends Base { }
+class Diamond implements Left, Right { }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Diamond().who());
+    }
+}
+
+What is the result?","Left, because Left's default is more specific than Base's",Base,"Compilation error, because the defaults conflict",Right
+"Given:
+interface Base { default String who() { return ""Base""; } }
+interface Child extends Base { String who(); }
+class Impl implements Child { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because Child redeclares who() as abstract","It compiles, and who() returns Base",It compiles and runs,It compiles with a warning
+"Given:
+interface Left { default String who() { return ""Left""; } }
+interface Right extends Left {
+    default String who() { return ""Right+"" + Left.super.who(); }
+}
+class Impl implements Right { }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Impl().who());
+    }
+}
+
+What is the result?",Right+Left,Left,Right,"Compilation error, because Left.super can only be used in classes"
+"Given:
+interface Util {
+    static int twice(int x) { return x * 2; }
+}
+public class Test implements Util {
+    public static void main(String[] args) {
+        System.out.println(twice(5));
+    }
+}
+
+What is the result?","Compilation error, because static interface methods are not inherited",10,5,0
+"Given:
+interface Util {
+    static int twice(int x) { return x * 2; }
+}
+interface More extends Util { }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(More.twice(5));
+    }
+}
+
+What is the result?","Compilation error, because static methods are not inherited by subinterfaces",10,5,0
+"Given:
+interface Util {
+    static String name() { return ""Util""; }
+}
+public class Test implements Util {
+    static String name() { return ""Test""; }
+    public static void main(String[] args) {
+        System.out.println(name() + "" "" + Util.name());
+    }
+}
+
+What is the result?",Test Util,Util Util,"Compilation error, because name() conflicts with Util.name()",Test Test
+"Given:
+interface Shape {
+    double area();
+    default String describe() { return ""area="" + area(); }
+    static Shape square(double s) { return () -> s * s; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Shape.square(3).describe());
+    }
+}
+
+What is the result?",area=9.0,area=0.0,"Compilation error, because a static method cannot return a lambda",area=9
+"Given:
+interface Counter {
+    int count = 0;
+    default void inc() { count++; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because interface fields are final","It compiles, and each instance has its own count","It compiles, and count is shared",It compiles with a warning
+"Given:
+interface Greeter {
+    String name();
+    default String greet() { return ""Hello, "" + name(); }
+}
+record Person(String name) implements Greeter { }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Person(""Kai"").greet());
+    }
+}
+
+What is the result?","Hello, Kai","Hello, null","Compilation error, because records cannot inherit default methods","Hello, Person[name=Kai]"
+"Given:
+interface Greeter {
+    default String greet() { return ""Hi from "" + getClass().getSimpleName(); }
+}
+public class Test implements Greeter {
+    public static void main(String[] args) {
+        System.out.println(new Test().greet());
+    }
+}
+
+What is the result?",Hi from Test,Hi from Greeter,"Compilation error, because getClass() is not available in an interface",Hi from Object
+"Given:
+interface Greeter {
+    static String hello() { return ""hello "" + this; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because this cannot be used in a static method",It compiles and runs,"It compiles, and this is null",It compiles with a warning
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> nums = new ArrayList<>(List.of(5, 2, 8, 1));
+        nums.removeIf(n -> n > 4);
+        nums.replaceAll(n -> n * 10);
+        nums.sort(Comparator.reverseOrder());
+        System.out.println(nums);
+    }
+}
+
+What is the result?","[20, 10]","[10, 20]","[80, 50]","Compilation error, because List has no removeIf method"
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> m = new HashMap<>();
+        m.merge(""a"", 1, Integer::sum);
+        m.merge(""a"", 1, Integer::sum);
+        m.putIfAbsent(""b"", 5);
+        m.putIfAbsent(""b"", 7);
+        System.out.println(m.get(""a"") + "" "" + m.getOrDefault(""b"", 0) + "" "" + m.getOrDefault(""c"", -1));
+    }
+}
+
+What is the result?",2 5 -1,1 7 -1,2 7 0,Compilation error
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        Comparator<String> c = Comparator.<String>naturalOrder().reversed();
+        System.out.println(c.compare(""a"", ""b"") > 0);
+    }
+}
+
+What is the result?",true,false,"Compilation error, because Comparator has no static methods",A ClassCastException is thrown
+Which of these is an example of a default method added to an existing JDK interface?,List.sort(Comparator),Collections.sort(List),Arrays.sort(int[]),String.valueOf(int)
+Which of these is an example of a static method on a JDK interface?,List.of(...),ArrayList.add(...),Collections.emptyList(),String.join(...)
+Why might you use a private interface method?,To share common code between default methods without exposing it as part of the interface's API,To declare an abstract method that implementations must override,To create an instance field,To allow implementing classes to call helper code
+Which statement about static methods in an interface compared with static methods in a class is true?,"Class static methods are inherited by subclasses, but interface static methods are not inherited by implementing types",Both are inherited in the same way,Neither can be called with the type name,Interface static methods can be called through any instance
+What is an enum type in Java?,A special class with a fixed set of named instances (constants) declared in its body,A primitive type that stores integers,An interface with constant fields,A collection class for named values
+Which class does every enum type implicitly extend?,java.lang.Enum,java.lang.Object directly,java.lang.Record,java.util.EnumSet
+Which interfaces does java.lang.Enum implement?,Comparable and Serializable (and Constable),Cloneable and Comparable,Iterable and Serializable,None
+Which statement about extending enums is true?,"An enum cannot extend another class, and no class can extend an enum type",An enum can extend one class,A class can extend an enum if it is in the same file,An enum can extend another enum
+What does the static values() method of an enum return?,A new array containing the constants in declaration order,A List of the constants,A Set of the constant names,The same shared array every time
+What does ordinal() return?,The zero-based position of the constant in its enum declaration,The one-based position of the constant,The hash code of the constant,The number of constants
+"What does Color.valueOf(""PURPLE"") do if PURPLE is not a constant of the enum Color?",It throws IllegalArgumentException,It returns null,It throws NoSuchElementException,It creates a new constant
+What do name() and the default toString() of an enum constant return?,"Both return the constant's name exactly as declared; toString() may be overridden, but name() is final",name() returns lowercase and toString() returns uppercase,Both return the ordinal as a String,toString() returns the class name and hash code
+How are enum constants compared by compareTo()?,"By ordinal, that is, by declaration order",Alphabetically by name,By hash code,By the value of their fields
+Which statement about comparing enum constants with == is true?,"It is safe, because each constant is a singleton within its enum",It compares names and may fail,It always requires equals(),It does not compile
+"Given:
+enum Day { MON, TUE, WED }
+public class Test {
+    public static void main(String[] args) {
+        for (Day d : Day.values()) System.out.print(d + "":"" + d.ordinal() + "" "");
+    }
+}
+
+What is the result?",MON:0 TUE:1 WED:2,MON:1 TUE:2 WED:3,Day.MON:0 Day.TUE:1 Day.WED:2,Compilation error
+"Given:
+enum Day { MON, TUE, WED }
+public class Test {
+    public static void main(String[] args) {
+        Day d = Day.valueOf(""TUE"");
+        System.out.println(d.name() + "" "" + d.compareTo(Day.MON) + "" "" + (d == Day.TUE));
+    }
+}
+
+What is the result?",TUE 1 true,TUE -1 true,TUE 1 false,Compilation error
+"Given:
+enum Day { MON, TUE, WED }
+public class Test {
+    public static void main(String[] args) {
+        Day d = Day.valueOf(""tue"");
+    }
+}
+
+What is the result?",An IllegalArgumentException is thrown,d is TUE,d is null,Compilation error
+"Given:
+enum Day { MON, TUE, WED }
+public class Test {
+    public static void main(String[] args) {
+        Day d = new Day();
+    }
+}
+
+What is the result?","Compilation error, because enums cannot be instantiated with new",It compiles and d is MON,It compiles and d is null,An InstantiationException is thrown
+"Given:
+enum Day { MON, TUE }
+class Special extends Day { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?",Compilation error,It compiles and runs,"It compiles, and Special has the constants of Day",It compiles with a warning
+"Given:
+enum Day extends Object { MON }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because an enum cannot have an extends clause",It compiles and runs,It compiles with a warning,"It compiles, because Object is already the superclass"
+"Given:
+enum Size { SMALL, MEDIUM, LARGE }
+public class Test {
+    public static void main(String[] args) {
+        Size s = Size.MEDIUM;
+        switch (s) {
+            case SMALL -> System.out.println(""S"");
+            case MEDIUM -> System.out.println(""M"");
+            case LARGE -> System.out.println(""L"");
+        }
+    }
+}
+
+What is the result?",M,MEDIUM,"Compilation error, because case labels must be Size.MEDIUM",M L
+"Given:
+enum Size { SMALL, MEDIUM, LARGE }
+public class Test {
+    public static void main(String[] args) {
+        Size s = Size.SMALL;
+        switch (s) {
+            case SMALL:
+                System.out.print(""S "");
+            case MEDIUM:
+                System.out.print(""M "");
+                break;
+            case LARGE:
+                System.out.print(""L "");
+        }
+    }
+}
+
+What is the result?",S M,S,S M L,Compilation error
+"Given:
+enum Size { SMALL, MEDIUM, LARGE }
+public class Test {
+    static int price(Size s) {
+        return switch (s) {
+            case SMALL -> 5;
+            case MEDIUM -> 7;
+            case LARGE -> 9;
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(price(Size.LARGE));
+    }
+}
+
+What is the result?",9,"Compilation error, because the switch expression needs a default",5,0
+"Given:
+enum Size { SMALL, MEDIUM, LARGE }
+public class Test {
+    static int price(Size s) {
+        return switch (s) {
+            case SMALL -> 5;
+            case MEDIUM -> 7;
+        };
+    }
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the switch expression does not cover LARGE","It compiles, and LARGE returns 0","It compiles, and LARGE throws an exception",It compiles with a warning
+"Given:
+enum Size { SMALL, MEDIUM, LARGE }
+public class Test {
+    public static void main(String[] args) {
+        Size s = null;
+        switch (s) {
+            case SMALL -> System.out.println(""S"");
+            default -> System.out.println(""other"");
+        }
+    }
+}
+
+What is the result?",A NullPointerException is thrown,other,S,Compilation error
+"Given:
+enum Size { SMALL, MEDIUM, LARGE }
+public class Test {
+    public static void main(String[] args) {
+        Size s = Size.SMALL;
+        switch (s) {
+            case Size.SMALL -> System.out.println(""qualified"");
+            default -> System.out.println(""other"");
+        }
+    }
+}
+
+What is the result?",qualified,other,"Compilation error, because case labels cannot be qualified",A runtime error occurs
+"Given:
+enum Size { SMALL, MEDIUM, LARGE }
+public class Test {
+    public static void main(String[] args) {
+        Size[] a = Size.values();
+        Size[] b = Size.values();
+        a[0] = Size.LARGE;
+        System.out.println((a == b) + "" "" + b[0] + "" "" + Size.values().length);
+    }
+}
+
+What is the result?",false SMALL 3,true LARGE 3,false LARGE 3,Compilation error
+"Given:
+enum Level { HIGH, LOW, MEDIUM }
+public class Test {
+    public static void main(String[] args) {
+        java.util.List<Level> list = new java.util.ArrayList<>(java.util.List.of(Level.LOW, Level.MEDIUM, Level.HIGH));
+        java.util.Collections.sort(list);
+        System.out.println(list);
+    }
+}
+
+What is the result?","[HIGH, LOW, MEDIUM]","[LOW, MEDIUM, HIGH]","[HIGH, MEDIUM, LOW]","Compilation error, because enums are not Comparable"
+"Given:
+enum Level { LOW, HIGH }
+public class Test {
+    public static void main(String[] args) {
+        Level l = Level.HIGH;
+        System.out.println(l.getDeclaringClass().getSimpleName() + "" "" + (l instanceof Enum<?>) + "" "" + l.equals(Level.valueOf(""HIGH"")));
+    }
+}
+
+What is the result?",Level true true,Enum true true,Level false true,Level true false
+"Given:
+enum Level { LOW, HIGH }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Enum.valueOf(Level.class, ""LOW"").ordinal());
+    }
+}
+
+What is the result?",0,1,Compilation error,An IllegalArgumentException is thrown
+"Given:
+enum Level { LOW, HIGH }
+public class Test {
+    public static void main(String[] args) {
+        Level l = Level.LOW;
+        l = Level.HIGH;
+        System.out.println(l);
+        Level.LOW = Level.HIGH;
+    }
+}
+
+What is the result?","Compilation error, because enum constants are implicitly final",HIGH,HIGH then an exception,It compiles with a warning
+"Given:
+enum Planet { MERCURY, VENUS, EARTH, }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Planet.values().length);
+    }
+}
+
+What is the result?",3,4,"Compilation error, because of the trailing comma",0
+"Given:
+enum Empty { }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Empty.values().length);
+    }
+}
+
+What is the result?",0,"Compilation error, because an enum must have at least one constant",1,A NullPointerException is thrown
+"Given:
+public class Test {
+    enum Light { RED, GREEN }
+    public static void main(String[] args) {
+        enum Local { A, B }
+        System.out.println(Light.GREEN + "" "" + Local.B.ordinal());
+    }
+}
+
+What is the result?",GREEN 1,"Compilation error, because enums cannot be declared in a method",GREEN 2,"Compilation error, because nested enums need an instance"
+Which statement about a nested enum declared inside a class is true?,"It is implicitly static, so it can be used without an instance of the enclosing class",It is an inner class tied to an instance,It must be declared public,It cannot access the enclosing class's static members
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        enum Color { RED, GREEN, BLUE }
+        EnumSet<Color> warm = EnumSet.of(Color.RED);
+        EnumSet<Color> others = EnumSet.complementOf(warm);
+        System.out.println(others + "" "" + EnumSet.allOf(Color.class).size() + "" "" + EnumSet.noneOf(Color.class));
+    }
+}
+
+What is the result?","[GREEN, BLUE] 3 []","[BLUE, GREEN] 3 []","[GREEN, BLUE] 3 null",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        enum Day { MON, TUE, WED, THU, FRI }
+        System.out.println(EnumSet.range(Day.TUE, Day.THU));
+    }
+}
+
+What is the result?","[TUE, WED, THU]","[TUE, WED]",[WED],Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        enum Day { MON, TUE, WED }
+        Map<Day, String> plan = new EnumMap<>(Day.class);
+        plan.put(Day.WED, ""gym"");
+        plan.put(Day.MON, ""work"");
+        System.out.println(plan);
+    }
+}
+
+What is the result?","{MON=work, WED=gym}","{WED=gym, MON=work}","{MON=work, TUE=null, WED=gym}",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        enum Day { MON, TUE, WED }
+        Map<Day, Integer> m = new EnumMap<>(Day.class);
+        m.put(null, 1);
+    }
+}
+
+What is the result?",A NullPointerException is thrown,The map becomes {null=1},Compilation error,An IllegalArgumentException is thrown
+Why is EnumMap usually preferred over HashMap for enum keys?,"It is backed by an array indexed by ordinal, so it is compact and fast, and it iterates in declaration order",It allows null keys,It is thread-safe,It sorts keys alphabetically
+In which order does an EnumSet iterate its elements?,In the enum's declaration (ordinal) order,In insertion order,Alphabetically,In random order
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        enum Grade { A, B, C }
+        Map<Grade, Long> counts = Stream.of(""A"", ""C"", ""A"", ""B"", ""A"")
+            .map(Grade::valueOf)
+            .collect(Collectors.groupingBy(g -> g, () -> new EnumMap<>(Grade.class), Collectors.counting()));
+        System.out.println(counts);
+    }
+}
+
+What is the result?","{A=3, B=1, C=1}","{A=3, C=1, B=1}","{B=1, A=3, C=1}",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        enum Day { MON, TUE, WED }
+        String s = Arrays.stream(Day.values()).map(d -> d.name().toLowerCase()).collect(java.util.stream.Collectors.joining("",""));
+        System.out.println(s);
+    }
+}
+
+What is the result?","mon,tue,wed","MON,TUE,WED","[mon, tue, wed]",Compilation error
+"Given:
+enum Status { ACTIVE, INACTIVE }
+public class Test {
+    public static void main(String[] args) {
+        Object o = Status.ACTIVE;
+        String r = switch (o) {
+            case Status s when s == Status.ACTIVE -> ""on"";
+            case Status s -> ""off"";
+            default -> ""unknown"";
+        };
+        System.out.println(r);
+    }
+}
+
+What is the result?",on,off,unknown,Compilation error
+"Given:
+enum Status { ACTIVE, INACTIVE }
+public class Test {
+    public static void main(String[] args) {
+        Status s = Status.INACTIVE;
+        if (s.equals(""INACTIVE"")) System.out.println(""string match"");
+        else System.out.println(""no match"");
+    }
+}
+
+What is the result?",no match,string match,"Compilation error, because an enum cannot be compared to a String",A ClassCastException is thrown
+"Given:
+enum Status { ACTIVE, INACTIVE }
+public class Test {
+    public static void main(String[] args) {
+        Status s = Status.ACTIVE;
+        System.out.println(s == Status.valueOf(""ACTIVE"") ? ""same"" : ""different"");
+    }
+}
+
+What is the result?",same,different,Compilation error,An IllegalArgumentException is thrown
+"Given:
+enum Status { ACTIVE, INACTIVE }
+public class Test {
+    public static void main(String[] args) {
+        int i = Status.ACTIVE;
+    }
+}
+
+What is the result?","Compilation error, because enum constants are not ints",i is 0,i is 1,A ClassCastException is thrown
+Which statement about enums compared with int constants is true?,Enums are type-safe: a method taking a Size parameter cannot be passed an arbitrary int or a constant from another enum,Enums are converted to ints automatically,int constants are more type-safe than enums,Enums cannot be used as method parameters
+Which statement about enums and the singleton pattern is true?,"A single-element enum is a concise, serialization-safe way to implement a singleton",Enums cannot be singletons,Enum singletons can be cloned,Each use of the constant creates a new object
+"Given:
+enum Registry {
+    INSTANCE;
+    private int count;
+    int next() { return ++count; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Registry.INSTANCE.next();
+        Registry r = Registry.INSTANCE;
+        System.out.println(r.next());
+    }
+}
+
+What is the result?",2,1,"Compilation error, because enum fields cannot be mutable",0
+Which statement about clone() on an enum constant is true?,"Enum overrides clone() as final and it throws CloneNotSupportedException, so constants cannot be cloned",It returns a copy of the constant,It returns the same constant,It returns null
+Which statement about serializing an enum constant is true?,"Only the name is serialized, and deserialization returns the existing constant, so == still works",All field values are serialized and a new constant is created,Enums cannot be serialized,Deserialization creates a new constant with a new ordinal
+Which access modifiers are allowed on an enum constructor?,"private or none, and a constructor with no modifier is implicitly private",public or private,Any access modifier,Only protected
+When are an enum's constructors called?,"Once for each constant, when the enum class is initialized",Every time a constant is referenced,When values() is called,Only when the program calls new
+Where must the constant list appear in an enum body that also declares fields and methods?,"First, before any other members, ending with a semicolon","Last, after all methods",Anywhere in the body,In a separate static block
+What is a constant-specific class body?,"A body after an enum constant that overrides or implements methods for that constant only, creating an anonymous subclass",A static block that runs for each constant,A constructor for a single constant,A nested class that lists the constants
+Which statement about abstract methods in an enum is true?,"If an enum declares an abstract method, every constant must provide a body that implements it",Enums cannot declare abstract methods,Only one constant needs to implement it,The enum must then be declared abstract
+Why can't an enum constructor read a static field of the same enum (other than a compile-time constant)?,"The constants are created first, during static initialization, so other static fields are not yet initialized",Static fields are not allowed in enums,Constructors can never read static fields,Static fields are private to the constants
+Which statement about enum instance fields is true?,"Enums can declare instance fields, usually final, set through the constructor for each constant",Enums cannot declare instance fields,Enum fields must be static,Enum fields must be public
+Which statement about enums and sealed interfaces is true?,"An enum can implement a sealed interface and be listed in its permits clause, since enums are implicitly final or sealed",Enums cannot implement sealed interfaces,Enums must be declared non-sealed to implement a sealed interface,Only records can implement sealed interfaces
+"Given:
+enum Planet {
+    MERCURY(3.7), EARTH(9.8);
+    private final double gravity;
+    Planet(double g) { gravity = g; }
+    double weight(double mass) { return mass * gravity; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Planet.EARTH.weight(10));
+    }
+}
+
+What is the result?",98.0,37.0,"Compilation error, because enum constructors need public access",9.8
+"Given:
+enum Planet {
+    EARTH(9.8);
+    private final double gravity;
+    public Planet(double g) { gravity = g; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because an enum constructor cannot be public",It compiles and runs,"It compiles, and Planet can be created with new",It compiles with a warning
+"Given:
+enum Planet {
+    EARTH(9.8);
+    private final double gravity;
+    private Planet(double g) { gravity = g; }
+    double g() { return gravity; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Planet.EARTH.g());
+    }
+}
+
+What is the result?",9.8,"Compilation error, because private is redundant",0.0,A runtime error occurs
+"Given:
+enum Size {
+    SMALL(""S""), LARGE(""L"");
+    private final String code;
+    Size(String c) { code = c; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Size s = Size.SMALL;
+        System.out.println(s.code);
+    }
+}
+
+What is the result?","Compilation error, because code is private to Size",S,SMALL,null
+"Given:
+enum Size {
+    private final String code;
+    SMALL(""S""), LARGE(""L"");
+    Size(String c) { code = c; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the constants must come first",It compiles and runs,It compiles with a warning,"It compiles, and code is null"
+"Given:
+enum Size {
+    SMALL(""S""), LARGE(""L"")
+    private final String code;
+    Size(String c) { code = c; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a semicolon is needed after the last constant",It compiles and runs,It compiles with a warning,"It compiles, and code is S or L"
+"Given:
+enum Size {
+    SMALL(""S""), MEDIUM, LARGE(""L"");
+    private final String code;
+    Size(String c) { code = c; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because MEDIUM needs a matching constructor","It compiles, and MEDIUM's code is null",It compiles and runs,It compiles with a warning
+"Given:
+enum Size {
+    SMALL(""S""), MEDIUM, LARGE(""L"");
+    private final String code;
+    Size() { this(""?""); }
+    Size(String c) { code = c; }
+    String code() { return code; }
+}
+public class Test {
+    public static void main(String[] args) {
+        for (Size s : Size.values()) System.out.print(s.code());
+    }
+}
+
+What is the result?",S?L,SL,"Compilation error, because enums cannot overload constructors",SnullL
+"Given:
+enum Light {
+    RED, YELLOW, GREEN;
+    Light() { System.out.print(name() + "" ""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.print(""start "");
+        Light l = Light.GREEN;
+        Light m = Light.RED;
+        System.out.println(""end"");
+    }
+}
+
+What is the result?",start RED YELLOW GREEN end,RED YELLOW GREEN start end,start GREEN RED end,start RED YELLOW GREEN RED YELLOW GREEN end
+"Given:
+enum Light {
+    RED, GREEN;
+    static { System.out.print(""static ""); }
+    Light() { System.out.print(name() + "" ""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Light.RED.ordinal());
+    }
+}
+
+What is the result?",RED GREEN static 0,static RED GREEN 0,RED static GREEN 0,Compilation error
+"Given:
+enum Light {
+    RED, GREEN;
+    static int created = 0;
+    Light() { created++; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the constructor refers to a static field","It compiles, and created is 2","It compiles, and created is 0",It compiles with a warning
+"Given:
+enum Light {
+    RED, GREEN;
+    static final int MAX = 2;
+    Light() { System.out.print(MAX + "" ""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Light.values().length);
+    }
+}
+
+What is the result?","2 2 2, because MAX is a compile-time constant",0 0 2,Compilation error,2
+"Given:
+import java.util.*;
+enum Code {
+    OK(200), NOT_FOUND(404);
+    private final int num;
+    private static final Map<Integer, Code> BY_NUM = new HashMap<>();
+    static { for (Code c : values()) BY_NUM.put(c.num, c); }
+    Code(int n) { num = n; }
+    static Code of(int n) { return BY_NUM.get(n); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Code.of(404) + "" "" + Code.of(500));
+    }
+}
+
+What is the result?",NOT_FOUND null,NOT_FOUND OK,Compilation error,An IllegalArgumentException is thrown
+"Given:
+enum Op {
+    PLUS(""+"") { int apply(int a, int b) { return a + b; } },
+    TIMES(""*"") { int apply(int a, int b) { return a * b; } };
+    final String symbol;
+    Op(String s) { symbol = s; }
+    abstract int apply(int a, int b);
+}
+public class Test {
+    public static void main(String[] args) {
+        for (Op op : Op.values()) System.out.print(""3"" + op.symbol + ""4="" + op.apply(3, 4) + "" "");
+    }
+}
+
+What is the result?",3+4=7 3*4=12,"Compilation error, because enums cannot declare abstract methods",3+4=7 3*4=7,PLUS TIMES
+"Given:
+enum Op {
+    PLUS { int apply(int a, int b) { return a + b; } },
+    MINUS;
+    abstract int apply(int a, int b);
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because MINUS does not implement apply","It compiles, and MINUS.apply returns 0",It compiles and runs,It compiles with a warning
+"Given:
+enum Animal {
+    DOG { String sound() { return ""woof""; } },
+    CAT,
+    FISH { String sound() { return ""...""; } };
+    String sound() { return ""generic""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        for (Animal a : Animal.values()) System.out.print(a.sound() + "" "");
+    }
+}
+
+What is the result?",woof generic ...,generic generic generic,"Compilation error, because CAT has no body",woof ... generic
+"Given:
+enum Animal {
+    DOG { String sound() { return ""woof""; } },
+    CAT;
+    String sound() { return ""generic""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Animal.DOG.getClass() == Animal.class);
+        System.out.println(Animal.DOG.getDeclaringClass() == Animal.class);
+        System.out.println(Animal.CAT.getClass() == Animal.class);
+    }
+}
+
+What is the result?",false true true,true true true,false false true,true true false
+"Given:
+enum Animal {
+    DOG { String fetch() { return ""fetching""; } };
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Animal.DOG.fetch());
+    }
+}
+
+What is the result?","Compilation error, because fetch() is not declared in Animal",fetching,A NoSuchMethodError is thrown,null
+"Given:
+interface Shape { double area(double size); }
+enum Kind implements Shape {
+    SQUARE { public double area(double s) { return s * s; } },
+    CIRCLE { public double area(double r) { return 3 * r * r; } };
+}
+public class Test {
+    public static void main(String[] args) {
+        Shape s = Kind.CIRCLE;
+        System.out.println(s.area(2) + "" "" + Kind.SQUARE.area(2));
+    }
+}
+
+What is the result?",12.0 4.0,"Compilation error, because Kind does not implement area()",4.0 12.0,12.0 12.0
+"Given:
+interface Shape { double area(double size); }
+enum Kind implements Shape {
+    SQUARE, CIRCLE;
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because Kind does not implement area()",It compiles and runs,"It compiles, and area() returns 0.0",It compiles with a warning
+"Given:
+import java.util.function.*;
+enum Op {
+    ADD((a, b) -> a + b), SUB((a, b) -> a - b);
+    private final IntBinaryOperator f;
+    Op(IntBinaryOperator f) { this.f = f; }
+    int apply(int a, int b) { return f.applyAsInt(a, b); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Op.ADD.apply(10, 3) + "" "" + Op.SUB.apply(10, 3));
+    }
+}
+
+What is the result?",13 7,7 13,"Compilation error, because enum constructors cannot take lambdas",13 13
+"Given:
+enum Level {
+    LOW(1), MEDIUM(5), HIGH(10);
+    private final int weight;
+    Level(int w) { weight = w; }
+    Level next() {
+        Level[] all = values();
+        return all[(ordinal() + 1) % all.length];
+    }
+    @Override public String toString() { return name().charAt(0) + name().substring(1).toLowerCase() + ""("" + weight + "")""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Level.HIGH.next() + "" "" + Level.LOW.next().name());
+    }
+}
+
+What is the result?",Low(1) MEDIUM,LOW MEDIUM,Low(1) Medium(5),An ArrayIndexOutOfBoundsException is thrown
+"Given:
+enum Level {
+    LOW;
+    @Override public String toString() { return ""low level""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Level.LOW + "" | "" + Level.LOW.name() + "" | "" + Level.valueOf(""LOW""));
+    }
+}
+
+What is the result?",low level | LOW | low level,LOW | LOW | LOW,low level | low level | low level,An IllegalArgumentException is thrown
+"Given:
+enum Level {
+    LOW;
+    @Override public String toString() { return ""low level""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Level.valueOf(""low level""));
+    }
+}
+
+What is the result?","An IllegalArgumentException is thrown, because valueOf uses name(), not toString()",low level,LOW,null
+"Given:
+enum Level {
+    LOW;
+    @Override public final String name() { return ""x""; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because name() is final in Enum",It compiles and runs,"It compiles, and name() returns x",It compiles with a warning
+"Given:
+enum Level {
+    LOW, HIGH;
+    @Override public int compareTo(Level other) { return 0; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because compareTo is final in Enum",It compiles and runs,"It compiles, and all levels compare equal",It compiles with a warning
+"Given:
+enum Level {
+    LOW, HIGH;
+    @Override public boolean equals(Object o) { return true; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because equals is final in Enum",It compiles and runs,"It compiles, and all levels are equal",It compiles with a warning
+"Given:
+enum Counter {
+    A, B;
+    private int hits;
+    void hit() { hits++; }
+    int hits() { return hits; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Counter.A.hit();
+        Counter.A.hit();
+        Counter.B.hit();
+        System.out.println(Counter.A.hits() + "" "" + Counter.valueOf(""A"").hits() + "" "" + Counter.B.hits());
+    }
+}
+
+What is the result?",2 2 1,2 0 1,1 1 1,Compilation error
+"Given:
+enum Unit {
+    KM(1000), M(1), CM(0.01);
+    private final double meters;
+    Unit(double m) { meters = m; }
+    static double convert(double value, Unit from, Unit to) { return value * from.meters / to.meters; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Unit.convert(2, Unit.KM, Unit.M) + "" "" + Unit.convert(250, Unit.CM, Unit.M));
+    }
+}
+
+What is the result?",2000.0 2.5,2.0 250.0,2000.0 25000.0,Compilation error
+"Given:
+enum Direction {
+    NORTH, EAST, SOUTH, WEST;
+    Direction opposite() {
+        return switch (this) {
+            case NORTH -> SOUTH;
+            case SOUTH -> NORTH;
+            case EAST -> WEST;
+            case WEST -> EAST;
+        };
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Direction.EAST.opposite() + "" "" + Direction.NORTH.opposite().opposite());
+    }
+}
+
+What is the result?",WEST NORTH,EAST NORTH,WEST SOUTH,"Compilation error, because switch (this) is not allowed"
+"Given:
+enum Direction {
+    NORTH, SOUTH;
+    static Direction parse(String s) {
+        for (Direction d : values()) if (d.name().equalsIgnoreCase(s)) return d;
+        throw new IllegalArgumentException(""bad: "" + s);
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.print(Direction.parse(""south"") + "" "");
+        Direction.parse(""up"");
+    }
+}
+
+What is the result?",SOUTH then an IllegalArgumentException with the message bad: up is thrown,SOUTH null,An IllegalArgumentException is thrown before anything is printed,Compilation error
+"Given:
+sealed interface Token permits Op, Num { }
+enum Op implements Token { PLUS, MINUS }
+record Num(int value) implements Token { }
+public class Test {
+    static String show(Token t) {
+        return switch (t) {
+            case Op.PLUS -> ""+"";
+            case Op.MINUS -> ""-"";
+            case Num(int v) -> String.valueOf(v);
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(show(new Num(4)) + show(Op.PLUS) + show(new Num(5)));
+    }
+}
+
+What is the result?",4+5,"Compilation error, because enums cannot be permitted subtypes",Num[value=4]PLUSNum[value=5],A MatchException is thrown
+"Given:
+enum Color { RED, GREEN }
+public class Test {
+    public static void main(String[] args) {
+        Color c = Color.RED;
+        String s = switch (c) {
+            case RED -> ""r"";
+            case GREEN -> ""g"";
+            default -> ""?"";
+        };
+        System.out.println(s);
+    }
+}
+
+What is the result?",r,?,"Compilation error, because default is unreachable","Compilation error, because default is not allowed with enums"
+"Given:
+enum Shape {
+    SQUARE(4), TRIANGLE(3);
+    final int sides;
+    Shape(int sides) { this.sides = sides; }
+}
+public class Test {
+    public static void main(String[] args) {
+        int total = 0;
+        for (Shape s : Shape.values()) total += s.sides;
+        Shape.SQUARE.sides = 5;
+    }
+}
+
+What is the result?","Compilation error, because sides is final",It compiles and SQUARE.sides becomes 5,An UnsupportedOperationException is thrown,It compiles with a warning
+"Given:
+enum Weekday {
+    MON(false), SAT(true), SUN(true);
+    private final boolean weekend;
+    Weekday(boolean w) { weekend = w; }
+    boolean isWeekend() { return weekend; }
+}
+public class Test {
+    public static void main(String[] args) {
+        long n = java.util.Arrays.stream(Weekday.values()).filter(Weekday::isWeekend).count();
+        System.out.println(n);
+    }
+}
+
+What is the result?",2,1,3,Compilation error
+"Given:
+enum Status {
+    ON, OFF;
+    public static void main(String[] args) {
+        System.out.println(ON + "" "" + valueOf(""OFF"").ordinal());
+    }
+}
+
+What is the result?",ON 1,"Compilation error, because enums cannot have a main method",ON 0,Status.ON 1
+"Given:
+enum Tier {
+    GOLD { @Override double discount() { return super.discount() * 3; } },
+    SILVER;
+    double discount() { return 0.05; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Tier.GOLD.discount() + "" "" + Tier.SILVER.discount());
+    }
+}
+
+What is the result?",0.15000000000000002 0.05,0.05 0.05,"Compilation error, because super cannot be used in an enum constant body",0.15 0.15
+"Given:
+enum Tier {
+    GOLD, SILVER;
+    final String label = name().toLowerCase();
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Tier.SILVER.label);
+    }
+}
+
+What is the result?",silver,SILVER,null,"Compilation error, because name() cannot be called in a field initializer"
+"Given:
+public class Test {
+    enum Mode { FAST, SAFE }
+    private final Mode mode;
+    Test(Mode m) { mode = m; }
+    String describe() {
+        return mode == Mode.FAST ? ""speed"" : ""safety"";
+    }
+    public static void main(String[] args) {
+        System.out.println(new Test(Mode.SAFE).describe());
+    }
+}
+
+What is the result?",safety,speed,"Compilation error, because Mode needs an instance of Test",SAFE
+"Given:
+enum Coin {
+    PENNY(1), NICKEL(5), DIME(10);
+    private final int cents;
+    Coin(int c) { cents = c; }
+    int cents() { return cents; }
+}
+public class Test {
+    public static void main(String[] args) {
+        int total = 0;
+        for (Coin c : new Coin[] { Coin.DIME, Coin.DIME, Coin.PENNY }) total += c.cents();
+        System.out.println(total + "" "" + Coin.NICKEL.compareTo(Coin.DIME));
+    }
+}
+
+What is the result?",21 -1,21 1,12 -1,Compilation error
+"Given:
+enum Size {
+    SMALL, LARGE;
+    static Size DEFAULT = SMALL;
+    Size bigger() { return this == SMALL ? LARGE : this; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Size.DEFAULT.bigger().bigger());
+    }
+}
+
+What is the result?",LARGE,SMALL,"Compilation error, because enums cannot have static fields",null
+Which statement about the constant-specific body of an enum constant is true?,"It can override methods of the enum, but any new public methods it declares cannot be called through the enum type",It can declare new methods that are callable through the enum type,It cannot override methods,It must declare a constructor
+Which methods of java.lang.Enum are final and cannot be overridden in an enum?,"name(), ordinal(), equals(), hashCode(), compareTo() and clone()",toString() only,values() and valueOf(),None of them
+Which statement about the values() and valueOf(String) methods of an enum is true?,The compiler generates them as static methods for every enum type,They are inherited from java.lang.Enum as instance methods,They must be written by hand,They exist only for enums with constructors
+Which statement about using an enum to model a fixed set of strategies is true?,"Each constant can carry its own behavior, through a constant-specific body or a functional-interface field, so callers can pick behavior by constant",Enums can hold data but not behavior,Each constant must be a separate class file written by hand,Enum behavior must be implemented with a switch in every caller
+Why must an enum constant reference in a case label of a classic enum switch usually be unqualified before Java 21?,"The switch's type already identifies the enum, so the simple constant name was required; Java 21 also allows qualified names",Because qualified names are ambiguous,Because enum constants are not static,Qualified names have always been required
+"Given:
+interface Shape {
+    double area();
+    default boolean isLargerThan(Shape other) { return area() > other.area(); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Shape big = () -> 10;
+        Shape small = () -> 2;
+        System.out.println(big.isLargerThan(small) + "" "" + small.isLargerThan(big));
+    }
+}
+
+What is the result?",true false,false true,"Compilation error, because a lambda cannot inherit default methods",true true
+"Given:
+import java.util.function.*;
+public class Test {
+    static String run(Supplier<String> s) { return ""supplier "" + s.get(); }
+    static String run(Predicate<String> p) { return ""predicate "" + p.test(""x""); }
+    public static void main(String[] args) {
+        System.out.println(run(() -> ""v"") + "", "" + run(s -> s.isEmpty()));
+    }
+}
+
+What is the result?","supplier v, predicate false","Compilation error, because the calls are ambiguous","supplier v, predicate true","predicate false, supplier v"
+"Given:
+@FunctionalInterface
+interface Converter<F, T> {
+    T convert(F from);
+    static <X> Converter<X, X> identity() { return x -> x; }
+    default <V> Converter<F, V> then(Converter<T, V> next) { return f -> next.convert(convert(f)); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Converter<String, Integer> len = String::length;
+        Converter<String, String> c = len.then(n -> ""#"" + n);
+        System.out.println(c.convert(""hello"") + "" "" + Converter.<String>identity().convert(""same""));
+    }
+}
+
+What is the result?",#5 same,#hello same,"Compilation error, because functional interfaces cannot have generic default methods",5 same
+"Given:
+interface Named {
+    String name();
+}
+enum Fruit implements Named { APPLE, PEAR }
+public class Test {
+    public static void main(String[] args) {
+        Named n = Fruit.PEAR;
+        System.out.println(n.name());
+    }
+}
+
+What is the result?","PEAR, because Enum's final name() implements Named.name()","Compilation error, because Fruit does not implement name()",pear,1
+"Given:
+interface Describable {
+    default String describe() { return ""I am "" + this; }
+}
+enum Planet implements Describable { MARS, VENUS }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Planet.VENUS.describe());
+    }
+}
+
+What is the result?",I am VENUS,I am Planet@<hash>,"Compilation error, because enums cannot inherit default methods",I am 1
+"Given:
+enum Level { LOW, MEDIUM, HIGH }
+public class Test {
+    public static void main(String[] args) {
+        var levels = java.util.EnumSet.of(Level.HIGH, Level.LOW);
+        levels.add(Level.MEDIUM);
+        levels.remove(Level.LOW);
+        System.out.println(levels + "" "" + levels.contains(Level.HIGH));
+    }
+}
+
+What is the result?","[MEDIUM, HIGH] true","[HIGH, MEDIUM] true","[MEDIUM, HIGH] false",An UnsupportedOperationException is thrown
+"Given:
+public class Test {
+    interface Visitor<R> {
+        R visitNum(int n);
+        R visitText(String s);
+    }
+    public static void main(String[] args) {
+        Visitor<String> v = new Visitor<>() {
+            public String visitNum(int n) { return ""num "" + n; }
+            public String visitText(String s) { return ""text "" + s; }
+        };
+        System.out.println(v.visitNum(3) + "", "" + v.visitText(""a""));
+    }
+}
+
+What is the result?","num 3, text a","Compilation error, because the diamond cannot be used with anonymous classes","Compilation error, because Visitor needs a lambda",num 3
+"Given:
+public class Test {
+    interface Visitor<R> {
+        R visitNum(int n);
+        R visitText(String s);
+    }
+    public static void main(String[] args) {
+        Visitor<String> v = n -> ""num "" + n;
+    }
+}
+
+What is the result?","Compilation error, because Visitor has two abstract methods and is not a functional interface",It compiles and runs,"It compiles, and visitText returns null",It compiles with a warning
+Which statement about a functional interface that extends another functional interface without adding abstract methods is true?,"It is still a functional interface, with the same single abstract method inherited from its parent","It has no abstract methods, so it is not functional",It has two abstract methods,It must redeclare the method to be functional
+Which statement about where enum types can be declared is true?,"As top-level types, as members of classes, interfaces, records or enums, and as local enums inside a method",Only as top-level types,Only as members of classes,Anywhere except inside interfaces

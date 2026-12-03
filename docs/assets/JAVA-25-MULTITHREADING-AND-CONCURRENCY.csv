@@ -1,0 +1,2411 @@
+Question,Correct Answer,Wrong Answer 1,Wrong Answer 2,Wrong Answer 3
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Runnable r = () -> System.out.println(Thread.currentThread().getName());
+        Thread t = new Thread(r, ""worker"");
+        t.run();
+    }
+}
+
+What is the result?",Prints main,Prints worker,Prints Thread-0,Compilation error
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Callable<String> c = () -> ""Result"";
+        Thread t = new Thread(c);
+        t.start();
+    }
+}
+
+What is the result?",Compilation error,Prints nothing,Prints Result,A ClassCastException is thrown at runtime
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread t = new Thread(() -> {});
+        t.start();
+        t.start();
+    }
+}
+
+What is the result?",An IllegalThreadStateException is thrown,The thread runs twice,Compilation error,The second start() call is silently ignored
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread t = new Thread(() -> System.out.println(""Run""));
+        System.out.println(t.getState());
+    }
+}
+
+What is the result?",NEW,RUNNABLE,WAITING,TERMINATED
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = new Thread(() -> {});
+        t.start();
+        t.join();
+        System.out.println(t.getState());
+    }
+}
+
+What is the result?",TERMINATED,NEW,RUNNABLE,WAITING
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = new Thread(() -> {
+            try { Thread.sleep(5000); } catch (InterruptedException e) { }
+        });
+        t.start();
+        Thread.sleep(300);
+        System.out.println(t.getState());
+        t.interrupt();
+    }
+}
+
+What is the result?",TIMED_WAITING,WAITING,BLOCKED,RUNNABLE
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Object lock = new Object();
+        Thread t = new Thread(() -> {
+            synchronized (lock) {
+                try { lock.wait(); } catch (InterruptedException e) { }
+            }
+        });
+        t.start();
+        Thread.sleep(300);
+        System.out.println(t.getState());
+        synchronized (lock) { lock.notify(); }
+    }
+}
+
+What is the result?",WAITING,TIMED_WAITING,BLOCKED,RUNNABLE
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Object lock = new Object();
+        Thread t = new Thread(() -> {
+            synchronized (lock) { System.out.println(""In""); }
+        });
+        synchronized (lock) {
+            t.start();
+            Thread.sleep(300);
+            System.out.println(t.getState());
+        }
+        t.join();
+    }
+}
+
+What is the result?",Prints BLOCKED then In,Prints WAITING then In,Prints In then BLOCKED,Prints RUNNABLE then In
+Which of the following is NOT a value of the Thread.State enum?,SLEEPING,TIMED_WAITING,BLOCKED,TERMINATED
+Which statement about the Callable interface is true?,Its call() method returns a value and may throw a checked exception,Its run() method returns a value and may throw a checked exception,Its call() method returns void and cannot throw checked exceptions,It can be passed directly to the Thread constructor
+Which method does the Runnable functional interface declare?,public void run(),public Object call() throws Exception,public void start(),public void execute()
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Runnable r = () -> Thread.sleep(100);
+        new Thread(r).start();
+    }
+}
+
+What is the result?",Compilation error,The thread sleeps for 100 milliseconds and ends,An InterruptedException is thrown at runtime,The program never terminates
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Callable<Void> c = () -> {
+            Thread.sleep(10);
+            return null;
+        };
+        System.out.println(""OK"");
+    }
+}
+
+What is the result?",Prints OK,Compilation error: Callable<Void> cannot return null,Compilation error: unhandled InterruptedException,A NullPointerException is thrown
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Callable<Integer> c = () -> {
+            Thread.sleep(10);
+        };
+        System.out.println(""OK"");
+    }
+}
+
+What is the result?",Compilation error,Prints OK,Prints 0,Prints null
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread.currentThread().interrupt();
+        System.out.println(Thread.interrupted() + "" "" + Thread.interrupted());
+    }
+}
+
+What is the result?",true false,true true,false false,false true
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread.currentThread().interrupt();
+        Thread t = Thread.currentThread();
+        System.out.println(t.isInterrupted() + "" "" + t.isInterrupted());
+    }
+}
+
+What is the result?",true true,true false,false false,false true
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread.currentThread().interrupt();
+        try {
+            Thread.sleep(1000);
+            System.out.println(""Slept"");
+        } catch (InterruptedException e) {
+            System.out.println(Thread.currentThread().isInterrupted());
+        }
+    }
+}
+
+What is the result?",false,true,Slept,Slept then true
+"Given:
+import java.time.Duration;
+
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = Thread.ofPlatform().start(() -> {
+            try { Thread.sleep(2000); } catch (InterruptedException e) { }
+        });
+        boolean finished = t.join(Duration.ofMillis(50));
+        System.out.println(finished);
+        t.interrupt();
+    }
+}
+
+What is the result?",false,true,Compilation error: join() returns void,A TimeoutException is thrown
+Which Thread method returns the thread identifier and replaces the deprecated getId() method?,threadId(),getThreadId(),id(),getUniqueId()
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread t = new Thread(() -> {
+            try { Thread.sleep(500); } catch (InterruptedException e) { }
+        });
+        t.start();
+        t.setDaemon(true);
+    }
+}
+
+What is the result?",An IllegalThreadStateException is thrown,The thread becomes a daemon thread,Compilation error,The call is ignored because the thread is already running
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread t1 = new Thread(() -> {});
+        Thread t2 = Thread.ofPlatform().daemon().unstarted(() -> {});
+        System.out.println(t1.isDaemon() + "" "" + t2.isDaemon());
+    }
+}
+
+What is the result?",false true,true true,false false,true false
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread.Builder builder = Thread.ofPlatform().name(""worker-"", 1);
+        Thread a = builder.unstarted(() -> {});
+        Thread b = builder.unstarted(() -> {});
+        System.out.println(a.getName() + "" "" + b.getName());
+    }
+}
+
+What is the result?",worker-1 worker-2,worker-1 worker-1,worker-0 worker-1,Thread-0 Thread-1
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread t = Thread.ofPlatform().unstarted(() -> System.out.println(""Hi""));
+        System.out.println(t.getState());
+    }
+}
+
+What is the result?",NEW,Prints Hi then NEW,RUNNABLE,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread t = new Thread(() -> {});
+        t.setPriority(11);
+        System.out.println(t.getPriority());
+    }
+}
+
+What is the result?",An IllegalArgumentException is thrown,10,11,5
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread t = new Thread(() -> {});
+        t.start();
+        t.stop();
+    }
+}
+
+What is the result?",An UnsupportedOperationException is thrown,The thread is stopped immediately,Compilation error: stop() does not exist,A ThreadDeath error is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = new Thread(() -> { throw new RuntimeException(""boom""); });
+        t.start();
+        t.join();
+        System.out.println(""Done"");
+    }
+}
+
+What is the result?",A stack trace for the RuntimeException is printed and main prints Done,main terminates with the RuntimeException and Done is not printed,Compilation error,join() throws an ExecutionException
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = new Thread(() -> { throw new IllegalStateException(""boom""); });
+        t.setUncaughtExceptionHandler((th, e) -> System.out.println(""Caught: "" + e.getMessage()));
+        t.start();
+        t.join();
+    }
+}
+
+What is the result?",Caught: boom,A stack trace is printed,Compilation error,No output
+"Given:
+public class Test {
+    static class MyThread extends Thread {
+        @Override
+        public void start() { System.out.println(""Start""); }
+        @Override
+        public void run() { System.out.println(""Run""); }
+    }
+    public static void main(String[] args) {
+        new MyThread().start();
+    }
+}
+
+What is the result?",Start,Start then Run,Run,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = new Thread(() -> System.out.println(""Runnable"")) {
+            @Override
+            public void run() { System.out.println(""Thread""); }
+        };
+        t.start();
+        t.join();
+    }
+}
+
+What is the result?",Thread,Runnable,Thread then Runnable,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = new Thread(() -> System.out.print(""A""));
+        t.start();
+        t.join();
+        System.out.print(""B"");
+    }
+}
+
+What is the result?",AB,BA,Either AB or BA,A only
+Which statement about Thread.sleep(Duration) is true in Java 25?,It is a valid overload that pauses the current thread for the given duration and can throw InterruptedException,It does not exist; only Thread.sleep(long) is available,It pauses every thread in the JVM for the given duration,It does not throw InterruptedException
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread t = new Thread(() -> {}, ""worker"");
+        System.out.println(t.getName() + "" "" + Thread.currentThread().getName());
+    }
+}
+
+What is the result?",worker main,Thread-0 main,worker worker,main worker
+Which statement best describes a race condition?,The outcome depends on the unpredictable timing of threads accessing shared mutable data,Two threads wait forever for locks held by each other,A thread is permanently denied access to a resource because other threads keep taking it,A thread finishes before it is started
+What is the difference between calling start() and run() on a Thread object?,start() creates a new thread of execution that invokes run(); run() executes in the calling thread,run() creates a new thread; start() executes in the calling thread,There is no difference,start() can be called multiple times but run() only once
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new Thread(() -> {
+            try { Thread.sleep(2000); } catch (InterruptedException e) { }
+        });
+        Thread t2 = new Thread(() -> {
+            try { t1.join(); } catch (InterruptedException e) { }
+        });
+        t1.start();
+        t2.start();
+        Thread.sleep(300);
+        System.out.println(t2.getState());
+        t1.interrupt();
+    }
+}
+
+What is the result?",WAITING,TIMED_WAITING,BLOCKED,TERMINATED
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = new Thread(() -> {
+            while (!Thread.currentThread().isInterrupted()) { }
+            System.out.println(""Stopped"");
+        });
+        t.start();
+        Thread.sleep(100);
+        t.interrupt();
+        t.join();
+    }
+}
+
+What is the result?",Stopped,The program never terminates,An InterruptedException is thrown,Compilation error
+Which statement about thread interruption is true?,"interrupt() sets the interrupt status; a thread blocked in sleep(), wait() or join() receives an InterruptedException",interrupt() immediately terminates the target thread,interrupt() can only be called on the current thread,Thread.interrupted() checks another thread's status without clearing it
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread t = Thread.ofVirtual().unstarted(() -> {});
+        System.out.println(t.isVirtual() + "" "" + t.getState());
+    }
+}
+
+What is the result?",true NEW,true RUNNABLE,false NEW,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = Thread.startVirtualThread(() -> System.out.println(""Hi""));
+        t.join();
+        System.out.println(t.getState());
+    }
+}
+
+What is the result?",Hi then TERMINATED,TERMINATED then Hi,Hi then RUNNABLE,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread.ofVirtual().start(() -> {
+            try { Thread.sleep(500); } catch (InterruptedException e) { }
+            System.out.println(""Hello"");
+        });
+        System.out.println(""End"");
+    }
+}
+
+What is the result?",End is printed; Hello is most likely never printed because the JVM exits without waiting for virtual threads,End and Hello are always both printed,Hello then End,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread v = Thread.ofVirtual().unstarted(() -> {});
+        Thread p = Thread.ofPlatform().unstarted(() -> {});
+        System.out.println(v.isDaemon() + "" "" + p.isDaemon());
+    }
+}
+
+What is the result?",true false,false false,true true,false true
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread t = Thread.ofVirtual().unstarted(() -> {});
+        t.setDaemon(false);
+        System.out.println(t.isDaemon());
+    }
+}
+
+What is the result?",An IllegalArgumentException is thrown,false,true,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread t = Thread.ofVirtual().daemon(true).start(() -> {});
+    }
+}
+
+What is the result?",Compilation error,A daemon virtual thread is started,An IllegalArgumentException is thrown,An UnsupportedOperationException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread t = Thread.ofVirtual().priority(Thread.MAX_PRIORITY).start(() -> {});
+    }
+}
+
+What is the result?",Compilation error,Starts a virtual thread with priority 10,An IllegalArgumentException is thrown,The priority is silently ignored
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread t = Thread.ofVirtual().unstarted(() -> {});
+        t.setPriority(Thread.MAX_PRIORITY);
+        System.out.println(t.getPriority());
+    }
+}
+
+What is the result?",5,10,1,An IllegalArgumentException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread t = Thread.ofVirtual().unstarted(() -> {});
+        System.out.println(""["" + t.getName() + ""]"");
+    }
+}
+
+What is the result?",[],[Thread-0],[VirtualThread-0],[null]
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread.Builder builder = Thread.ofVirtual().name(""v-"", 0);
+        Thread a = builder.unstarted(() -> {});
+        Thread b = builder.unstarted(() -> {});
+        System.out.println(a.getName() + "" "" + b.getName());
+    }
+}
+
+What is the result?",v-0 v-1,v-0 v-0,v-1 v-2,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Thread.currentThread().isVirtual());
+    }
+}
+
+What is the result?",false,true,Compilation error,It depends on the JVM
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        try (ExecutorService es = Executors.newVirtualThreadPerTaskExecutor()) {
+            Future<Boolean> f = es.submit(() -> Thread.currentThread().isVirtual());
+            System.out.println(f.get());
+        }
+    }
+}
+
+What is the result?",true,false,Compilation error: ExecutorService is not AutoCloseable,null
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Thread t = new Thread(() -> {});
+        System.out.println(t.isVirtual());
+    }
+}
+
+What is the result?",false,true,It depends on the -Djdk.virtualThreads system property,Compilation error
+Which statement correctly creates and starts a virtual thread?,Thread.ofVirtual().start(task);,new VirtualThread(task).start();,"new Thread(task, true).start();",Thread.virtual(task).run();
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ThreadFactory factory = Thread.ofVirtual().factory();
+        Thread t = factory.newThread(() -> System.out.println(""Run""));
+        System.out.println(t.getState() + "" "" + t.isVirtual());
+    }
+}
+
+What is the result?",NEW true,Run then RUNNABLE true,NEW false,Compilation error
+Which expression creates an ExecutorService equivalent to Executors.newVirtualThreadPerTaskExecutor()?,Executors.newThreadPerTaskExecutor(Thread.ofVirtual().factory()),Executors.newFixedThreadPool(Integer.MAX_VALUE),Executors.newCachedThreadPool(Thread.ofPlatform().factory()),Executors.newWorkStealingPool(Thread.ofVirtual())
+An application wants to reuse virtual threads by placing them in a fixed-size pool. Which statement is correct?,Virtual threads should not be pooled; create a new virtual thread for each task,Pooling virtual threads is required because creating them is expensive,Virtual threads must be pooled with Executors.newFixedThreadPool to avoid OutOfMemoryError,A pool of virtual threads makes them run faster than platform threads
+Thousands of virtual threads call a database that allows only 20 concurrent connections. What is the recommended way to limit concurrent access?,Guard the database call with a Semaphore that has 20 permits,Use a fixed thread pool of 20 virtual threads,Call setPriority() on the virtual threads,Mark the database method as synchronized so only 20 threads enter
+Which workload benefits most from virtual threads?,A server that handles many concurrent requests that spend most of their time blocked on I/O,A short CPU-bound calculation running on a single thread,A long CPU-bound image filter split across available cores,A program that needs threads with real-time priority
+Which statement about the performance of virtual threads is true?,They improve throughput by allowing many more concurrent tasks; they do not execute code faster than platform threads,They run CPU-bound code faster than platform threads,They always use less CPU time than platform threads for the same work,They replace the need for synchronization
+What is a carrier thread?,A platform thread on which the scheduler mounts a virtual thread to execute it,A virtual thread that carries scoped values to child threads,A daemon thread that runs the garbage collector,The main thread of a Java application
+"By default, what does the JDK use to schedule virtual threads onto carrier threads?",A dedicated work-stealing ForkJoinPool operating in FIFO mode,The ForkJoinPool common pool used by parallel streams,One new platform thread per virtual thread,The operating system scheduler directly
+"In Java 25, what happens when a virtual thread blocks while holding a monitor inside a synchronized block?",The virtual thread can unmount and free its carrier thread,The virtual thread is always pinned to its carrier thread,An IllegalMonitorStateException is thrown,The JVM converts the virtual thread into a platform thread
+"In Java 25, which situation can still pin a virtual thread to its carrier thread?",Blocking while executing a native method or foreign function,Blocking inside a synchronized method,Calling Object.wait() inside a synchronized block,Calling Thread.sleep()
+Which statement about ThreadLocal and virtual threads is true?,"Virtual threads support ThreadLocal, but with very many threads the memory cost can be high, so scoped values are often preferred",Calling ThreadLocal.set() on a virtual thread throws UnsupportedOperationException,All virtual threads share the same ThreadLocal values,ThreadLocal values of a virtual thread are stored on its carrier thread and shared with other virtual threads
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = Thread.ofVirtual().start(() ->
+            System.out.println(Thread.currentThread().getThreadGroup().getName()));
+        t.join();
+    }
+}
+
+What is the result?",VirtualThreads,main,system,A NullPointerException is thrown because virtual threads have no thread group
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = Thread.ofVirtual().start(() -> {
+            try { Thread.sleep(5000); } catch (InterruptedException e) { }
+        });
+        Thread.sleep(300);
+        System.out.println(t.getState());
+        t.interrupt();
+    }
+}
+
+What is the result?",TIMED_WAITING,WAITING,RUNNABLE,PARKED
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = Thread.ofVirtual().start(() -> {
+            try {
+                Thread.sleep(5000);
+                System.out.println(""Woke"");
+            } catch (InterruptedException e) {
+                System.out.println(""Interrupted"");
+            }
+        });
+        Thread.sleep(100);
+        t.interrupt();
+        t.join();
+    }
+}
+
+What is the result?",Interrupted,Woke,Woke then Interrupted,An UnsupportedOperationException is thrown
+"Given:
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.*;
+
+public class Test {
+    public static void main(String[] args) {
+        AtomicInteger count = new AtomicInteger();
+        try (var es = Executors.newVirtualThreadPerTaskExecutor()) {
+            for (int i = 0; i < 10_000; i++) {
+                es.submit(() -> count.incrementAndGet());
+            }
+        }
+        System.out.println(count.get());
+    }
+}
+
+What is the result?",10000,A value less than 10000 that varies between runs,0,Compilation error
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    static int count = 0;
+    public static void main(String[] args) {
+        try (var es = Executors.newVirtualThreadPerTaskExecutor()) {
+            for (int i = 0; i < 10_000; i++) {
+                es.submit(() -> count++);
+            }
+        }
+        System.out.println(count);
+    }
+}
+
+What is the result?",A value up to 10000 that may differ between runs,Always 10000,Always 0,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        VirtualThread vt = Thread.ofVirtual().start(() -> {});
+    }
+}
+
+What is the result?",Compilation error,A virtual thread is started,A ClassCastException is thrown,An IllegalAccessError is thrown
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try (ExecutorService es = Executors.newVirtualThreadPerTaskExecutor()) {
+            es.submit(() -> {
+                try { Thread.sleep(200); } catch (InterruptedException e) { }
+                System.out.println(""Task"");
+            });
+        }
+        System.out.println(""Done"");
+    }
+}
+
+What is the result?",Task then Done,Done then Task,Done only,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread a = Thread.ofVirtual().name(""x"").start(() -> {});
+        Thread b = Thread.ofVirtual().name(""x"").start(() -> {});
+        a.join(); b.join();
+        System.out.println(a.getName() + "" "" + b.getName() + "" "" + (a.threadId() == b.threadId()));
+    }
+}
+
+What is the result?",x x false,x x true,An IllegalArgumentException is thrown because names must be unique,x x-1 false
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = Thread.ofVirtual()
+            .uncaughtExceptionHandler((th, e) -> System.out.println(""Handled "" + e.getMessage()))
+            .start(() -> { throw new RuntimeException(""oops""); });
+        t.join();
+    }
+}
+
+What is the result?",Handled oops,A stack trace for RuntimeException: oops,Compilation error,No output
+Which jcmd command creates a thread dump that includes virtual threads?,jcmd <pid> Thread.dump_to_file -format=json <file>,jcmd <pid> VirtualThread.list,jcmd <pid> GC.heap_dump <file>,jcmd <pid> VM.virtual_threads
+Code running in a virtual thread calls Thread.currentThread(). What is returned?,The virtual thread itself,The carrier thread on which the virtual thread is mounted,null,The thread that created the virtual thread
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var builder = Thread.ofPlatform();
+        Thread t = builder.unstarted(() -> {});
+        System.out.println(t.isVirtual() + "" "" + (builder instanceof Thread.Builder.OfPlatform));
+    }
+}
+
+What is the result?",false true,true true,false false,Compilation error
+What is the return type of Thread.ofVirtual()?,Thread.Builder.OfVirtual,VirtualThread,ThreadFactory,ExecutorService
+Where is the stack of a virtual thread stored while the virtual thread is not mounted?,"In the Java heap as stack chunk objects, which can grow and shrink",In a fixed-size native stack allocated when the virtual thread is created,"In the carrier thread's stack, which stays reserved for it","On disk, in a swap file managed by the JVM"
+Which system property sets the number of platform carrier threads available to the default virtual thread scheduler?,jdk.virtualThreadScheduler.parallelism,java.util.concurrent.ForkJoinPool.common.parallelism,jdk.virtualThreads.max,java.lang.Thread.carrierCount
+"Given:
+import java.util.*;
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        List<Future<Integer>> results = new ArrayList<>();
+        try (var es = Executors.newVirtualThreadPerTaskExecutor()) {
+            for (int i = 1; i <= 4; i++) {
+                int n = i;
+                results.add(es.submit(() -> n * n));
+            }
+        }
+        int sum = 0;
+        for (Future<Integer> f : results) sum += f.resultNow();
+        System.out.println(sum);
+    }
+}
+
+What is the result?",30,10,16,An IllegalStateException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = Thread.ofVirtual().start(() ->
+            System.out.println(Thread.currentThread().isVirtual() + "" "" + Thread.currentThread().isDaemon()));
+        t.join();
+    }
+}
+
+What is the result?",true true,true false,false true,false false
+"Given:
+import java.time.Duration;
+
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = Thread.ofVirtual().start(() -> {
+            try { Thread.sleep(Duration.ofSeconds(5)); } catch (InterruptedException e) { }
+        });
+        System.out.println(t.join(Duration.ofMillis(100)) + "" "" + t.isAlive());
+        t.interrupt();
+    }
+}
+
+What is the result?",false true,true false,false false,Compilation error
+Which statement about creating virtual threads is true?,"The Thread class provides no public constructor for virtual threads; use Thread.ofVirtual(), Thread.startVirtualThread() or a virtual thread executor",new Thread(Runnable) creates a virtual thread when running on Java 25,Virtual threads can only be created by Executors.newVirtualThreadPerTaskExecutor(),Virtual threads require the --enable-preview flag in Java 25
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ExecutorService es = Executors.newVirtualThreadPerTaskExecutor();
+        es.execute(() -> System.out.println(""Run""));
+        es.shutdown();
+        es.execute(() -> System.out.println(""Again""));
+    }
+}
+
+What is the result?",A RejectedExecutionException is thrown when the second task is submitted,Run then Again,"Run only, and the second task is silently dropped",Compilation error
+Which statement about virtual threads and blocking calls such as Thread.sleep() or BlockingQueue.take() is true?,The virtual thread unmounts from its carrier so the carrier can run other virtual threads while it waits,The carrier thread is blocked for as long as the call blocks,Blocking calls throw UnsupportedOperationException in virtual threads,Blocking calls make the JVM create a new carrier thread for every blocked virtual thread
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Runnable r = () -> System.out.print(Thread.currentThread().isVirtual() ? ""V"" : ""P"");
+        Thread a = Thread.ofPlatform().start(r);
+        a.join();
+        Thread b = Thread.ofVirtual().start(r);
+        b.join();
+        Thread c = new Thread(r);
+        c.start();
+        c.join();
+    }
+}
+
+What is the result?",PVP,PVV,VVP,PPP
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        try (ExecutorService es = Executors.newSingleThreadExecutor()) {
+            Future<?> f = es.submit(() -> System.out.println(""Task""));
+            System.out.println(f.get());
+        }
+    }
+}
+
+What is the result?",Task then null,Task then Task,null then Task,Compilation error
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        try (ExecutorService es = Executors.newFixedThreadPool(2)) {
+            Future<String> f = es.submit(() -> System.out.print(""A""), ""Done"");
+            System.out.println(f.get());
+        }
+    }
+}
+
+What is the result?",ADone,Anull,Done,Compilation error
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ExecutorService es = Executors.newSingleThreadExecutor();
+        Callable<String> c = () -> ""Hi"";
+        es.execute(c);
+        es.shutdown();
+    }
+}
+
+What is the result?",Compilation error,Prints Hi,No output,A ClassCastException is thrown
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        try (ExecutorService es = Executors.newSingleThreadExecutor()) {
+            Future<Integer> f = es.submit(() -> { throw new IllegalStateException(""bad""); });
+            try {
+                f.get();
+            } catch (ExecutionException e) {
+                System.out.println(e.getCause().getClass().getSimpleName() + "" "" + e.getCause().getMessage());
+            }
+        }
+    }
+}
+
+What is the result?",IllegalStateException bad,ExecutionException bad,The IllegalStateException is printed by the thread's uncaught exception handler,Compilation error
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ExecutorService es = Executors.newFixedThreadPool(2);
+        es.shutdown();
+        es.submit(() -> System.out.println(""Task""));
+    }
+}
+
+What is the result?",A RejectedExecutionException is thrown,Prints Task,The task is queued and runs later,An IllegalStateException is thrown
+"Given:
+import java.util.*;
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        try (ExecutorService es = Executors.newFixedThreadPool(3)) {
+            List<Callable<Integer>> tasks = List.of(() -> 1, () -> 2, () -> 3);
+            int sum = 0;
+            for (Future<Integer> f : es.invokeAll(tasks)) sum += f.get();
+            System.out.println(sum);
+        }
+    }
+}
+
+What is the result?",6,1,3,Compilation error
+What does ExecutorService.invokeAny(Collection<? extends Callable<T>> tasks) return?,The result of one task that completed successfully; remaining tasks are cancelled,A List<Future<T>> holding the results of all tasks,A Future<T> for the first task in the collection,void; it only waits for all tasks to finish
+What does ExecutorService.shutdownNow() return?,A List<Runnable> of tasks that were waiting and never started,A boolean indicating whether all tasks were stopped,void,A List<Future<?>> for the tasks that were interrupted
+"Which statement about awaitTermination(long timeout, TimeUnit unit) is true?","It blocks until all tasks finish after shutdown, the timeout elapses or the thread is interrupted, and returns true if the executor terminated",It shuts down the executor and returns the number of completed tasks,It returns immediately if shutdown() was not called,It cancels running tasks when the timeout elapses
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        ExecutorService es = Executors.newSingleThreadExecutor();
+        es.submit(() -> {
+            try { Thread.sleep(500); } catch (InterruptedException e) { }
+        });
+        es.shutdown();
+        System.out.print(es.isShutdown() + "" "" + es.isTerminated());
+        es.awaitTermination(2, TimeUnit.SECONDS);
+        System.out.println("" "" + es.isTerminated());
+    }
+}
+
+What is the result?",true false true,true true true,false false true,true false false
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try (ExecutorService es = Executors.newSingleThreadExecutor()) {
+            es.execute(() -> System.out.print(""A""));
+            es.execute(() -> System.out.print(""B""));
+            es.execute(() -> System.out.print(""C""));
+        }
+        System.out.println();
+    }
+}
+
+What is the result?",ABC,"The letters A, B and C in an unpredictable order",CBA,No output because close() cancels the tasks
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ExecutorService es = Executors.newFixedThreadPool(2);
+        es.submit(() -> System.out.println(""Task""));
+    }
+}
+
+What is the result?","Prints Task, but the program does not terminate because the pool threads keep running",Prints Task and the program terminates,Nothing is printed because the executor is never shut down,Compilation error
+"Which statement about ExecutorService.close(), available since Java 19, is true?","It initiates an orderly shutdown and waits for submitted tasks to complete, so an ExecutorService can be used in try-with-resources",It is equivalent to shutdownNow() and interrupts all running tasks,It throws UnsupportedOperationException for the executor returned by newVirtualThreadPerTaskExecutor(),It closes the executor without waiting for any task
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        try (ScheduledExecutorService ses = Executors.newSingleThreadScheduledExecutor()) {
+            ScheduledFuture<String> f = ses.schedule(() -> ""Later"", 100, TimeUnit.MILLISECONDS);
+            System.out.println(f.get());
+        }
+    }
+}
+
+What is the result?",Later,null,Compilation error: schedule() accepts only Runnable,A TimeoutException is thrown
+What is the difference between scheduleAtFixedRate() and scheduleWithFixedDelay()?,scheduleAtFixedRate() starts runs at a fixed interval from the initial start; scheduleWithFixedDelay() waits the given delay after each run ends before starting the next,scheduleWithFixedDelay() accepts Callable while scheduleAtFixedRate() accepts only Runnable,scheduleAtFixedRate() runs the task only once,There is no difference; one is an alias for the other
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ScheduledExecutorService ses = Executors.newScheduledThreadPool(1);
+        ses.scheduleWithFixedDelay(() -> ""tick"", 0, 1, TimeUnit.SECONDS);
+        ses.shutdown();
+    }
+}
+
+What is the result?",Compilation error,Prints tick every second,Runs once and then stops,An IllegalArgumentException is thrown
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        try (ExecutorService es = Executors.newSingleThreadExecutor()) {
+            Future<?> f = es.submit(() -> {
+                try { Thread.sleep(5000); } catch (InterruptedException e) { }
+            });
+            Thread.sleep(100);
+            boolean c = f.cancel(true);
+            System.out.println(c + "" "" + f.isCancelled() + "" "" + f.isDone());
+        }
+    }
+}
+
+What is the result?",true true true,true true false,false false false,true false true
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        try (ExecutorService es = Executors.newSingleThreadExecutor()) {
+            Future<String> f = es.submit(() -> {
+                Thread.sleep(5000);
+                return ""X"";
+            });
+            f.cancel(true);
+            System.out.println(f.get());
+        }
+    }
+}
+
+What is the result?",A CancellationException is thrown,X,null,An InterruptedException is thrown in main
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        try (ExecutorService es = Executors.newVirtualThreadPerTaskExecutor()) {
+            Future<Integer> ok = es.submit(() -> 42);
+            Future<Integer> bad = es.submit(() -> { throw new RuntimeException(); });
+            ok.get();
+            try { bad.get(); } catch (ExecutionException e) { }
+            System.out.println(ok.state() + "" "" + bad.state());
+        }
+    }
+}
+
+What is the result?",SUCCESS FAILED,DONE DONE,SUCCESS CANCELLED,Compilation error: Future has no state() method
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ExecutorService es = Executors.newSingleThreadExecutor();
+        Future<String> f = es.submit(() -> {
+            Thread.sleep(2000);
+            return ""X"";
+        });
+        try {
+            System.out.println(f.resultNow());
+        } finally {
+            es.shutdownNow();
+        }
+    }
+}
+
+What is the result?",An IllegalStateException is thrown,X,null,main blocks for 2 seconds and then prints X
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        try (ExecutorService es = Executors.newSingleThreadExecutor()) {
+            Future<String> f = es.submit(() -> { throw new UnsupportedOperationException(""nope""); });
+            while (!f.isDone()) Thread.sleep(10);
+            System.out.println(f.exceptionNow().getMessage());
+        }
+    }
+}
+
+What is the result?",nope,An ExecutionException is thrown,null,java.util.concurrent.ExecutionException: nope
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        ExecutorService es = Executors.newSingleThreadExecutor();
+        Future<String> f = es.submit(() -> {
+            Thread.sleep(2000);
+            return ""X"";
+        });
+        try {
+            System.out.println(f.get(100, TimeUnit.MILLISECONDS));
+        } catch (TimeoutException e) {
+            System.out.println(""Timeout"");
+        } finally {
+            es.shutdownNow();
+        }
+    }
+}
+
+What is the result?",Timeout,X,null,A CancellationException is thrown
+Which statement about Executors.newWorkStealingPool() is true?,It returns a ForkJoinPool-backed executor whose parallelism defaults to the number of available processors,It creates a new virtual thread for every task,It returns a single-threaded executor that steals tasks from other executors,It always uses exactly one thread per submitted task
+Which statement about Executors.newCachedThreadPool() is true?,"It creates new platform threads as needed, reuses idle threads and removes threads that stay idle for 60 seconds",It always uses a fixed number of threads equal to the number of CPUs,It creates virtual threads,It caches the results of Callable tasks
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int r = CompletableFuture.supplyAsync(() -> 5)
+                                 .thenApply(x -> x * 2)
+                                 .thenApply(x -> x + 1)
+                                 .join();
+        System.out.println(r);
+    }
+}
+
+What is the result?",11,12,10,Compilation error
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        var a = CompletableFuture.supplyAsync(() -> 3);
+        var b = CompletableFuture.supplyAsync(() -> 4);
+        System.out.println(a.thenCombine(b, (x, y) -> x * y).join());
+    }
+}
+
+What is the result?",12,7,34,Compilation error
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    static CompletableFuture<String> lookup(int id) {
+        return CompletableFuture.supplyAsync(() -> ""user"" + id);
+    }
+    public static void main(String[] args) {
+        String s = CompletableFuture.supplyAsync(() -> 7)
+                                    .thenCompose(Test::lookup)
+                                    .join();
+        System.out.println(s);
+    }
+}
+
+What is the result?",user7,CompletableFuture[user7],7,Compilation error
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int r = CompletableFuture.supplyAsync(() -> 10 / 0)
+                                 .thenApply(x -> x + 1)
+                                 .exceptionally(ex -> -1)
+                                 .join();
+        System.out.println(r);
+    }
+}
+
+What is the result?",-1,0,An ArithmeticException is thrown,A CompletionException is thrown
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String r = CompletableFuture.supplyAsync(() -> ""ok"")
+                                    .handle((v, ex) -> ex == null ? v.toUpperCase() : ""error"")
+                                    .join();
+        System.out.println(r);
+    }
+}
+
+What is the result?",OK,ok,error,null
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        CompletableFuture<String> cf = CompletableFuture.supplyAsync(() -> ""Hi"");
+        System.out.println(cf.get());
+    }
+}
+
+What is the result?",Compilation error,Hi,A CompletionException is thrown,null
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        CompletableFuture<Integer> cf = CompletableFuture.supplyAsync(() -> { throw new IllegalStateException(""x""); });
+        try {
+            cf.join();
+        } catch (CompletionException e) {
+            System.out.println(e.getCause().getClass().getSimpleName());
+        }
+    }
+}
+
+What is the result?",IllegalStateException,CompletionException,ExecutionException,Compilation error
+What is the return type of CompletableFuture.allOf(CompletableFuture<?>... cfs)?,CompletableFuture<Void>,CompletableFuture<Object>,CompletableFuture<List<?>>,List<CompletableFuture<?>>
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try (var es = Executors.newVirtualThreadPerTaskExecutor()) {
+            boolean v = CompletableFuture.supplyAsync(() -> Thread.currentThread().isVirtual(), es).join();
+            boolean d = CompletableFuture.supplyAsync(() -> Thread.currentThread().isVirtual()).join();
+            System.out.println(v + "" "" + d);
+        }
+    }
+}
+
+What is the result?",true false,true true,false false,false true
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    static class Sum extends RecursiveTask<Long> {
+        final int from, to;
+        Sum(int from, int to) { this.from = from; this.to = to; }
+        protected Long compute() {
+            if (to - from <= 10) {
+                long s = 0;
+                for (int i = from; i <= to; i++) s += i;
+                return s;
+            }
+            int mid = (from + to) / 2;
+            Sum left = new Sum(from, mid);
+            left.fork();
+            return new Sum(mid + 1, to).compute() + left.join();
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(ForkJoinPool.commonPool().invoke(new Sum(1, 100)));
+    }
+}
+
+What is the result?",5050,5000,The result varies between runs,Compilation error
+What is the difference between RecursiveTask<V> and RecursiveAction in the Fork/Join framework?,RecursiveTask.compute() returns a result of type V; RecursiveAction.compute() returns void,RecursiveAction returns a result; RecursiveTask does not,RecursiveTask runs on virtual threads; RecursiveAction runs on platform threads,RecursiveAction cannot call fork()
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        try (ExecutorService es = Executors.newSingleThreadExecutor()) {
+            Future<String> f = es.submit(() -> {
+                Thread.sleep(10);
+                return ""ok"";
+            });
+            System.out.println(f.get());
+        }
+    }
+}
+
+What is the result?",ok,Compilation error: unhandled InterruptedException in the lambda,null,An ExecutionException is thrown
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try (ExecutorService es = Executors.newSingleThreadExecutor()) {
+            es.submit(() -> {
+                Thread.sleep(10);
+            });
+        }
+    }
+}
+
+What is the result?",Compilation error,Runs normally and prints nothing,An InterruptedException is thrown,Prints null
+A task throws a RuntimeException. Which statement compares ExecutorService.execute() and submit() correctly?,With execute() the exception reaches the thread's uncaught exception handler; with submit() it is stored in the Future and rethrown wrapped in an ExecutionException by get(),Both methods silently discard the exception,With submit() the exception is printed immediately; with execute() it is stored in a Future,Both methods rethrow the exception to the thread that submitted the task
+Which factory method returns a ScheduledExecutorService?,Executors.newScheduledThreadPool(int corePoolSize),Executors.newFixedThreadPool(int nThreads),Executors.newVirtualThreadPerTaskExecutor(),Executors.newCachedThreadPool()
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        var a = CompletableFuture.supplyAsync(() -> ""A"");
+        var b = CompletableFuture.supplyAsync(() -> ""B"");
+        CompletableFuture.allOf(a, b).join();
+        System.out.println(a.join() + b.join());
+    }
+}
+
+What is the result?",AB,Either AB or BA,null,Compilation error
+"Given:
+public class Test {
+    static final ScopedValue<String> USER = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        ScopedValue.where(USER, ""alice"").run(() -> System.out.println(USER.get()));
+    }
+}
+
+What is the result?",alice,null,A NoSuchElementException is thrown,Compilation error: ScopedValue requires --enable-preview
+"Given:
+public class Test {
+    static final ScopedValue<String> USER = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        System.out.println(USER.get());
+    }
+}
+
+What is the result?",A NoSuchElementException is thrown,null,An empty string is printed,Compilation error
+"Given:
+public class Test {
+    static final ScopedValue<String> USER = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        System.out.print(USER.isBound() + "" "");
+        ScopedValue.where(USER, ""bob"").run(() -> System.out.print(USER.isBound() + "" ""));
+        System.out.println(USER.isBound());
+    }
+}
+
+What is the result?",false true false,false true true,true true true,false false false
+"Given:
+public class Test {
+    static final ScopedValue<String> USER = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        System.out.println(USER.orElse(""guest""));
+    }
+}
+
+What is the result?",guest,null,A NoSuchElementException is thrown,Compilation error
+"Given:
+public class Test {
+    static final ScopedValue<String> K = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        ScopedValue.where(K, ""A"").run(() -> {
+            System.out.print(K.get());
+            ScopedValue.where(K, ""B"").run(() -> System.out.print(K.get()));
+            System.out.println(K.get());
+        });
+    }
+}
+
+What is the result?",ABA,ABB,AAA,An IllegalStateException is thrown because K is already bound
+"Given:
+public class Test {
+    static final ScopedValue<String> K = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        String r = ScopedValue.where(K, ""java"").call(() -> K.get().toUpperCase());
+        System.out.println(r);
+    }
+}
+
+What is the result?",JAVA,java,null,Compilation error: unreported exception
+"Given:
+public class Test {
+    static final ScopedValue<String> A = ScopedValue.newInstance();
+    static final ScopedValue<Integer> B = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        ScopedValue.where(A, ""x"").where(B, 2).run(() -> System.out.println(A.get() + B.get()));
+    }
+}
+
+What is the result?",x2,Compilation error,A NoSuchElementException is thrown,2x
+"Given:
+public class Test {
+    static final ScopedValue<String> K = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        ScopedValue.where(K, ""a"").run(() -> {
+            K.set(""b"");
+            System.out.println(K.get());
+        });
+    }
+}
+
+What is the result?",Compilation error,b,a,An UnsupportedOperationException is thrown
+What is the status of the Scoped Values API (JEP 506) in Java 25?,"It is a final, permanent API that needs no --enable-preview flag",It is a preview API that requires --enable-preview,It is an incubator module named jdk.incubator.scoped,It was removed in favor of ThreadLocal
+"Given:
+public class Test {
+    static final ScopedValue<String> K = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        ScopedValue.where(K, ""v"").run(() -> {
+            Thread t = new Thread(() -> System.out.println(K.isBound()));
+            t.start();
+            try { t.join(); } catch (InterruptedException e) { }
+        });
+    }
+}
+
+What is the result?",false,true,A NoSuchElementException is thrown,Compilation error
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    static final ScopedValue<String> K = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        ScopedValue.where(K, ""v"").run(() -> {
+            try (var es = Executors.newVirtualThreadPerTaskExecutor()) {
+                es.submit(() -> System.out.println(K.orElse(""unbound"")));
+            }
+        });
+    }
+}
+
+What is the result?",unbound,v,A NoSuchElementException is thrown,Compilation error
+Which mechanism automatically makes scoped value bindings available to the threads it creates?,Forking subtasks with StructuredTaskScope,Starting a thread with Thread.ofVirtual().start(),Submitting a task to Executors.newVirtualThreadPerTaskExecutor(),Running a parallel stream inside ScopedValue.where(...).run(...)
+Which statement correctly compares ScopedValue with ThreadLocal?,A scoped value binding is immutable and lasts only while the run() or call() method executes; a ThreadLocal value can be changed with set() and stays until removed,ScopedValue has set() and remove() methods just like ThreadLocal,ThreadLocal bindings are automatically removed when a method returns,Scoped values can only be used with platform threads
+"Given:
+public class Test {
+    static final ScopedValue<String> K = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        System.out.println(K.orElse(null));
+    }
+}
+
+What is the result?",A NullPointerException is thrown,null,A NoSuchElementException is thrown,Compilation error
+"Given:
+public class Test {
+    static final ScopedValue<String> K = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        String s = K.orElseThrow(() -> new IllegalStateException(""No user""));
+        System.out.println(s);
+    }
+}
+
+What is the result?",An IllegalStateException with message No user is thrown,null,A NoSuchElementException is thrown,Compilation error
+"Given:
+public class Test {
+    static final ScopedValue<String> K = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        ScopedValue.runWhere(K, ""v"", () -> System.out.println(K.get()));
+    }
+}
+
+What is the result?",Compilation error,v,A NoSuchElementException is thrown,null
+How should a ScopedValue key usually be declared?,As a static final field created with ScopedValue.newInstance(),As a local variable created with new ScopedValue<>(),As a volatile instance field created with ScopedValue.of(value),As an enum constant
+"Given:
+import java.util.*;
+
+public class Test {
+    static final ScopedValue<List<String>> LIST = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        List<String> data = new ArrayList<>();
+        ScopedValue.where(LIST, data).run(() -> LIST.get().add(""x""));
+        System.out.println(data.size());
+    }
+}
+
+What is the result?",1,0,An UnsupportedOperationException is thrown because scoped values are immutable,Compilation error
+"Given:
+public class Test {
+    static final ScopedValue<String> K = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        try {
+            ScopedValue.where(K, ""v"").run(() -> { throw new RuntimeException(""fail""); });
+        } catch (RuntimeException e) {
+            System.out.println(e.getMessage() + "" "" + K.isBound());
+        }
+    }
+}
+
+What is the result?",fail false,fail true,The exception is not caught because it occurs in another thread,Compilation error
+"Given:
+public class Test {
+    static final ScopedValue<String> K = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        ScopedValue.Carrier c = ScopedValue.where(K, ""v"");
+        System.out.println(c.get(K) + "" "" + K.isBound());
+    }
+}
+
+What is the result?",v false,v true,A NoSuchElementException is thrown,Compilation error
+"Given:
+public class Test {
+    static final ScopedValue<String> K = ScopedValue.newInstance();
+    public static void main(String[] args) throws InterruptedException {
+        ScopedValue.where(K, ""v"").run(() -> {
+            Thread t = Thread.ofVirtual().start(() -> System.out.println(K.orElse(""none"")));
+            try { t.join(); } catch (InterruptedException e) { }
+        });
+    }
+}
+
+What is the result?",none,v,A NoSuchElementException is thrown,Compilation error
+"Given:
+import java.io.IOException;
+
+public class Test {
+    static final ScopedValue<String> K = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        String s = ScopedValue.where(K, ""v"").call(() -> {
+            if (K.get().isEmpty()) throw new IOException();
+            return K.get();
+        });
+        System.out.println(s);
+    }
+}
+
+What is the result?",Compilation error,v,An IOException is thrown,An empty string is printed
+"Given:
+public class Test {
+    static final ScopedValue<String> A = ScopedValue.newInstance();
+    static final ScopedValue<String> B = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        ScopedValue.where(A, ""x"").run(() -> System.out.println(A.isBound() + "" "" + B.isBound()));
+    }
+}
+
+What is the result?",true false,true true,false false,Compilation error
+"Given:
+public class Test {
+    static final ScopedValue<String> REQUEST_ID = ScopedValue.newInstance();
+
+    static void handle() { log(""handling""); }
+    static void log(String msg) { System.out.println(REQUEST_ID.get() + "": "" + msg); }
+
+    public static void main(String[] args) {
+        ScopedValue.where(REQUEST_ID, ""r42"").run(Test::handle);
+    }
+}
+
+What is the result?",r42: handling,null: handling,A NoSuchElementException is thrown,Compilation error
+"Given:
+public class Test {
+    static final ScopedValue<String> K = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        ScopedValue.where(K, ""a"").where(K, ""b"").run(() -> System.out.println(K.get()));
+    }
+}
+
+What is the result?",b,a,An IllegalArgumentException is thrown,Compilation error
+In which package is ScopedValue declared?,java.lang,java.util.concurrent,java.lang.invoke,jdk.incubator.concurrent
+"Given:
+public class Test {
+    static final ScopedValue<String> K = ScopedValue.newInstance();
+    public static void main(String[] args) {
+        ScopedValue.where(K, ""v"");
+        System.out.println(K.isBound());
+    }
+}
+
+What is the result?",false,true,v,Compilation error
+"Given:
+public class Test {
+    static final ScopedValue<Integer> DEPTH = ScopedValue.newInstance();
+
+    static void recurse() {
+        int d = DEPTH.get();
+        System.out.print(d);
+        if (d < 3) ScopedValue.where(DEPTH, d + 1).run(Test::recurse);
+        System.out.print(d);
+    }
+    public static void main(String[] args) {
+        ScopedValue.where(DEPTH, 1).run(Test::recurse);
+        System.out.println();
+    }
+}
+
+What is the result?",123321,123333,123,111111
+"Which method of ScopedValue.Carrier runs an operation that returns a result, with the bindings in effect?",call(ScopedValue.CallableOp op),get(Supplier op),apply(Function op),submit(Callable op)
+Why are scoped values a good fit for sharing context such as a request ID with millions of virtual threads?,"The binding is immutable, has a bounded lifetime and is cheap to read, so there is no per-thread copy to set, clean up or leak",Scoped values are automatically copied to every thread in the JVM,Scoped values let any thread change the context so all threads see the update,Scoped values remove the need to pass any data between methods
+"Given:
+public class Test {
+    private int count;
+    synchronized void inc() { count++; }
+
+    public static void main(String[] args) throws InterruptedException {
+        Test t = new Test();
+        Runnable r = () -> { for (int i = 0; i < 1000; i++) t.inc(); };
+        Thread a = new Thread(r), b = new Thread(r);
+        a.start(); b.start();
+        a.join(); b.join();
+        System.out.println(t.count);
+    }
+}
+
+What is the result?",2000,A value up to 2000 that varies between runs,1000,Compilation error
+"Given:
+public class Test {
+    static int count;
+    public static void main(String[] args) throws InterruptedException {
+        Runnable r = () -> { for (int i = 0; i < 100_000; i++) count++; };
+        Thread a = Thread.ofVirtual().start(r);
+        Thread b = Thread.ofVirtual().start(r);
+        a.join(); b.join();
+        System.out.println(count);
+    }
+}
+
+What is the result?",A value up to 200000 that may vary between runs,Always 200000,Always 100000,Compilation error
+A field is declared as volatile int count and several threads execute count++. Which statement is true?,"Updates can still be lost, because volatile guarantees visibility but count++ is not atomic","volatile makes count++ atomic, so no updates are lost",The code does not compile because volatile fields cannot be incremented,volatile locks the field for the whole increment
+Which object's monitor is locked when a thread calls a static synchronized method of class Counter?,The Class object Counter.class,The instance on which the method is called,No monitor; static methods cannot be synchronized,A new lock object created for each call
+Which object's monitor is locked when a thread calls a synchronized instance method?,The instance referenced by this,The Class object of the class,The current Thread object,Each field of the object separately
+"Given:
+public class Test {
+    static int count;
+    static void inc() {
+        synchronized (this) { count++; }
+    }
+    public static void main(String[] args) {
+        inc();
+        System.out.println(count);
+    }
+}
+
+What is the result?",Compilation error,1,0,A NullPointerException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object lock = null;
+        synchronized (lock) {
+            System.out.println(""Inside"");
+        }
+    }
+}
+
+What is the result?",A NullPointerException is thrown,Inside,Compilation error,An IllegalMonitorStateException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int lock = 1;
+        synchronized (lock) {
+            System.out.println(""Inside"");
+        }
+    }
+}
+
+What is the result?",Compilation error,Inside,A NullPointerException is thrown,The int is autoboxed and Inside is printed
+"Given:
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Object lock = new Object();
+        lock.wait(100);
+        System.out.println(""Done"");
+    }
+}
+
+What is the result?",An IllegalMonitorStateException is thrown,Done after 100 milliseconds,Compilation error,The program waits forever
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object lock = new Object();
+        lock.notifyAll();
+        System.out.println(""Done"");
+    }
+}
+
+What is the result?",An IllegalMonitorStateException is thrown,Done,Compilation error,Nothing happens because no thread is waiting
+"Given:
+import java.util.concurrent.locks.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ReentrantLock lock = new ReentrantLock();
+        lock.lock();
+        lock.lock();
+        System.out.print(lock.getHoldCount() + "" "");
+        lock.unlock();
+        System.out.println(lock.isLocked());
+        lock.unlock();
+    }
+}
+
+What is the result?",2 true,1 false,2 false,The second lock() call deadlocks
+"Given:
+import java.util.concurrent.locks.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Lock lock = new ReentrantLock();
+        lock.unlock();
+        System.out.println(""Unlocked"");
+    }
+}
+
+What is the result?",An IllegalMonitorStateException is thrown,Unlocked,Compilation error,Nothing happens; the call is ignored
+"Given:
+import java.util.concurrent.locks.*;
+
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Lock lock = new ReentrantLock();
+        lock.lock();
+        try {
+            Thread t = new Thread(() -> System.out.println(lock.tryLock()));
+            t.start();
+            t.join();
+        } finally {
+            lock.unlock();
+        }
+    }
+}
+
+What is the result?",false,true,The thread waits until main releases the lock and then prints true,An IllegalMonitorStateException is thrown
+"Given:
+import java.util.concurrent.*;
+import java.util.concurrent.locks.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Lock lock = new ReentrantLock();
+        if (lock.tryLock(100, TimeUnit.MILLISECONDS)) {
+            try { System.out.println(""Locked""); } finally { lock.unlock(); }
+        }
+    }
+}
+
+What is the result?",Compilation error,Locked,No output,An IllegalMonitorStateException is thrown
+What is the recommended idiom for using a Lock?,Call lock() before a try block and call unlock() in the finally block,Call lock() and unlock() inside the same try block without finally,Call unlock() before lock() to reset its state,Wrap the Lock in a synchronized block
+What does new ReentrantLock(true) create?,A fair lock that grants access to the longest-waiting thread,A lock that can be acquired only once per thread,A lock that is already held by the creating thread,A read-only lock
+Which statement about ReentrantReadWriteLock is true?,"Multiple threads may hold the read lock at the same time, but the write lock is exclusive",Only one thread may hold the read lock at a time,The read lock and write lock can be held by different threads at the same time,"Readers never block, even while a writer holds the write lock"
+"Given:
+import java.util.concurrent.locks.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ReentrantReadWriteLock rw = new ReentrantReadWriteLock();
+        rw.readLock().lock();
+        System.out.println(rw.writeLock().tryLock());
+    }
+}
+
+What is the result?",false,true,The thread deadlocks,An IllegalMonitorStateException is thrown
+"Given:
+import java.util.concurrent.locks.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ReentrantReadWriteLock rw = new ReentrantReadWriteLock();
+        rw.writeLock().lock();
+        System.out.println(rw.readLock().tryLock());
+    }
+}
+
+What is the result?",true,false,The thread deadlocks,An IllegalMonitorStateException is thrown
+"Given:
+import java.util.concurrent.locks.*;
+
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Lock lock = new ReentrantLock();
+        Condition ready = lock.newCondition();
+        ready.await();
+    }
+}
+
+What is the result?",An IllegalMonitorStateException is thrown,The thread waits forever,Compilation error,The call returns immediately
+"Given:
+import java.util.concurrent.locks.*;
+
+public class Test {
+    static boolean ready = false;
+    public static void main(String[] args) throws InterruptedException {
+        Lock lock = new ReentrantLock();
+        Condition cond = lock.newCondition();
+        Thread waiter = new Thread(() -> {
+            lock.lock();
+            try {
+                while (!ready) cond.await();
+                System.out.println(""Ready"");
+            } catch (InterruptedException e) {
+            } finally {
+                lock.unlock();
+            }
+        });
+        waiter.start();
+        Thread.sleep(100);
+        lock.lock();
+        try {
+            ready = true;
+            cond.signal();
+        } finally {
+            lock.unlock();
+        }
+        waiter.join();
+    }
+}
+
+What is the result?",Ready,The program waits forever,An IllegalMonitorStateException is thrown,Compilation error
+"Given:
+import java.util.concurrent.atomic.*;
+
+public class Test {
+    public static void main(String[] args) {
+        AtomicInteger a = new AtomicInteger();
+        System.out.println(a.getAndIncrement() + "" "" + a.incrementAndGet());
+    }
+}
+
+What is the result?",0 2,1 2,0 1,1 1
+"Given:
+import java.util.concurrent.atomic.*;
+
+public class Test {
+    public static void main(String[] args) {
+        AtomicInteger a = new AtomicInteger(5);
+        boolean x = a.compareAndSet(4, 10);
+        boolean y = a.compareAndSet(5, 10);
+        System.out.println(x + "" "" + y + "" "" + a.get());
+    }
+}
+
+What is the result?",false true 10,true true 10,false false 5,true false 10
+"Given:
+import java.util.concurrent.atomic.*;
+
+public class Test {
+    public static void main(String[] args) {
+        AtomicInteger a = new AtomicInteger(2);
+        int r1 = a.updateAndGet(x -> x * 3);
+        int r2 = a.getAndUpdate(x -> x + 1);
+        System.out.println(r1 + "" "" + r2 + "" "" + a.get());
+    }
+}
+
+What is the result?",6 6 7,6 7 7,2 6 7,6 6 6
+"Given:
+import java.util.concurrent.atomic.*;
+
+public class Test {
+    public static void main(String[] args) {
+        AtomicLong a = new AtomicLong(10);
+        System.out.println(a.accumulateAndGet(5, Long::sum) + "" "" + a.getAndAdd(5) + "" "" + a.get());
+    }
+}
+
+What is the result?",15 15 20,15 20 20,10 15 20,Compilation error
+"Given:
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LongAdder adder = new LongAdder();
+        try (var es = Executors.newVirtualThreadPerTaskExecutor()) {
+            for (int i = 0; i < 4; i++) {
+                es.submit(() -> { for (int j = 0; j < 1000; j++) adder.increment(); });
+            }
+        }
+        System.out.println(adder.sum());
+    }
+}
+
+What is the result?",4000,A value up to 4000 that varies between runs,1000,Compilation error
+"Given:
+import java.util.concurrent.atomic.*;
+
+public class Test {
+    public static void main(String[] args) {
+        AtomicReference<String> ref = new AtomicReference<>(""a"");
+        boolean b = ref.compareAndSet(new String(""a""), ""b"");
+        System.out.println(b + "" "" + ref.get());
+    }
+}
+
+What is the result?",false a,true b,true a,false b
+Which situation describes a deadlock?,"Two or more threads are blocked forever, each waiting for a lock held by another","Threads keep reacting to each other and changing state, but none makes progress",A thread rarely gets CPU time because other threads keep taking it,Two threads update shared data at the same time and one update is lost
+Which situation describes a livelock?,"Threads are not blocked and keep changing state in response to each other, but none makes progress",Threads are blocked forever waiting for each other's locks,A thread finishes its work faster than expected,One thread holds a lock and terminates without releasing it
+Which situation describes thread starvation?,A thread is repeatedly denied access to a shared resource because other threads keep acquiring it,All threads are blocked waiting for each other,A thread uses too much stack memory,A thread is interrupted while sleeping
+"Given:
+public class Test {
+    static final Object A = new Object();
+    static final Object B = new Object();
+    public static void main(String[] args) {
+        new Thread(() -> {
+            synchronized (A) {
+                sleep();
+                synchronized (B) { System.out.println(""T1""); }
+            }
+        }).start();
+        new Thread(() -> {
+            synchronized (B) {
+                sleep();
+                synchronized (A) { System.out.println(""T2""); }
+            }
+        }).start();
+    }
+    static void sleep() {
+        try { Thread.sleep(200); } catch (InterruptedException e) { }
+    }
+}
+
+What is the result?",The program most likely hangs because of a deadlock,T1 then T2,T2 then T1,Compilation error
+Which technique prevents the deadlock that can happen when two threads need the same two locks?,Make every thread acquire the locks in the same global order,Increase the priority of one of the threads,Declare the lock fields volatile,Call Thread.yield() before acquiring each lock
+Which guarantee does the volatile keyword provide?,A write to the variable by one thread is visible to threads that read it afterwards,Compound actions such as x++ on the variable are atomic,Only one thread at a time can read the variable,The variable cannot be modified after construction
+Why are immutable objects thread-safe?,"Their state cannot change after construction, so threads can share them without synchronization",The JVM automatically synchronizes all of their methods,They are always stored in thread-local memory,They can only be accessed by the thread that created them
+Which Lock method acquires the lock unless the current thread is interrupted while waiting?,lockInterruptibly(),lock(),tryLock(),acquire()
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Semaphore s = new Semaphore(2);
+        s.acquire();
+        s.acquire();
+        System.out.print(s.tryAcquire() + "" "");
+        s.release();
+        System.out.println(s.availablePermits());
+    }
+}
+
+What is the result?",false 1,true 1,false 0,The third acquisition blocks forever
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        CountDownLatch latch = new CountDownLatch(3);
+        for (int i = 0; i < 3; i++) {
+            Thread.ofVirtual().start(latch::countDown);
+        }
+        latch.await();
+        System.out.println(""All done "" + latch.getCount());
+    }
+}
+
+What is the result?",All done 0,All done 3,The program waits forever,Compilation error
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        CyclicBarrier barrier = new CyclicBarrier(3, () -> System.out.println(""Tripped""));
+        Runnable r = () -> {
+            try { barrier.await(); } catch (Exception e) { }
+        };
+        Thread a = new Thread(r), b = new Thread(r), c = new Thread(r);
+        a.start(); b.start(); c.start();
+        a.join(); b.join(); c.join();
+    }
+}
+
+What is the result?",Tripped is printed once,Tripped is printed three times,The program waits forever,A BrokenBarrierException is thrown
+Which statement about StampedLock is true?,"tryOptimisticRead() returns a stamp without blocking, and validate(stamp) checks whether a write happened since then",StampedLock is reentrant like ReentrantLock,StampedLock implements the Lock interface directly,An optimistic read blocks all writers until the stamp is validated
+"Given:
+import java.util.concurrent.locks.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Lock lock = new Lock();
+        lock.lock();
+        lock.unlock();
+    }
+}
+
+What is the result?",Compilation error,Runs without output,An IllegalMonitorStateException is thrown,An InstantiationException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object lock = new Object();
+        synchronized (lock) {
+            synchronized (lock) {
+                System.out.println(""Nested"");
+            }
+        }
+    }
+}
+
+What is the result?",Nested,The thread deadlocks on the inner block,An IllegalMonitorStateException is thrown,Compilation error
+Which statement about Object.wait() and Thread.sleep() is true?,wait() releases the monitor of the object it is called on; sleep() does not release any monitor,Both release all monitors held by the thread,Neither can throw InterruptedException,sleep() must be called inside a synchronized block
+"Given:
+public class Test {
+    static final ThreadLocal<Integer> TL = new ThreadLocal<>();
+    public static void main(String[] args) throws InterruptedException {
+        TL.set(1);
+        Thread t = Thread.ofVirtual().start(() -> System.out.print(TL.get() + "" ""));
+        t.join();
+        System.out.println(TL.get());
+    }
+}
+
+What is the result?",null 1,1 1,1 null,An UnsupportedOperationException is thrown
+"Given:
+public class Test {
+    static final InheritableThreadLocal<String> TL = new InheritableThreadLocal<>();
+    public static void main(String[] args) throws InterruptedException {
+        TL.set(""parent"");
+        Thread t = new Thread(() -> System.out.println(TL.get()));
+        t.start();
+        t.join();
+    }
+}
+
+What is the result?",parent,null,A NoSuchElementException is thrown,Compilation error
+"Given:
+import java.util.concurrent.atomic.*;
+
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        ThreadLocal<AtomicInteger> tl = ThreadLocal.withInitial(AtomicInteger::new);
+        tl.get().incrementAndGet();
+        tl.get().incrementAndGet();
+        Thread t = new Thread(() -> System.out.print(tl.get().incrementAndGet() + "" ""));
+        t.start();
+        t.join();
+        System.out.println(tl.get().get());
+    }
+}
+
+What is the result?",1 2,3 3,1 1,3 2
+Which statement about lock objects used by virtual threads in Java 25 is true?,Both synchronized and java.util.concurrent.locks.ReentrantLock can be used without pinning the carrier thread while blocked,Only ReentrantLock can be used; synchronized does not compile in virtual threads,Only synchronized can be used; ReentrantLock throws UnsupportedOperationException,Virtual threads never need locks because they do not share memory
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ConcurrentHashMap<String, Integer> map = new ConcurrentHashMap<>();
+        map.put(null, 1);
+        System.out.println(map);
+    }
+}
+
+What is the result?",A NullPointerException is thrown,{null=1},{},Compilation error
+"Given:
+import java.util.*;
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> hm = new HashMap<>();
+        hm.put(""a"", null);
+        Map<String, Integer> chm = new ConcurrentHashMap<>();
+        chm.put(""a"", null);
+        System.out.println(hm.size() + "" "" + chm.size());
+    }
+}
+
+What is the result?",A NullPointerException is thrown when putting into the ConcurrentHashMap,1 1,1 0,0 0
+"Given:
+import java.util.*;
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new CopyOnWriteArrayList<>(List.of(1, 2, 3));
+        for (Integer i : list) {
+            list.add(i);
+        }
+        System.out.println(list);
+    }
+}
+
+What is the result?","[1, 2, 3, 1, 2, 3]",A ConcurrentModificationException is thrown,The loop never ends,"[1, 1, 2, 2, 3, 3]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(1, 2, 3));
+        for (Integer i : list) {
+            list.add(i);
+        }
+        System.out.println(list);
+    }
+}
+
+What is the result?",A ConcurrentModificationException is thrown,"[1, 2, 3, 1, 2, 3]",The loop never ends,Compilation error
+"Given:
+import java.util.*;
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new CopyOnWriteArrayList<>(List.of(""a"", ""b""));
+        Iterator<String> it = list.iterator();
+        it.next();
+        it.remove();
+        System.out.println(list);
+    }
+}
+
+What is the result?",An UnsupportedOperationException is thrown,[b],A ConcurrentModificationException is thrown,"[a, b]"
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ConcurrentHashMap<String, Integer> map = new ConcurrentHashMap<>();
+        map.put(""a"", 1); map.put(""b"", 2); map.put(""c"", 3);
+        for (String key : map.keySet()) {
+            map.remove(key);
+        }
+        System.out.println(map.size());
+    }
+}
+
+What is the result?",0,A ConcurrentModificationException is thrown,2,3
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ConcurrentHashMap<String, Integer> counts = new ConcurrentHashMap<>();
+        for (String w : ""a b a c a b"".split("" "")) {
+            counts.merge(w, 1, Integer::sum);
+        }
+        System.out.println(counts.get(""a"") + "" "" + counts.get(""b"") + "" "" + counts.get(""c""));
+    }
+}
+
+What is the result?",3 2 1,1 1 1,6 6 6,A NullPointerException is thrown
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ConcurrentMap<String, String> map = new ConcurrentHashMap<>();
+        System.out.print(map.putIfAbsent(""k"", ""first"") + "" "");
+        System.out.print(map.putIfAbsent(""k"", ""second"") + "" "");
+        System.out.println(map.get(""k""));
+    }
+}
+
+What is the result?",null first first,null second second,first second second,null null first
+"Given:
+import java.util.*;
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ConcurrentHashMap<String, List<Integer>> map = new ConcurrentHashMap<>();
+        map.computeIfAbsent(""even"", k -> new CopyOnWriteArrayList<>()).add(2);
+        map.computeIfAbsent(""even"", k -> new CopyOnWriteArrayList<>()).add(4);
+        System.out.println(map.get(""even""));
+    }
+}
+
+What is the result?","[2, 4]",[4],[2],A NullPointerException is thrown
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ConcurrentSkipListMap<String, Integer> map = new ConcurrentSkipListMap<>();
+        map.put(""pear"", 3); map.put(""apple"", 1); map.put(""mango"", 2);
+        System.out.println(map.firstKey() + "" "" + map.keySet());
+    }
+}
+
+What is the result?","apple [apple, mango, pear]","pear [pear, apple, mango]","apple [pear, apple, mango]",The order of keys is unpredictable
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        BlockingQueue<Integer> q = new ArrayBlockingQueue<>(2);
+        System.out.println(q.offer(1) + "" "" + q.offer(2) + "" "" + q.offer(3) + "" "" + q.size());
+    }
+}
+
+What is the result?",true true false 2,true true true 3,true true false 3,The third offer blocks forever
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        BlockingQueue<Integer> q = new ArrayBlockingQueue<>(1);
+        q.add(1);
+        q.add(2);
+        System.out.println(q);
+    }
+}
+
+What is the result?",An IllegalStateException is thrown,"[1, 2]",[1],The second add blocks forever
+Which BlockingQueue method waits indefinitely for an element to become available?,take(),poll(),peek(),remove()
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        BlockingQueue<String> q = new LinkedBlockingQueue<>();
+        System.out.println(q.poll() + "" "" + q.poll(100, TimeUnit.MILLISECONDS));
+    }
+}
+
+What is the result?",null null,The program blocks forever,A NoSuchElementException is thrown,A TimeoutException is thrown
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        BlockingQueue<Integer> q = new LinkedBlockingQueue<>();
+        Thread producer = Thread.ofVirtual().start(() -> {
+            for (int i = 1; i <= 3; i++) {
+                try { q.put(i); } catch (InterruptedException e) { }
+            }
+        });
+        int sum = 0;
+        for (int i = 0; i < 3; i++) sum += q.take();
+        producer.join();
+        System.out.println(sum);
+    }
+}
+
+What is the result?",6,A value from 0 to 6 depending on timing,3,The program blocks forever
+A list is created with Collections.synchronizedList(new ArrayList<>()). Which statement about iterating over it while other threads modify it is true?,The iteration must be done inside a synchronized block on the list to avoid ConcurrentModificationException,"Iteration is automatically synchronized, so no extra code is needed",Iteration always works on a snapshot like CopyOnWriteArrayList,The list cannot be iterated
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        BlockingDeque<String> d = new LinkedBlockingDeque<>();
+        d.putFirst(""a"");
+        d.putFirst(""b"");
+        d.putLast(""c"");
+        System.out.println(d.takeFirst() + d.takeLast());
+    }
+}
+
+What is the result?",bc,ac,ba,ca
+"Given:
+import java.util.*;
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<String> set = ConcurrentHashMap.newKeySet();
+        try (var es = Executors.newVirtualThreadPerTaskExecutor()) {
+            for (int i = 0; i < 100; i++) {
+                int n = i % 10;
+                es.submit(() -> set.add(""k"" + n));
+            }
+        }
+        System.out.println(set.size());
+    }
+}
+
+What is the result?",10,100,A value from 10 to 100 that varies between runs,Compilation error
+"Given:
+import java.util.*;
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new ConcurrentHashMap<>();
+        try (var es = Executors.newVirtualThreadPerTaskExecutor()) {
+            for (int i = 0; i < 4; i++) {
+                es.submit(() -> {
+                    for (int j = 0; j < 1000; j++) map.merge(""hits"", 1, Integer::sum);
+                });
+            }
+        }
+        System.out.println(map.get(""hits""));
+    }
+}
+
+What is the result?",4000,A value up to 4000 that varies between runs,1000,A ConcurrentModificationException is thrown
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ConcurrentHashMap<String, Integer> map = new ConcurrentHashMap<>();
+        map.put(""a"", 10); map.put(""b"", 20); map.put(""c"", 30);
+        System.out.println(map.reduceValues(1, Integer::sum));
+    }
+}
+
+What is the result?",60,30,The result varies between runs,Compilation error
+Which collection is the best choice for a list that is read very often by many threads and modified rarely?,CopyOnWriteArrayList,ArrayList,LinkedList,Vector wrapped in Collections.unmodifiableList
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) throws InterruptedException {
+        BlockingQueue<Integer> q = new PriorityBlockingQueue<>();
+        q.put(5); q.put(1); q.put(3);
+        System.out.println(q.take() + "" "" + q.take() + "" "" + q.take());
+    }
+}
+
+What is the result?",1 3 5,5 1 3,5 3 1,The order is unpredictable
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        SynchronousQueue<String> q = new SynchronousQueue<>();
+        System.out.println(q.offer(""x"") + "" "" + q.size());
+    }
+}
+
+What is the result?",false 0,true 1,true 0,The offer blocks forever
+"Given:
+import java.util.concurrent.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ConcurrentSkipListSet<Integer> set = new ConcurrentSkipListSet<>();
+        set.add(30); set.add(10); set.add(20); set.add(10);
+        System.out.println(set + "" "" + set.ceiling(15));
+    }
+}
+
+What is the result?","[10, 20, 30] 20","[30, 10, 20] 20","[10, 10, 20, 30] 10","[10, 20, 30] 10"
+Which statement about iterators of ConcurrentHashMap is true?,They are weakly consistent: they never throw ConcurrentModificationException and may or may not reflect changes made after they were created,They are fail-fast and throw ConcurrentModificationException on any concurrent change,They lock the whole map while iterating,They always iterate over a full snapshot taken when the map was created
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = List.of(1, 2, 3);
+        System.out.println(list.stream().parallel().isParallel() + "" ""
+            + list.parallelStream().sequential().isParallel());
+    }
+}
+
+What is the result?",true false,true true,false false,false true
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        IntStream.rangeClosed(1, 5).parallel().forEachOrdered(System.out::print);
+        System.out.println();
+    }
+}
+
+What is the result?",12345,The numbers 1 to 5 in an unpredictable order,54321,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        IntStream.rangeClosed(1, 5).parallel().forEach(System.out::print);
+    }
+}
+
+What is the result?","The numbers 1 to 5, each printed once, in an unpredictable order",Always 12345,Always 54321,Some numbers may be printed twice
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = List.of(10, 20, 30, 40, 50);
+        System.out.println(list.parallelStream().filter(x -> x > 15).findFirst().get());
+    }
+}
+
+What is the result?",20,"Any of 20, 30, 40 or 50",10,Optional[20]
+What is the difference between findAny() and findFirst() on a parallel ordered stream?,findFirst() returns the first element in encounter order; findAny() may return any element and can be faster,findAny() always returns the last element,There is no difference on parallel streams,findFirst() is not supported on parallel streams
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int sum = IntStream.rangeClosed(1, 5).parallel().reduce(0, Integer::sum);
+        System.out.println(sum);
+    }
+}
+
+What is the result?",15,A value that may vary between runs,0,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int r = IntStream.rangeClosed(1, 8).parallel().reduce(0, (a, b) -> a - b);
+        System.out.println(r);
+    }
+}
+
+What is the result?",The result can differ from the sequential result -36 because subtraction is not associative,Always -36,Always 0,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int r = Stream.of(1, 2, 3, 4).parallel().reduce(1, Integer::sum);
+        System.out.println(r);
+    }
+}
+
+What is the result?",The result can be larger than 11 because the identity 1 may be applied to each split,Always 11,Always 10,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> out = new ArrayList<>();
+        IntStream.range(0, 10_000).parallel().forEach(out::add);
+        System.out.println(out.size());
+    }
+}
+
+What is the result?","The size may be less than 10000 or an exception may be thrown, because ArrayList is not thread-safe",Always 10000,Always 0,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> out = IntStream.rangeClosed(1, 5).parallel()
+                                     .map(x -> x * 10)
+                                     .boxed()
+                                     .collect(Collectors.toList());
+        System.out.println(out);
+    }
+}
+
+What is the result?","[10, 20, 30, 40, 50]",The elements in an unpredictable order,"[50, 40, 30, 20, 10]",Compilation error
+"Given:
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Integer, List<String>> m = Stream.of(""a"", ""bb"", ""cc"", ""ddd"")
+            .parallel()
+            .collect(Collectors.groupingByConcurrent(String::length));
+        System.out.println((m instanceof ConcurrentMap) + "" "" + m.get(2).size());
+    }
+}
+
+What is the result?",true 2,false 2,true 1,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(IntStream.rangeClosed(1, 100).parallel().sum());
+    }
+}
+
+What is the result?",5050,A value that may vary between runs,100,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream.of(""d"", ""b"", ""a"", ""c"").parallel().sorted().forEachOrdered(System.out::print);
+        System.out.println();
+    }
+}
+
+What is the result?",abcd,dbac,The letters in an unpredictable order,dcba
+What does calling unordered() on a parallel stream allow?,It removes the encounter-order constraint so operations such as limit() and distinct() can run more efficiently,It sorts the stream in random order,It converts the parallel stream to a sequential stream,It makes forEach() print elements in encounter order
+"By default, which threads run the operations of a parallel stream?",The calling thread together with worker threads of the ForkJoinPool common pool,One new platform thread per element,One new virtual thread per element,Only the main thread
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int total = Stream.of(""java"", ""is"", ""fun"")
+                          .parallel()
+                          .reduce(0, (acc, s) -> acc + s.length(), Integer::sum);
+        System.out.println(total);
+    }
+}
+
+What is the result?",9,3,A value that may vary between runs,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.iterate(1, x -> x + 1).parallel().limit(3).toList());
+    }
+}
+
+What is the result?","[1, 2, 3]",Any three elements in an unpredictable order,The stream never ends,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = List.of(""x"", ""y"", ""z"").parallelStream()
+                       .map(String::toUpperCase)
+                       .collect(Collectors.joining(""-""));
+        System.out.println(s);
+    }
+}
+
+What is the result?",X-Y-Z,The letters joined in an unpredictable order,XYZ,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        long n = IntStream.range(0, 1000).parallel().filter(i -> i % 2 == 0).count();
+        System.out.println(n);
+    }
+}
+
+What is the result?",500,A value that may vary between runs,1000,499
+When is a parallel stream likely to perform worse than a sequential stream?,"When the data set is small or each element needs very little work, so the cost of splitting and merging is larger than the gain",When the source is an ArrayList with millions of elements and each element needs heavy computation,When the operations are stateless and associative,Parallel streams are always faster than sequential streams
+"Given:
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Integer, String> m = Stream.of(""one"", ""two"", ""three"")
+            .parallel()
+            .collect(Collectors.toConcurrentMap(String::length, s -> s, (a, b) -> a + ""|"" + b));
+        System.out.println(m.get(5) + "" "" + m.get(3).length());
+    }
+}
+
+What is the result?",three 7,three 3,An IllegalStateException is thrown for the duplicate key 3,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = List.of(3, 9, 4, 1);
+        System.out.println(list.parallelStream().max(Comparator.naturalOrder()).get()
+            + "" "" + list.parallelStream().anyMatch(x -> x > 8));
+    }
+}
+
+What is the result?",9 true,1 true,9 false,The result varies between runs
+Which statement about lambdas passed to parallel stream operations is true?,"They should be stateless and free of side effects on shared mutable data, or the results can be unpredictable",They are automatically synchronized by the stream framework,They may freely modify the stream's source collection,They must declare throws InterruptedException
+"Given:
+import java.util.concurrent.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        ForkJoinPool pool = new ForkJoinPool(2);
+        int sum = pool.submit(() -> IntStream.rangeClosed(1, 10).parallel().sum()).get();
+        pool.shutdown();
+        System.out.println(sum);
+    }
+}
+
+What is the result?",55,A value that may vary between runs,Compilation error,A RejectedExecutionException is thrown
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> out = Collections.synchronizedList(new ArrayList<>());
+        IntStream.rangeClosed(1, 5).parallel().forEach(out::add);
+        System.out.println(out.size());
+    }
+}
+
+What is the result?","5, although the order of the elements in the list may vary",A value from 0 to 5,A ConcurrentModificationException is thrown,Compilation error

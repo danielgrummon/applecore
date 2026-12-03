@@ -1,0 +1,2356 @@
+Question,Correct Answer,Wrong Answer 1,Wrong Answer 2,Wrong Answer 3
+What makes up a method's signature for the purpose of overloading?,"The method name and the number, types and order of its parameters",The method name and its return type,"The method name, return type and access modifier",The method name and the names of its parameters
+Which change alone does NOT create a valid overload of void print(int x)?,Changing the return type to int,Changing the parameter to long,Adding a second parameter,Changing the parameter to int...
+Which change alone does NOT create a valid overload of void log(String msg)?,Adding throws Exception,Changing the parameter type to Object,Changing the parameter type to CharSequence,Adding a String... parameter after msg
+In what order does the compiler try to match an overloaded method call?,"Exact or widening primitive/subtype match first, then boxing and unboxing, then varargs","Varargs first, then boxing, then widening","Boxing first, then widening, then varargs",Whichever method was declared first in the class
+Which statement about overloading and overriding is true?,Overloading is resolved at compile time from the declared argument types; overriding is resolved at runtime from the object's actual type,Both are resolved at runtime,Both are resolved at compile time,Overloading is resolved at runtime from the object's actual type
+Can static and instance methods overload each other in the same class?,"Yes, if their parameter lists differ","No, a static method can never share a name with an instance method",Only if both are private,Only if the static method is final
+Which statement about overloading in a subclass is true?,A subclass can overload an inherited method by declaring a method with the same name and a different parameter list,Overloads must be declared in the same class,A subclass overload hides all inherited methods with the same name,"A subclass can only override, never overload"
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(int x) { System.out.print(""int ""); }
+    static void m(long x) { System.out.print(""long ""); }
+    static void m(double x) { System.out.print(""double ""); }
+    public static void main(String[] args) {
+        short s = 1;
+        m(s);
+        m('a');
+        m(2L);
+        m(3f);
+    }
+}
+
+What is the result?",int int long double,short char long float,int long long double,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(long x) { System.out.print(""long ""); }
+    static void m(Integer x) { System.out.print(""Integer ""); }
+    public static void main(String[] args) {
+        m(10);
+    }
+}
+
+What is the result?",long,Integer,"Compilation error, because the call is ambiguous",int
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(Object x) { System.out.print(""Object ""); }
+    static void m(long x) { System.out.print(""long ""); }
+    public static void main(String[] args) {
+        m(Integer.valueOf(7));
+    }
+}
+
+What is the result?",Object,long,Compilation error,Integer
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(Long x) { System.out.print(""Long""); }
+    public static void main(String[] args) {
+        m(5);
+    }
+}
+
+What is the result?",Compilation error,Long,5,A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(Object x) { System.out.print(""Object""); }
+    public static void main(String[] args) {
+        m(5);
+    }
+}
+
+What is the result?",Object,Compilation error,int,Integer
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(int... x) { System.out.print(""varargs ""); }
+    static void m(int x, int y) { System.out.print(""two ""); }
+    public static void main(String[] args) {
+        m(1, 2);
+        m(1);
+        m();
+    }
+}
+
+What is the result?",two varargs varargs,varargs varargs varargs,two two varargs,"Compilation error, because the call m(1, 2) is ambiguous"
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(Integer... x) { System.out.print(""Integer... ""); }
+    static void m(long x) { System.out.print(""long ""); }
+    public static void main(String[] args) {
+        m(1);
+    }
+}
+
+What is the result?",long,Integer...,"Compilation error, because the call is ambiguous",int
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(int... x) { System.out.print(""int...""); }
+    static void m(long... x) { System.out.print(""long...""); }
+    public static void main(String[] args) {
+        m(1);
+    }
+}
+
+What is the result?",int...,long...,"Compilation error, because the call is ambiguous",No output
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(int... x) { System.out.print(""int...""); }
+    static void m(Integer... x) { System.out.print(""Integer...""); }
+    public static void main(String[] args) {
+        m(1);
+    }
+}
+
+What is the result?","Compilation error, because the call is ambiguous",int...,Integer...,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(int... x) { System.out.print(""int...""); }
+    static void m(long... x) { System.out.print(""long...""); }
+    public static void main(String[] args) {
+        m();
+    }
+}
+
+What is the result?",int...,long...,"Compilation error, because the call is ambiguous",No output
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(String s) { System.out.print(""String""); }
+    static void m(Object o) { System.out.print(""Object""); }
+    public static void main(String[] args) {
+        m(null);
+    }
+}
+
+What is the result?",String,Object,"Compilation error, because the call is ambiguous",A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(String s) { System.out.print(""String""); }
+    static void m(StringBuilder sb) { System.out.print(""StringBuilder""); }
+    public static void main(String[] args) {
+        m(null);
+    }
+}
+
+What is the result?","Compilation error, because the call is ambiguous",String,StringBuilder,A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(String s) { System.out.print(""String""); }
+    static void m(StringBuilder sb) { System.out.print(""StringBuilder""); }
+    public static void main(String[] args) {
+        m((String) null);
+    }
+}
+
+What is the result?",String,"Compilation error, because the call is ambiguous",StringBuilder,A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(Object o) { System.out.print(""Object""); }
+    static void m(Object[] arr) { System.out.print(""Object[]""); }
+    public static void main(String[] args) {
+        m(null);
+    }
+}
+
+What is the result?",Object[],Object,"Compilation error, because the call is ambiguous",A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(CharSequence c) { System.out.print(""CharSequence ""); }
+    static void m(Comparable<String> c) { System.out.print(""Comparable ""); }
+    public static void main(String[] args) {
+        m(""hi"");
+    }
+}
+
+What is the result?","Compilation error, because String matches both and neither is more specific",CharSequence,Comparable,A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(CharSequence c) { System.out.print(""CharSequence ""); }
+    static void m(String s) { System.out.print(""String ""); }
+    public static void main(String[] args) {
+        CharSequence c = ""hi"";
+        m(c);
+        m(""hi"");
+    }
+}
+
+What is the result?",CharSequence String,String String,CharSequence CharSequence,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(List<String> list) { }
+    static void m(List<Integer> list) { }
+    public static void main(String[] args) {
+        System.out.println(""ok"");
+    }
+}
+
+What is the result?","Compilation error, because both methods have the same erasure",ok,It compiles with an unchecked warning,A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(int[] arr) { System.out.print(""array""); }
+    static void m(int... arr) { System.out.print(""varargs""); }
+    public static void main(String[] args) {
+        System.out.println(""ok"");
+    }
+}
+
+What is the result?","Compilation error, because int[] and int... have the same signature",ok,array,varargs
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(int a, long b) { System.out.print(""int,long""); }
+    static void m(long a, int b) { System.out.print(""long,int""); }
+    public static void main(String[] args) {
+        m(1, 2);
+    }
+}
+
+What is the result?","Compilation error, because the call is ambiguous","int,long","long,int",No output
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(int a, long b) { System.out.print(""int,long""); }
+    static void m(long a, int b) { System.out.print(""long,int""); }
+    public static void main(String[] args) {
+        m(1, 2L);
+    }
+}
+
+What is the result?","int,long","long,int","Compilation error, because the call is ambiguous",No output
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(double d) { System.out.print(""double""); }
+    static void m(Long l) { System.out.print(""Long""); }
+    public static void main(String[] args) {
+        m(5L);
+    }
+}
+
+What is the result?",double,Long,"Compilation error, because the call is ambiguous",long
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(byte b) { System.out.print(""byte""); }
+    static void m(short s) { System.out.print(""short""); }
+    public static void main(String[] args) {
+        m(5);
+    }
+}
+
+What is the result?","Compilation error, because int cannot be narrowed implicitly in a method call",byte,short,5
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(char c) { System.out.print(""char ""); }
+    static void m(int i) { System.out.print(""int ""); }
+    public static void main(String[] args) {
+        byte b = 1;
+        m(b);
+        m('x');
+        m('x' + 1);
+    }
+}
+
+What is the result?",int char int,char char int,int char char,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(float f) { System.out.print(""float ""); }
+    static void m(double d) { System.out.print(""double ""); }
+    public static void main(String[] args) {
+        m(1);
+        m(1.0);
+        m(1L);
+    }
+}
+
+What is the result?",float double float,double double double,float double double,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(Number n) { System.out.print(""Number ""); }
+    static void m(Object o) { System.out.print(""Object ""); }
+    public static void main(String[] args) {
+        m(3);
+        m(3.5);
+        m(""x"");
+    }
+}
+
+What is the result?",Number Number Object,Object Object Object,Number Object Object,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(Integer i) { System.out.print(""Integer ""); }
+    static void m(int... i) { System.out.print(""int... ""); }
+    public static void main(String[] args) {
+        m(Integer.valueOf(1));
+        m(1, 2);
+    }
+}
+
+What is the result?",Integer int...,int... int...,Integer Integer,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    static String m(Object... o) { return ""len "" + o.length; }
+    public static void main(String[] args) {
+        System.out.println(m(1, ""a"", 2.0) + "", "" + m() + "", "" + m((Object) null) + "", "" + m(new Object[] { 1, 2 }));
+    }
+}
+
+What is the result?","len 3, len 0, len 1, len 2","len 3, len 0, len 0, len 1","len 3, len 0, A NullPointerException",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    static String m(Object... o) { return o == null ? ""null array"" : ""len "" + o.length; }
+    public static void main(String[] args) {
+        System.out.println(m((Object[]) null) + "", "" + m(new String[] { ""a"", ""b"", ""c"" }));
+    }
+}
+
+What is the result?","null array, len 3","len 1, len 1","null array, len 1",A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    static String m(Object... o) { return ""len "" + o.length; }
+    public static void main(String[] args) {
+        int[] nums = { 1, 2, 3 };
+        System.out.println(m(nums));
+    }
+}
+
+What is the result?","len 1, because an int[] is a single Object",len 3,Compilation error,len 0
+"Given:
+import java.util.*;
+
+public class Test {
+    static int sum(int first, int... rest) {
+        int s = first;
+        for (int r : rest) s += r;
+        return s;
+    }
+    public static void main(String[] args) {
+        System.out.println(sum(1) + "" "" + sum(1, 2, 3));
+    }
+}
+
+What is the result?",1 6,"Compilation error, because rest is empty",0 6,1 5
+"Given:
+import java.util.*;
+
+public class Test {
+    static int sum(int first, int... rest) { return first + rest.length; }
+    public static void main(String[] args) {
+        System.out.println(sum());
+    }
+}
+
+What is the result?",Compilation error,0,A NullPointerException is thrown,An ArrayIndexOutOfBoundsException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    static void m(String... a, int... b) { }
+    public static void main(String[] args) {
+        System.out.println(""ok"");
+    }
+}
+
+What is the result?","Compilation error, because a method can have only one varargs parameter and it must be last",ok,It compiles with a warning,A runtime error occurs
+"Given:
+import java.util.*;
+
+public class Test {
+    static int count(String... args) {
+        args[0] = ""changed"";
+        return args.length;
+    }
+    public static void main(String[] args) {
+        String[] arr = { ""a"", ""b"" };
+        System.out.println(count(arr) + "" "" + arr[0]);
+    }
+}
+
+What is the result?",2 changed,2 a,1 changed,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    static void show(String... names) {
+        System.out.print(names.length + "":"" + Arrays.toString(names) + "" "");
+    }
+    public static void main(String[] args) {
+        show();
+        show(""x"");
+        show(new String[0]);
+    }
+}
+
+What is the result?",0:[] 1:[x] 0:[],Compilation error,A NullPointerException is thrown,0:null 1:[x] 0:[]
+"Inside a method declared as void m(String... names), what is the type of names?",String[],String,List<String>,Iterable<String>
+Which declaration of main is valid for launching a class with java Test?,public static void main(String... args),public static void main(String args...),public static void main(...String args),public static void main(String[]... args)
+Where may a varargs parameter appear in a method's parameter list?,"Only as the last parameter, and at most once",Only as the first parameter,"Anywhere, at most twice",Only when it is the only parameter
+Which statement about calling a varargs method is true?,"The caller can pass zero or more individual arguments, or an array of the parameter's type",The caller must pass at least one argument,The caller must always pass an array,The caller cannot pass an array
+"Given:
+class Printer {
+    void print(Object o) { System.out.print(""P-Object ""); }
+}
+class Fancy extends Printer {
+    void print(String s) { System.out.print(""F-String ""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Printer p = new Fancy();
+        p.print(""hi"");
+        Fancy f = new Fancy();
+        f.print(""hi"");
+    }
+}
+
+What is the result?",P-Object F-String,F-String F-String,P-Object P-Object,Compilation error
+"Given:
+class Animal { }
+class Dog extends Animal { }
+public class Test {
+    static String m(Animal a) { return ""Animal""; }
+    static String m(Dog d) { return ""Dog""; }
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        System.out.println(m(a) + "" "" + m(new Dog()) + "" "" + m((Dog) a));
+    }
+}
+
+What is the result?",Animal Dog Dog,Dog Dog Dog,Animal Animal Dog,Animal Dog Animal
+"Given:
+public class Test {
+    void m(int x) { System.out.print(""instance ""); }
+    static void m(long x) { System.out.print(""static ""); }
+    public static void main(String[] args) {
+        new Test().m(1);
+        m(1L);
+    }
+}
+
+What is the result?",instance static,static static,"Compilation error, because static and instance methods cannot share a name",instance instance
+"Given:
+public class Test {
+    void m(int x) { }
+    static void m(int y) { }
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the methods have the same signature","It compiles, because one is static","It compiles, because the parameter names differ",A runtime error occurs
+"Given:
+public class Test {
+    public void m(int x) { }
+    private void m(int x) throws Exception { }
+    public static void main(String[] args) { }
+}
+
+What is the result?",Compilation error,"It compiles, because the access modifiers differ","It compiles, because the throws clauses differ",A runtime error occurs
+"Given:
+public class Test {
+    static String m(int x) { return ""int""; }
+    static String m(Integer x) { return ""Integer""; }
+    public static void main(String[] args) {
+        Integer boxed = 1;
+        int prim = 2;
+        System.out.println(m(boxed) + "" "" + m(prim) + "" "" + m(boxed + prim));
+    }
+}
+
+What is the result?",Integer int int,Integer int Integer,int int int,Compilation error
+"Given:
+public class Test {
+    static String m(long x) { return ""long""; }
+    public static void main(String[] args) {
+        Integer i = 5;
+        System.out.println(m(i));
+    }
+}
+
+What is the result?",long,"Compilation error, because unboxing and widening cannot be combined",Integer,A ClassCastException is thrown
+"Given:
+public class Test {
+    static String m(Long x) { return ""Long""; }
+    public static void main(String[] args) {
+        int i = 5;
+        System.out.println(m(i));
+    }
+}
+
+What is the result?","Compilation error, because an int cannot be widened and then boxed to Long",Long,5,A ClassCastException is thrown
+"Given:
+public class Test {
+    static String m(Object o) { return ""Object""; }
+    static String m(String s) { return ""String""; }
+    static <T> String gen(T t) { return m(t); }
+    public static void main(String[] args) {
+        System.out.println(gen(""hi""));
+    }
+}
+
+What is the result?",Object,String,Compilation error,T
+"Given:
+import java.util.function.*;
+public class Test {
+    static String run(Runnable r) { return ""Runnable""; }
+    static String run(Supplier<String> s) { return ""Supplier""; }
+    public static void main(String[] args) {
+        System.out.println(run(() -> ""x"") + "" "" + run(() -> {}));
+    }
+}
+
+What is the result?",Supplier Runnable,Runnable Runnable,Supplier Supplier,"Compilation error, because the lambdas are ambiguous"
+"Given:
+public class Test {
+    Test() { this(1); System.out.print(""A ""); }
+    Test(int x) { this(x, ""y""); System.out.print(""B ""); }
+    Test(int x, String s) { System.out.print(""C ""); }
+    public static void main(String[] args) { new Test(); }
+}
+
+What is the result?",C B A,A B C,A,Compilation error
+"Given:
+public class Test {
+    Test(int x) { System.out.print(""int ""); }
+    Test(Integer x) { System.out.print(""Integer ""); }
+    Test(Object x) { System.out.print(""Object ""); }
+    public static void main(String[] args) {
+        new Test(1);
+        new Test((Integer) 1);
+        new Test(""1"");
+        new Test(1L);
+    }
+}
+
+What is the result?",int Integer Object Object,int Integer Object int,Integer Integer Object Object,Compilation error
+"Given:
+public class Test {
+    static String m(int a, double b) { return ""int,double""; }
+    static String m(double a, int b) { return ""double,int""; }
+    static String m(double a, double b) { return ""double,double""; }
+    public static void main(String[] args) {
+        System.out.println(m(1.0, 2) + "" "" + m(1, 2.0) + "" "" + m(1.0, 2.0));
+    }
+}
+
+What is the result?","double,int int,double double,double","double,double double,double double,double","Compilation error, because the calls are ambiguous","int,double double,int double,double"
+"Given:
+public class Test {
+    static String m(int a, double b) { return ""int,double""; }
+    static String m(double a, int b) { return ""double,int""; }
+    public static void main(String[] args) {
+        System.out.println(m(1, 2));
+    }
+}
+
+What is the result?","Compilation error, because the call is ambiguous","int,double","double,int",No output
+"Given:
+public class Test {
+    static String m(String s, Object... rest) { return ""String+varargs""; }
+    static String m(Object... all) { return ""varargs""; }
+    public static void main(String[] args) {
+        System.out.println(m(""a"", 1));
+    }
+}
+
+What is the result?",String+varargs,varargs,"Compilation error, because the call is ambiguous",No output
+"Given:
+public class Test {
+    static String m(int x) { return ""int""; }
+    static String m(char x) { return ""char""; }
+    public static void main(String[] args) {
+        char c = 'A';
+        System.out.println(m(c) + "" "" + m(c + 1) + "" "" + m(++c));
+    }
+}
+
+What is the result?",char int char,char char char,char int int,Compilation error
+"Given:
+public class Test {
+    static String m(int x) { return ""int""; }
+    static String m(Object x) { return ""Object""; }
+    public static void main(String[] args) {
+        Object o = 5;
+        System.out.println(m(o));
+    }
+}
+
+What is the result?",Object,int,Compilation error,Integer
+"Given:
+public class Test {
+    static String m(double... d) { return ""double...""; }
+    static String m(Object o) { return ""Object""; }
+    public static void main(String[] args) {
+        System.out.println(m(1, 2) + "" "" + m(1));
+    }
+}
+
+What is the result?",double... Object,double... double...,Object Object,Compilation error
+Which are the kinds of variable scope in Java?,"Local (including method and constructor parameters), instance and class (static)","Global, local and static","Public, private and protected","Heap, stack and register"
+How long does a local variable stay in scope?,From its declaration to the end of the block in which it is declared,Until the object that declared it is collected,For the life of the program,Until the method's class is unloaded
+How long does an instance variable exist?,As long as the object that contains it exists,Until the method that set it returns,For the life of the class,Until the end of the block where it was assigned
+How long does a static (class) variable exist?,"From when the class is initialized until the class is unloaded, typically for the life of the program",Until the first instance is collected,Only while a static method is running,Until the end of the main method
+What is the scope of a variable declared in the initialization part of a basic for loop?,"The for statement, including its condition, update and body, but not the code after the loop",The whole enclosing method,Only the loop body,Only the condition
+What is the scope of a catch parameter?,Only the catch block that declares it,The try block and all of its catch blocks,The whole method,The catch block and the finally block
+What is the scope of a pattern variable introduced by if (o instanceof String s) with no else branch?,"Where the pattern is definitely matched, here the body of the if statement",The whole enclosing method,Only the condition expression,"Every statement after the if, whatever happens"
+Which statement about shadowing is true?,A local variable or parameter may shadow a field with the same name; the field is still reachable with this or the class name,A local variable may shadow another local variable in an enclosing block,Shadowing a field is a compilation error,Shadowing permanently changes the field's value
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++) { }
+        System.out.println(i);
+    }
+}
+
+What is the result?",Compilation error,3,2,0
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int i;
+        for (i = 0; i < 3; i++) { }
+        System.out.println(i);
+    }
+}
+
+What is the result?",3,2,Compilation error,0
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int i = 10;
+        for (int i = 0; i < 3; i++) { }
+        System.out.println(i);
+    }
+}
+
+What is the result?","Compilation error, because i is already defined in main",10,3,0
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 2; i++) { }
+        for (int i = 5; i < 6; i++) { System.out.println(i); }
+    }
+}
+
+What is the result?",5,"Compilation error, because i is already defined",0 1 5,2
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int total = 0;
+        for (int i = 0; i < 4; i++) {
+            int sq = i * i;
+            total += sq;
+        }
+        System.out.println(total + "" "" + sq);
+    }
+}
+
+What is the result?",Compilation error,14 9,14 0,6 9
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        if (x > 0) {
+            int y = x + 1;
+            x = y * 2;
+        }
+        System.out.println(x);
+    }
+}
+
+What is the result?",4,1,2,"Compilation error, because y is out of scope"
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        while (true) {
+            int count = 5;
+            break;
+        }
+        count = 6;
+    }
+}
+
+What is the result?",Compilation error,It compiles and runs,An infinite loop,"It compiles, and count becomes 6"
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        try {
+            int n = Integer.parseInt(""x"");
+        } catch (NumberFormatException e) {
+            n = 0;
+        }
+    }
+}
+
+What is the result?","Compilation error, because n is not in scope in the catch block",It compiles and n is 0,A NumberFormatException is thrown,It compiles and runs with no output
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        try {
+            throw new RuntimeException(""a"");
+        } catch (RuntimeException e) {
+            System.out.print(e.getMessage());
+        }
+        try {
+            throw new RuntimeException(""b"");
+        } catch (RuntimeException e) {
+            System.out.print(e.getMessage());
+        }
+    }
+}
+
+What is the result?",ab,"Compilation error, because e is already defined",a,b
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Exception e = null;
+        try {
+            throw new RuntimeException();
+        } catch (RuntimeException e) {
+            System.out.print(""caught"");
+        }
+    }
+}
+
+What is the result?","Compilation error, because e is already defined",caught,A RuntimeException is thrown,No output
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = ""hello"";
+        if (o instanceof String s && s.length() > 3) {
+            System.out.print(s.toUpperCase());
+        }
+        System.out.print("" "" + s);
+    }
+}
+
+What is the result?","Compilation error, because s is not in scope after the if",HELLO hello,HELLO null,HELLO
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = ""hello"";
+        if (!(o instanceof String s)) {
+            return;
+        }
+        System.out.println(s.length());
+    }
+}
+
+What is the result?",5,"Compilation error, because s is not in scope",No output,A ClassCastException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = 42;
+        if (o instanceof Integer n || n > 10) {
+            System.out.println(""big"");
+        }
+    }
+}
+
+What is the result?","Compilation error, because n is not definitely matched on the right of ||",big,No output,A NullPointerException is thrown
+"Given:
+public class Test {
+    int value = 10;
+    void show(int value) {
+        System.out.print(value + "" "" + this.value + "" "");
+        value++;
+        this.value += value;
+    }
+    public static void main(String[] args) {
+        Test t = new Test();
+        t.show(3);
+        System.out.println(t.value);
+    }
+}
+
+What is the result?",3 10 14,3 10 13,10 10 20,3 3 14
+"Given:
+public class Test {
+    static int count = 5;
+    static void run() {
+        int count = 1;
+        count++;
+        Test.count += count;
+    }
+    public static void main(String[] args) {
+        run();
+        run();
+        System.out.println(count);
+    }
+}
+
+What is the result?",9,7,5,11
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        Runnable r = () -> {
+            int x = 2;
+            System.out.println(x);
+        };
+        r.run();
+    }
+}
+
+What is the result?","Compilation error, because a lambda body cannot redeclare a local variable of the enclosing method",2,1,No output
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        Runnable r = new Runnable() {
+            public void run() {
+                int x = 2;
+                System.out.println(x);
+            }
+        };
+        r.run();
+    }
+}
+
+What is the result?",2,1,"Compilation error, because x is already defined",No output
+"Given:
+import java.util.function.*;
+public class Test {
+    public static void main(String[] args) {
+        String s = ""outer"";
+        Function<String, String> f = s -> s + ""!"";
+        System.out.println(f.apply(""in""));
+    }
+}
+
+What is the result?","Compilation error, because the lambda parameter s is already defined",in!,outer!,No output
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int n = 1;
+        Runnable r = () -> System.out.println(n);
+        n++;
+        r.run();
+    }
+}
+
+What is the result?","Compilation error, because n is not effectively final",1,2,No output
+"Given:
+public class Test {
+    static int n = 1;
+    public static void main(String[] args) {
+        Runnable r = () -> System.out.print(n + "" "");
+        n++;
+        r.run();
+        n++;
+        r.run();
+    }
+}
+
+What is the result?",2 3,1 1,"Compilation error, because n is not effectively final",1 2
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int[] counter = { 0 };
+        Runnable r = () -> counter[0]++;
+        r.run();
+        r.run();
+        System.out.println(counter[0]);
+    }
+}
+
+What is the result?",2,0,"Compilation error, because counter is modified in the lambda",1
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int day = 2;
+        switch (day) {
+            case 1:
+                String name = ""Mon"";
+                break;
+            case 2:
+                name = ""Tue"";
+                System.out.println(name);
+                break;
+        }
+    }
+}
+
+What is the result?",Tue,"Compilation error, because name is declared in another case",Mon,No output
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int day = 2;
+        switch (day) {
+            case 1 -> { String name = ""Mon""; }
+            case 2 -> { name = ""Tue""; }
+        }
+    }
+}
+
+What is the result?",Compilation error,It compiles and runs,Tue,Mon
+"Given:
+public class Test {
+    static int x = 7;
+    int y = x + 1;
+    public static void main(String[] args) {
+        int z = x + new Test().y;
+        System.out.println(z);
+    }
+}
+
+What is the result?",15,8,"Compilation error, because y is an instance field",7
+"Given:
+public class Test {
+    int y = 3;
+    static int x = y + 1;
+    public static void main(String[] args) {
+        System.out.println(x);
+    }
+}
+
+What is the result?",Compilation error,4,1,0
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int a = 1;
+        {
+            int b = a + 1;
+            {
+                int c = b + 1;
+                a = c;
+            }
+        }
+        System.out.println(a);
+    }
+}
+
+What is the result?",3,1,2,"Compilation error, because a cannot be changed in an inner block"
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0, j = 10; i < j; i += 3, j -= 3) {
+            System.out.print(i + "":"" + j + "" "");
+        }
+    }
+}
+
+What is the result?",0:10 3:7,0:10 3:7 6:4,"Compilation error, because two variables are declared",0:10
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0, long j = 0; i < 2; i++) { }
+    }
+}
+
+What is the result?",Compilation error,It compiles and runs,It loops forever,It compiles with a warning
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        for (String s : List.of(""a"", ""b"")) {
+            System.out.print(s);
+        }
+        System.out.print(s);
+    }
+}
+
+What is the result?",Compilation error,abb,ab,abnull
+"Given:
+public class Test {
+    static String label = ""static"";
+    String name = ""instance"";
+    void print() {
+        String name = ""local"";
+        System.out.println(name + "" "" + this.name + "" "" + label);
+    }
+    public static void main(String[] args) {
+        new Test().print();
+    }
+}
+
+What is the result?",local instance static,instance instance static,local local static,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x;
+        x++;
+        System.out.println(x);
+    }
+}
+
+What is the result?",Compilation error,1,0,A NullPointerException is thrown
+"Given:
+public class Test {
+    static int x;
+    public static void main(String[] args) {
+        x++;
+        System.out.println(x);
+    }
+}
+
+What is the result?",1,Compilation error,0,A NullPointerException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x;
+        boolean flag = true;
+        if (flag) x = 5;
+        System.out.println(x);
+    }
+}
+
+What is the result?","Compilation error, because x is not definitely assigned",5,0,A runtime exception is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        final boolean flag = true;
+        int x;
+        if (flag) x = 5;
+        System.out.println(x);
+    }
+}
+
+What is the result?",5,"Compilation error, because x is not definitely assigned",0,A runtime exception is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x;
+        while (true) {
+            x = 4;
+            break;
+        }
+        System.out.println(x);
+    }
+}
+
+What is the result?",4,"Compilation error, because x is not definitely assigned",0,No output
+"Given:
+public class Test {
+    static int calc(int n) {
+        n = n * 2;
+        return n;
+    }
+    public static void main(String[] args) {
+        int n = 5;
+        int r = calc(n);
+        System.out.println(n + "" "" + r);
+    }
+}
+
+What is the result?",5 10,10 10,5 5,"Compilation error, because n is declared twice"
+"Given:
+public class Test {
+    static void m(int a) {
+        int a = 2;
+    }
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the local variable a duplicates the parameter",It compiles and runs,"It compiles, and the local a shadows the parameter",A runtime error occurs
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        static int counter = 0;
+        System.out.println(counter);
+    }
+}
+
+What is the result?","Compilation error, because local variables cannot be static",0,It compiles with a warning,1
+Which statement about the lifetime of a local variable captured by a lambda is true?,"The lambda captures the variable's value; because the variable must be effectively final, the copy always matches",The lambda extends the variable's scope to the whole class,The lambda can reassign the captured variable,The captured variable must be declared static
+Which statement about the scope of a static nested class's members compared with an inner class is true?,"A static nested class cannot use the enclosing class's instance fields without an object reference, while an inner class can",Both can use the enclosing instance fields directly,Neither can use the enclosing class's static fields,An inner class cannot use the enclosing class's private fields
+Which is the best description of encapsulation?,Hiding an object's internal state behind private fields and exposing behavior through a controlled public API,Grouping classes into packages,Inheriting state from a superclass,Declaring every method static
+Which design best encapsulates a field named balance?,private double balance; with methods such as deposit() and getBalance() that enforce the rules,public double balance;,protected double balance; with no methods,static double balance; shared by all accounts
+What is a key benefit of encapsulation?,"The internal representation can change without breaking client code, and invariants can be enforced in one place",Code runs faster because fields are private,Objects use less memory,Classes no longer need constructors
+Which access modifier gives the most restrictive access?,private,Package-private (no modifier),protected,public
+Arrange the access levels from most to least restrictive.,"private, package-private, protected, public","private, protected, package-private, public","package-private, private, protected, public","public, protected, package-private, private"
+What naming convention do JavaBeans use for a boolean property called active?,isActive() for the getter and setActive(boolean) for the setter,active() and active(boolean),getIsActive() and putActive(boolean),hasActive() and setIsActive(boolean)
+Which statement about getters and encapsulation is true?,"A getter that returns a reference to a mutable internal object lets callers change the object's state, breaking encapsulation",Getters always return copies automatically,A private field is safe whatever its getter returns,Getters must be declared final
+A protected member in class A (package p1) is accessed from subclass B in package p2. Which access is allowed?,"Through inheritance in B's own code, for example this.member or through a reference of type B",Through any reference of type A in B's code,From any class in package p2,It cannot be accessed at all from p2
+"Given:
+class Temperature {
+    private double celsius;
+    void setCelsius(double c) {
+        if (c < -273.15) throw new IllegalArgumentException(""below absolute zero"");
+        celsius = c;
+    }
+    double getCelsius() { return celsius; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Temperature t = new Temperature();
+        t.setCelsius(20);
+        try {
+            t.setCelsius(-300);
+        } catch (IllegalArgumentException e) {
+            System.out.print(e.getMessage() + "" "");
+        }
+        System.out.println(t.getCelsius());
+    }
+}
+
+What is the result?",below absolute zero 20.0,below absolute zero -300.0,20.0,Compilation error
+"Given:
+class Person {
+    private String name;
+    public String getName() { return name; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Person p = new Person();
+        p.name = ""Sam"";
+        System.out.println(p.getName());
+    }
+}
+
+What is the result?","Compilation error, because name is private",Sam,null,An IllegalAccessError is thrown
+"Given:
+import java.util.*;
+class Team {
+    private final List<String> members = new ArrayList<>();
+    public void add(String m) { members.add(m); }
+    public List<String> getMembers() { return members; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Team t = new Team();
+        t.add(""Ann"");
+        t.getMembers().clear();
+        System.out.println(t.getMembers().size());
+    }
+}
+
+What is the result?","0, because the getter exposes the internal list",1,An UnsupportedOperationException is thrown,"Compilation error, because members is final"
+"Given:
+import java.util.*;
+class Team {
+    private final List<String> members = new ArrayList<>();
+    public void add(String m) { members.add(m); }
+    public List<String> getMembers() { return Collections.unmodifiableList(members); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Team t = new Team();
+        t.add(""Ann"");
+        t.getMembers().clear();
+    }
+}
+
+What is the result?",An UnsupportedOperationException is thrown,The list is cleared,Compilation error,No output and the list keeps Ann
+"Given:
+import java.util.*;
+class Team {
+    private final List<String> members = new ArrayList<>();
+    public void add(String m) { members.add(m); }
+    public List<String> view() { return Collections.unmodifiableList(members); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Team t = new Team();
+        List<String> v = t.view();
+        t.add(""Ann"");
+        System.out.println(v);
+    }
+}
+
+What is the result?","[Ann], because an unmodifiable view reflects later changes to the backing list",[],An UnsupportedOperationException is thrown,Compilation error
+"Given:
+import java.util.*;
+class Team {
+    private final List<String> members = new ArrayList<>();
+    public void add(String m) { members.add(m); }
+    public List<String> snapshot() { return List.copyOf(members); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Team t = new Team();
+        List<String> s = t.snapshot();
+        t.add(""Ann"");
+        System.out.println(s + "" "" + t.snapshot());
+    }
+}
+
+What is the result?",[] [Ann],[Ann] [Ann],[] [],An UnsupportedOperationException is thrown
+"Given:
+class Counter {
+    private int count;
+    public void increment() { count++; }
+    public int getCount() { return count; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Counter c = new Counter();
+        for (int i = 0; i < 3; i++) c.increment();
+        System.out.println(c.getCount());
+    }
+}
+
+What is the result?",3,0,Compilation error,2
+"Given:
+class Box {
+    private int[] data = { 1, 2, 3 };
+    public int[] getData() { return data; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Box b = new Box();
+        b.getData()[0] = 99;
+        System.out.println(b.getData()[0]);
+    }
+}
+
+What is the result?",99,1,"Compilation error, because data is private",An exception is thrown
+"Given:
+class Box {
+    private int[] data = { 1, 2, 3 };
+    public int[] getData() { return data.clone(); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Box b = new Box();
+        b.getData()[0] = 99;
+        System.out.println(b.getData()[0]);
+    }
+}
+
+What is the result?",1,99,Compilation error,An exception is thrown
+"Given:
+class Account {
+    private double balance;
+    private void audit() { System.out.print(""audit ""); }
+    public void deposit(double amt) { audit(); balance += amt; }
+    public double balance() { return balance; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Account a = new Account();
+        a.deposit(5);
+        System.out.println(a.balance());
+    }
+}
+
+What is the result?",audit 5.0,5.0,"Compilation error, because a method cannot share the field name balance",audit 0.0
+"Given:
+class Account {
+    private void audit() { }
+}
+public class Test {
+    public static void main(String[] args) {
+        new Account().audit();
+    }
+}
+
+What is the result?",Compilation error,It compiles and runs,An IllegalAccessException is thrown,No output
+"Given:
+class Parent {
+    private String secret() { return ""parent""; }
+    String reveal() { return secret(); }
+}
+class Child extends Parent {
+    String secret() { return ""child""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Child().reveal());
+    }
+}
+
+What is the result?","parent, because private methods are not overridden",child,Compilation error,null
+"Given:
+class Parent {
+    private int x = 1;
+}
+class Child extends Parent {
+    int get() { return x; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because private members are not inherited",It compiles and get() returns 1,It compiles and get() returns 0,A runtime error occurs
+"Given:
+class Parent {
+    private int x = 1;
+    int getX() { return x; }
+}
+class Child extends Parent {
+    int doubled() { return getX() * 2; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Child().doubled());
+    }
+}
+
+What is the result?",2,"Compilation error, because x is private",0,1
+"Given:
+class Parent {
+    public void show() { }
+}
+class Child extends Parent {
+    void show() { }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because an override cannot reduce visibility",It compiles and runs,"It compiles, and Child.show() is package-private",A runtime error occurs
+"Given:
+class Parent {
+    protected void show() { System.out.print(""P ""); }
+}
+class Child extends Parent {
+    @Override public void show() { System.out.print(""C ""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Parent p = new Child();
+        p.show();
+    }
+}
+
+What is the result?",C,P,"Compilation error, because an override cannot change the access modifier",P C
+"Given:
+class Point {
+    private int x;
+    private int y;
+    public void setX(int x) { this.x = x; }
+    public void setY(int y) { this.y = y; }
+    public boolean equals(Object o) {
+        return o instanceof Point p && p.x == x && p.y == y;
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        Point a = new Point(), b = new Point();
+        a.setX(1); b.setX(1);
+        System.out.println(a.equals(b));
+    }
+}
+
+What is the result?",true,false,"Compilation error, because p.x is private",A NullPointerException is thrown
+"Given:
+class Range {
+    private int lo, hi;
+    Range(int lo, int hi) { setBounds(lo, hi); }
+    void setBounds(int lo, int hi) {
+        if (lo > hi) throw new IllegalArgumentException(lo + "" > "" + hi);
+        this.lo = lo; this.hi = hi;
+    }
+    int width() { return hi - lo; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Range r = new Range(2, 8);
+        try { r.setBounds(9, 1); } catch (IllegalArgumentException e) { System.out.print(e.getMessage() + "" ""); }
+        System.out.println(r.width());
+    }
+}
+
+What is the result?",9 > 1 6,9 > 1 -8,6,Compilation error
+"Given:
+public class Test {
+    private static int instances;
+    private Test() { instances++; }
+    public static Test create() { return new Test(); }
+    public static int count() { return instances; }
+    public static void main(String[] args) {
+        create(); create();
+        System.out.println(count());
+    }
+}
+
+What is the result?",2,0,"Compilation error, because the constructor is private",1
+"Given:
+class Singleton {
+    private static final Singleton INSTANCE = new Singleton();
+    private Singleton() { }
+    public static Singleton get() { return INSTANCE; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Singleton.get() == Singleton.get());
+    }
+}
+
+What is the result?",true,false,Compilation error,A NullPointerException is thrown
+"Given:
+class Ticket {
+    private static int nextId = 1;
+    private final int id;
+    Ticket() { id = nextId++; }
+    int id() { return id; }
+}
+public class Test {
+    public static void main(String[] args) {
+        new Ticket();
+        Ticket t = new Ticket();
+        System.out.println(t.id());
+    }
+}
+
+What is the result?",2,1,3,"Compilation error, because id is final"
+Which statement about a class whose fields are all public is true?,"Any code can put the object into an invalid state, because no method controls changes",It is fully encapsulated,It is immutable,It cannot be instantiated outside its package
+Which statement about a public setter that does no validation is true?,"It provides little more protection than a public field, but it keeps the option to add validation later without changing callers",It makes the field immutable,It is not allowed in an encapsulated class,It runs faster than direct field access
+Which of the following is NOT part of good encapsulation?,Returning references to internal mutable collections from getters,Declaring fields private,Validating arguments in methods that change state,Exposing only the operations clients need
+Which statement about protected members is true?,"They are accessible within the same package and in subclasses, even in other packages",They are accessible only in subclasses,They are accessible only within the same class,They are accessible everywhere
+Which statement about module encapsulation is true?,A module can export only selected packages; public types in packages it does not export are not accessible to other modules,All public classes are always accessible from any module,Modules make private members public,Modules replace access modifiers
+A record's component fields are which of the following?,"private and final, with public accessor methods",public and final,private and mutable through setters,protected and final
+Which is NOT one of the usual rules for creating an immutable class?,Provide setter methods for every field,Make all fields private and final,"Prevent subclassing, for example by making the class final",Make defensive copies of mutable objects passed in or returned
+Why is an immutable class typically declared final?,To prevent subclasses from adding mutable state or overriding methods in ways that break immutability,Because final classes run faster,Because only final classes can have final fields,So that its fields become final automatically
+Which is an alternative to declaring an immutable class final?,Making all constructors private and providing static factory methods,Making all fields protected,Declaring the class abstract,Making every method synchronized
+Which statement about immutable objects and threads is true?,A properly constructed immutable object can be shared between threads without synchronization,Immutable objects must always be accessed in synchronized blocks,Immutable objects cannot be used by more than one thread,Immutability only applies to primitive fields
+Which group contains only immutable types?,"String, Integer, LocalDate and BigDecimal","String, StringBuilder and LocalDate","Integer, ArrayList and BigDecimal","LocalDate, Date and Calendar"
+What is a defensive copy?,"A copy of a mutable object, made when it is received or returned, so that outside code cannot change the immutable object's state",A backup made by the garbage collector,A copy of a final field made by the compiler,A serialized copy written to disk
+Which statement about final fields that refer to mutable objects is true?,"The reference cannot change, but the referenced object can still be modified",The referenced object becomes immutable,The referenced object is copied automatically,Such fields are not allowed in classes
+How does an immutable class usually provide a modified version of an object?,"By returning a new object with the changed value, as String.toUpperCase() and LocalDate.plusDays() do",By changing a private field through reflection,By using a setter that returns void,It cannot provide modified versions
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""java"";
+        s.toUpperCase();
+        s.concat(""!"");
+        System.out.println(s);
+    }
+}
+
+What is the result?",java,JAVA!,JAVA,java!
+"Given:
+import java.time.*;
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2025, 1, 31);
+        d.plusDays(1);
+        LocalDate e = d.plusMonths(1);
+        System.out.println(d + "" "" + e);
+    }
+}
+
+What is the result?",2025-01-31 2025-02-28,2025-02-01 2025-03-01,2025-01-31 2025-03-03,2025-02-01 2025-02-28
+"Given:
+import java.math.BigDecimal;
+public class Test {
+    public static void main(String[] args) {
+        BigDecimal total = BigDecimal.ZERO;
+        total.add(BigDecimal.TEN);
+        BigDecimal sum = total.add(BigDecimal.ONE);
+        System.out.println(total + "" "" + sum);
+    }
+}
+
+What is the result?",0 1,10 11,11 11,0 11
+"Given:
+import java.util.*;
+final class Course {
+    private final String title;
+    private final List<String> students;
+    Course(String title, List<String> students) {
+        this.title = title;
+        this.students = students;
+    }
+    List<String> students() { return students; }
+}
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""Ann""));
+        Course c = new Course(""Java"", list);
+        list.add(""Bo"");
+        System.out.println(c.students());
+    }
+}
+
+What is the result?","[Ann, Bo], because the constructor stored the caller's list without copying it",[Ann],An UnsupportedOperationException is thrown,Compilation error
+"Given:
+import java.util.*;
+final class Course {
+    private final List<String> students;
+    Course(List<String> students) { this.students = new ArrayList<>(students); }
+    List<String> students() { return students; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Course c = new Course(List.of(""Ann""));
+        c.students().add(""Bo"");
+        System.out.println(c.students());
+    }
+}
+
+What is the result?","[Ann, Bo], because the getter returns the internal mutable list",[Ann],An UnsupportedOperationException is thrown,Compilation error
+"Given:
+import java.util.*;
+final class Course {
+    private final List<String> students;
+    Course(List<String> students) { this.students = List.copyOf(students); }
+    List<String> students() { return students; }
+}
+public class Test {
+    public static void main(String[] args) {
+        List<String> src = new ArrayList<>(List.of(""Ann""));
+        Course c = new Course(src);
+        src.add(""Bo"");
+        System.out.print(c.students() + "" "");
+        c.students().add(""Cy"");
+    }
+}
+
+What is the result?",[Ann] then an UnsupportedOperationException is thrown,"[Ann, Bo] then an UnsupportedOperationException is thrown","[Ann] [Ann, Cy]",Compilation error
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""a""));
+        List<String> copy = List.copyOf(list);
+        List<String> again = List.copyOf(copy);
+        System.out.println((copy == again) + "" "" + (copy == list));
+    }
+}
+
+What is the result?",true false,false false,true true,false true
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>();
+        list.add(null);
+        List<String> copy = List.copyOf(list);
+    }
+}
+
+What is the result?","A NullPointerException is thrown, because List.copyOf rejects null elements",copy contains one null element,Compilation error,An UnsupportedOperationException is thrown
+"Given:
+final class Money {
+    private final long cents;
+    Money(long cents) { this.cents = cents; }
+    Money plus(Money other) { return new Money(cents + other.cents); }
+    long cents() { return cents; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Money a = new Money(100);
+        Money b = a.plus(new Money(50));
+        System.out.println(a.cents() + "" "" + b.cents());
+    }
+}
+
+What is the result?",100 150,150 150,100 100,"Compilation error, because cents is final"
+"Given:
+final class Money {
+    private final long cents;
+    Money(long cents) { this.cents = cents; }
+    void add(long more) { cents += more; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because cents is final",It compiles and runs,"It compiles, but add() throws an exception",It compiles with a warning
+"Given:
+final class Money {
+    private final long cents;
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the final field cents is never initialized",It compiles and cents is 0,It compiles with a warning,A runtime error occurs
+"Given:
+class Name {
+    private final String value;
+    Name(String value) { this.value = value; }
+    String value() { return value; }
+}
+class SneakyName extends Name {
+    private String changed;
+    SneakyName(String v) { super(v); changed = v; }
+    void set(String v) { changed = v; }
+    @Override String value() { return changed; }
+}
+public class Test {
+    public static void main(String[] args) {
+        SneakyName s = new SneakyName(""a"");
+        Name n = s;
+        s.set(""b"");
+        System.out.println(n.value());
+    }
+}
+
+What is the result?","b, because Name is not final and a subclass broke its immutability",a,"Compilation error, because value is final",null
+"Given:
+import java.util.Date;
+final class Event {
+    private final Date when;
+    Event(Date when) { this.when = new Date(when.getTime()); }
+    Date when() { return new Date(when.getTime()); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Date d = new Date(0);
+        Event e = new Event(d);
+        d.setTime(1000);
+        e.when().setTime(2000);
+        System.out.println(e.when().getTime());
+    }
+}
+
+What is the result?",0,1000,2000,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        final int[] arr = { 1, 2 };
+        arr[0] = 10;
+        System.out.println(arr[0]);
+    }
+}
+
+What is the result?",10,1,"Compilation error, because arr is final",An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        List<StringBuilder> list = List.of(new StringBuilder(""a""));
+        list.get(0).append(""b"");
+        System.out.println(list);
+    }
+}
+
+What is the result?","[ab], because List.of is unmodifiable but its elements can still be mutable",[a],An UnsupportedOperationException is thrown,Compilation error
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> m = Map.of(""a"", 1);
+        m.put(""a"", 2);
+    }
+}
+
+What is the result?",An UnsupportedOperationException is thrown,The map becomes {a=2},Compilation error,An IllegalArgumentException is thrown
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(3, 1, 2));
+        List<Integer> view = Collections.unmodifiableList(list);
+        list.sort(null);
+        System.out.println(view);
+    }
+}
+
+What is the result?","[1, 2, 3]","[3, 1, 2]",An UnsupportedOperationException is thrown,Compilation error
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(1, 2));
+        List<Integer> s = list.stream().toList();
+        list.add(3);
+        System.out.print(s + "" "");
+        s.add(4);
+    }
+}
+
+What is the result?","[1, 2] then an UnsupportedOperationException is thrown","[1, 2, 3] then an UnsupportedOperationException is thrown","[1, 2] [1, 2, 4]",Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String a = ""hi"";
+        String b = a;
+        a += "" there"";
+        System.out.println(a + ""|"" + b);
+    }
+}
+
+What is the result?",hi there|hi,hi there|hi there,hi|hi,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Integer a = 127;
+        Integer b = a;
+        a++;
+        System.out.println(a + "" "" + b + "" "" + (a == b));
+    }
+}
+
+What is the result?",128 127 false,128 128 true,128 127 true,Compilation error
+"Given:
+record Point(int x, int y) {
+    Point withX(int newX) { return new Point(newX, y); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Point p = new Point(1, 2);
+        Point q = p.withX(9);
+        System.out.println(p + "" "" + q);
+    }
+}
+
+What is the result?","Point[x=1, y=2] Point[x=9, y=2]","Point[x=9, y=2] Point[x=9, y=2]",Compilation error,"Point[x=1, y=2] Point[x=1, y=2]"
+"Given:
+import java.util.*;
+record Order(String id, List<String> items) {
+    Order {
+        Objects.requireNonNull(id);
+        items = List.copyOf(items);
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        List<String> items = new ArrayList<>(List.of(""pen""));
+        Order o = new Order(""A1"", items);
+        items.add(""ink"");
+        System.out.println(o.items());
+    }
+}
+
+What is the result?",[pen],"[pen, ink]","Compilation error, because items cannot be reassigned",An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+record Order(String id, List<String> items) { }
+public class Test {
+    public static void main(String[] args) {
+        Order o = new Order(""A1"", new ArrayList<>(List.of(""pen"")));
+        o.items().add(""ink"");
+        System.out.println(o.items());
+    }
+}
+
+What is the result?","[pen, ink], because records are only shallowly immutable",[pen],An UnsupportedOperationException is thrown,Compilation error
+"Given:
+final class Point {
+    private final int x, y;
+    private Point(int x, int y) { this.x = x; this.y = y; }
+    static Point of(int x, int y) { return new Point(x, y); }
+    public String toString() { return ""("" + x + "","" + y + "")""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Point.of(2, 3));
+    }
+}
+
+What is the result?","(2,3)","Compilation error, because the constructor is private",Point@<hash>,"(0,0)"
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""abc"";
+        String t = s.replace('a', 'z');
+        System.out.println(s + "" "" + t + "" "" + (s == t));
+    }
+}
+
+What is the result?",abc zbc false,zbc zbc true,abc abc true,zbc zbc false
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""abc"";
+        String t = s.replace('x', 'z');
+        System.out.println(s == t);
+    }
+}
+
+What is the result?","true, because replace returns the same String when nothing changes",false,Compilation error,A NullPointerException is thrown
+Which statement about String immutability is true?,"Methods such as concat, replace and toUpperCase return new String objects and never change the original",concat changes the original String,Strings are immutable only when declared final,String fields can be changed with setters
+Why are immutable objects safe to use as HashMap keys?,"Their hash code and equality cannot change after they are added, so they can always be found again",HashMap only accepts immutable keys,They use less memory,They are sorted automatically
+"Which statement about the collections returned by List.of, Set.of and Map.of is true?","They are unmodifiable and reject null elements, keys and values",They are mutable but fixed-size,They allow null elements,They are deep copies of their arguments
+Which statement about Collections.unmodifiableList(list) compared with List.copyOf(list) is true?,unmodifiableList returns a read-only view that reflects later changes to list; copyOf returns an independent unmodifiable copy,Both return independent copies,Both return views of the original list,copyOf returns a mutable copy
+Which statement about Arrays.asList is true when building an immutable class?,"It returns a fixed-size list backed by the array; set() is allowed and writes through, so it is not immutable",It returns an unmodifiable list that rejects set(),It returns an independent copy of the array,It returns a list that grows when add() is called
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String[] arr = { ""a"", ""b"" };
+        List<String> list = Arrays.asList(arr);
+        list.set(0, ""z"");
+        System.out.println(arr[0]);
+    }
+}
+
+What is the result?",z,a,An UnsupportedOperationException is thrown,Compilation error
+Which statement about a final local variable is true?,"It can be assigned exactly once, either at declaration or later, but not reassigned",It must be assigned where it is declared,It makes the referenced object immutable,It is the same as a static variable
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        final int x;
+        x = 5;
+        System.out.println(x);
+    }
+}
+
+What is the result?",5,"Compilation error, because a final variable must be initialized when declared",0,A runtime exception is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        final int x;
+        x = 5;
+        x = 6;
+    }
+}
+
+What is the result?",Compilation error,x is 6,x is 5,A runtime exception is thrown
+"Given:
+final class Settings {
+    private final java.util.Map<String, String> values;
+    Settings(java.util.Map<String, String> v) { values = java.util.Map.copyOf(v); }
+    String get(String k) { return values.getOrDefault(k, ""none""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        var src = new java.util.HashMap<String, String>();
+        src.put(""mode"", ""dark"");
+        Settings s = new Settings(src);
+        src.put(""mode"", ""light"");
+        System.out.println(s.get(""mode"") + "" "" + s.get(""lang""));
+    }
+}
+
+What is the result?",dark none,light none,dark null,Compilation error
+Where can var be used?,"For local variables with an initializer, in for and enhanced for loops, in try-with-resources and for lambda parameters","For fields, method parameters and return types",Anywhere a type name can appear,Only in lambda expressions
+Which statement about var is true?,"var is a reserved type name, not a keyword, so it can still be used as a variable or method name",var is a keyword and cannot be used as any identifier,var makes a variable dynamically typed,var can be used as a class name
+When is the type of a var variable determined?,"At compile time, from the type of the initializer; it never changes afterwards","At runtime, each time a value is assigned",When the variable is first read,When the class is loaded
+Which of these is a valid declaration?,var list = new ArrayList<String>();,var x;,var y = null;,"var arr = { 1, 2, 3 };"
+Which declaration does NOT compile?,"var a = 1, b = 2;",var a = 1;,var var = 1;,"var s = ""text"";"
+Which statement about var and the diamond operator is true?,"var list = new ArrayList<>(); infers ArrayList<Object>, so the element type is lost",It does not compile,It infers ArrayList<String>,It infers the raw type ArrayList
+Which statement about var in lambda parameters is true?,"var may be used for lambda parameters, but if one parameter uses var, all must use var",var is not allowed in lambda parameters,var may be mixed with explicit types in the same lambda,var may be mixed with implicitly typed parameters
+"Why might you write (var x, var y) -> x + y instead of (x, y) -> x + y?","To be able to add annotations or the final modifier to the parameters, such as (@NonNull var x, final var y)",Because implicitly typed parameters are deprecated,To make the lambda run faster,To allow the parameters to change type
+"Given:
+public class Test {
+    var name = ""field"";
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because var cannot be used for fields",It compiles and runs,It compiles with a warning,A runtime error occurs
+"Given:
+public class Test {
+    static void greet(var name) { System.out.println(name); }
+    public static void main(String[] args) { greet(""hi""); }
+}
+
+What is the result?","Compilation error, because var cannot be used for method parameters",hi,null,It compiles with a warning
+"Given:
+public class Test {
+    static var make() { return 1; }
+    public static void main(String[] args) { }
+}
+
+What is the result?",Compilation error,It compiles and make() returns int,It compiles and make() returns Object,A runtime error occurs
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var x;
+        x = 10;
+    }
+}
+
+What is the result?","Compilation error, because var needs an initializer",It compiles and x is an int,It compiles and x is an Object,A runtime error occurs
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var arr = { 1, 2, 3 };
+    }
+}
+
+What is the result?","Compilation error, because an array initializer needs an explicit target type",It compiles and arr is an int[],It compiles and arr is an Object[],It compiles and arr is a List<Integer>
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var arr = new int[] { 1, 2, 3 };
+        System.out.println(arr.length);
+    }
+}
+
+What is the result?",3,Compilation error,1,0
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var arr[] = new int[3];
+    }
+}
+
+What is the result?",Compilation error,It compiles and arr is an int[],It compiles and arr is an int[][],A runtime error occurs
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var x = 10;
+        x = ""ten"";
+    }
+}
+
+What is the result?","Compilation error, because x was inferred as int","It compiles, and x becomes a String",A ClassCastException is thrown,It compiles with a warning
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var x = 10;
+        x = 'A';
+        System.out.println(x);
+    }
+}
+
+What is the result?",65,A,Compilation error,10
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var a = 5;
+        var b = 5L;
+        var c = 5.0f;
+        var d = 'x' + 1;
+        System.out.println(((Object) a).getClass().getSimpleName() + "" "" + ((Object) b).getClass().getSimpleName()
+            + "" "" + ((Object) c).getClass().getSimpleName() + "" "" + ((Object) d).getClass().getSimpleName());
+    }
+}
+
+What is the result?",Integer Long Float Integer,Integer Long Double Character,Integer Integer Float Character,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        byte small = 1;
+        var b = small;
+        b = b + 1;
+    }
+}
+
+What is the result?","Compilation error, because b is a byte and b + 1 is an int",It compiles and b is 2,"It compiles, because var widens to int",A runtime error occurs
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        byte small = 1;
+        var b = small;
+        b += 1;
+        System.out.println(b);
+    }
+}
+
+What is the result?",2,Compilation error,1,11
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var var = ""var"";
+        System.out.println(var);
+    }
+}
+
+What is the result?",var,"Compilation error, because var is a keyword",null,An empty line
+"Given:
+class var { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because var cannot be used as a type name",It compiles and runs,It compiles with a warning,A runtime error occurs
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        var list = new ArrayList<>();
+        list.add(""a"");
+        list.add(1);
+        String s = list.get(0);
+    }
+}
+
+What is the result?","Compilation error, because list is an ArrayList<Object>",It compiles and s is a,A ClassCastException is thrown,It compiles with an unchecked warning
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        var list = new ArrayList<String>();
+        list.add(""b"");
+        list.add(""a"");
+        Collections.sort(list);
+        var first = list.get(0);
+        System.out.println(first.toUpperCase());
+    }
+}
+
+What is the result?",A,B,"Compilation error, because first is an Object",a
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> nums = List.of(1, 2, 3);
+        var sum = 0;
+        for (var n : nums) sum += n;
+        for (var i = 0; i < 2; i++) sum += i;
+        System.out.println(sum);
+    }
+}
+
+What is the result?",7,6,"Compilation error, because var cannot be used in for loops",9
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        var map = new TreeMap<String, Integer>(Map.of(""b"", 2, ""a"", 1));
+        for (var e : map.entrySet()) {
+            System.out.print(e.getKey() + e.getValue() + "" "");
+        }
+    }
+}
+
+What is the result?",a1 b2,b2 a1,Compilation error,a b
+"Given:
+import java.io.*;
+public class Test {
+    public static void main(String[] args) throws IOException {
+        try (var r = new BufferedReader(new StringReader(""line1\nline2""))) {
+            System.out.println(r.readLine());
+        }
+    }
+}
+
+What is the result?",line1,"Compilation error, because var cannot be used in try-with-resources",line1 line2,null
+"Given:
+import java.util.function.*;
+public class Test {
+    public static void main(String[] args) {
+        BiFunction<Integer, Integer, Integer> add = (var a, var b) -> a + b;
+        System.out.println(add.apply(2, 3));
+    }
+}
+
+What is the result?",5,Compilation error,23,null
+"Given:
+import java.util.function.*;
+public class Test {
+    public static void main(String[] args) {
+        BiFunction<Integer, Integer, Integer> add = (var a, b) -> a + b;
+    }
+}
+
+What is the result?","Compilation error, because var cannot be mixed with implicitly typed parameters",It compiles and runs,It compiles with a warning,A runtime error occurs
+"Given:
+import java.util.function.*;
+public class Test {
+    public static void main(String[] args) {
+        BiFunction<Integer, Integer, Integer> add = (var a, Integer b) -> a + b;
+    }
+}
+
+What is the result?",Compilation error,It compiles and runs,It compiles with a warning,A runtime error occurs
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var r = () -> System.out.println(""run"");
+    }
+}
+
+What is the result?","Compilation error, because a lambda needs an explicit target type",run,"It compiles, and r is a Runnable",No output
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Runnable r = () -> System.out.println(""run"");
+        var copy = r;
+        copy.run();
+    }
+}
+
+What is the result?",run,Compilation error,No output,A NullPointerException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var s = (String) null;
+        System.out.println(s + ""!"");
+    }
+}
+
+What is the result?",null!,"Compilation error, because var cannot be initialized with null",A NullPointerException is thrown,!
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var o = args.length > 0 ? ""text"" : 42;
+        System.out.println(o instanceof Integer);
+    }
+}
+
+What is the result?",true,false,"Compilation error, because the branches have different types",42
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var n = 10;
+        var d = n / 4;
+        var e = n / 4.0;
+        System.out.println(d + "" "" + e);
+    }
+}
+
+What is the result?",2 2.5,2.5 2.5,2 2,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        final var x = 3;
+        x = 4;
+    }
+}
+
+What is the result?","Compilation error, because x is final",It compiles and x is 4,"Compilation error, because final cannot be combined with var",A runtime error occurs
+Since which Java release are unnamed variables and patterns (the underscore _) a standard feature?,Java 22,Java 8,Java 17,"Java 25 only, as a preview"
+Where can the unnamed variable _ be declared?,"Local variables, enhanced for and basic for variables, catch parameters, try-with-resources variables, lambda parameters and patterns",Fields and method parameters,Class names and method names,Only in switch statements
+Which statement about the unnamed variable _ is true?,"It can be declared but never read or written after declaration, and several can be declared in the same scope",It can be read like any other variable,Only one _ can exist in a method,It can be used as a field name
+"What does the unnamed pattern _ match in a record pattern such as Point(int x, _)?","Any value of the component, including null, without binding it",Only null,Only the default value of the component,Nothing; it is a syntax error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int count = 0;
+        for (String _ : new String[] { ""a"", ""b"", ""c"" }) {
+            count++;
+        }
+        System.out.println(count);
+    }
+}
+
+What is the result?",3,"Compilation error, because _ is not a valid identifier",0,abc
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        try {
+            Integer.parseInt(""x"");
+        } catch (NumberFormatException _) {
+            System.out.println(""bad number"");
+        }
+    }
+}
+
+What is the result?",bad number,Compilation error,A NumberFormatException is thrown,No output
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        try {
+            Integer.parseInt(""x"");
+        } catch (NumberFormatException _) {
+            System.out.println(_.getMessage());
+        }
+    }
+}
+
+What is the result?","Compilation error, because _ cannot be read","For input string: ""x""",null,A NumberFormatException is thrown
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        var queue = new ArrayDeque<>(List.of(1, 2, 3, 4));
+        var _ = queue.poll();
+        var _ = queue.poll();
+        System.out.println(queue);
+    }
+}
+
+What is the result?","[3, 4]","Compilation error, because _ is declared twice","[1, 2, 3, 4]","[2, 3, 4]"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> m = Stream.of(""a"", ""bb"", ""cc"")
+            .collect(Collectors.toMap(s -> s, _ -> 1, (a, _) -> a + 1, TreeMap::new));
+        System.out.println(m);
+    }
+}
+
+What is the result?","{a=1, bb=1, cc=1}","{a=1, bb=2, cc=2}",Compilation error,"{a=1, bb=1}"
+"Given:
+import java.util.function.*;
+public class Test {
+    public static void main(String[] args) {
+        BiFunction<String, String, String> first = (a, _) -> a;
+        System.out.println(first.apply(""x"", ""y""));
+    }
+}
+
+What is the result?",x,y,Compilation error,xy
+"Given:
+import java.util.function.*;
+public class Test {
+    public static void main(String[] args) {
+        BiFunction<String, String, String> both = (_, _) -> ""none"";
+        System.out.println(both.apply(""x"", ""y""));
+    }
+}
+
+What is the result?",none,"Compilation error, because _ is declared twice",xy,x
+"Given:
+public class Test {
+    static int _ = 5;
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because fields cannot be unnamed",It compiles and runs,It compiles with a warning,A runtime error occurs
+"Given:
+public class Test {
+    static void m(int _) { }
+    public static void main(String[] args) { m(1); }
+}
+
+What is the result?","Compilation error, because method parameters cannot be unnamed",It compiles and runs,It compiles with a warning,1
+"Given:
+sealed interface Shape permits Circle, Square, Rect { }
+record Circle(double r) implements Shape { }
+record Square(double side) implements Shape { }
+record Rect(double w, double h) implements Shape { }
+public class Test {
+    static String kind(Shape s) {
+        return switch (s) {
+            case Circle _ -> ""round"";
+            case Square _, Rect _ -> ""angular"";
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(kind(new Circle(1)) + "" "" + kind(new Rect(1, 2)));
+    }
+}
+
+What is the result?",round angular,"Compilation error, because a case cannot have two patterns",round round,angular angular
+"Given:
+sealed interface Shape permits Circle, Square { }
+record Circle(double r) implements Shape { }
+record Square(double side) implements Shape { }
+public class Test {
+    static String kind(Shape s) {
+        return switch (s) {
+            case Circle c, Square q -> ""shape"";
+        };
+    }
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because patterns that declare named variables cannot be combined in one case",It compiles and runs,shape,It compiles with a warning
+"Given:
+record Point(int x, int y) { }
+record Line(Point start, Point end) { }
+public class Test {
+    public static void main(String[] args) {
+        Object o = new Line(new Point(1, 2), new Point(5, 6));
+        if (o instanceof Line(Point(var x, _), Point(_, var y))) {
+            System.out.println(x + y);
+        }
+    }
+}
+
+What is the result?",7,3,11,Compilation error
+"Given:
+record Box(Object content) { }
+public class Test {
+    public static void main(String[] args) {
+        Object o = new Box(null);
+        System.out.println(o instanceof Box(_));
+    }
+}
+
+What is the result?",true,false,A NullPointerException is thrown,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = ""text"";
+        if (o instanceof _) {
+            System.out.println(""any"");
+        }
+    }
+}
+
+What is the result?","Compilation error, because _ cannot be used as a top-level pattern",any,No output,A NullPointerException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int _ = 1;
+        int x = _ + 1;
+    }
+}
+
+What is the result?",Compilation error,x is 2,x is 1,A runtime error occurs
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int total = 0;
+        for (int i = 0, _ = side(); i < 3; i++) total += i;
+        System.out.println(total);
+    }
+    static int side() { System.out.print(""side ""); return 0; }
+}
+
+What is the result?",side 3,3,Compilation error,side side side 3
+"Given:
+import java.io.*;
+public class Test {
+    static class Lock implements AutoCloseable {
+        Lock() { System.out.print(""lock ""); }
+        public void close() { System.out.print(""unlock ""); }
+    }
+    public static void main(String[] args) {
+        try (var _ = new Lock()) {
+            System.out.print(""work "");
+        }
+    }
+}
+
+What is the result?",lock work unlock,work,lock work,"Compilation error, because the resource must be named"
+"Which statement about using _ as an ordinary identifier, as in int _ = 1; System.out.println(_);, is true in Java 25?","It does not compile; since Java 9 _ cannot be used as a regular identifier, and since Java 22 it declares an unnamed variable that cannot be read",It compiles and prints 1,It compiles with a deprecation warning,It compiles only with --enable-preview
+"Given:
+sealed interface Animal permits Dog, Cat { }
+record Dog(String name) implements Animal { }
+record Cat(String name, int lives) implements Animal { }
+public class Test {
+    static String describe(Animal a) {
+        return switch (a) {
+            case Dog(var n) -> ""dog "" + n;
+            case Cat(var n, _) -> ""cat "" + n;
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(describe(new Cat(""Tom"", 9)));
+    }
+}
+
+What is the result?",cat Tom,cat Tom 9,"Compilation error, because the switch is not exhaustive",dog Tom
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = 3.5;
+        String r = switch (o) {
+            case Integer _, Long _ -> ""whole"";
+            case Double _ -> ""decimal"";
+            default -> ""other"";
+        };
+        System.out.println(r);
+    }
+}
+
+What is the result?",decimal,whole,other,Compilation error

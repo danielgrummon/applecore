@@ -1,0 +1,2270 @@
+Question,Correct Answer,Wrong Answer 1,Wrong Answer 2,Wrong Answer 3
+Which keyword creates a new object on the heap and invokes a constructor?,new,create,this,instanceof
+"Given the declaration Dog d; inside a method, what is the state of d before it is assigned?",It is an uninitialized local variable and cannot be read until it is assigned,It refers to null,It refers to a new Dog object,It refers to a default Dog created by the compiler
+"Given the declaration Dog d; as an instance field, what is its default value?",null,A new Dog object,It has no value and cannot be read,0
+What is the difference between a reference variable and an object?,A reference variable holds a way to reach an object; the object itself lives on the heap,They are the same thing,Objects are stored inside the reference variable,Reference variables live on the heap and objects live on the stack
+Which statement about var when instantiating objects is true?,var sb = new StringBuilder(); infers the type StringBuilder for the local variable,var can be used for instance fields,var sb; followed by sb = new StringBuilder(); compiles,var sb = null; compiles and infers Object
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        var x = null;
+    }
+}
+
+What is the result?",Compilation error,x is an Object set to null,A NullPointerException is thrown,x is a String set to null
+"Given:
+public class Test {
+    int count;
+    public static void main(String[] args) {
+        Test a = new Test();
+        Test b = a;
+        b.count = 5;
+        System.out.println(a.count);
+    }
+}
+
+What is the result?",5,0,Compilation error,null
+"Given:
+public class Test {
+    int count;
+    public static void main(String[] args) {
+        Test a = new Test();
+        Test b = new Test();
+        b.count = 5;
+        System.out.println(a.count + "" "" + (a == b));
+    }
+}
+
+What is the result?",0 false,5 true,5 false,0 true
+"Given:
+public class Test {
+    String name;
+    public static void main(String[] args) {
+        Test t = new Test();
+        System.out.println(t.name + "" "" + t.name.length());
+    }
+}
+
+What is the result?",A NullPointerException is thrown,null 0,null 4,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Test t;
+        System.out.println(t);
+    }
+}
+
+What is the result?",Compilation error,null,Test@<hash>,A NullPointerException is thrown
+"Given:
+public class Test {
+    int x;
+    boolean b;
+    double d;
+    char c;
+    Object o;
+    public static void main(String[] args) {
+        Test t = new Test();
+        System.out.println(t.x + "" "" + t.b + "" "" + t.d + "" "" + (int) t.c + "" "" + t.o);
+    }
+}
+
+What is the result?",0 false 0.0 0 null,0 false 0 0 null,Compilation error,0 true 0.0 0 null
+"Given:
+class Point {
+    int x, y;
+    Point(int x, int y) { this.x = x; this.y = y; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Point p = new Point();
+        System.out.println(p.x);
+    }
+}
+
+What is the result?",Compilation error,0,null,A NullPointerException is thrown
+"Given:
+abstract class Shape { }
+public class Test {
+    public static void main(String[] args) {
+        Shape s = new Shape();
+    }
+}
+
+What is the result?",Compilation error,It compiles and runs,An InstantiationException is thrown,s is null
+"Given:
+interface Greeter { String greet(); }
+public class Test {
+    public static void main(String[] args) {
+        Greeter g = new Greeter();
+    }
+}
+
+What is the result?",Compilation error,It compiles and runs,g is null,An InstantiationException is thrown
+"Given:
+class Box {
+    private Box() { }
+}
+public class Test {
+    public static void main(String[] args) {
+        Box b = new Box();
+    }
+}
+
+What is the result?","Compilation error, because the constructor is private to Box",It compiles and runs,An IllegalAccessException is thrown,b is null
+"Given:
+public class Test {
+    private Test() { System.out.print(""made ""); }
+    public static void main(String[] args) {
+        new Test();
+        new Test();
+    }
+}
+
+What is the result?",made made,made,"Compilation error, because the constructor is private",No output
+"Given:
+public class Test {
+    static int created;
+    Test() { created++; }
+    public static void main(String[] args) {
+        Test[] arr = new Test[3];
+        System.out.println(created + "" "" + arr[0]);
+    }
+}
+
+What is the result?",0 null,3 null,3 Test@<hash>,Compilation error
+Which are the four kinds of nested classes in Java?,"Static nested classes, inner (member) classes, local classes and anonymous classes","Static, final, abstract and sealed classes","Public, protected, package-private and private classes","Inner classes, outer classes, base classes and derived classes"
+Which statement about an inner (non-static member) class is true?,Each instance is associated with an instance of the enclosing class and can access its instance members,It can be instantiated without an instance of the enclosing class,It cannot access private members of the enclosing class,It must be declared static
+Which statement about a static nested class is true?,"It can be instantiated without an instance of the enclosing class, and it can access the enclosing class's private static members",It can directly access the enclosing class's instance fields,It can only be instantiated inside the enclosing class,It cannot have instance members
+"Since Java 16, which statement about static members in inner classes is true?","Inner classes may declare static members, including static fields and static methods",Inner classes may only declare static final constants,Inner classes may not declare any static members,Only anonymous classes may declare static members
+What does the compiler name the class file for an inner class Inner declared inside Outer?,Outer$Inner.class,Outer.Inner.class,Inner.class,Outer_Inner.class
+Which access modifiers can a member (inner or static nested) class have?,"public, protected, private or none (package-private)",Only public or none,Only private,Only public
+Which statement about a local class is true?,It is declared inside a block such as a method body and can use local variables only if they are final or effectively final,It can be declared public,It can be used outside the method in which it is declared,It can modify the method's local variables
+Which statement about an anonymous class is true?,It is declared and instantiated in one expression and can extend one class or implement one interface,It can implement several interfaces at once,It can declare a constructor,It can be reused by name elsewhere in the code
+"Given:
+class Outer {
+    private int x = 10;
+    class Inner {
+        int get() { return x * 2; }
+    }
+    public static void main(String[] args) {
+        Outer o = new Outer();
+        Outer.Inner in = o.new Inner();
+        System.out.println(in.get());
+    }
+}
+
+What is the result?",20,10,"Compilation error, because Inner cannot access private x",0
+"Given:
+class Outer {
+    class Inner { }
+    public static void main(String[] args) {
+        Inner in = new Inner();
+    }
+}
+
+What is the result?",Compilation error,It compiles and runs,A NullPointerException is thrown,in is null
+"Given:
+class Outer {
+    static class Nested {
+        String hi() { return ""hi""; }
+    }
+    public static void main(String[] args) {
+        Outer.Nested n = new Outer.Nested();
+        System.out.println(n.hi());
+    }
+}
+
+What is the result?",hi,"Compilation error, because an Outer instance is required",null,A NullPointerException is thrown
+"Given:
+class Outer {
+    int value = 5;
+    static class Nested {
+        int get() { return value; }
+    }
+    public static void main(String[] args) {
+        System.out.println(new Nested().get());
+    }
+}
+
+What is the result?",Compilation error,5,0,A NullPointerException is thrown
+"Given:
+class Outer {
+    int x = 1;
+    class Inner {
+        int x = 2;
+        void print() {
+            int x = 3;
+            System.out.println(x + "" "" + this.x + "" "" + Outer.this.x);
+        }
+    }
+    public static void main(String[] args) {
+        new Outer().new Inner().print();
+    }
+}
+
+What is the result?",3 2 1,3 3 3,1 2 3,Compilation error
+"Given:
+class Outer {
+    private String name = ""outer"";
+    class Inner {
+        private String secret = ""inner"";
+    }
+    public static void main(String[] args) {
+        Outer o = new Outer();
+        Inner i = o.new Inner();
+        System.out.println(o.name + "" "" + i.secret);
+    }
+}
+
+What is the result?",outer inner,"Compilation error, because secret is private to Inner",outer null,null inner
+"Given:
+class Outer {
+    class Inner {
+        static int count = 0;
+        Inner() { count++; }
+    }
+    public static void main(String[] args) {
+        Outer o = new Outer();
+        o.new Inner();
+        o.new Inner();
+        new Outer().new Inner();
+        System.out.println(Inner.count);
+    }
+}
+
+What is the result?",3,1,2,"Compilation error, because inner classes cannot declare static fields"
+"Given:
+class Outer {
+    class A {
+        class B {
+            String id() { return ""B""; }
+        }
+    }
+    public static void main(String[] args) {
+        Outer.A.B b = new Outer().new A().new B();
+        System.out.println(b.id());
+    }
+}
+
+What is the result?",B,Compilation error,null,A NullPointerException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int base = 10;
+        class Adder {
+            int add(int n) { return base + n; }
+        }
+        System.out.println(new Adder().add(5));
+    }
+}
+
+What is the result?",15,"Compilation error, because base is not final",5,10
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int base = 10;
+        class Adder {
+            int add(int n) { return base + n; }
+        }
+        base = 20;
+        System.out.println(new Adder().add(5));
+    }
+}
+
+What is the result?",Compilation error,25,15,A runtime exception is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        class Counter {
+            int n;
+        }
+        Counter c = new Counter();
+        c.n++;
+        c.n++;
+        System.out.println(c.n);
+    }
+}
+
+What is the result?",2,0,1,"Compilation error, because a local class cannot have fields"
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        public class Local { }
+    }
+}
+
+What is the result?",Compilation error,It compiles and runs,Local is visible outside main,No output and exit code 1
+"Given:
+interface Greeter { String greet(String n); }
+public class Test {
+    public static void main(String[] args) {
+        Greeter g = new Greeter() {
+            public String greet(String n) { return ""Hi "" + n; }
+        };
+        System.out.println(g.greet(""Ann""));
+    }
+}
+
+What is the result?",Hi Ann,"Compilation error, because an interface cannot be instantiated",Ann,null
+"Given:
+interface Greeter { String greet(String n); }
+public class Test {
+    public static void main(String[] args) {
+        Greeter g = new Greeter() {
+            String greet(String n) { return ""Hi "" + n; }
+        };
+        System.out.println(g.greet(""Ann""));
+    }
+}
+
+What is the result?",Compilation error,Hi Ann,Ann,null
+"Given:
+abstract class Animal {
+    abstract String sound();
+    String speak() { return ""I say "" + sound(); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Animal a = new Animal() {
+            String sound() { return ""moo""; }
+        };
+        System.out.println(a.speak());
+    }
+}
+
+What is the result?",I say moo,"Compilation error, because Animal is abstract",I say null,moo
+"Given:
+class Base {
+    Base(String s) { System.out.print(""Base("" + s + "") ""); }
+    void run() { }
+}
+public class Test {
+    public static void main(String[] args) {
+        Base b = new Base(""x"") {
+            { System.out.print(""init ""); }
+            void run() { System.out.print(""run""); }
+        };
+        b.run();
+    }
+}
+
+What is the result?",Base(x) init run,init Base(x) run,"Compilation error, because anonymous classes cannot pass constructor arguments",Base(x) run
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = new Object() {
+            int hidden = 42;
+        };
+        System.out.println(o.hidden);
+    }
+}
+
+What is the result?",Compilation error,42,0,A NoSuchFieldException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var o = new Object() {
+            int hidden = 42;
+        };
+        System.out.println(o.hidden);
+    }
+}
+
+What is the result?",42,Compilation error,0,null
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Runnable r = new Runnable() {
+            public void run() { System.out.println(getClass().getName()); }
+        };
+        r.run();
+    }
+}
+
+What is the result?",Test$1,Runnable,Test,Test$Runnable
+"Given:
+public class Test {
+    String name = ""outer"";
+    void go() {
+        Runnable r = new Runnable() {
+            String name = ""anon"";
+            public void run() { System.out.println(name + "" "" + Test.this.name); }
+        };
+        r.run();
+    }
+    public static void main(String[] args) {
+        new Test().go();
+    }
+}
+
+What is the result?",anon outer,outer outer,anon anon,Compilation error
+"Given:
+public class Test {
+    String name = ""outer"";
+    void go() {
+        Runnable r = () -> System.out.println(this.name);
+        r.run();
+    }
+    public static void main(String[] args) {
+        new Test().go();
+    }
+}
+
+What is the result?",outer,null,"Compilation error, because this is not allowed in a lambda",A NullPointerException is thrown
+"Given:
+class Outer {
+    private static int secret = 7;
+    static class Nested {
+        static int reveal() { return secret; }
+    }
+    public static void main(String[] args) {
+        System.out.println(Outer.Nested.reveal());
+    }
+}
+
+What is the result?",7,"Compilation error, because secret is private",0,A NullPointerException is thrown
+"Given:
+class Outer {
+    class Inner { }
+    static void make() {
+        Outer o = new Outer();
+        Inner a = o.new Inner();
+        Inner b = new Outer().new Inner();
+        System.out.println(a != b);
+    }
+    public static void main(String[] args) {
+        make();
+    }
+}
+
+What is the result?",true,false,"Compilation error, because make is static",A NullPointerException is thrown
+"Given:
+class Outer {
+    int n = 3;
+    class Inner {
+        int twice() { return n * 2; }
+    }
+    void build() {
+        Inner i = new Inner();
+        System.out.println(i.twice());
+    }
+    public static void main(String[] args) {
+        new Outer().build();
+    }
+}
+
+What is the result?",6,"Compilation error, because new Inner() needs an explicit outer reference",3,0
+"Given:
+interface Shape {
+    double area();
+    record Circle(double r) implements Shape {
+        public double area() { return 3 * r * r; }
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        Shape s = new Shape.Circle(2);
+        System.out.println(s.area());
+    }
+}
+
+What is the result?",12.0,"Compilation error, because interfaces cannot contain records",12,6.0
+"A record, enum or interface declared as a member of a class is implicitly which of the following?",static,final and abstract,private,an inner class tied to an enclosing instance
+"Given:
+class Outer {
+    int x = 5;
+    record Pair(int a, int b) {
+        int sum() { return a + b + x; }
+    }
+    public static void main(String[] args) {
+        System.out.println(new Pair(1, 2).sum());
+    }
+}
+
+What is the result?","Compilation error, because the nested record is implicitly static and cannot use x",8,3,A NullPointerException is thrown
+When does an object become eligible for garbage collection?,When it is no longer reachable from any live thread or static reference,As soon as the method that created it returns,When System.gc() is called,When its reference variable is declared final
+What does System.gc() do?,It suggests that the JVM run the garbage collector; the JVM is free to ignore the request,It forces garbage collection to run immediately,It deletes every object that is set to null,It frees all memory used by the program
+Which statement about when an eligible object is collected is true?,"There is no guarantee when, or even whether, an eligible object will be collected",It is collected at the next statement,It is collected when main() returns,It is collected exactly when System.gc() is called
+Which statement about Object.finalize() in Java 25 is true?,"It is deprecated for removal, and code should use try-with-resources or java.lang.ref.Cleaner instead",It is guaranteed to run exactly once before an object is collected,It was removed from Object in Java 21,It runs every time a reference is set to null
+Which API is the recommended replacement for finalization to clean up resources when an object becomes phantom reachable?,java.lang.ref.Cleaner,Runtime.addShutdownHook only,Object.finalize(),System.runFinalization()
+Which statement about objects that reference each other but are not reachable from any live reference (an island of isolation) is true?,They are eligible for garbage collection,They can never be collected because each still has a reference,They cause an OutOfMemoryError,They are collected only when the program ends
+Where are objects created with new stored?,On the heap,On the stack of the creating thread,In the method area together with the class,In the reference variable
+What happens when the JVM cannot allocate memory for a new object even after garbage collection?,An OutOfMemoryError is thrown,The new expression returns null,A NullPointerException is thrown,The oldest object is deleted
+What are the stages of an object's life cycle in Java?,"Created with new, used while reachable, becomes unreachable (eligible), then possibly collected","Declared, compiled, loaded and unloaded","Allocated, finalized, used, then collected","Created, frozen, deleted by delete, then reused"
+What happens to local reference variables when a method returns?,"They go out of scope, so objects reachable only through them become eligible for garbage collection",The objects they reference are deleted immediately,They keep their objects alive until the program ends,They are copied to the heap
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object a = new Object();
+        Object b = new Object();
+        a = b;
+        // X
+    }
+}
+
+How many objects are eligible for garbage collection when line // X is reached?",1,0,2,3
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder a = new StringBuilder();
+        StringBuilder b = new StringBuilder();
+        StringBuilder c = a;
+        a = null;
+        b = null;
+        // X
+    }
+}
+
+How many objects are eligible for garbage collection when line // X is reached?",1,0,2,3
+"Given:
+class Node { Node next; }
+public class Test {
+    public static void main(String[] args) {
+        Node n1 = new Node();
+        Node n2 = new Node();
+        n1.next = n2;
+        n2.next = n1;
+        n1 = null;
+        n2 = null;
+        // X
+    }
+}
+
+How many objects are eligible for garbage collection when line // X is reached?",2,0,1,Neither object can ever be collected
+"Given:
+class Node { Node next; }
+public class Test {
+    public static void main(String[] args) {
+        Node n1 = new Node();
+        Node n2 = new Node();
+        Node n3 = new Node();
+        n1.next = n2;
+        n2.next = n3;
+        n2 = null;
+        n3 = null;
+        // X
+    }
+}
+
+How many objects are eligible for garbage collection when line // X is reached?",0,1,2,3
+"Given:
+class Node { Node next; }
+public class Test {
+    public static void main(String[] args) {
+        Node n1 = new Node();
+        Node n2 = new Node();
+        Node n3 = new Node();
+        n1.next = n2;
+        n2.next = n3;
+        n2 = null;
+        n3 = null;
+        n1.next = null;
+        // X
+    }
+}
+
+How many objects are eligible for garbage collection when line // X is reached?",2,1,0,3
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 5; i++) {
+            Object o = new Object();
+        }
+        // X
+    }
+}
+
+How many objects are eligible for garbage collection when line // X is reached?",5,4,0,1
+"Given:
+public class Test {
+    static Object keep;
+    static void make() {
+        Object a = new Object();
+        Object b = new Object();
+        keep = b;
+    }
+    public static void main(String[] args) {
+        make();
+        // X
+    }
+}
+
+How many objects are eligible for garbage collection when line // X is reached?",1,0,2,"None, because make() has returned"
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object[] arr = new Object[3];
+        arr[0] = new Object();
+        arr[1] = new Object();
+        arr[2] = arr[0];
+        arr[0] = null;
+        // X
+    }
+}
+
+How many objects are eligible for garbage collection when line // X is reached?",0,1,2,3
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object[] arr = { new Object(), new Object() };
+        arr = null;
+        // X
+    }
+}
+
+How many objects are eligible for garbage collection when line // X is reached?",3,2,1,0
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        java.util.List<Object> list = new java.util.ArrayList<>();
+        list.add(new Object());
+        list.add(new Object());
+        list.remove(0);
+        // X
+    }
+}
+
+How many objects are eligible for garbage collection when line // X is reached?",1,0,2,3
+"Given:
+public class Test {
+    Test other;
+    public static void main(String[] args) {
+        Test a = new Test();
+        a.other = new Test();
+        a.other.other = new Test();
+        a.other = a.other.other;
+        // X
+    }
+}
+
+How many objects are eligible for garbage collection when line // X is reached?",1,0,2,3
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s1 = ""pooled"";
+        String s2 = new String(""heap"");
+        s1 = null;
+        s2 = null;
+        // X
+    }
+}
+
+How many objects are eligible for garbage collection when line // X is reached?","1, the String created with new; the literal stays referenced by the string pool",2,0,3
+"Given:
+public class Test {
+    static Object create() { return new Object(); }
+    public static void main(String[] args) {
+        create();
+        Object kept = create();
+        // X
+    }
+}
+
+How many objects are eligible for garbage collection when line // X is reached?",1,0,2,"None, because both objects were returned"
+Given Object o = new Object(); o = new Object(); how many Object instances are reachable through o?,"1, and the first object is eligible for garbage collection",2,0,"1, and the first object is deleted immediately"
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder a = new StringBuilder(""one"");
+        StringBuilder b = a;
+        a = new StringBuilder(""two"");
+        b.append(""!"");
+        System.out.println(a + "" "" + b);
+    }
+}
+
+What is the result?",two one!,two! one!,one! two,two! one
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder a = new StringBuilder(""x"");
+        StringBuilder b = a;
+        a = null;
+        System.out.println(b);
+    }
+}
+
+What is the result?",x,null,A NullPointerException is thrown,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder a = new StringBuilder(""x"");
+        StringBuilder b = a;
+        a = null;
+        System.out.println(a.length() + b.length());
+    }
+}
+
+What is the result?",A NullPointerException is thrown,1,2,Compilation error
+"Given:
+public class Test {
+    static void reset(StringBuilder sb) {
+        sb = new StringBuilder(""new"");
+        sb.append(""!"");
+    }
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder(""old"");
+        reset(sb);
+        System.out.println(sb);
+    }
+}
+
+What is the result?",old,new!,old!,new
+"Given:
+public class Test {
+    static void change(StringBuilder sb) {
+        sb.append(""!"");
+        sb = null;
+    }
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder(""old"");
+        change(sb);
+        System.out.println(sb);
+    }
+}
+
+What is the result?",old!,old,null,A NullPointerException is thrown
+"Given:
+public class Test {
+    static void change(String s) {
+        s = s + ""!"";
+    }
+    public static void main(String[] args) {
+        String s = ""hi"";
+        change(s);
+        System.out.println(s);
+    }
+}
+
+What is the result?",hi,hi!,null,Compilation error
+"Given:
+public class Test {
+    static void bump(int n) { n++; }
+    static void bump(int[] arr) { arr[0]++; }
+    public static void main(String[] args) {
+        int n = 1;
+        int[] arr = { 1 };
+        bump(n);
+        bump(arr);
+        System.out.println(n + "" "" + arr[0]);
+    }
+}
+
+What is the result?",1 2,2 2,1 1,2 1
+Which statement about how Java passes arguments to methods is true?,"Java always passes by value; for references, a copy of the reference is passed, so the method can change the object but not the caller's variable",Primitives are passed by value and objects are passed by reference,Everything is passed by reference,Objects are cloned before they are passed
+"Given:
+public class Test {
+    int id;
+    Test(int id) { this.id = id; }
+    public static void main(String[] args) {
+        Test a = new Test(1);
+        Test b = new Test(2);
+        Test c = a;
+        a = b;
+        b = c;
+        System.out.println(a.id + "" "" + b.id + "" "" + c.id);
+    }
+}
+
+What is the result?",2 1 1,1 2 1,2 1 2,1 1 1
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object a = new Object();
+        Object b = a;
+        System.out.println((a == b) + "" "" + a.equals(b));
+        b = new Object();
+        System.out.println((a == b) + "" "" + a.equals(b));
+    }
+}
+
+What is the result?","true true, then false false","true true, then true true","true false, then false false","false true, then false false"
+"Given:
+import java.lang.ref.Cleaner;
+public class Test {
+    static final Cleaner CLEANER = Cleaner.create();
+    public static void main(String[] args) {
+        Object resource = new Object();
+        Cleaner.Cleanable c = CLEANER.register(resource, () -> System.out.print(""cleaned ""));
+        c.clean();
+        c.clean();
+        System.out.println(""done"");
+    }
+}
+
+What is the result?",cleaned done,cleaned cleaned done,done,Compilation error
+"When Cleaner.Cleanable.clean() is called explicitly, which statement is true?",The cleaning action runs at most once; it is unregistered after the first call,The action runs every time clean() is called,The object is collected immediately,The action runs only after garbage collection
+Why must a Cleaner's cleaning action not hold a reference to the object being registered?,"A reference from the action would keep the object reachable, so it would never become phantom reachable and the action would never run automatically",It causes a compilation error,It causes a ClassCastException,"The Cleaner copies the object, so the reference would be stale"
+Which statement about a static field that refers to an object is true?,"The object stays reachable as long as the class is loaded, so it is not eligible for garbage collection",It is collected when the method that set it returns,Static fields cannot hold object references,It is collected at the next System.gc() call
+Which statement about calling a method on a reference after setting it to null is true?,"It compiles, but a NullPointerException is thrown at runtime when an instance method is called",It does not compile,The method runs against a default object,The call is ignored
+Which statement about reassigning a final reference variable is true?,"The variable cannot be reassigned, but the object it refers to may still be mutated if the object is mutable",The object becomes immutable,The object can never be garbage collected,It can be reassigned once more after initialization
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        final StringBuilder sb = new StringBuilder(""a"");
+        sb.append(""b"");
+        sb = new StringBuilder(""c"");
+        System.out.println(sb);
+    }
+}
+
+What is the result?",Compilation error,ab,c,abc
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        final StringBuilder sb = new StringBuilder(""a"");
+        sb.append(""b"").append(""c"");
+        System.out.println(sb);
+    }
+}
+
+What is the result?",abc,a,Compilation error,ab
+Which statement about static fields is true?,A static field has one copy shared by all instances of the class,Each instance has its own copy of a static field,Static fields cannot be modified,Static fields are created when the first instance is constructed
+Which statement about a static method is true?,It cannot refer to this or directly access instance members without an object reference,It can use this to refer to the current object,It can be overridden polymorphically,It must be called through an instance
+"Given:
+public class Test {
+    static int shared;
+    int own;
+    public static void main(String[] args) {
+        Test a = new Test();
+        Test b = new Test();
+        a.shared = 5;
+        a.own = 5;
+        System.out.println(b.shared + "" "" + b.own);
+    }
+}
+
+What is the result?",5 0,0 0,5 5,"Compilation error, because static fields cannot be accessed through a reference"
+"Given:
+public class Test {
+    int count;
+    public static void main(String[] args) {
+        count++;
+        System.out.println(count);
+    }
+}
+
+What is the result?",Compilation error,1,0,A NullPointerException is thrown
+"Given:
+public class Test {
+    void hello() { System.out.println(""hello""); }
+    public static void main(String[] args) {
+        hello();
+    }
+}
+
+What is the result?",Compilation error,hello,No output,A NullPointerException is thrown
+"Given:
+public class Test {
+    void hello() { System.out.println(""hello""); }
+    public static void main(String[] args) {
+        new Test().hello();
+    }
+}
+
+What is the result?",hello,Compilation error,No output,A NullPointerException is thrown
+"Given:
+public class Test {
+    static int total;
+    int id;
+    Test() { id = ++total; }
+    public static void main(String[] args) {
+        Test a = new Test(), b = new Test(), c = new Test();
+        System.out.println(a.id + "" "" + b.id + "" "" + c.id + "" "" + total);
+    }
+}
+
+What is the result?",1 2 3 3,1 1 1 3,3 3 3 3,0 1 2 3
+"Given:
+public class Test {
+    static void show() { System.out.println(this); }
+    public static void main(String[] args) {
+        show();
+    }
+}
+
+What is the result?",Compilation error,null,Test@<hash>,A NullPointerException is thrown
+"Given:
+public class Test {
+    static int x = 10;
+    int y = 20;
+    int sum() { return x + y; }
+    static int twice() { return x * 2; }
+    public static void main(String[] args) {
+        System.out.println(new Test().sum() + twice());
+    }
+}
+
+What is the result?",50,30,3020,Compilation error
+"Given:
+class Counter {
+    static int count;
+    static void inc() { count++; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Counter c = null;
+        c.inc();
+        Counter.inc();
+        System.out.println(Counter.count);
+    }
+}
+
+What is the result?",2,A NullPointerException is thrown,1,Compilation error
+"Given:
+class Parent {
+    static String name() { return ""Parent""; }
+    String who() { return ""Parent""; }
+}
+class Child extends Parent {
+    static String name() { return ""Child""; }
+    String who() { return ""Child""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Parent p = new Child();
+        System.out.println(p.name() + "" "" + p.who());
+    }
+}
+
+What is the result?",Parent Child,Child Child,Parent Parent,Child Parent
+"Given:
+class Parent {
+    void run() { }
+}
+class Child extends Parent {
+    static void run() { }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a static method cannot hide an instance method",It compiles and runs,It compiles but throws an error at runtime,It compiles with a warning only
+"Given:
+public class Test {
+    static final double RATE;
+    static { RATE = 0.5; }
+    public static void main(String[] args) {
+        System.out.println(RATE * 4);
+    }
+}
+
+What is the result?",2.0,"Compilation error, because a static final field must be assigned where it is declared",0.0,2
+"Given:
+public class Test {
+    static final int MAX;
+    public static void main(String[] args) {
+        System.out.println(MAX);
+    }
+}
+
+What is the result?",Compilation error,0,null,An ExceptionInInitializerError is thrown
+"Given:
+public class Test {
+    final int id;
+    public static void main(String[] args) {
+        System.out.println(""ok"");
+    }
+}
+
+What is the result?","Compilation error, because the final field id is never assigned",ok,"ok, and id defaults to 0",An ExceptionInInitializerError is thrown
+"Given:
+public class Test {
+    final int id;
+    Test(int id) { this.id = id; }
+    void change() { id = 5; }
+    public static void main(String[] args) { }
+}
+
+What is the result?",Compilation error,It compiles and runs,A runtime exception is thrown when change() is called,It compiles with a warning
+"Given:
+public class Test {
+    int value = 1;
+    void set(int value) { value = value; }
+    public static void main(String[] args) {
+        Test t = new Test();
+        t.set(9);
+        System.out.println(t.value);
+    }
+}
+
+What is the result?",1,9,Compilation error,0
+"Given:
+public class Test {
+    int value = 1;
+    void set(int value) { this.value = value; }
+    public static void main(String[] args) {
+        Test t = new Test();
+        t.set(9);
+        System.out.println(t.value);
+    }
+}
+
+What is the result?",9,1,Compilation error,0
+"Given:
+public class Test {
+    static int x = 1;
+    public static void main(String[] args) {
+        int x = 2;
+        System.out.println(x + "" "" + Test.x);
+    }
+}
+
+What is the result?",2 1,1 1,2 2,"Compilation error, because x is already defined"
+Which of these makes two methods in the same class valid overloads?,"Different parameter lists (number, types or order of parameter types)",Different return types only,Different parameter names only,Different access modifiers only
+"Given:
+public class Test {
+    int calc(int a) { return a; }
+    long calc(int b) { return b; }
+    public static void main(String[] args) { }
+}
+
+What is the result?",Compilation error,"It compiles, because the return types differ","It compiles, because the parameter names differ",A runtime error occurs
+"Given:
+public class Test {
+    static String m(int x) { return ""int""; }
+    static String m(long x) { return ""long""; }
+    static String m(Integer x) { return ""Integer""; }
+    static String m(Object x) { return ""Object""; }
+    public static void main(String[] args) {
+        byte b = 1;
+        System.out.println(m(b) + "" "" + m(5L) + "" "" + m(Integer.valueOf(3)) + "" "" + m(""s""));
+    }
+}
+
+What is the result?",int long Integer Object,Object long Integer Object,int long int Object,"Compilation error, because the call m(b) is ambiguous"
+"Given:
+public class Test {
+    static String m(long x) { return ""long""; }
+    static String m(Integer x) { return ""Integer""; }
+    public static void main(String[] args) {
+        System.out.println(m(5));
+    }
+}
+
+What is the result?",long,Integer,"Compilation error, because the call is ambiguous",int
+"Given:
+public class Test {
+    static String m(int... x) { return ""varargs""; }
+    static String m(Integer x) { return ""Integer""; }
+    public static void main(String[] args) {
+        System.out.println(m(5));
+    }
+}
+
+What is the result?",Integer,varargs,"Compilation error, because the call is ambiguous",int
+"Given:
+public class Test {
+    static int sum(int... nums) {
+        int s = 0;
+        for (int n : nums) s += n;
+        return s;
+    }
+    public static void main(String[] args) {
+        System.out.println(sum() + "" "" + sum(1, 2, 3) + "" "" + sum(new int[] { 4, 5 }));
+    }
+}
+
+What is the result?",0 6 9,"Compilation error, because sum() has no arguments",A NullPointerException is thrown,0 6 45
+"Given:
+public class Test {
+    static void m(int... nums, String label) { }
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a varargs parameter must be the last parameter",It compiles and runs,It compiles with a warning,A runtime error occurs
+"Given:
+public class Test {
+    static int count(String... s) { return s.length; }
+    public static void main(String[] args) {
+        System.out.println(count((String[]) null));
+    }
+}
+
+What is the result?",A NullPointerException is thrown,0,1,Compilation error
+"Given:
+public class Test {
+    static int count(String... s) { return s.length; }
+    public static void main(String[] args) {
+        System.out.println(count((String) null));
+    }
+}
+
+What is the result?",1,0,A NullPointerException is thrown,Compilation error
+"Given:
+public class Test {
+    static int test(int n) {
+        if (n > 0) return 1;
+    }
+    public static void main(String[] args) {
+        System.out.println(test(5));
+    }
+}
+
+What is the result?","Compilation error, because the method can finish without returning a value",1,0,A runtime exception is thrown
+"Given:
+public class Test {
+    static void greet() {
+        return ""hi"";
+    }
+    public static void main(String[] args) { greet(); }
+}
+
+What is the result?",Compilation error,hi,No output,It compiles and the value is discarded
+"Given:
+public class Test {
+    static long m() { return 5; }
+    static double d() { return 'A'; }
+    public static void main(String[] args) {
+        System.out.println(m() + "" "" + d());
+    }
+}
+
+What is the result?",5 65.0,5 A,Compilation error,5.0 65.0
+Which of the following is a valid method declaration?,public static final void go() { },void public go() { },public void static go() { },static public go() { }
+Which access level allows access only from classes in the same package?,Package-private (no modifier),protected,private,public
+What does encapsulation mean in the design of a class?,Keeping fields private and exposing controlled access through methods,Making all fields public static,Placing every class in its own package,Using only final classes
+"Given:
+class Account {
+    private double balance;
+    void deposit(double amt) {
+        if (amt > 0) balance += amt;
+    }
+    double getBalance() { return balance; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Account a = new Account();
+        a.deposit(100);
+        a.deposit(-50);
+        System.out.println(a.getBalance());
+    }
+}
+
+What is the result?",100.0,50.0,Compilation error,100
+"Given:
+class Account {
+    private double balance;
+}
+public class Test {
+    public static void main(String[] args) {
+        Account a = new Account();
+        a.balance = 10;
+    }
+}
+
+What is the result?",Compilation error,It compiles and sets balance to 10.0,An IllegalAccessException is thrown,It compiles but the assignment is ignored
+"Given:
+public class Test {
+    private int secret = 3;
+    static int peek(Test other) { return other.secret; }
+    public static void main(String[] args) {
+        System.out.println(peek(new Test()));
+    }
+}
+
+What is the result?",3,"Compilation error, because secret is private",0,A NullPointerException is thrown
+Which statement about the this keyword is true?,"It refers to the current object and can be used in instance methods, constructors and instance initializers",It can be used in static methods to refer to the class,It refers to the superclass object,It can be reassigned to another object
+"Given:
+public class Test {
+    int n;
+    Test add(int v) { n += v; return this; }
+    public static void main(String[] args) {
+        System.out.println(new Test().add(1).add(2).add(3).n);
+    }
+}
+
+What is the result?",6,3,1,Compilation error
+Which of these is a valid entry point when launching a compact source file in Java 25?,"void main() { IO.println(""Hi""); }",static main() { },public void Main(String args) { },int main(String[] args) { return 0; }
+"Given:
+void main() {
+    IO.println(greet(""Java""));
+}
+
+String greet(String who) {
+    return ""Hello "" + who;
+}
+
+What is the result?",Hello Java,"Compilation error, because there is no class declaration","Compilation error, because main must be static",Hello
+"In Java 25, which statement about a compact source file (one with methods and fields declared outside any class) is true?","The compiler wraps the top-level members in an implicitly declared final class, and its members are instance members of that class",All members are implicitly static,It can be referenced by name from other classes,It cannot declare fields
+"In Java 25, which main method is chosen when a class declares both static void main(String[] args) and void main()?","static void main(String[] args), because a main method with a String[] parameter is preferred","void main(), because it is newer",It is a compilation error,"Both run, in declaration order"
+"Given:
+public class Test {
+    void main() {
+        System.out.println(""instance main "" + (this != null));
+    }
+}
+
+What is the result?",instance main true,"Compilation error, because main must be static","No output, because no main(String[]) exists",An error: main method not found
+Which statement about a method's local variables is true?,They have no default values and must be definitely assigned before use,"They default to 0, false or null",They can have access modifiers,They can be declared static
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x;
+        if (args.length > 5) x = 1;
+        System.out.println(x);
+    }
+}
+
+What is the result?",Compilation error,0,1,A runtime exception is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x;
+        if (args.length > 5) x = 1; else x = 2;
+        System.out.println(x);
+    }
+}
+
+What is the result?",2,Compilation error,0,1
+When does the compiler insert a default constructor?,Only when the class declares no constructors at all,"Always, in addition to any declared constructors",Only when the class is public,Only when the class has no fields
+What access level does the compiler-generated default constructor have?,The same access level as the class,Always public,Always package-private,Always private
+Which statement about a constructor declaration is true?,It has the same name as the class and no return type,It must return void,It can be declared static,It can be declared abstract
+"Given:
+public class Test {
+    int x;
+    void Test() { x = 5; }
+    public static void main(String[] args) {
+        System.out.println(new Test().x);
+    }
+}
+
+What is the result?","0, because void Test() is a method, not a constructor",5,Compilation error,null
+"Given:
+public class Test {
+    static Test() { }
+    public static void main(String[] args) { }
+}
+
+What is the result?",Compilation error,It compiles and runs,It compiles with a warning,A runtime error occurs
+"If a constructor does not explicitly call this(...) or super(...), what does the compiler insert?","A call to the superclass's no-argument constructor, super()",A call to this(),Nothing,A call to Object's constructor only when the class extends Object directly
+"Given:
+class Parent {
+    Parent(String s) { }
+}
+class Child extends Parent {
+    Child() { }
+}
+public class Test {
+    public static void main(String[] args) { new Child(); }
+}
+
+What is the result?","Compilation error, because Parent has no no-argument constructor",It compiles and runs,A NullPointerException is thrown,"It compiles, because Child calls super(null) implicitly"
+"Given:
+class Parent {
+    Parent() { System.out.print(""P ""); }
+    Parent(int x) { System.out.print(""P"" + x + "" ""); }
+}
+class Child extends Parent {
+    Child() { this(5); System.out.print(""C ""); }
+    Child(int x) { super(x); System.out.print(""C"" + x + "" ""); }
+}
+public class Test {
+    public static void main(String[] args) { new Child(); }
+}
+
+What is the result?",P5 C5 C,P P5 C5 C,C C5 P5,P C5 C
+"Given:
+public class Test {
+    Test() { this(1); }
+    Test(int x) { this(); }
+    public static void main(String[] args) { new Test(); }
+}
+
+What is the result?","Compilation error, because of a recursive constructor invocation",A StackOverflowError is thrown,It runs and prints nothing,It loops forever
+"Given:
+public class Test {
+    String name;
+    int age;
+    Test(String name) { this(name, 18); }
+    Test(String name, int age) { this.name = name; this.age = age; }
+    public static void main(String[] args) {
+        Test t = new Test(""Kim"");
+        System.out.println(t.name + "" "" + t.age);
+    }
+}
+
+What is the result?",Kim 18,Kim 0,null 18,Compilation error
+"Given:
+public class Test {
+    private final int id;
+    Test() { }
+    Test(int id) { this.id = id; }
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because id might not be assigned in the no-argument constructor",It compiles and runs,"It compiles, and id defaults to 0",A runtime exception is thrown
+"Given:
+public class Test {
+    private final int id;
+    Test() { this(42); }
+    Test(int id) { this.id = id; }
+    public static void main(String[] args) {
+        System.out.println(new Test().id);
+    }
+}
+
+What is the result?",42,0,"Compilation error, because id might not be assigned",null
+"Given:
+public class Test {
+    private final int id = 1;
+    Test() { id = 2; }
+    public static void main(String[] args) { }
+}
+
+What is the result?",Compilation error,It compiles and id becomes 2,It compiles and id stays 1,A runtime exception is thrown
+"Given:
+class Parent {
+    Parent() { show(); }
+    void show() { System.out.print(""parent ""); }
+}
+class Child extends Parent {
+    int v = 5;
+    void show() { System.out.print(""child "" + v + "" ""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        new Child().show();
+    }
+}
+
+What is the result?",child 0 child 5,parent child 5,child 5 child 5,parent parent
+Why is calling an overridable method from a constructor risky?,"The subclass override runs before the subclass's fields are initialized, so it may see default values",It causes a compilation error,"The superclass version always runs, ignoring the override",It makes the object immutable
+Which statement about inheriting constructors is true?,Constructors are not inherited; each class declares its own and chains to the superclass,Public constructors are inherited by subclasses,Only the no-argument constructor is inherited,Constructors are inherited but cannot be called
+Which Java 25 feature allows statements to appear before an explicit super(...) or this(...) call in a constructor?,Flexible constructor bodies,Compact constructors,Instance initializers,Unnamed variables
+"With flexible constructor bodies, what is the code before an explicit super(...) or this(...) call called?",The prologue,The preamble,The static initializer,The epilogue
+Which of these is allowed in the prologue of a constructor (before super(...)) in Java 25?,"Validating arguments, computing local values and assigning fields of the class being constructed that have no initializer",Calling instance methods of the current object,Reading instance fields of the current object,Using super.field to read an inherited field
+Which statement about this in the prologue of a constructor is true?,"The object is in an early construction context; it cannot be used explicitly or implicitly, except to assign fields declared in this class that have no initializer",this can be passed to other methods freely,this refers to the superclass object,this refers to null
+Which statement about return in the prologue of a constructor is true?,A return statement is not allowed before the explicit constructor invocation,return may be used to skip calling super(...),return is required at the end of the prologue,return is allowed only in records
+"Given:
+class Person {
+    final String name;
+    Person(String name) { this.name = name; }
+}
+class Employee extends Person {
+    Employee(String name) {
+        if (name == null || name.isBlank()) throw new IllegalArgumentException(""blank"");
+        super(name.strip());
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(""["" + new Employee(""  Ada "").name + ""]"");
+    }
+}
+
+What is the result?",[Ada],[  Ada ],"Compilation error, because super(...) must be the first statement",An IllegalArgumentException is thrown
+"Given:
+class Person {
+    final String name;
+    Person(String name) { this.name = name; }
+}
+class Employee extends Person {
+    Employee(String name) {
+        if (name == null || name.isBlank()) throw new IllegalArgumentException(""blank"");
+        super(name.strip());
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        new Employee("" "");
+    }
+}
+
+What is the result?",An IllegalArgumentException with the message blank is thrown before Person's constructor runs,Compilation error,The object is created with an empty name,A NullPointerException is thrown
+"Given:
+class Base {
+    Base() { System.out.print(""Base ""); }
+}
+class Sub extends Base {
+    Sub() {
+        System.out.print(""prologue "");
+        super();
+        System.out.print(""epilogue"");
+    }
+}
+public class Test {
+    public static void main(String[] args) { new Sub(); }
+}
+
+What is the result?",prologue Base epilogue,Base prologue epilogue,Compilation error,prologue epilogue Base
+"Given:
+class Base {
+    Base() { System.out.print(""Base ""); }
+}
+class Sub extends Base {
+    int size;
+    Sub() {
+        size = 3;
+        System.out.print(""size "" + size + "" "");
+        super();
+    }
+}
+public class Test {
+    public static void main(String[] args) { new Sub(); }
+}
+
+What is the result?","Compilation error, because size is read in the prologue",size 3 Base,Base size 3,size 0 Base
+"Given:
+class Base {
+    Base() { describe(); }
+    void describe() { System.out.println(""Base""); }
+}
+class Sub extends Base {
+    final int size;
+    Sub(int size) {
+        this.size = size;
+        super();
+    }
+    @Override void describe() { System.out.println(""size "" + size); }
+}
+public class Test {
+    public static void main(String[] args) { new Sub(4); }
+}
+
+What is the result?",size 4,size 0,Base,Compilation error
+"Given:
+class Base {
+    Base() { describe(); }
+    void describe() { System.out.println(""Base""); }
+}
+class Sub extends Base {
+    final int size;
+    Sub(int size) {
+        super();
+        this.size = size;
+    }
+    @Override void describe() { System.out.println(""size "" + size); }
+}
+public class Test {
+    public static void main(String[] args) { new Sub(4); }
+}
+
+What is the result?",size 0,size 4,Base,Compilation error
+"Given:
+class Base { }
+class Sub extends Base {
+    int count = 1;
+    Sub() {
+        count = 5;
+        super();
+    }
+}
+public class Test {
+    public static void main(String[] args) { new Sub(); }
+}
+
+What is the result?","Compilation error, because a field with an initializer cannot be assigned in the prologue","It compiles, and count is 5","It compiles, and count is 1",A runtime exception is thrown
+"Given:
+class Base { }
+class Sub extends Base {
+    Sub() {
+        helper();
+        super();
+    }
+    void helper() { }
+}
+public class Test {
+    public static void main(String[] args) { new Sub(); }
+}
+
+What is the result?","Compilation error, because an instance method is called in the prologue",It compiles and runs,A NullPointerException is thrown,"It compiles, because helper() does nothing"
+"Given:
+class Base { }
+class Sub extends Base {
+    Sub(int n) {
+        int doubled = twice(n);
+        System.out.print(doubled + "" "");
+        super();
+        System.out.print(""done"");
+    }
+    static int twice(int n) { return n * 2; }
+}
+public class Test {
+    public static void main(String[] args) { new Sub(6); }
+}
+
+What is the result?",12 done,"Compilation error, because a method is called in the prologue",done 12,6 done
+"Given:
+class Base {
+    int x = 3;
+}
+class Sub extends Base {
+    Sub() {
+        int y = super.x;
+        super();
+    }
+}
+public class Test {
+    public static void main(String[] args) { new Sub(); }
+}
+
+What is the result?",Compilation error,It compiles and y is 3,It compiles and y is 0,A NullPointerException is thrown
+"Given:
+class Base { }
+class Sub extends Base {
+    Sub(boolean b) {
+        if (b) return;
+        super();
+    }
+}
+public class Test {
+    public static void main(String[] args) { new Sub(true); }
+}
+
+What is the result?",Compilation error,It compiles and runs,"It compiles, and Base's constructor is skipped",A runtime exception is thrown
+"Given:
+class Range {
+    final int lo, hi;
+    Range(int lo, int hi) { this.lo = lo; this.hi = hi; }
+}
+class Positive extends Range {
+    Positive(int a, int b) {
+        int lo = Math.min(a, b);
+        int hi = Math.max(a, b);
+        if (lo < 0) throw new IllegalArgumentException();
+        super(lo, hi);
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        Positive p = new Positive(9, 2);
+        System.out.println(p.lo + "".."" + p.hi);
+    }
+}
+
+What is the result?",2..9,9..2,Compilation error,An IllegalArgumentException is thrown
+"Given:
+public class Test {
+    final String label;
+    Test(int n) {
+        String s = ""#"" + n;
+        this(s);
+    }
+    Test(String label) { this.label = label; }
+    public static void main(String[] args) {
+        System.out.println(new Test(3).label);
+    }
+}
+
+What is the result?",#3,"Compilation error, because this(...) must be the first statement",null,3
+"Given:
+class Base { }
+class Sub extends Base {
+    Sub() {
+        try {
+            super();
+        } catch (Exception e) { }
+    }
+}
+public class Test {
+    public static void main(String[] args) { new Sub(); }
+}
+
+What is the result?",Compilation error,It compiles and runs,"It compiles, and exceptions from Base() are caught",A runtime exception is thrown
+"Given:
+public class Test {
+    class Inner { }
+    Test() {
+        Inner i = new Inner();
+        super();
+    }
+    public static void main(String[] args) { new Test(); }
+}
+
+What is the result?","Compilation error, because creating an inner class instance needs this",It compiles and runs,A NullPointerException is thrown,It compiles with a warning only
+"Given:
+public class Test {
+    static class Nested { String hi() { return ""hi""; } }
+    Test() {
+        String s = new Nested().hi();
+        System.out.print(s + "" "");
+        super();
+        System.out.print(""ok"");
+    }
+    public static void main(String[] args) { new Test(); }
+}
+
+What is the result?",hi ok,Compilation error,ok hi,ok
+"Given:
+class Base {
+    Base(String s) { System.out.println(""got "" + s); }
+}
+class Sub extends Base {
+    Sub(Object o) {
+        if (!(o instanceof String s)) throw new IllegalArgumentException(""not a String"");
+        super(s.toUpperCase());
+    }
+}
+public class Test {
+    public static void main(String[] args) { new Sub(""abc""); }
+}
+
+What is the result?",got ABC,got abc,Compilation error,An IllegalArgumentException is thrown
+When does a static initializer block run?,"Once, when the class is initialized, for example on first use of a static member or first instantiation",Every time an object is created,Every time a static method is called,Only when main() starts in that class
+When does an instance initializer block run?,"Every time an object is created, after the superclass constructor finishes and before the rest of the constructor body","Once, when the class is loaded",Before the superclass constructor runs,After the constructor body completes
+In what order are field initializers and initializer blocks of the same kind executed?,"In the order they appear in the source code, from top to bottom","All blocks first, then all field initializers","All field initializers first, then all blocks",In alphabetical order
+"Given:
+public class Test {
+    static { System.out.print(""S ""); }
+    { System.out.print(""I ""); }
+    Test() { System.out.print(""C ""); }
+    public static void main(String[] args) {
+        System.out.print(""M "");
+        new Test();
+        new Test();
+    }
+}
+
+What is the result?",S M I C I C,M S I C I C,S M I C S I C,M I C I C S
+"Given:
+class Parent {
+    static { System.out.print(""PS ""); }
+    { System.out.print(""PI ""); }
+    Parent() { System.out.print(""PC ""); }
+}
+class Child extends Parent {
+    static { System.out.print(""CS ""); }
+    { System.out.print(""CI ""); }
+    Child() { System.out.print(""CC ""); }
+}
+public class Test {
+    public static void main(String[] args) { new Child(); }
+}
+
+What is the result?",PS CS PI PC CI CC,PS PI PC CS CI CC,CS PS PI PC CI CC,PS CS CI CC PI PC
+"Given:
+class Parent {
+    static { System.out.print(""PS ""); }
+    { System.out.print(""PI ""); }
+    Parent() { System.out.print(""PC ""); }
+}
+class Child extends Parent {
+    static { System.out.print(""CS ""); }
+    { System.out.print(""CI ""); }
+    Child() { System.out.print(""CC ""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        new Child();
+        new Child();
+    }
+}
+
+What is the result?",PS CS PI PC CI CC PI PC CI CC,PS CS PI PC CI CC PS CS PI PC CI CC,PS CS PI PC CI CC CI CC,PS PI PC CS CI CC PI PC CI CC
+"Given:
+public class Test {
+    int a = init(""a"");
+    { init(""block""); }
+    int b = init(""b"");
+    Test() { init(""ctor""); }
+    static int init(String s) { System.out.print(s + "" ""); return 0; }
+    public static void main(String[] args) { new Test(); }
+}
+
+What is the result?",a block b ctor,ctor a block b,a b block ctor,block a b ctor
+"Given:
+public class Test {
+    static int x = 10;
+    static { x += 5; }
+    static int y = x * 2;
+    static { x = 0; }
+    public static void main(String[] args) {
+        System.out.println(x + "" "" + y);
+    }
+}
+
+What is the result?",0 30,15 30,0 0,0 20
+"Given:
+public class Test {
+    static { y = 5; }
+    static int y = 1;
+    public static void main(String[] args) {
+        System.out.println(y);
+    }
+}
+
+What is the result?",1,5,"Compilation error, because of an illegal forward reference",0
+"Given:
+public class Test {
+    static { System.out.println(y); }
+    static int y = 1;
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because of an illegal forward reference",0,1,No output
+"Given:
+class Config {
+    static { System.out.print(""loaded ""); }
+    static final int MAX = 10;
+    static int count = 1;
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.print(Config.MAX + "" "");
+        System.out.print(Config.count);
+    }
+}
+
+What is the result?",10 loaded 1,loaded 10 1,10 1,loaded 10 loaded 1
+Why does reading a static final int field initialized with a literal not trigger class initialization?,"It is a compile-time constant, so its value is inlined at the use site",Static final fields are never initialized,Static initializers run only for instance creation,The JVM skips static blocks for final classes
+"Given:
+class Holder {
+    static { System.out.print(""init ""); }
+    static void touch() { }
+}
+public class Test {
+    public static void main(String[] args) {
+        Holder h = null;
+        Holder[] arr = new Holder[2];
+        System.out.print(""start "");
+        Holder.touch();
+        Holder.touch();
+    }
+}
+
+What is the result?",start init,init start,init init start,start init init
+"Given:
+public class Test {
+    final int x;
+    { x = 7; }
+    public static void main(String[] args) {
+        System.out.println(new Test().x);
+    }
+}
+
+What is the result?",7,0,"Compilation error, because final fields must be assigned in a constructor",null
+"Given:
+public class Test {
+    final int x;
+    { x = 7; }
+    Test() { x = 8; }
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because x might already have been assigned",It compiles and x is 8,It compiles and x is 7,A runtime exception is thrown
+"Given:
+public class Test {
+    static int count;
+    { count++; }
+    Test() { }
+    Test(int n) { this(); }
+    public static void main(String[] args) {
+        new Test();
+        new Test(5);
+        System.out.println(count);
+    }
+}
+
+What is the result?",2,3,1,Compilation error
+"When a constructor begins with this(...), when does the instance initializer run?","Only once, in the constructor that calls super(...) (explicitly or implicitly), not again in the constructor that called this(...)",Once in each constructor in the chain,Never,Before the this(...) call in every constructor
+"Given:
+public class Test {
+    static {
+        throw new RuntimeException(""bad"");
+    }
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the static initializer cannot complete normally",An ExceptionInInitializerError is thrown,No output,A RuntimeException is thrown
+"Given:
+public class Test {
+    static Test INSTANCE = new Test();
+    static int count = 0;
+    Test() { count++; }
+    public static void main(String[] args) {
+        System.out.println(count);
+    }
+}
+
+What is the result?",0,1,2,Compilation error
+"Given:
+public class Test {
+    static int count = 0;
+    static Test INSTANCE = new Test();
+    Test() { count++; }
+    public static void main(String[] args) {
+        System.out.println(count);
+    }
+}
+
+What is the result?",1,0,2,Compilation error
+"Which members does the compiler generate automatically for record Point(int x, int y) { }?","private final fields x and y, a canonical constructor, accessors x() and y(), and equals(), hashCode() and toString()",Public mutable fields x and y with getX() and setX() methods,Only a no-argument constructor,Accessors getX() and getY() only
+Which statement about the class that a record extends is true?,Every record implicitly extends java.lang.Record and cannot extend any other class,A record can extend any non-final class,A record extends Object directly and may extend one other class,A record can extend another record
+Which statement about record classes is true?,"They are implicitly final, so no class can extend a record",They are implicitly abstract,They can be extended by other records,They can be declared sealed with permitted subclasses
+Which of these can a record body NOT declare?,An instance field,A static field,An instance method,A nested type
+Which of these can a record body declare?,"Static fields, static and instance methods, constructors, static initializers and nested types",Instance fields and instance initializers,Only methods,Only the compact constructor
+What is a compact canonical constructor in a record?,A canonical constructor declared without a parameter list; the component fields are assigned automatically at its end,A constructor with no parameters,A constructor that calls super(),A static factory method
+"Given:
+record Point(int x, int y) { }
+public class Test {
+    public static void main(String[] args) {
+        Point p = new Point(1, 2);
+        System.out.println(p + "" "" + p.x() + "" "" + p.equals(new Point(1, 2)));
+    }
+}
+
+What is the result?","Point[x=1, y=2] 1 true",Point@<hash> 1 false,"Point(1, 2) 1 true","Point[x=1, y=2] 1 false"
+"Given:
+record Point(int x, int y) { }
+public class Test {
+    public static void main(String[] args) {
+        Point p = new Point(1, 2);
+        System.out.println(p.getX());
+    }
+}
+
+What is the result?",Compilation error,1,0,A NoSuchMethodError is thrown
+"Given:
+record Point(int x, int y) { }
+public class Test {
+    public static void main(String[] args) {
+        Point p = new Point(1, 2);
+        p.x = 5;
+    }
+}
+
+What is the result?",Compilation error,It compiles and x becomes 5,An UnsupportedOperationException is thrown,It compiles and the assignment is ignored
+"Given:
+record Point(int x, int y) { }
+public class Test {
+    public static void main(String[] args) {
+        Point p = new Point();
+    }
+}
+
+What is the result?",Compilation error,"p is Point[x=0, y=0]",A NullPointerException is thrown,p is null
+"Given:
+record Point(int x, int y) {
+    int z;
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because records cannot declare instance fields",It compiles and runs,It compiles and z is always 0,A runtime exception is thrown
+"Given:
+record Point(int x, int y) {
+    static int created;
+    static Point origin() { return new Point(0, 0); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Point.origin() + "" "" + Point.created);
+    }
+}
+
+What is the result?","Point[x=0, y=0] 0","Compilation error, because records cannot declare static fields","Point[x=0, y=0] 1",null 0
+"Given:
+record Range(int lo, int hi) {
+    Range {
+        if (lo > hi) throw new IllegalArgumentException(lo + "">"" + hi);
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Range(1, 5));
+        System.out.println(new Range(5, 1));
+    }
+}
+
+What is the result?","Range[lo=1, hi=5] then an IllegalArgumentException with the message 5>1 is thrown","Compilation error, because the compact constructor has no parameter list","Range[lo=1, hi=5] then Range[lo=5, hi=1]",An IllegalArgumentException is thrown before anything is printed
+"Given:
+record Name(String value) {
+    Name {
+        value = value.strip().toUpperCase();
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Name(""  ann "").value());
+    }
+}
+
+What is the result?",ANN,  ann ,"Compilation error, because parameters cannot be reassigned",ann
+"Given:
+record Name(String value) {
+    Name {
+        this.value = value.strip();
+    }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a compact constructor cannot assign the component fields",It compiles and runs,It compiles but value is assigned twice at runtime,A runtime exception is thrown
+"Given:
+record Name(String value) {
+    Name(String value) {
+        this.value = value.strip();
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(""["" + new Name("" x "").value() + ""]"");
+    }
+}
+
+What is the result?",[x],[ x ],"Compilation error, because records only allow compact constructors",[null]
+"Given:
+record Name(String value) {
+    Name(String value) {
+        System.out.println(value);
+    }
+}
+public class Test {
+    public static void main(String[] args) { new Name(""x""); }
+}
+
+What is the result?","Compilation error, because the field value is not assigned in the canonical constructor",x,null,No output
+"Given:
+record Point(int x, int y) {
+    Point(int x) { this(x, 0); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Point(4));
+    }
+}
+
+What is the result?","Point[x=4, y=0]","Compilation error, because records allow only the canonical constructor","Point[x=4, y=4]","Point[x=0, y=0]"
+"Given:
+record Point(int x, int y) {
+    Point(int x) { }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a non-canonical record constructor must start by invoking another constructor with this(...)","It compiles, and y defaults to 0","It compiles, and both fields default to 0",A runtime exception is thrown
+"Given:
+record Point(int x, int y) {
+    Point(String s) {
+        String[] parts = s.split("","");
+        this(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]));
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Point(""3,7""));
+    }
+}
+
+What is the result?","Point[x=3, y=7]","Compilation error, because this(...) must be the first statement","Point[x=0, y=0]",A NumberFormatException is thrown
+"Given:
+record Point(int x, int y) {
+    Point {
+        super();
+    }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a canonical record constructor cannot call super(...)",It compiles and runs,"It compiles, and Record's constructor runs twice",A runtime exception is thrown
+"Given:
+record Point(int x, int y) {
+    public int x() { return x * 10; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Point p = new Point(1, 2);
+        System.out.println(p.x() + "" "" + p);
+    }
+}
+
+What is the result?","10 Point[x=1, y=2]","10 Point[x=10, y=2]","1 Point[x=1, y=2]","Compilation error, because accessors cannot be overridden"
+"Given:
+record Point(int x, int y) {
+    int x() { return x; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because an explicit accessor must be public",It compiles and runs,"It compiles, and x() becomes package-private",A runtime exception is thrown
+"Given:
+record Point(int x, int y) {
+    @Override
+    public String toString() { return ""("" + x + "","" + y + "")""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Point(3, 4));
+    }
+}
+
+What is the result?","(3,4)","Point[x=3, y=4]",Compilation error,Point@<hash>
+"Given:
+import java.util.*;
+record Tag(String name) { }
+public class Test {
+    public static void main(String[] args) {
+        Set<Tag> tags = new HashSet<>();
+        tags.add(new Tag(""a""));
+        tags.add(new Tag(""a""));
+        tags.add(new Tag(""b""));
+        System.out.println(tags.size());
+    }
+}
+
+What is the result?",2,3,1,Compilation error
+"Given:
+import java.util.*;
+record Bag(List<String> items) { }
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""a""));
+        Bag bag = new Bag(list);
+        list.add(""b"");
+        System.out.println(bag.items());
+    }
+}
+
+What is the result?","[a, b]",[a],Compilation error,An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+record Bag(List<String> items) {
+    Bag { items = List.copyOf(items); }
+}
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""a""));
+        Bag bag = new Bag(list);
+        list.add(""b"");
+        System.out.println(bag.items());
+    }
+}
+
+What is the result?",[a],"[a, b]",Compilation error,An UnsupportedOperationException is thrown
+Which statement about the immutability of records is true?,"Records are shallowly immutable: the component fields are final, but objects they refer to may still be mutable","Records are deeply immutable, so all referenced objects are copied",Record fields can be changed through setters,Records cannot hold references to mutable objects
+"Given:
+record Pair<A, B>(A first, B second) {
+    <C> Pair<A, C> withSecond(C c) { return new Pair<>(first, c); }
+}
+public class Test {
+    public static void main(String[] args) {
+        var p = new Pair<>(""x"", 1).withSecond(2.5);
+        System.out.println(p);
+    }
+}
+
+What is the result?","Pair[first=x, second=2.5]","Pair[first=x, second=1]","Compilation error, because records cannot be generic","Pair[x, 2.5]"
+"Given:
+interface Shape { double area(); }
+record Square(double side) implements Shape {
+    public double area() { return side * side; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Shape s = new Square(3);
+        System.out.println(s.area());
+    }
+}
+
+What is the result?",9.0,9,Compilation error,6.0
+"Given:
+record Point(int x, int y) { }
+record Point3(int x, int y, int z) extends Point { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?",Compilation error,It compiles and runs,"It compiles, and Point3 inherits x and y",A runtime exception is thrown
+"Given:
+record Point(int x, int y) { }
+public class Test {
+    public static void main(String[] args) {
+        Object o = new Point(3, 4);
+        if (o instanceof Point(int x, int y)) {
+            System.out.println(x + y);
+        }
+    }
+}
+
+What is the result?",7,34,Compilation error,No output
+"Given:
+record Point(int x, int y) { }
+public class Test {
+    static String where(Object o) {
+        return switch (o) {
+            case Point(int x, int y) when x == y -> ""diagonal"";
+            case Point(var x, var y) -> ""point "" + x;
+            default -> ""other"";
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(where(new Point(2, 2)) + "", "" + where(new Point(1, 5)) + "", "" + where(""s""));
+    }
+}
+
+What is the result?","diagonal, point 1, other","point 2, point 1, other","diagonal, diagonal, other",Compilation error
+"Given:
+record Wrapper(Object value) { }
+public class Test {
+    public static void main(String[] args) {
+        Object o = new Wrapper(null);
+        if (o instanceof Wrapper(String s)) {
+            System.out.println(""string "" + s);
+        } else {
+            System.out.println(""no match"");
+        }
+    }
+}
+
+What is the result?",no match,string null,A NullPointerException is thrown,Compilation error
+"Given:
+record Wrapper(Object value) { }
+public class Test {
+    public static void main(String[] args) {
+        Object o = new Wrapper(null);
+        if (o instanceof Wrapper(var v)) {
+            System.out.println(""matched "" + v);
+        }
+    }
+}
+
+What is the result?",matched null,No output,A NullPointerException is thrown,Compilation error
+"Given:
+record Point(int x, int y) { }
+public class Test {
+    public static void main(String[] args) {
+        Object o = new Point(3, 4);
+        if (o instanceof Point(int x, _)) {
+            System.out.println(""x="" + x);
+        }
+    }
+}
+
+What is the result?",x=3,"Compilation error, because _ is not a valid pattern",x=4,No output
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        record Score(String who, int pts) { }
+        var s = new Score(""Lee"", 9);
+        System.out.println(s.who() + "":"" + s.pts());
+    }
+}
+
+What is the result?",Lee:9,"Compilation error, because records cannot be declared in a method","Score[who=Lee, pts=9]",null:0
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int bonus = 5;
+        record Score(int pts) {
+            int total() { return pts + bonus; }
+        }
+        System.out.println(new Score(1).total());
+    }
+}
+
+What is the result?","Compilation error, because a local record is implicitly static and cannot capture local variables",6,1,5
+"Given:
+record Point(int x, int y) { }
+public class Test {
+    public static void main(String[] args) {
+        Point a = new Point(1, 2);
+        Point b = new Point(1, 2);
+        System.out.println((a == b) + "" "" + a.equals(b) + "" "" + (a.hashCode() == b.hashCode()));
+    }
+}
+
+What is the result?",false true true,true true true,false false false,false true false
+"Given:
+record Point(int x, int y) {
+    Point {
+        if (x < 0) x = 0;
+    }
+    Point(int x) { this(x, x); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Point(-3));
+    }
+}
+
+What is the result?","Point[x=0, y=-3]","Point[x=0, y=0]","Point[x=-3, y=-3]",Compilation error
+"Given:
+record Temp(double celsius) {
+    static final double ABS_ZERO = -273.15;
+    Temp {
+        if (celsius < ABS_ZERO) throw new IllegalArgumentException(""too cold"");
+    }
+    Temp fahrenheitCopy() { return new Temp(celsius * 9 / 5 + 32); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Temp(100).fahrenheitCopy());
+    }
+}
+
+What is the result?",Temp[celsius=212.0],Temp[celsius=100.0],Compilation error,An IllegalArgumentException is thrown
+"Given:
+record Point(int x, int y) {
+    {
+        System.out.println(""init"");
+    }
+}
+public class Test {
+    public static void main(String[] args) { new Point(1, 2); }
+}
+
+What is the result?","Compilation error, because records cannot declare instance initializers",init,No output,A runtime exception is thrown
+"Given:
+record Point(int x, int y) {
+    static {
+        System.out.print(""static "");
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        new Point(1, 2);
+        new Point(3, 4);
+        System.out.println(""done"");
+    }
+}
+
+What is the result?",static done,static static done,done,"Compilation error, because records cannot declare static initializers"
+"Given:
+record Point(int x, int y) {
+    Point {
+        System.out.print(""compact "");
+    }
+    Point(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the canonical constructor is declared twice",It compiles and runs,compact,A runtime exception is thrown
+What is a record component's accessor method called for record Person(String name) { }?,name(),getName(),name,getname()
+Which statement about the parameter names of a compact canonical constructor is true?,They are implicit and match the record components exactly,They can be chosen freely in the constructor,They must be prefixed with this,There are no parameters available inside a compact constructor
+Which statement about annotations and modifiers on record components is true?,"Components may carry annotations, but they cannot have modifiers such as final or private",Components must be declared private final,Components can be declared static,Components may be declared public to make them mutable
+Which statement about a canonical constructor that a record declares explicitly is true?,It must be at least as accessible as the record class,It must be private,It may throw any checked exception without restriction,It must be declared static
+"Given:
+public record Test(String name) {
+    private Test { }
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the canonical constructor must be at least as accessible as the record",It compiles and runs,"It compiles, and Test can only be created from inside",A runtime exception is thrown
+Which statement best compares a record with an ordinary final class that has private final fields?,"The record declares its state in the header, and the compiler derives the constructor, accessors, equals, hashCode and toString from it","The record can have mutable fields, but the class cannot",Only the class can implement interfaces,The record must be declared in its own source file
+"Given:
+record Counter(int value) {
+    Counter increment() { return new Counter(value + 1); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Counter c = new Counter(0);
+        c.increment();
+        c = c.increment().increment();
+        System.out.println(c.value());
+    }
+}
+
+What is the result?",2,3,0,1

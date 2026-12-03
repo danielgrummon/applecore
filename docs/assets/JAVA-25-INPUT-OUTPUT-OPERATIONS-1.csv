@@ -1,0 +1,2736 @@
+Question,Correct Answer,Wrong Answer 1,Wrong Answer 2,Wrong Answer 3
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        try (FileWriter w = new FileWriter(""a.txt"")) {
+            w.write(""Hello"");
+        }
+        try (FileReader r = new FileReader(""a.txt"")) {
+            int c;
+            while ((c = r.read()) != -1) System.out.print((char) c);
+        }
+        System.out.println();
+    }
+}
+
+What is the result?",Hello,72101108108111,Hello followed by -1,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        try (FileWriter w = new FileWriter(""a.txt"")) { w.write(""AB""); }
+        try (FileWriter w = new FileWriter(""a.txt"")) { w.write(""C""); }
+        try (FileWriter w = new FileWriter(""a.txt"", true)) { w.write(""D""); }
+        try (BufferedReader r = new BufferedReader(new FileReader(""a.txt""))) {
+            System.out.println(r.readLine());
+        }
+    }
+}
+
+What is the result?",CD,ABCD,ABD,D
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        try (BufferedWriter w = new BufferedWriter(new FileWriter(""lines.txt""))) {
+            w.write(""one"");
+            w.newLine();
+            w.write(""two"");
+        }
+        try (BufferedReader r = new BufferedReader(new FileReader(""lines.txt""))) {
+            String line;
+            int count = 0;
+            while ((line = r.readLine()) != null) count++;
+            System.out.println(count + "" "" + r.readLine());
+        }
+    }
+}
+
+What is the result?",2 null,3 null,2 two,An EOFException is thrown
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try (FileReader r = new FileReader(""missing.txt"")) {
+            System.out.println(""Opened"");
+        } catch (FileNotFoundException e) {
+            System.out.println(""FNF"");
+        } catch (IOException e) {
+            System.out.println(""IO"");
+        }
+    }
+}
+
+What is the result?",FNF,IO,Opened,Compilation error: unreachable catch block
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try (FileReader r = new FileReader(""missing.txt"")) {
+            System.out.println(""Opened"");
+        } catch (IOException e) {
+            System.out.println(""IO"");
+        } catch (FileNotFoundException e) {
+            System.out.println(""FNF"");
+        }
+    }
+}
+
+What is the result?",Compilation error,IO,FNF,Opened
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) {
+        FileWriter w = new FileWriter(""x.txt"");
+        w.write(""x"");
+        w.close();
+    }
+}
+
+What is the result?",Compilation error,Writes x to x.txt,An IOException is thrown,Nothing happens
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        InputStream in = new InputStream();
+    }
+}
+
+What is the result?",Compilation error,Creates an empty input stream,An IOException is thrown,An InstantiationException is thrown
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        ByteArrayOutputStream bout = new ByteArrayOutputStream();
+        bout.write(65);
+        bout.write(""BC"".getBytes());
+        System.out.println(bout + "" "" + bout.size() + "" "" + bout.toByteArray()[0]);
+    }
+}
+
+What is the result?",ABC 3 65,65BC 3 65,ABC 3 A,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        InputStream in = new ByteArrayInputStream(new byte[]{10, 20, 30, 40, 50});
+        byte[] buf = new byte[3];
+        int n1 = in.read(buf);
+        int n2 = in.read(buf);
+        int n3 = in.read(buf);
+        System.out.println(n1 + "" "" + n2 + "" "" + n3 + "" "" + buf[0]);
+    }
+}
+
+What is the result?",3 2 -1 40,3 3 -1 40,3 2 0 40,3 2 -1 10
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        InputStream in = new ByteArrayInputStream(""abcdef"".getBytes());
+        in.skip(2);
+        System.out.print((char) in.read());
+        in.mark(10);
+        System.out.print((char) in.read());
+        System.out.print((char) in.read());
+        in.reset();
+        System.out.println((char) in.read());
+    }
+}
+
+What is the result?",cded,cdec,abca,cdef
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        try (FileInputStream in = new FileInputStream(writeFile())) {
+            System.out.println(in.markSupported());
+        }
+        try (BufferedInputStream in = new BufferedInputStream(new FileInputStream(""data.bin""))) {
+            System.out.println(in.markSupported());
+        }
+    }
+    static String writeFile() throws IOException {
+        try (FileOutputStream out = new FileOutputStream(""data.bin"")) { out.write(1); }
+        return ""data.bin"";
+    }
+}
+
+What is the result?",false then true,true then true,false then false,true then false
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        try (DataOutputStream out = new DataOutputStream(new FileOutputStream(""d.bin""))) {
+            out.writeInt(7);
+            out.writeUTF(""hi"");
+            out.writeBoolean(true);
+        }
+        try (DataInputStream in = new DataInputStream(new FileInputStream(""d.bin""))) {
+            System.out.println(in.readInt() + "" "" + in.readUTF() + "" "" + in.readBoolean());
+        }
+    }
+}
+
+What is the result?",7 hi true,7 hi 1,An EOFException is thrown,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        try (DataOutputStream out = new DataOutputStream(new FileOutputStream(""d.bin""))) {
+            out.writeShort(1);
+        }
+        try (DataInputStream in = new DataInputStream(new FileInputStream(""d.bin""))) {
+            System.out.println(in.readInt());
+        }
+    }
+}
+
+What is the result?",An EOFException is thrown,1,-1,0
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        try (FileOutputStream out = new FileOutputStream(""d.bin"")) {
+            out.write(300);
+        }
+        try (FileInputStream in = new FileInputStream(""d.bin"")) {
+            System.out.println(in.read() + "" "" + in.read());
+        }
+    }
+}
+
+What is the result?",44 -1,300 -1,1 44,An IOException is thrown because 300 does not fit in a byte
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(""p.txt""))) {
+            pw.printf(""%s-%03d%n"", ""id"", 7);
+            pw.println(3.5);
+            pw.print(true);
+        }
+        try (BufferedReader r = new BufferedReader(new FileReader(""p.txt""))) {
+            r.lines().forEach(System.out::println);
+        }
+    }
+}
+
+What is the result?","id-007 then 3.5 then true, on three lines",id-7 then 3.5 then true,id-007 3.5 true on one line,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        PrintWriter pw = new PrintWriter(new FileWriter(""p.txt""));
+        pw.close();
+        pw.println(""after close"");
+        System.out.println(pw.checkError());
+    }
+}
+
+What is the result?",true,An IOException is thrown,false,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        Writer w = new FileWriter(""w.txt"");
+        w.close();
+        w.write(""x"");
+    }
+}
+
+What is the result?",An IOException is thrown,x is written to w.txt,Nothing happens,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        FileWriter fw = new FileWriter(""b.txt"");
+        BufferedWriter bw = new BufferedWriter(fw);
+        bw.write(""data"");
+        try (BufferedReader r = new BufferedReader(new FileReader(""b.txt""))) {
+            System.out.println(r.readLine());
+        }
+        bw.close();
+    }
+}
+
+What is the result?","null, because the buffered data has not been flushed to the file yet",data,An IOException is thrown,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Res implements AutoCloseable {
+        private final String name;
+        Res(String name) { this.name = name; System.out.print(""open-"" + name + "" ""); }
+        public void close() { System.out.print(""close-"" + name + "" ""); }
+    }
+    public static void main(String[] args) {
+        try (Res a = new Res(""A""); Res b = new Res(""B"")) {
+            System.out.print(""body "");
+        }
+        System.out.println();
+    }
+}
+
+What is the result?",open-A open-B body close-B close-A,open-A open-B body close-A close-B,open-A body close-A open-B close-B,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        StringWriter sw = new StringWriter();
+        try (BufferedWriter bw = new BufferedWriter(sw)) {
+            bw.write(""abc"");
+            bw.write(""defg"", 1, 2);
+        }
+        Reader r = new StringReader(sw.toString());
+        char[] buf = new char[10];
+        int n = r.read(buf);
+        System.out.println(sw + "" "" + n);
+    }
+}
+
+What is the result?",abcef 5,abcdefg 7,abcde 5,abcef 10
+"Given:
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        try (Writer w = new OutputStreamWriter(new FileOutputStream(""u.txt""), StandardCharsets.UTF_8)) {
+            w.write(""café"");
+        }
+        try (InputStream in = new FileInputStream(""u.txt"")) {
+            System.out.println(in.readAllBytes().length);
+        }
+        try (Reader r = new InputStreamReader(new FileInputStream(""u.txt""), StandardCharsets.UTF_8)) {
+            int n = 0;
+            while (r.read() != -1) n++;
+            System.out.println(n);
+        }
+    }
+}
+
+What is the result?",5 then 4,4 then 4,5 then 5,8 then 4
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        InputStream in = new ByteArrayInputStream(""copy me"".getBytes());
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        long n = in.transferTo(out);
+        System.out.println(n + "" "" + out);
+    }
+}
+
+What is the result?",7 copy me,0 copy me,7 an empty string,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        InputStream in = new ByteArrayInputStream(""abcdef"".getBytes());
+        byte[] first = in.readNBytes(2);
+        byte[] rest = in.readAllBytes();
+        System.out.println(new String(first) + "" "" + new String(rest) + "" "" + in.read());
+    }
+}
+
+What is the result?",ab cdef -1,ab abcdef -1,ab cdef 0,An EOFException is thrown
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        System.out.println(InputStream.nullInputStream().read() + "" "" + Reader.nullReader().read());
+        OutputStream.nullOutputStream().write(1);
+        Writer.nullWriter().write(""x"");
+        System.out.println(""done"");
+    }
+}
+
+What is the result?",-1 -1 then done,0 0 then done,An IOException is thrown,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        try (Reader r = Reader.of(""text"")) {
+            char[] buf = new char[2];
+            System.out.println(r.read(buf) + "" "" + new String(buf) + "" "" + r.read(buf) + "" "" + r.read(buf));
+        }
+    }
+}
+
+What is the result?",2 te 2 -1,2 te 2 0,4 text -1 -1,Compilation error: Reader has no of method
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        BufferedReader r = new BufferedReader(new FileInputStream(""any.txt""));
+    }
+}
+
+What is the result?",Compilation error,An IOException is thrown,A FileNotFoundException is thrown,Opens the file for reading
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        try (var w = new PrintWriter(""pw.txt"")) { w.print(""x""); }
+        try (var r = new BufferedReader(new InputStreamReader(new FileInputStream(""pw.txt"")))) {
+            System.out.println(r.readLine());
+        }
+    }
+}
+
+What is the result?",x,Compilation error: PrintWriter does not accept a file name,null,An IOException is thrown
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        File f = new File(""dir/sub/file.txt"");
+        System.out.println(f.exists() + "" "" + f.getName() + "" "" + f.getParent());
+        System.out.println(f.getParentFile().mkdirs() + "" "" + f.createNewFile() + "" "" + f.createNewFile() + "" "" + f.length());
+    }
+}
+
+What is the result?",false file.txt dir/sub then true true false 0,true file.txt dir/sub then true true true 0,false file.txt sub then true true false 0,An IOException is thrown because the file does not exist
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        File dir = new File(""emptydir"");
+        dir.mkdir();
+        new File(dir, ""f.txt"").createNewFile();
+        System.out.println(dir.delete() + "" "" + dir.isDirectory() + "" "" + dir.list().length);
+    }
+}
+
+What is the result?",false true 1,true false 0,false true 0,An IOException is thrown
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        try (var in = new BufferedInputStream(new ByteArrayInputStream(new byte[]{1, 2, 3}))) {
+            int b, sum = 0;
+            while ((b = in.read()) != -1) sum += b;
+            System.out.println(sum);
+        }
+    }
+}
+
+What is the result?",6,5,-1,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        try (var w = new FileWriter(""n.txt"")) { w.write(""a\nb\nc""); }
+        try (var r = new LineNumberReader(new FileReader(""n.txt""))) {
+            r.readLine(); r.readLine();
+            System.out.println(r.getLineNumber() + "" "" + r.readLine());
+        }
+    }
+}
+
+What is the result?",2 c,1 b,3 c,2 b
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        try (var r = new BufferedReader(new StringReader(""x y\nz""))) {
+            System.out.println(r.lines().count());
+        }
+    }
+}
+
+What is the result?",2,3,1,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) {
+        try (FileReader r = new FileReader(""f.txt""); r = null) {
+        }
+    }
+}
+
+What is the result?",Compilation error,A NullPointerException is thrown,A FileNotFoundException is thrown,No output
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        FileWriter w = new FileWriter(""r.txt"");
+        try (w) {
+            w.write(""ok"");
+        }
+        System.out.println(new BufferedReader(new FileReader(""r.txt"")).readLine());
+    }
+}
+
+What is the result?",ok,Compilation error: a resource must be declared in the try,null,An IOException is thrown
+Which classes are the abstract base classes for character streams in java.io?,Reader and Writer,InputStream and OutputStream,BufferedReader and BufferedWriter,FileReader and FileWriter
+Which classes are the abstract base classes for byte streams in java.io?,InputStream and OutputStream,Reader and Writer,DataInput and DataOutput,FileInputStream and FileOutputStream
+What does InputStream.read() return when the end of the stream is reached?,-1,0,null,It throws an EOFException
+What does BufferedReader.readLine() return when the end of the stream is reached?,null,An empty string,-1,It throws an EOFException
+Which statement about low-level and high-level streams is true?,A high-level stream such as BufferedReader wraps another stream; a low-level stream such as FileReader connects directly to a source such as a file,A high-level stream can only be created from a file name,Low-level streams always provide buffering,High-level streams cannot be closed
+Why should a BufferedWriter be flushed or closed?,Data stays in the buffer and is not guaranteed to reach the underlying file until flush() or close() is called,"Without flushing, the file is deleted when the program ends",flush() is required before the first write() call,"BufferedWriter writes directly to disk, so flushing is never needed"
+Which stream class reads primitive values such as int and double from a binary stream?,DataInputStream,BufferedReader,Scanner,PrintStream
+Which class lets you specify the character encoding when converting a byte stream into a character stream?,InputStreamReader,FileInputStream,BufferedInputStream,StringReader
+Which statement about closing wrapped streams is true?,Closing the outermost stream also closes the streams it wraps,"Each wrapped stream must be closed separately, inner first",Closing the outer stream leaves the file open,"Streams close automatically when they go out of scope, even without try-with-resources"
+Which method of OutputStream forces buffered bytes to be written to the destination?,flush(),close() is the only option,commit(),sync()
+Which statement about Java 24's Reader.of(CharSequence) is true?,"It returns a Reader that reads characters from the given CharSequence, similar to a StringReader",It opens a file whose name is the given string,It reads the whole CharSequence into a byte array,It returns a Writer
+Which method of InputStream copies all remaining bytes to an OutputStream and returns the number of bytes copied?,transferTo(OutputStream),copyTo(OutputStream),pipe(OutputStream),writeAll(OutputStream)
+Which exception does DataInputStream.readInt() throw if the stream ends before four bytes are read?,EOFException,NoSuchElementException,IllegalStateException,It returns -1
+"Given:
+void main() {
+    IO.println(""Hello"");
+    IO.print(""Java "");
+    IO.println(25);
+}
+
+What is the result?",Hello then Java 25,HelloJava 25,Compilation error: main must be static,Compilation error: IO is not imported
+"Given:
+void main() {
+    String name = IO.readln(""Name: "");
+    IO.println(""Hi "" + name);
+}
+
+The program is run with standard input redirected from an empty file. What is the result?","Name: is printed, then Hi null because no input is available",Hi Name:,An EOFException is thrown,Compilation error
+Which statement about the java.lang.IO class in Java 25 is true?,"It provides static methods such as print(), println() and readln() for simple console I/O, and it is available without an import",It must be imported from java.io before use,It is a preview API that requires --enable-preview,Its readln() method returns a char[]
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Console c = System.console();
+        if (c == null) {
+            System.out.println(""No console"");
+        } else {
+            c.printf(""Console%n"");
+        }
+    }
+}
+
+The program is run with its standard input and output redirected to files. What is the result?",No console,Console,A NullPointerException is thrown,Compilation error
+Why does Console.readPassword() return a char[] instead of a String?,"So the caller can overwrite the array after use, because a String is immutable and may stay in memory",Because passwords may only contain ASCII characters,Because String cannot hold special characters,So the password is automatically encrypted
+"Which statement about Console.readLine(String fmt, Object... args) is true?",It prints a formatted prompt and then reads a line of text from the console,It reads the line without echoing the characters,It returns the line including the line terminator,"It throws IOException, which must be caught"
+Which methods does java.io.Console provide?,"readLine(), readPassword(), printf(), format(), reader() and writer()","readInt(), readDouble() and readBoolean()","open(), close() and flush() only","nextLine(), nextInt() and hasNext()"
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) {
+        PrintStream original = System.out;
+        ByteArrayOutputStream capture = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(capture));
+        System.out.print(""hidden"");
+        System.setOut(original);
+        System.out.println(""captured="" + capture);
+    }
+}
+
+What is the result?",captured=hidden,hidden captured=hidden,captured=,Compilation error
+"Given:
+import java.io.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.setIn(new ByteArrayInputStream(""12 apples\n3"".getBytes()));
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        String w = sc.next();
+        int b = sc.nextInt();
+        System.out.println(a + b + "" "" + w);
+    }
+}
+
+What is the result?",15 apples,123 apples,An InputMismatchException is thrown,15 12apples
+"Given:
+import java.io.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(""abc"");
+        int n = sc.nextInt();
+        System.out.println(n);
+    }
+}
+
+What is the result?",An InputMismatchException is thrown,0,abc,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        System.setIn(new ByteArrayInputStream(""first\nsecond\n"".getBytes()));
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        System.out.println(in.readLine().toUpperCase() + "" "" + in.readLine() + "" "" + in.readLine());
+    }
+}
+
+What is the result?",FIRST second null,FIRST SECOND null,first second,An EOFException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.printf(""%-5s|%5.1f|%x%n"", ""ab"", 3.14159, 255);
+        System.out.format(""%s has %d items%n"", ""cart"", 3);
+    }
+}
+
+What is the result?",ab   |  3.1|ff then cart has 3 items,ab|3.1|255 then cart has 3 items,   ab|3.14159|ff then cart has 3 items,Compilation error
+Which statement about System.out and System.err is true?,Both are PrintStream objects; System.err is meant for error messages and can be redirected separately from System.out,System.err is a Writer and System.out is an OutputStream,System.err cannot be redirected,Output written to System.err is always discarded
+What is the type of System.in?,InputStream,Reader,Scanner,BufferedReader
+Which method replaces the standard output stream used by System.out?,System.setOut(PrintStream),System.out = new PrintStream(...),System.redirectOut(OutputStream),PrintStream.setDefault(...)
+What does Console.isTerminal() report?,Whether the console is connected to an interactive terminal,Whether the program is about to terminate,Whether System.in has been closed,Whether the console supports color
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.print(""A"");
+        System.err.print(""B"");
+        System.out.println(""C"");
+    }
+}
+
+What is the result?",AC is written to standard output and B to standard error,ABC is written to standard output,Compilation error,Only AC is printed; B is discarded
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) {
+        PrintStream ps = new PrintStream(new ByteArrayOutputStream());
+        ps.println(""x"");
+        System.out.println(ps.checkError());
+    }
+}
+
+What is the result?",false,true,x,Compilation error: println throws IOException
+Which statement about PrintStream and PrintWriter methods is true?,Their print and println methods do not throw IOException; errors are reported through checkError(),"Their print methods throw IOException, which must be caught",They can only write String values,They cannot write to files
+"A compact source file contains void main() { IO.println(""Hi""); } and nothing else. How is it run in Java 25?","With java Hello.java, where the file declares an implicit class with an instance main method",It cannot run because main must be public static,Only after compiling with --enable-preview,Only from jshell
+"Given:
+import java.io.*;
+
+public class Test {
+    static class User implements Serializable {
+        String name = ""ann"";
+        transient String password = ""secret"";
+        int age = 30;
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        User u = roundTrip(new User());
+        System.out.println(u.name + "" "" + u.password + "" "" + u.age);
+    }
+}
+
+What is the result?",ann null 30,ann secret 30,null null 0,A NotSerializableException is thrown
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Box implements Serializable {
+        transient int count = 5;
+        transient boolean flag = true;
+        Box() { count = 10; }
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Box b = roundTrip(new Box());
+        System.out.println(b.count + "" "" + b.flag);
+    }
+}
+
+What is the result?",0 false,10 true,5 true,10 false
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Item {
+        String label = ""x"";
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Item i = roundTrip(new Item());
+        System.out.println(i.label);
+    }
+}
+
+What is the result?",A NotSerializableException is thrown,x,null,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Engine { int hp = 100; }
+    static class Car implements Serializable {
+        String model = ""Z"";
+        Engine engine = new Engine();
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Car c = roundTrip(new Car());
+        System.out.println(c.model);
+    }
+}
+
+What is the result?",A NotSerializableException is thrown because Engine is not Serializable,Z,"Z, with engine set to null",Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Engine { int hp = 100; }
+    static class Car implements Serializable {
+        String model = ""Z"";
+        transient Engine engine = new Engine();
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Car c = roundTrip(new Car());
+        System.out.println(c.model + "" "" + c.engine);
+    }
+}
+
+What is the result?",Z null,A NotSerializableException is thrown,Z Engine@ followed by a hash code,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Counter implements Serializable {
+        static int total = 1;
+        int value = 1;
+    }
+
+    public static void main(String[] args) throws Exception {
+        Counter c = new Counter();
+        c.value = 7;
+        Counter.total = 7;
+        byte[] data = serialize(c);
+        Counter.total = 99;
+        Counter copy = deserialize(data);
+        System.out.println(copy.value + "" "" + Counter.total);
+    }
+    static byte[] serialize(Object o) throws IOException {
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(b)) { out.writeObject(o); }
+        return b.toByteArray();
+    }
+    @SuppressWarnings(""unchecked"")
+    static <T> T deserialize(byte[] d) throws Exception {
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(d))) { return (T) in.readObject(); }
+    }
+}
+
+What is the result?",7 99,7 7,1 1,1 99
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Animal {
+        String type = ""unknown"";
+        Animal() { System.out.print(""Animal() ""); type = ""animal""; }
+    }
+    static class Dog extends Animal implements Serializable {
+        String name = ""rex"";
+        Dog() { System.out.print(""Dog() ""); }
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Dog d = new Dog();
+        d.type = ""pet"";
+        d.name = ""max"";
+        System.out.println();
+        Dog copy = roundTrip(d);
+        System.out.println(copy.type + "" "" + copy.name);
+    }
+}
+
+What is the result?",Animal() Dog() then Animal() animal max,Animal() Dog() then Animal() Dog() pet max,Animal() Dog() then pet max,Animal() Dog() then Animal() animal rex
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Base {
+        Base(int x) { }
+    }
+    static class Child extends Base implements Serializable {
+        Child() { super(1); }
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Child c = roundTrip(new Child());
+        System.out.println(""OK"");
+    }
+}
+
+What is the result?",An InvalidClassException is thrown during deserialization because Base has no accessible no-argument constructor,OK,A NotSerializableException is thrown during serialization,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Point implements Serializable {
+        int x = 1;
+        { System.out.print(""init ""); }
+        Point() { System.out.print(""ctor ""); }
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Point p = new Point();
+        p.x = 5;
+        System.out.print(""| "");
+        Point q = roundTrip(p);
+        System.out.println(q.x);
+    }
+}
+
+What is the result?",init ctor | 5,init ctor | init ctor 5,init ctor | init ctor 1,init ctor | 1
+"Given:
+import java.io.*;
+
+public class Test {
+    record Range(int lo, int hi) implements Serializable {
+        Range {
+            System.out.print(""check "");
+            if (lo > hi) throw new IllegalArgumentException();
+        }
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Range r = roundTrip(new Range(1, 5));
+        System.out.println(r);
+    }
+}
+
+What is the result?","check check Range[lo=1, hi=5]","check Range[lo=1, hi=5]",A NotSerializableException is thrown because records cannot be serialized,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    enum Level { LOW, HIGH }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Level l = roundTrip(Level.HIGH);
+        System.out.println((l == Level.HIGH) + "" "" + l.ordinal());
+    }
+}
+
+What is the result?",true 1,false 1,A NotSerializableException is thrown,Compilation error
+"Given:
+import java.io.*;
+import java.util.*;
+
+public class Test {
+    static class Node implements Serializable {
+        String id;
+        Node(String id) { this.id = id; }
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Node shared = new Node(""n"");
+        List<Node> list = new ArrayList<>(List.of(shared, shared));
+        List<Node> copy = roundTrip(list);
+        System.out.println((copy.get(0) == copy.get(1)) + "" "" + (copy.get(0) == shared));
+    }
+}
+
+What is the result?",true false,false false,true true,A NotSerializableException is thrown
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Data implements Serializable { int v; Data(int v) { this.v = v; } }
+    public static void main(String[] args) throws Exception {
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(""d.ser""))) {
+            out.writeObject(new Data(1));
+            out.writeObject(new Data(2));
+        }
+        int sum = 0;
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(""d.ser""))) {
+            while (true) sum += ((Data) in.readObject()).v;
+        } catch (EOFException e) {
+            System.out.println(""End "" + sum);
+        }
+    }
+}
+
+What is the result?",End 3,End 0,A ClassNotFoundException is thrown,The loop never ends
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws IOException {
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(""d.ser""))) {
+            Object o = in.readObject();
+            System.out.println(o);
+        }
+    }
+}
+
+What is the result?",Compilation error,null,A FileNotFoundException is thrown,An EOFException is thrown
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Account implements Serializable {
+        String owner = ""ann"";
+        transient int cache = 42;
+        private void writeObject(ObjectOutputStream out) throws IOException {
+            out.defaultWriteObject();
+            out.writeInt(cache * 2);
+        }
+        private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
+            in.defaultReadObject();
+            cache = in.readInt();
+        }
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Account a = roundTrip(new Account());
+        System.out.println(a.owner + "" "" + a.cache);
+    }
+}
+
+What is the result?",ann 84,ann 0,ann 42,null 84
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Config implements Serializable {
+        static final Config INSTANCE = new Config();
+        private Config() { }
+        private Object readResolve() { return INSTANCE; }
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Config c = roundTrip(Config.INSTANCE);
+        System.out.println(c == Config.INSTANCE);
+    }
+}
+
+What is the result?",true,false,A NotSerializableException is thrown,Compilation error: readResolve must be public
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Config implements Serializable {
+        static final Config INSTANCE = new Config();
+        private Config() { }
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Config c = roundTrip(Config.INSTANCE);
+        System.out.println(c == Config.INSTANCE);
+    }
+}
+
+What is the result?",false,true,An InvalidClassException is thrown because the constructor is private,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    public static class Temp implements Externalizable {
+        double celsius = 20;
+        public Temp() { System.out.print(""no-arg ""); }
+        public void writeExternal(ObjectOutput out) throws IOException { out.writeDouble(celsius); }
+        public void readExternal(ObjectInput in) throws IOException { celsius = in.readDouble() + 1; }
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Temp t = roundTrip(new Temp());
+        System.out.println(t.celsius);
+    }
+}
+
+What is the result?",no-arg no-arg 21.0,no-arg 21.0,no-arg no-arg 20.0,A NotSerializableException is thrown
+"Given:
+import java.io.*;
+
+public class Test {
+    public static class Temp implements Externalizable {
+        double celsius = 20;
+        public Temp(double c) { celsius = c; }
+        public void writeExternal(ObjectOutput out) throws IOException { out.writeDouble(celsius); }
+        public void readExternal(ObjectInput in) throws IOException { celsius = in.readDouble(); }
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Temp t = roundTrip(new Temp(5));
+        System.out.println(t.celsius);
+    }
+}
+
+What is the result?",An InvalidClassException is thrown because there is no public no-argument constructor,5.0,20.0,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    public static class Holder implements Externalizable {
+        String a = ""A"";
+        transient String b = ""B"";
+        public Holder() { a = ""-""; b = ""-""; }
+        public void writeExternal(ObjectOutput out) throws IOException { out.writeUTF(b); }
+        public void readExternal(ObjectInput in) throws IOException { b = in.readUTF(); }
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Holder h = new Holder();
+        h.a = ""X""; h.b = ""Y"";
+        Holder copy = roundTrip(h);
+        System.out.println(copy.a + copy.b);
+    }
+}
+
+What is the result?",-Y,XY,X-,Xnull
+"Given:
+import java.io.*;
+import java.util.*;
+
+public class Test {
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Map<String, List<Integer>> m = new HashMap<>(Map.of(""k"", new ArrayList<>(List.of(1, 2))));
+        int[] arr = {3, 4};
+        Map<String, List<Integer>> m2 = roundTrip(m);
+        int[] arr2 = roundTrip(arr);
+        System.out.println(m2 + "" "" + arr2[1] + "" "" + (arr2 != arr));
+    }
+}
+
+What is the result?","{k=[1, 2]} 4 true","{k=[1, 2]} 4 false",A NotSerializableException is thrown because arrays are not Serializable,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Wrapper implements Serializable {
+        private Object writeReplace() { return ""replaced""; }
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Object o = roundTrip(new Wrapper());
+        System.out.println(o + "" "" + o.getClass().getSimpleName());
+    }
+}
+
+What is the result?",replaced String,Wrapper@ followed by a hash code and Wrapper,A ClassCastException is thrown,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Parent implements Serializable { int p = 1; }
+    static class Child extends Parent { int c = 2; }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Child ch = new Child();
+        ch.p = 10; ch.c = 20;
+        Child copy = roundTrip(ch);
+        System.out.println(copy.p + "" "" + copy.c);
+    }
+}
+
+What is the result?",10 20,1 2,10 2,A NotSerializableException is thrown because Child does not implement Serializable
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Data implements Serializable { int v = 1; }
+    public static void main(String[] args) throws Exception {
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(b)) { out.writeObject(new Data()); }
+        ObjectInputFilter filter = ObjectInputFilter.Config.createFilter(""java.lang.*;!*"");
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(b.toByteArray()))) {
+            in.setObjectInputFilter(filter);
+            System.out.println(in.readObject());
+        }
+    }
+}
+
+What is the result?",An InvalidClassException is thrown because the filter rejects the Data class,Test$Data@ followed by a hash code,null,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Data implements Serializable {
+        private static final long serialVersionUID = 1L;
+        String s = ""v1"";
+    }
+
+    @SuppressWarnings(""unchecked"")
+    static <T> T roundTrip(T obj) throws Exception {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+            out.writeObject(obj);
+        }
+        try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            return (T) in.readObject();
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        System.out.println(roundTrip(new Data()).s);
+    }
+}
+
+What is the result?",v1,Compilation error: serialVersionUID must be public,null,An InvalidClassException is thrown
+"Given:
+import java.io.*;
+
+public class Test {
+    static class Data implements Serializable { }
+    public static void main(String[] args) throws Exception {
+        try (var out = new ObjectOutputStream(new FileOutputStream(""x.ser""))) {
+            out.writeInt(5);
+            out.writeObject(""text"");
+        }
+        try (var in = new ObjectInputStream(new FileInputStream(""x.ser""))) {
+            System.out.println(in.readInt() + "" "" + in.readObject());
+        }
+    }
+}
+
+What is the result?",5 text,An OptionalDataException is thrown,text 5,Compilation error
+"Given:
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        try (var out = new ObjectOutputStream(new FileOutputStream(""x.ser""))) {
+            out.writeObject(""text"");
+        }
+        try (var in = new ObjectInputStream(new FileInputStream(""x.ser""))) {
+            Integer i = (Integer) in.readObject();
+            System.out.println(i);
+        }
+    }
+}
+
+What is the result?",A ClassCastException is thrown,text,null,Compilation error
+What does the Serializable interface declare?,Nothing; it is a marker interface that permits a class to be serialized,The methods writeObject() and readObject(),The methods writeExternal() and readExternal(),A serialVersionUID field that every class inherits
+Which fields are NOT written when an object is serialized with default serialization?,static fields and transient fields,private fields,final fields,fields of type String
+What value does a transient int field have after an object is deserialized with default serialization?,"0, the default value, because field initializers and constructors of the serializable class are not run",The value assigned by its field initializer,The value it had when the object was serialized,The value assigned by the class constructor
+Which constructor runs when an object of a Serializable class is deserialized?,"The no-argument constructor of the first non-serializable superclass, such as Object",The no-argument constructor of the serialized class itself,Every constructor in the class hierarchy,No constructor of any class
+What is the purpose of serialVersionUID?,It is a version number used during deserialization to check that the sender and receiver have compatible versions of the class,It uniquely identifies each serialized object,It controls the order in which fields are written,It encrypts the serialized data
+What happens when a class's serialVersionUID differs between the version that serialized an object and the version that deserializes it?,An InvalidClassException is thrown,The object is deserialized with default values,A ClassCastException is thrown,The value is ignored
+Which statement about serializing records is true?,"Records are deserialized through their canonical constructor, so validation in the constructor runs again",Records cannot implement Serializable,Records ignore transient components,Record fields are restored with reflection without calling any constructor
+Which statement about Externalizable is true?,"The class controls the format completely with writeExternal() and readExternal(), and must have a public no-argument constructor",It is a marker interface with no methods,Fields are written automatically before writeExternal() is called,transient fields are always skipped
+Which methods let a Serializable class customize how its own fields are written and read?,private void writeObject(ObjectOutputStream) and private void readObject(ObjectInputStream),public void serialize() and public void deserialize(),public void writeExternal(ObjectOutput) and public void readExternal(ObjectInput),protected Object clone() and protected void finalize()
+What is the main security risk of deserialization?,"Deserializing untrusted data can create unexpected objects and run code, so input should be filtered with ObjectInputFilter",Serialized files are always encrypted with a weak key,Deserialization deletes the source file,Static fields can be overwritten by the stream
+Which checked exceptions can ObjectInputStream.readObject() throw?,IOException and ClassNotFoundException,Only IOException,Only ClassNotFoundException,No checked exceptions
+How does serialization preserve an enum constant?,"Only the constant's name is written, and deserialization returns the existing constant, so identity is preserved",All fields of the enum constant are written and a new instance is created,Enums cannot be serialized,The ordinal is written and a new instance is created
+Which method allows a serializable singleton class to keep a single instance after deserialization?,readResolve(),writeReplace(),readObject(),clone()
+What happens if an object graph being serialized contains the same object twice?,"The object is written once and later references point back to it, so the copies share one object after deserialization",Two independent copies are written and read,A NotSerializableException is thrown,Only the first reference is restored; the second becomes null
+Which statement about serializing a subclass of a Serializable class is true?,"The subclass is also Serializable, because the interface is inherited",The subclass must implement Serializable again or it cannot be serialized,Only the superclass fields are serialized,The subclass fields are always written as transient
+Which class writes Java objects to an OutputStream?,ObjectOutputStream,DataOutputStream,PrintStream,BufferedOutputStream
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""/home/user/docs/report.txt"");
+        System.out.println(p.getFileName() + "" "" + p.getParent() + "" "" + p.getRoot() + "" "" + p.getNameCount());
+    }
+}
+
+What is the result?",report.txt /home/user/docs / 4,report.txt /home/user/docs / 5,report.txt home/user/docs / 4,report /home/user/docs null 4
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""docs/report.txt"");
+        System.out.println(p.getRoot() + "" "" + p.getParent() + "" "" + p.getParent().getParent());
+    }
+}
+
+What is the result?",null docs null,/ docs null,null docs .,An exception is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""/a/b/c/d"");
+        System.out.println(p.getName(0) + "" "" + p.getName(3) + "" "" + p.subpath(1, 3));
+    }
+}
+
+What is the result?",a d b/c,/ c b/c/d,a d /b/c,/a d b/c
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""/a/b/c"");
+        System.out.println(p.subpath(0, 4));
+    }
+}
+
+What is the result?",An IllegalArgumentException is thrown,/a/b/c,a/b/c,null
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""/a/b/c"");
+        System.out.println(p.getName(3));
+    }
+}
+
+What is the result?",An IllegalArgumentException is thrown,c,null,An ArrayIndexOutOfBoundsException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Paths.get(""x"", ""y"", ""z.txt"");
+        Path q = Path.of(""x/y/z.txt"");
+        System.out.println(p + "" "" + p.equals(q));
+    }
+}
+
+What is the result?",x/y/z.txt true,xyz.txt true,x/y/z.txt false,"[x, y, z.txt] true"
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path base = Path.of(""/home/user"");
+        System.out.println(base.resolve(""docs/a.txt"") + "" "" + base.resolve(""/etc/hosts""));
+    }
+}
+
+What is the result?",/home/user/docs/a.txt /etc/hosts,/home/user/docs/a.txt /home/user/etc/hosts,/home/user/docs/a.txt /home/user//etc/hosts,An IllegalArgumentException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""/home/user/a.txt"");
+        System.out.println(p.resolveSibling(""b.txt"") + "" "" + Path.of(""a.txt"").resolveSibling(""b.txt""));
+    }
+}
+
+What is the result?",/home/user/b.txt b.txt,/home/user/a.txt/b.txt a.txt/b.txt,/home/b.txt b.txt,/home/user/b.txt null
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p1 = Path.of(""/data/in/x.csv"");
+        Path p2 = Path.of(""/data/out"");
+        System.out.println(p1.relativize(p2) + "" "" + p2.relativize(p1));
+    }
+}
+
+What is the result?",../../out ../in/x.csv,../out in/x.csv,/data/out /data/in/x.csv,An IllegalArgumentException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path abs = Path.of(""/data/out"");
+        Path rel = Path.of(""data/in"");
+        System.out.println(abs.relativize(rel));
+    }
+}
+
+What is the result?",An IllegalArgumentException is thrown because one path is absolute and the other is relative,../../data/in,data/in,/data/in
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path a = Path.of(""x/y"");
+        Path b = Path.of(""x/y/z/w"");
+        System.out.println(a.relativize(b) + "" "" + b.relativize(a) + "" "" + a.relativize(a).toString().isEmpty());
+    }
+}
+
+What is the result?",z/w ../.. true,z/w .. true,x/y/z/w x/y false,../z/w ../.. true
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""/a/./b/../c/d/.."");
+        System.out.println(p.normalize());
+    }
+}
+
+What is the result?",/a/c,/a/b/c,/a/c/d,/c
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""../../x/./y"");
+        System.out.println(p.normalize() + "" "" + Path.of(""a/../.."").normalize());
+    }
+}
+
+What is the result?",../../x/y ..,x/y .,/x/y ..,../../x/./y a/../..
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p1 = Path.of(""a/b/../c"");
+        Path p2 = Path.of(""a/c"");
+        System.out.println(p1.equals(p2) + "" "" + p1.normalize().equals(p2));
+    }
+}
+
+What is the result?",false true,true true,false false,true false
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""/usr/local/bin"");
+        System.out.println(p.startsWith(""/usr"") + "" "" + p.startsWith(""/us"") + "" "" + p.endsWith(""bin"") + "" "" + p.endsWith(""local/bin""));
+    }
+}
+
+What is the result?",true false true true,true true true true,true false true false,false false true true
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""usr/local"");
+        System.out.println(p.startsWith(""/usr"") + "" "" + p.startsWith(Path.of(""usr"")));
+    }
+}
+
+What is the result?",false true,true true,false false,true false
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""/a/b/c"");
+        StringBuilder sb = new StringBuilder();
+        for (Path part : p) sb.append(part).append(""|"");
+        System.out.println(sb);
+    }
+}
+
+What is the result?",a|b|c|,/|a|b|c|,/a|/a/b|/a/b/c|,Compilation error: Path is not Iterable
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""relative/file.txt"");
+        System.out.println(p.isAbsolute() + "" "" + p.toAbsolutePath().isAbsolute() + "" "" + p.toAbsolutePath().endsWith(""relative/file.txt""));
+    }
+}
+
+What is the result?",false true true,false false true,true true true,An exception is thrown because the file does not exist
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""does/not/exist.txt"");
+        System.out.println(p.getFileName() + "" "" + Files.exists(p));
+    }
+}
+
+What is the result?",exist.txt false,A NoSuchFileException is thrown when the Path is created,null false,exist.txt true
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""missing.txt"");
+        System.out.println(p.toRealPath());
+    }
+}
+
+What is the result?",A NoSuchFileException is thrown,The absolute path of missing.txt,missing.txt,null
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of("""");
+        System.out.println(""["" + p + ""] "" + p.getNameCount() + "" "" + p.toAbsolutePath().equals(Path.of(""."").toAbsolutePath().normalize()));
+    }
+}
+
+What is the result?",[] 1 true,[] 0 true,[.] 1 true,An InvalidPathException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""/"");
+        System.out.println(p.getNameCount() + "" "" + p.getFileName() + "" "" + p.getParent() + "" "" + p.getRoot());
+    }
+}
+
+What is the result?",0 null null /,1 / null /,0 / / /,An exception is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""a\u0000b"");
+    }
+}
+
+What is the result?",An InvalidPathException is thrown,A Path is created successfully,Compilation error,A NullPointerException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""a"", """", ""b"", ""c/"");
+        System.out.println(p + "" "" + p.getNameCount());
+    }
+}
+
+What is the result?",a/b/c 3,a//b/c/ 4,a/b/c/ 3,An InvalidPathException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path a = Path.of(""b.txt"");
+        Path b = Path.of(""a.txt"");
+        System.out.println(a.compareTo(b) > 0);
+    }
+}
+
+What is the result?",true,false,Compilation error: Path is not Comparable,A ClassCastException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""/tmp/x.txt"");
+        java.io.File f = p.toFile();
+        Path back = f.toPath();
+        System.out.println(f.getName() + "" "" + back.equals(p) + "" "" + p.toUri().getScheme());
+    }
+}
+
+What is the result?",x.txt true file,x.txt false file,/tmp/x.txt true file,x.txt true path
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""/data"");
+        System.out.println(p.resolve(""a"", ""b"", ""c.txt""));
+    }
+}
+
+What is the result?",/data/a/b/c.txt,Compilation error: resolve accepts only one argument,/data/abc.txt,/data/a
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""/data/logs/app.log"");
+        String name = p.getFileName().toString();
+        System.out.println(name.substring(name.lastIndexOf('.') + 1) + "" "" + p.getParent().getFileName());
+    }
+}
+
+What is the result?",log logs,app.log logs,log /data/logs,log data
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""a/b"");
+        p.resolve(""c"");
+        p.normalize();
+        System.out.println(p);
+    }
+}
+
+What is the result?",a/b,a/b/c,"a/b/c, normalized",Compilation error
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""/a/b"").resolve(""../c"").normalize();
+        System.out.println(p);
+    }
+}
+
+What is the result?",/a/c,/a/b/../c,/c,/a/b/c
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""x"").resolve("""");
+        System.out.println(""["" + p + ""] "" + Path.of("""").resolve(""x""));
+    }
+}
+
+What is the result?",[x] x,[x/] /x,[] x,An InvalidPathException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""/a/b/c.txt"");
+        System.out.println(p.getParent().relativize(p) + "" "" + p.getRoot().relativize(p));
+    }
+}
+
+What is the result?",c.txt a/b/c.txt,../c.txt /a/b/c.txt,c.txt /a/b/c.txt,An IllegalArgumentException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""/a/b/c"");
+        System.out.println(p.subpath(1, 2).isAbsolute() + "" "" + p.subpath(0, 1));
+    }
+}
+
+What is the result?",false a,true /a,false /a,true a
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""a/b/c.txt"");
+        System.out.println(p.getParent().resolve(""d.txt"").equals(p.resolveSibling(""d.txt"")));
+    }
+}
+
+What is the result?",true,false,Compilation error,A NullPointerException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = FileSystems.getDefault().getPath(""dir"", ""f.txt"");
+        System.out.println(p + "" "" + FileSystems.getDefault().getSeparator());
+    }
+}
+
+What is the result?",dir/f.txt /,dir/f.txt \,dirf.txt /,Compilation error
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""report.final.txt"");
+        System.out.println(p.getFileName().toString().endsWith("".txt"") + "" "" + p.endsWith("".txt""));
+    }
+}
+
+What is the result?",true false,true true,false false,false true
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""/a/b/c"");
+        System.out.println(p.getParent().getParent().getParent() + "" "" + p.getParent().getParent().getParent().getParent());
+    }
+}
+
+What is the result?",/ null,null null,/ /,a null
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""a/b"");
+        System.out.println(p.getFileName().getClass() == p.getClass());
+    }
+}
+
+What is the result?",true,false,Compilation error: getFileName() returns a String,A ClassCastException is thrown
+Which statement about the java.nio.file.Path interface is true?,A Path represents a location in a file system; creating one does not require the file or directory to exist,Creating a Path creates the file on disk,A Path is always absolute,Path objects are mutable; resolve() changes the original path
+What does Path.resolve(other) return when other is an absolute path?,other,The current path joined with other,null,It throws IllegalArgumentException
+What does Path.normalize() do?,It removes redundant . and .. elements from the path without checking the file system,It converts the path to an absolute path,It follows symbolic links to the real file,It checks that the file exists
+What is the difference between toAbsolutePath() and toRealPath()?,"toRealPath() accesses the file system, resolves symbolic links and requires the file to exist; toAbsolutePath() only converts the path",They are identical,toAbsolutePath() requires the file to exist; toRealPath() does not,toRealPath() returns a String
+Which statement about Path.relativize(other) is true?,It builds a relative path from this path to other; both paths must be absolute or both relative,It always returns an absolute path,It requires both paths to exist,It returns null if the paths share no prefix
+Which methods create a Path object?,"Path.of(), Paths.get(), FileSystem.getPath() and File.toPath()",new Path() and Path.create(),Files.newPath() only,Path.parse() and Path.valueOf()
+Which statement about Path.startsWith(String) is true?,"It compares whole path elements, so /usr/local starts with /usr but not with /us",It compares characters like String.startsWith(),It requires the path to exist,It ignores the root component
+What does Path.getRoot() return for a relative path?,null,An empty path,The current directory,/
+What does Path.getFileName() return?,"A Path with the element farthest from the root, or null if the path has no elements",A String with the file name,The file extension,The absolute path of the file
+"What does Path.subpath(beginIndex, endIndex) return?","A relative path of the elements from beginIndex inclusive to endIndex exclusive, never including the root",An absolute path including the root,The elements from beginIndex to endIndex inclusive,A String
+Which statement about Path.equals() is true?,It compares paths without normalizing them and without accessing the file system,"It returns true if both paths locate the same file, even through symbolic links",It normalizes both paths before comparing,It throws IOException if a path does not exist
+Which Path method returns a Path in the same directory with a different file name?,resolveSibling(),resolve(),relativize(),getParent()
+Which statement about Paths.get() and Path.of() is true?,Both create a Path from strings; Path.of() was added in Java 11 and is the recommended form,Paths.get() was removed in Java 21,Path.of() creates the file if it does not exist,Paths.get() returns a File object
+Which exception is thrown when a path string contains characters that are not allowed by the file system?,InvalidPathException,NoSuchFileException,FileSystemException,IllegalStateException
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""new.txt"");
+        Files.createFile(p);
+        Files.createFile(p);
+    }
+}
+
+What is the result?",A FileAlreadyExistsException is thrown,The file is created twice without error,The second call returns false,Compilation error
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Files.createDirectory(Path.of(""parent/child""));
+    }
+}
+
+What is the result?",A NoSuchFileException is thrown because parent does not exist,Both parent and child are created,Nothing happens; the call returns false,A FileAlreadyExistsException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""a/b/c"");
+        Files.createDirectories(p);
+        Files.createDirectories(p);
+        System.out.println(Files.isDirectory(p));
+    }
+}
+
+What is the result?",true,A FileAlreadyExistsException is thrown,false,A NoSuchFileException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""dir1"");
+        Files.createDirectory(p);
+        Files.createDirectory(p);
+    }
+}
+
+What is the result?",A FileAlreadyExistsException is thrown,The second call is ignored,A DirectoryNotEmptyException is thrown,Compilation error
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""ghost.txt"");
+        System.out.println(Files.deleteIfExists(p));
+        Files.delete(p);
+    }
+}
+
+What is the result?","false is printed, then a NoSuchFileException is thrown",false then false,"true is printed, then a NoSuchFileException is thrown",Compilation error
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path dir = Files.createDirectory(Path.of(""full""));
+        Files.createFile(dir.resolve(""f.txt""));
+        Files.delete(dir);
+    }
+}
+
+What is the result?",A DirectoryNotEmptyException is thrown,The directory and its file are deleted,Only the file is deleted,Nothing happens
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path dir = Files.createDirectory(Path.of(""full""));
+        Files.createFile(dir.resolve(""f.txt""));
+        System.out.println(Files.deleteIfExists(dir));
+    }
+}
+
+What is the result?",A DirectoryNotEmptyException is thrown,true,false,The directory and its contents are deleted
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""notes.txt"");
+        Files.writeString(p, ""line1\nline2"");
+        String s = Files.readString(p);
+        System.out.println(s.length() + "" "" + s.lines().count());
+    }
+}
+
+What is the result?",11 2,10 2,11 1,12 2
+"Given:
+import java.nio.file.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""list.txt"");
+        Files.write(p, List.of(""a"", ""b"", ""c""));
+        List<String> lines = Files.readAllLines(p);
+        System.out.println(lines + "" "" + Files.size(p));
+    }
+}
+
+What is the result?","[a, b, c] 6","[a, b, c] 3","[a, b, c] 5",[abc] 3
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""log.txt"");
+        Files.writeString(p, ""A"");
+        Files.writeString(p, ""B"");
+        Files.writeString(p, ""C"", StandardOpenOption.APPEND);
+        System.out.println(Files.readString(p));
+    }
+}
+
+What is the result?",BC,ABC,C,AB
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""x.txt"");
+        Files.writeString(p, ""first"");
+        Files.writeString(p, ""second"", StandardOpenOption.CREATE_NEW);
+    }
+}
+
+What is the result?",A FileAlreadyExistsException is thrown,The file contains second,The file contains firstsecond,The file is unchanged and no exception is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Files.writeString(Path.of(""missing.txt""), ""data"", StandardOpenOption.APPEND);
+    }
+}
+
+What is the result?",A NoSuchFileException is thrown,The file is created with data,Nothing happens,Compilation error
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""y.txt"");
+        Files.writeString(p, ""data"", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        Files.writeString(p, ""more"", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        System.out.println(Files.readString(p));
+    }
+}
+
+What is the result?",datamore,more,data,A FileAlreadyExistsException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path src = Files.writeString(Path.of(""src.txt""), ""new"");
+        Path dst = Files.writeString(Path.of(""dst.txt""), ""old"");
+        Files.copy(src, dst);
+    }
+}
+
+What is the result?",A FileAlreadyExistsException is thrown,dst.txt now contains new,dst.txt contains oldnew,Compilation error
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path src = Files.writeString(Path.of(""src.txt""), ""new"");
+        Path dst = Files.writeString(Path.of(""dst.txt""), ""old"");
+        Files.copy(src, dst, StandardCopyOption.REPLACE_EXISTING);
+        System.out.println(Files.readString(dst) + "" "" + Files.exists(src));
+    }
+}
+
+What is the result?",new true,new false,old true,oldnew true
+"Given:
+import java.nio.file.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path dir = Files.createDirectory(Path.of(""srcdir""));
+        Files.writeString(dir.resolve(""inside.txt""), ""x"");
+        Path copy = Files.copy(dir, Path.of(""copydir""));
+        try (Stream<Path> s = Files.list(copy)) {
+            System.out.println(Files.isDirectory(copy) + "" "" + s.count());
+        }
+    }
+}
+
+What is the result?",true 0,true 1,A DirectoryNotEmptyException is thrown,false 0
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path src = Files.writeString(Path.of(""old.txt""), ""content"");
+        Path dst = Files.move(src, Path.of(""renamed.txt""));
+        System.out.println(Files.exists(src) + "" "" + Files.readString(dst));
+    }
+}
+
+What is the result?",false content,true content,false null,A FileAlreadyExistsException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path dir = Files.createDirectory(Path.of(""target""));
+        Path f = Files.writeString(Path.of(""f.txt""), ""x"");
+        Files.move(f, dir);
+    }
+}
+
+What is the result?","A FileAlreadyExistsException is thrown, because move() does not put the file inside the directory",f.txt is moved to target/f.txt,The directory is replaced by the file,Compilation error
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path dir = Files.createDirectory(Path.of(""target""));
+        Path f = Files.writeString(Path.of(""f.txt""), ""x"");
+        Path moved = Files.move(f, dir.resolve(f.getFileName()));
+        System.out.println(moved + "" "" + Files.exists(moved));
+    }
+}
+
+What is the result?",target/f.txt true,target true,f.txt false,A FileAlreadyExistsException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""nothing.txt"");
+        System.out.println(Files.exists(p) + "" "" + Files.notExists(p) + "" "" + Files.isDirectory(p) + "" "" + Files.isRegularFile(p));
+    }
+}
+
+What is the result?",false true false false,false false false false,A NoSuchFileException is thrown,false true false true
+"Given:
+import java.nio.file.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Files.writeString(Path.of(""d.txt""), ""a\nb\nc\n"");
+        try (Stream<String> lines = Files.lines(p)) {
+            System.out.println(lines.filter(l -> !l.equals(""b"")).collect(Collectors.joining()));
+        }
+    }
+}
+
+What is the result?",ac,abc,a\nc,Compilation error: Files.lines() throws a checked exception inside the stream
+"Given:
+import java.nio.file.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path root = Files.createDirectories(Path.of(""root/sub/deep""));
+        Files.createFile(Path.of(""root/a.txt""));
+        Files.createFile(Path.of(""root/sub/b.txt""));
+        Files.createFile(Path.of(""root/sub/deep/c.txt""));
+        try (Stream<Path> list = Files.list(Path.of(""root"")); Stream<Path> walk = Files.walk(Path.of(""root""))) {
+            System.out.println(list.count() + "" "" + walk.count());
+        }
+    }
+}
+
+What is the result?",2 6,4 6,2 3,6 6
+"Given:
+import java.nio.file.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Files.createDirectories(Path.of(""root/sub/deep""));
+        Files.createFile(Path.of(""root/a.txt""));
+        Files.createFile(Path.of(""root/sub/b.txt""));
+        try (Stream<Path> w1 = Files.walk(Path.of(""root""), 1); Stream<Path> w0 = Files.walk(Path.of(""root""), 0)) {
+            System.out.println(w1.count() + "" "" + w0.count());
+        }
+    }
+}
+
+What is the result?",3 1,2 0,3 0,5 1
+"Given:
+import java.nio.file.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Files.createDirectories(Path.of(""root/sub""));
+        Files.writeString(Path.of(""root/a.txt""), ""1234"");
+        Files.writeString(Path.of(""root/sub/b.txt""), ""1"");
+        Files.writeString(Path.of(""root/sub/c.log""), ""123456"");
+        try (Stream<Path> s = Files.find(Path.of(""root""), 10,
+                (path, attrs) -> attrs.isRegularFile() && path.toString().endsWith("".txt"") && attrs.size() > 2)) {
+            s.forEach(System.out::println);
+        }
+    }
+}
+
+What is the result?",root/a.txt,root/a.txt then root/sub/b.txt,root/sub/c.log,a.txt
+"Given:
+import java.nio.file.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Files.createDirectories(Path.of(""root/sub""));
+        Files.createFile(Path.of(""root/a.txt""));
+        Files.createFile(Path.of(""root/sub/b.txt""));
+        try (Stream<Path> s = Files.walk(Path.of(""root""))) {
+            System.out.println(s.filter(Files::isRegularFile).map(p -> p.getFileName().toString()).sorted().toList());
+        }
+    }
+}
+
+What is the result?","[a.txt, b.txt]",[a.txt],"[root, sub, a.txt, b.txt]",[b.txt]
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path f = Files.writeString(Path.of(""plain.txt""), ""x"");
+        try (var s = Files.list(f)) {
+            System.out.println(s.count());
+        }
+    }
+}
+
+What is the result?",A NotDirectoryException is thrown,0,1,A NoSuchFileException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path a = Files.writeString(Path.of(""a.txt""), ""hello world"");
+        Path b = Files.writeString(Path.of(""b.txt""), ""hello there"");
+        Path c = Files.writeString(Path.of(""c.txt""), ""hello world"");
+        System.out.println(Files.mismatch(a, b) + "" "" + Files.mismatch(a, c));
+    }
+}
+
+What is the result?",6 -1,6 0,-1 -1,7 -1
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path rel = Files.writeString(Path.of(""same.txt""), ""x"");
+        Path abs = rel.toAbsolutePath();
+        System.out.println(rel.equals(abs) + "" "" + Files.isSameFile(rel, abs));
+    }
+}
+
+What is the result?",false true,true true,false false,true false
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""does-not-exist.txt"");
+        System.out.println(Files.isSameFile(p, Path.of(""does-not-exist.txt"")));
+    }
+}
+
+What is the result?","true, because equal paths are considered the same without checking the file system",A NoSuchFileException is thrown,false,Compilation error
+"Given:
+import java.nio.file.*;
+import java.nio.file.attribute.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Files.createFile(Path.of(""t.txt""));
+        Files.setLastModifiedTime(p, FileTime.fromMillis(86_400_000L));
+        System.out.println(Files.getLastModifiedTime(p));
+    }
+}
+
+What is the result?",1970-01-02T00:00:00Z,86400000,1970-01-01T00:00:00Z,Compilation error
+"Given:
+import java.nio.file.*;
+import java.nio.file.attribute.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Files.writeString(Path.of(""s.txt""), ""12345"");
+        BasicFileAttributes a = Files.readAttributes(p, BasicFileAttributes.class);
+        System.out.println(a.size() + "" "" + a.isRegularFile() + "" "" + a.isDirectory() + "" "" + a.isSymbolicLink());
+    }
+}
+
+What is the result?",5 true false false,5 false false false,0 true false false,Compilation error
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Files.writeString(Path.of(""s.txt""), ""abc"");
+        Object size = Files.getAttribute(p, ""size"");
+        System.out.println(size + "" "" + size.getClass().getSimpleName());
+    }
+}
+
+What is the result?",3 Long,3 Integer,3 String,An IllegalArgumentException is thrown
+"Given:
+import java.nio.file.*;
+import java.nio.file.attribute.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Files.createFile(Path.of(""perm.txt""));
+        Files.setPosixFilePermissions(p, PosixFilePermissions.fromString(""rw-r-----""));
+        Set<PosixFilePermission> perms = Files.readAttributes(p, PosixFileAttributes.class).permissions();
+        System.out.println(PosixFilePermissions.toString(perms) + "" "" + perms.size());
+    }
+}
+
+What is the result?",rw-r----- 3,rw-r----- 9,640 3,An UnsupportedOperationException is thrown
+"Given:
+import java.nio.file.*;
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""buf.txt"");
+        try (BufferedWriter w = Files.newBufferedWriter(p)) {
+            w.write(""one"");
+            w.newLine();
+            w.write(""two"");
+        }
+        try (BufferedReader r = Files.newBufferedReader(p)) {
+            System.out.println(r.readLine() + ""+"" + r.readLine() + ""+"" + r.readLine());
+        }
+    }
+}
+
+What is the result?",one+two+null,one+two+,onetwo+null+null,An EOFException is thrown
+"Given:
+import java.nio.file.*;
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        try (BufferedReader r = Files.newBufferedReader(Path.of(""missing.txt""))) {
+            System.out.println(r.readLine());
+        }
+    }
+}
+
+What is the result?",A NoSuchFileException is thrown,A FileNotFoundException is thrown,null,Compilation error
+"Given:
+import java.nio.file.*;
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""bytes.bin"");
+        try (OutputStream out = Files.newOutputStream(p)) {
+            out.write(new byte[]{1, 2, 3});
+        }
+        try (InputStream in = Files.newInputStream(p)) {
+            System.out.println(in.readAllBytes().length + "" "" + Files.readAllBytes(p)[2]);
+        }
+    }
+}
+
+What is the result?",3 3,3 2,3 51,Compilation error
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path t = Files.createTempFile(""report-"", "".tmp"");
+        String name = t.getFileName().toString();
+        System.out.println(name.startsWith(""report-"") + "" "" + name.endsWith("".tmp"") + "" "" + Files.exists(t));
+        Files.delete(t);
+    }
+}
+
+What is the result?",true true true,true true false,false false true,Compilation error
+"Given:
+import java.nio.file.*;
+import java.io.*;
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Files.createDirectories(Path.of(""tree/a/b""));
+        Files.createFile(Path.of(""tree/a/b/f.txt""));
+        Files.createFile(Path.of(""tree/g.txt""));
+        try (Stream<Path> s = Files.walk(Path.of(""tree""))) {
+            s.sorted(Comparator.reverseOrder()).forEach(p -> {
+                try { Files.delete(p); } catch (IOException e) { throw new UncheckedIOException(e); }
+            });
+        }
+        System.out.println(Files.exists(Path.of(""tree"")));
+    }
+}
+
+What is the result?",false,true,A DirectoryNotEmptyException is thrown,Compilation error
+"Given:
+import java.nio.file.*;
+import java.io.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Files.createDirectories(Path.of(""tree/a/b""));
+        Files.createFile(Path.of(""tree/a/b/f.txt""));
+        try (Stream<Path> s = Files.walk(Path.of(""tree""))) {
+            s.forEach(p -> {
+                try { Files.delete(p); } catch (IOException e) { throw new UncheckedIOException(e); }
+            });
+        }
+    }
+}
+
+What is the result?",An UncheckedIOException caused by a DirectoryNotEmptyException is thrown,The whole tree is deleted,Only f.txt is deleted,Compilation error
+"Given:
+import java.nio.file.*;
+import java.nio.file.attribute.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Files.createDirectories(Path.of(""tree/sub""));
+        Files.createFile(Path.of(""tree/x.txt""));
+        Files.createFile(Path.of(""tree/sub/y.txt""));
+        int[] counts = new int[2];
+        Files.walkFileTree(Path.of(""tree""), new SimpleFileVisitor<>() {
+            public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) {
+                counts[0]++;
+                return FileVisitResult.CONTINUE;
+            }
+            public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
+                counts[1]++;
+                return FileVisitResult.CONTINUE;
+            }
+        });
+        System.out.println(counts[0] + "" "" + counts[1]);
+    }
+}
+
+What is the result?",2 2,1 2,2 4,3 2
+"Given:
+import java.nio.file.*;
+import java.nio.file.attribute.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Files.createDirectories(Path.of(""tree/skip""));
+        Files.createFile(Path.of(""tree/x.txt""));
+        Files.createFile(Path.of(""tree/skip/y.txt""));
+        List<String> seen = new ArrayList<>();
+        Files.walkFileTree(Path.of(""tree""), new SimpleFileVisitor<>() {
+            public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) {
+                return dir.endsWith(""skip"") ? FileVisitResult.SKIP_SUBTREE : FileVisitResult.CONTINUE;
+            }
+            public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
+                seen.add(file.getFileName().toString());
+                return FileVisitResult.CONTINUE;
+            }
+        });
+        System.out.println(seen);
+    }
+}
+
+What is the result?",[x.txt],"[x.txt, y.txt]",[y.txt],[]
+"Given:
+import java.nio.file.*;
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Files.writeString(Path.of(""bytes.txt""), ""abc"");
+        long n = Files.copy(p, new ByteArrayOutputStream());
+        long m = Files.copy(new ByteArrayInputStream(""xyz!"".getBytes()), Path.of(""copy.txt""));
+        System.out.println(n + "" "" + m + "" "" + Files.readString(Path.of(""copy.txt"")));
+    }
+}
+
+What is the result?",3 4 xyz!,3 3 xyz,0 0 xyz!,Compilation error
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path h = Files.createFile(Path.of("".hidden""));
+        Path v = Files.createFile(Path.of(""visible""));
+        System.out.println(Files.isHidden(h) + "" "" + Files.isHidden(v));
+    }
+}
+
+What is the result?",true false,false false,true true,An IOException is thrown
+"Given:
+import java.nio.file.*;
+import java.nio.file.attribute.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Files.createFile(Path.of(""perm.txt""));
+        Files.setPosixFilePermissions(p, PosixFilePermissions.fromString(""r--------""));
+        System.out.println(Files.isReadable(p) + "" "" + Files.isWritable(p) + "" "" + Files.isExecutable(p));
+    }
+}
+
+What is the result?",true false false,true true false,false false false,true false true
+"Given:
+import java.nio.file.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Files.createDirectory(Path.of(""docs""));
+        for (String n : List.of(""a.txt"", ""b.csv"", ""c.txt"", ""d.md"")) Files.createFile(Path.of(""docs"", n));
+        List<String> names = new ArrayList<>();
+        try (DirectoryStream<Path> ds = Files.newDirectoryStream(Path.of(""docs""), ""*.{txt,csv}"")) {
+            for (Path p : ds) names.add(p.getFileName().toString());
+        }
+        Collections.sort(names);
+        System.out.println(names);
+    }
+}
+
+What is the result?","[a.txt, b.csv, c.txt]","[a.txt, c.txt]","[a.txt, b.csv, c.txt, d.md]",Compilation error
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        PathMatcher m1 = FileSystems.getDefault().getPathMatcher(""glob:*.java"");
+        PathMatcher m2 = FileSystems.getDefault().getPathMatcher(""glob:**/*.java"");
+        Path p = Path.of(""src/app/Main.java"");
+        System.out.println(m1.matches(p) + "" "" + m2.matches(p) + "" "" + m1.matches(p.getFileName()));
+    }
+}
+
+What is the result?",false true true,true true true,false false true,true false true
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        PathMatcher m = FileSystems.getDefault().getPathMatcher(""glob:data?.[0-9]"");
+        System.out.println(m.matches(Path.of(""data1.5"")) + "" "" + m.matches(Path.of(""data12.5"")) + "" "" + m.matches(Path.of(""data1.x"")));
+    }
+}
+
+What is the result?",true false false,true true false,false false false,true true true
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path target = Files.writeString(Path.of(""real.txt""), ""data"");
+        Path link = Files.createSymbolicLink(Path.of(""link.txt""), target);
+        System.out.println(Files.isSymbolicLink(link) + "" "" + Files.readSymbolicLink(link) + "" "" + Files.readString(link));
+    }
+}
+
+What is the result?",true real.txt data,false real.txt data,true link.txt data,true real.txt real.txt
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path target = Files.writeString(Path.of(""real.txt""), ""data"");
+        Path link = Files.createSymbolicLink(Path.of(""link.txt""), target);
+        Files.delete(link);
+        System.out.println(Files.exists(link, LinkOption.NOFOLLOW_LINKS) + "" "" + Files.exists(target));
+    }
+}
+
+What is the result?",false true,false false,true true,true false
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path link = Files.createSymbolicLink(Path.of(""broken""), Path.of(""nowhere.txt""));
+        System.out.println(Files.exists(link) + "" "" + Files.exists(link, LinkOption.NOFOLLOW_LINKS));
+    }
+}
+
+What is the result?",false true,true true,false false,true false
+"Given:
+import java.nio.file.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path dir = Files.createDirectory(Path.of(""folder""));
+        System.out.println(Files.readAllLines(dir));
+    }
+}
+
+What is the result?",An IOException is thrown because the path is a directory,[],[folder],null
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Files.writeString(Path.of(""nodir/file.txt""), ""x"");
+    }
+}
+
+What is the result?",A NoSuchFileException is thrown because the parent directory does not exist,The directory and file are created,Nothing is written,Compilation error
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        System.out.println(Files.exists(Path.of("""")) + "" "" + Files.isDirectory(Path.of(""."")));
+    }
+}
+
+What is the result?",true true,false true,false false,An InvalidPathException is thrown
+"Given:
+import java.nio.file.*;
+import java.nio.file.attribute.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path src = Files.writeString(Path.of(""orig.txt""), ""x"");
+        Files.setLastModifiedTime(src, FileTime.fromMillis(0));
+        Path a = Files.copy(src, Path.of(""plain-copy.txt""));
+        Path b = Files.copy(src, Path.of(""attr-copy.txt""), StandardCopyOption.COPY_ATTRIBUTES);
+        System.out.println((Files.getLastModifiedTime(a).toMillis() == 0) + "" "" + (Files.getLastModifiedTime(b).toMillis() == 0));
+    }
+}
+
+What is the result?",false true,true true,false false,true false
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path f = Path.of(""data.txt"");
+        Files.write(f, ""abc"".getBytes());
+        Files.write(f, ""XY"".getBytes(), StandardOpenOption.WRITE);
+        System.out.println(Files.readString(f));
+    }
+}
+
+What is the result?",XYc,XY,abcXY,XYabc
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path f = Path.of(""data.txt"");
+        Files.write(f, ""abc"".getBytes());
+        Files.write(f, ""XY"".getBytes());
+        System.out.println(Files.readString(f));
+    }
+}
+
+What is the result?",XY,XYc,abcXY,abc
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path dir = Files.createDirectories(Path.of(""dst/sub""));
+        Files.createFile(dir.resolve(""f.txt""));
+        Path src = Files.createDirectory(Path.of(""src""));
+        Files.move(src, Path.of(""dst""), StandardCopyOption.REPLACE_EXISTING);
+    }
+}
+
+What is the result?",A DirectoryNotEmptyException is thrown,src replaces dst,src is moved into dst,Nothing happens
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path src = Files.writeString(Path.of(""a.txt""), ""A"");
+        Files.move(src, Path.of(""b.txt""), StandardCopyOption.ATOMIC_MOVE);
+        System.out.println(Files.readString(Path.of(""b.txt"")) + "" "" + Files.exists(src));
+    }
+}
+
+What is the result?",A false,A true,An AtomicMoveNotSupportedException is thrown,Compilation error
+"Given:
+import java.nio.file.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""lines.txt"");
+        Files.write(p, List.of(""x"", ""y""), StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        Files.write(p, List.of(""z""), StandardOpenOption.APPEND);
+        System.out.println(Files.readAllLines(p));
+    }
+}
+
+What is the result?","[x, y, z]",[z],"[x, y]",A NoSuchFileException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path f = Files.writeString(Path.of(""f.txt""), ""data"");
+        Path dir = Files.createTempDirectory(""work"");
+        Path copy = Files.copy(f, dir.resolve(""f.txt""));
+        System.out.println(Files.isDirectory(dir) + "" "" + copy.startsWith(dir) + "" "" + Files.size(copy));
+    }
+}
+
+What is the result?",true true 4,true false 4,false true 4,true true 0
+"Given:
+import java.nio.file.*;
+import java.nio.file.attribute.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        FileTime a = FileTime.fromMillis(1000);
+        FileTime b = FileTime.from(java.time.Instant.ofEpochSecond(1));
+        System.out.println(a.equals(b) + "" "" + a.compareTo(FileTime.fromMillis(2000)) + "" "" + a.toInstant());
+    }
+}
+
+What is the result?",true -1 1970-01-01T00:00:01Z,false -1 1970-01-01T00:00:01Z,true 1 1970-01-01T00:00:01Z,true -1 1000
+"Given:
+import java.nio.file.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Files.createDirectories(Path.of(""root/x/y""));
+        try (Stream<Path> s = Files.walk(Path.of(""root""))) {
+            System.out.println(s.map(Path::toString).toList());
+        }
+    }
+}
+
+What is the result?","[root, root/x, root/x/y]","[root/x/y, root/x, root]","[x, y]","[root/x, root/x/y]"
+"Given:
+import java.nio.file.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Files.writeString(Path.of(""n.txt""), ""1\n2\n3"");
+        int sum;
+        try (Stream<String> s = Files.lines(p)) {
+            sum = s.mapToInt(Integer::parseInt).sum();
+        }
+        System.out.println(sum + "" "" + Files.readAllLines(p).size());
+    }
+}
+
+What is the result?",6 3,123 3,6 1,A NumberFormatException is thrown
+"Given:
+import java.nio.file.*;
+import java.io.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""x.txt"");
+        File f = p.toFile();
+        System.out.println(f.exists() + "" "" + f.delete());
+        Files.delete(p);
+    }
+}
+
+What is the result?","false false is printed, then a NoSuchFileException is thrown",false false then false,"false true is printed, then a NoSuchFileException is thrown",Compilation error
+"Given:
+import java.nio.file.*;
+import java.nio.file.attribute.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Files.createFile(Path.of(""view.txt""));
+        BasicFileAttributeView view = Files.getFileAttributeView(p, BasicFileAttributeView.class);
+        view.setTimes(FileTime.fromMillis(0), null, null);
+        System.out.println(view.readAttributes().lastModifiedTime().toMillis());
+    }
+}
+
+What is the result?",0,The current time in milliseconds,A NullPointerException is thrown,Compilation error
+"Given:
+import java.nio.file.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path dir = Files.createDirectories(Path.of(""root/one""));
+        Files.createFile(dir.resolve(""a.txt""));
+        try (Stream<Path> s = Files.find(Path.of(""root""), 1, (p, a) -> p.toString().endsWith("".txt""))) {
+            System.out.println(s.count());
+        }
+    }
+}
+
+What is the result?",0,1,2,A NoSuchFileException is thrown
+"Given:
+import java.nio.file.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of(""out.txt"");
+        try (var w = Files.newBufferedWriter(p, StandardOpenOption.APPEND)) {
+            w.write(""x"");
+        }
+    }
+}
+
+What is the result?",A NoSuchFileException is thrown,out.txt is created with x,Nothing happens,Compilation error
+What is the difference between Files.list() and Files.walk()?,"list() returns only the direct entries of a directory; walk() visits the whole tree depth-first, including the start directory",list() visits subdirectories; walk() does not,walk() returns a List; list() returns a Stream,list() includes the start directory; walk() does not
+"Why should the Stream returned by Files.lines(), Files.list(), Files.walk() or Files.find() be closed?","It holds open file system resources, so it should be used in a try-with-resources statement",Closing it deletes the file,It cannot be closed; it closes after the first terminal operation only on Windows,It must be closed before calling a terminal operation
+What is the difference between Files.readAllLines() and Files.lines()?,readAllLines() reads the whole file into a List at once; lines() reads lazily as a Stream,lines() reads the whole file into a List at once; readAllLines() is lazy,Both return Stream<String>,readAllLines() skips blank lines
+"Which open options does Files.write(path, bytes) use when no options are given?","CREATE, TRUNCATE_EXISTING and WRITE",CREATE_NEW and WRITE,APPEND only,READ and WRITE
+Which StandardOpenOption makes a write fail if the file already exists?,CREATE_NEW,CREATE,TRUNCATE_EXISTING,APPEND
+Which statement about Files.delete() and File.delete() is true?,Files.delete() throws an exception such as NoSuchFileException on failure; File.delete() returns false,Both return false on failure,Both throw IOException on failure,File.delete() deletes non-empty directories
+What does Files.copy() do when the source is a non-empty directory?,It creates an empty target directory; the entries are not copied,It copies the whole tree recursively,It throws DirectoryNotEmptyException,It copies only the files in the top level
+Which methods of the FileVisitor interface are called by Files.walkFileTree()?,"preVisitDirectory(), visitFile(), visitFileFailed() and postVisitDirectory()","open(), visit() and close()","beforeFile(), onFile() and afterFile()","start(), next() and end()"
+Which FileVisitResult value stops visiting the entries of the current directory but continues the rest of the walk?,SKIP_SUBTREE,TERMINATE,SKIP_SIBLINGS,CONTINUE
+"By default, does Files.walk() follow symbolic links?",No; FileVisitOption.FOLLOW_LINKS must be passed to follow them,"Yes, always","Only links to files, not to directories",Only on Windows
+Which exception does Files.move() throw when ATOMIC_MOVE is requested but the file system cannot perform an atomic move?,AtomicMoveNotSupportedException,FileAlreadyExistsException,UnsupportedOperationException,IllegalStateException
+"Which interface provides basic attributes such as size, creation time and isDirectory() for any file system?",BasicFileAttributes,PosixFileAttributes,DosFileAttributes,FileStore
+"What does Files.isSameFile(p1, p2) do?","It returns true if both paths locate the same file, which may require accessing the file system unless the paths are equal",It compares the contents of two files,It compares the path strings only,It returns true if both files have the same size
+"What does Files.mismatch(p1, p2) return when the two files have identical contents?",-1,0,The file size,true
+What does LinkOption.NOFOLLOW_LINKS do when passed to methods such as Files.exists() or Files.isDirectory()?,It makes the method examine the symbolic link itself instead of the file it points to,It deletes symbolic links,It makes the method ignore regular files,It follows links to any depth
+Which method returns a DirectoryStream that can filter entries with a glob pattern such as *.txt?,"Files.newDirectoryStream(dir, glob)","Files.list(dir, glob)","Files.walk(dir, glob)",Path.filter(glob)
+"In a glob pattern, what is the difference between * and **?",* matches characters within one name element; ** can cross directory boundaries,* crosses directory boundaries; ** does not,They are identical,** matches exactly two characters
+"Which statement about Files.walk(start, maxDepth) is true?","maxDepth 0 returns only the start path, and maxDepth 1 adds its direct entries",maxDepth 0 returns all entries,maxDepth 1 returns only the start path,maxDepth counts only directories
+"Which exception do NIO.2 methods such as Files.readString() throw for a missing file, compared with FileReader?","NoSuchFileException, while new FileReader() throws FileNotFoundException",FileNotFoundException for both,NoSuchFileException for both,Neither throws; both return null
+Which method creates all missing parent directories and does not fail if the directory already exists?,Files.createDirectories(),Files.createDirectory(),Files.createFile(),Files.mkdir()
+"Which statement about Files.writeString(path, text) is true?",It writes text with UTF-8 by default and returns the Path,It appends to the file by default,It returns the number of characters written,It writes with the platform's default charset only

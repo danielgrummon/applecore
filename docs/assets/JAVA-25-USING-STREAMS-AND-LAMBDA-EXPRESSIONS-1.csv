@@ -1,0 +1,2579 @@
+Question,Correct Answer,Wrong Answer 1,Wrong Answer 2,Wrong Answer 3
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Function<Integer, Integer> doubleIt = x -> x * 2;
+        Function<Integer, Integer> addOne = x -> x + 1;
+        System.out.println(doubleIt.andThen(addOne).apply(5) + "" "" + doubleIt.compose(addOne).apply(5));
+    }
+}
+
+What is the result?",11 12,12 11,11 11,12 12
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Predicate<String> empty = String::isEmpty;
+        Predicate<String> longer = s -> s.length() > 3;
+        System.out.println(empty.negate().and(longer).test(""java"") + "" "" + empty.or(longer).test("""") + "" ""
+            + Predicate.not(empty).test(""""));
+    }
+}
+
+What is the result?",true true false,true false false,false true true,true true true
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Supplier<String> s = () -> ""hi"";
+        Consumer<String> c = x -> System.out.print(x.toUpperCase());
+        c.andThen(x -> System.out.println(x.length())).accept(s.get());
+    }
+}
+
+What is the result?",HI2,hi2,HIHI,Compilation error
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        BiFunction<String, Integer, String> rep = String::repeat;
+        BinaryOperator<Integer> max = BinaryOperator.maxBy(Integer::compare);
+        UnaryOperator<String> up = String::toUpperCase;
+        System.out.println(rep.apply(""ab"", 2) + "" "" + max.apply(3, 9) + "" "" + up.apply(""x""));
+    }
+}
+
+What is the result?",abab 9 X,ab2 9 X,abab 3 X,Compilation error
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        IntPredicate even = n -> n % 2 == 0;
+        IntUnaryOperator sq = n -> n * n;
+        ToIntFunction<String> len = String::length;
+        IntFunction<String> stars = ""*""::repeat;
+        System.out.println(even.test(4) + "" "" + sq.applyAsInt(5) + "" "" + len.applyAsInt(""abc"") + "" "" + stars.apply(3));
+    }
+}
+
+What is the result?",true 25 3 ***,true 10 3 ***,true 25 3 3,Compilation error
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Function<Integer, Integer> f = x -> x + 1;
+        int r = f.applyAsInt(4);
+        System.out.println(r);
+    }
+}
+
+What is the result?",Compilation error,5,4,A ClassCastException is thrown
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int base = 10;
+        Function<Integer, Integer> add = x -> x + base;
+        base = 20;
+        System.out.println(add.apply(1));
+    }
+}
+
+What is the result?",Compilation error,11,21,A runtime exception is thrown
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] counter = {0};
+        Runnable r = () -> counter[0]++;
+        r.run(); r.run();
+        System.out.println(counter[0]);
+    }
+}
+
+What is the result?",2,0,Compilation error: counter is not effectively final,1
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = ""outer"";
+        Function<String, String> f = s -> s + ""!"";
+        System.out.println(f.apply(""x""));
+    }
+}
+
+What is the result?",Compilation error,x!,outer!,x
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        BiFunction<Integer, Integer, Integer> a = (x, y) -> x + y;
+        BiFunction<Integer, Integer, Integer> b = (var x, var y) -> x * y;
+        BiFunction<Integer, Integer, Integer> c = (Integer x, Integer y) -> { return x - y; };
+        System.out.println(a.apply(2, 3) + "" "" + b.apply(2, 3) + "" "" + c.apply(2, 3));
+    }
+}
+
+What is the result?",5 6 -1,Compilation error: var is not allowed in lambda parameters,5 6 1,Compilation error: a return statement is not allowed
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        BiFunction<Integer, Integer, Integer> f = (var x, y) -> x + y;
+        System.out.println(f.apply(1, 2));
+    }
+}
+
+What is the result?",Compilation error,3,12,A ClassCastException is thrown
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Function<String, Integer> f = s -> { s.length(); };
+        System.out.println(f.apply(""abc""));
+    }
+}
+
+What is the result?",Compilation error,3,null,0
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Supplier<String> s = () -> { return ""a"" };
+        System.out.println(s.get());
+    }
+}
+
+What is the result?",Compilation error,a,null,An empty line
+"Given:
+public class Test {
+    @FunctionalInterface
+    interface Calc {
+        int calc(int a, int b);
+        default int twice(int a, int b) { return 2 * calc(a, b); }
+        static Calc plus() { return (a, b) -> a + b; }
+        boolean equals(Object o);
+    }
+    public static void main(String[] args) {
+        System.out.println(Calc.plus().twice(3, 4));
+    }
+}
+
+What is the result?",14,7,Compilation error: the interface has more than one abstract method,Compilation error: equals cannot be declared
+"Given:
+public class Test {
+    @FunctionalInterface
+    interface Op {
+        int apply(int a);
+        int applyTwice(int a);
+    }
+    public static void main(String[] args) {
+        System.out.println(""OK"");
+    }
+}
+
+What is the result?",Compilation error,OK,A runtime exception is thrown,No output
+"Given:
+import java.util.*;
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Function<String, Integer> parse = Integer::parseInt;
+        Supplier<List<String>> make = ArrayList::new;
+        BiPredicate<String, String> eq = String::equalsIgnoreCase;
+        Function<String, String> greet = ""Hi ""::concat;
+        List<String> list = make.get();
+        list.add(greet.apply(""Ann""));
+        System.out.println(parse.apply(""7"") + "" "" + eq.test(""A"", ""a"") + "" "" + list);
+    }
+}
+
+What is the result?",7 true [Hi Ann],7 false [Hi Ann],7 true [Ann Hi ],Compilation error
+"Which kind of method reference is String::length when used as a Function<String, Integer>?",A reference to an instance method of an arbitrary object of a particular type,A reference to a static method,A reference to an instance method of a particular object,A constructor reference
+Which kind of method reference is System.out::println?,A reference to an instance method of a particular object,A reference to a static method,A constructor reference,A reference to an instance method of an arbitrary object of a particular type
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Function<Integer, int[]> makeArray = int[]::new;
+        IntFunction<String[]> strings = String[]::new;
+        System.out.println(makeArray.apply(3).length + strings.apply(2).length);
+    }
+}
+
+What is the result?",5,32,Compilation error,0
+"Given:
+import java.util.*;
+
+public class Test {
+    record P(String name, int age) {}
+    public static void main(String[] args) {
+        List<P> list = new ArrayList<>(List.of(new P(""Bo"", 30), new P(""Al"", 25), new P(""Cy"", 30)));
+        list.sort(Comparator.comparingInt(P::age).reversed().thenComparing(P::name));
+        list.forEach(p -> System.out.print(p.name() + "" ""));
+        System.out.println();
+    }
+}
+
+What is the result?",Bo Cy Al,Cy Bo Al,Al Bo Cy,Al Cy Bo
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(Arrays.asList(""b"", null, ""a""));
+        list.sort(Comparator.nullsFirst(Comparator.naturalOrder()));
+        System.out.println(list);
+    }
+}
+
+What is the result?","[null, a, b]","[a, b, null]",A NullPointerException is thrown,"[b, null, a]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""pear"", ""fig"", ""apple"", ""kiwi""));
+        list.sort(Comparator.comparing(String::length).thenComparing(Comparator.reverseOrder()));
+        System.out.println(list);
+    }
+}
+
+What is the result?","[fig, pear, kiwi, apple]","[fig, kiwi, pear, apple]","[apple, pear, kiwi, fig]",Compilation error
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Function<Integer, Integer> id = Function.identity();
+        UnaryOperator<String> same = UnaryOperator.identity();
+        System.out.println(id.apply(5) + same.apply(""x""));
+    }
+}
+
+What is the result?",5x,6x,Compilation error,x5
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        var f = x -> x * 2;
+        System.out.println(f.apply(3));
+    }
+}
+
+What is the result?",Compilation error,6,3,A ClassCastException is thrown
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = (Runnable) () -> System.out.println(""run"");
+        ((Runnable) o).run();
+    }
+}
+
+What is the result?",run,Compilation error,A ClassCastException is thrown,No output
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        BooleanSupplier b = () -> true;
+        DoubleBinaryOperator avg = (x, y) -> (x + y) / 2;
+        LongSupplier l = () -> 5L;
+        ObjIntConsumer<String> oc = (s, i) -> System.out.print(s.repeat(i));
+        oc.accept(""z"", 2);
+        System.out.println("" "" + b.getAsBoolean() + "" "" + avg.applyAsDouble(3, 4) + "" "" + l.getAsLong());
+    }
+}
+
+What is the result?",zz true 3.5 5,zz true 3 5,z2 true 3.5 5,Compilation error
+"Which functional interface method signature matches the lambda (a, b) -> a + b where a and b are int and the result is int?","IntBinaryOperator.applyAsInt(int, int)",IntUnaryOperator.applyAsInt(int),ToIntFunction.applyAsInt(Object),IntSupplier.getAsInt()
+Which functional interface takes one argument and returns no result?,Consumer<T>,Supplier<T>,"Function<T, R>",Predicate<T>
+Which functional interface takes no argument and returns a value?,Supplier<T>,Consumer<T>,UnaryOperator<T>,Runnable
+Which statement about local variables used inside a lambda body is true?,Local variables from the enclosing scope must be final or effectively final,Local variables can be reassigned inside the lambda,Lambdas cannot use any local variables from the enclosing scope,Only static variables can be used inside a lambda
+Which rule defines a functional interface?,"It has exactly one abstract method; default, static and public Object methods do not count",It must be annotated with @FunctionalInterface,It must have no default methods,It must extend java.util.function.Function
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        BiFunction<Integer, Integer, Integer> mul = (a, b) -> a * b;
+        Function<Integer, String> show = x -> ""="" + x;
+        System.out.println(mul.andThen(show).apply(3, 4));
+    }
+}
+
+What is the result?",=12,12,=7,Compilation error: BiFunction has no andThen method
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Predicate<Object> isNull = Predicate.isEqual(null);
+        Predicate<String> isA = Predicate.isEqual(""A"");
+        System.out.println(isNull.test(null) + "" "" + isA.test(""A"") + "" "" + isA.test(null));
+    }
+}
+
+What is the result?",true true false,A NullPointerException is thrown,false true false,true true true
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new TreeMap<>(Map.of(""a"", 1, ""b"", 2));
+        map.replaceAll((k, v) -> v * 10);
+        map.forEach((k, v) -> System.out.print(k + v + "" ""));
+        map.computeIfPresent(""a"", (k, v) -> null);
+        System.out.println(map);
+    }
+}
+
+What is the result?",a10 b20 {b=20},"a10 b20 {a=null, b=20}",a1 b2 {b=2},A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(1, 2, 3, 4, 5, 6));
+        list.removeIf(n -> n % 3 == 0);
+        list.replaceAll(n -> n * n);
+        System.out.println(list);
+    }
+}
+
+What is the result?","[1, 4, 16, 25]","[1, 4, 9, 16, 25, 36]","[9, 36]","[1, 2, 4, 5]"
+"Given:
+import java.util.function.*;
+
+public class Test {
+    static String run(Supplier<String> s) { return ""supplier""; }
+    static String run(Runnable r) { return ""runnable""; }
+    public static void main(String[] args) {
+        System.out.println(run(() -> ""x"") + "" "" + run(() -> System.out.print("""")));
+    }
+}
+
+What is the result?",supplier runnable,runnable runnable,Compilation error: ambiguous method call,supplier supplier
+What does the @FunctionalInterface annotation do?,It makes the compiler report an error if the interface does not have exactly one abstract method,It is required for an interface to be used as a lambda target,It adds a default implementation to the abstract method,It makes the interface's method synchronized
+"Given:
+import java.util.function.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Function<Integer, Function<Integer, Integer>> adder = a -> b -> a + b;
+        System.out.println(adder.apply(3).apply(4));
+    }
+}
+
+What is the result?",7,34,Compilation error,A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Comparator<String> byLast = Comparator.comparing(s -> s.charAt(s.length() - 1));
+        List<String> list = new ArrayList<>(List.of(""cab"", ""abc"", ""bca""));
+        list.sort(byLast.reversed());
+        System.out.println(list);
+    }
+}
+
+What is the result?","[abc, cab, bca]","[bca, cab, abc]","[abc, bca, cab]",Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream.of(""a"", ""b"", ""c"")
+              .peek(s -> System.out.print(s))
+              .map(String::toUpperCase);
+        System.out.println(""|"");
+    }
+}
+
+What is the result?",|,abc|,ABC|,abcABC|
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream.of(""a"", ""b"", ""c"")
+              .peek(s -> System.out.print(s))
+              .map(String::toUpperCase)
+              .forEach(System.out::print);
+        System.out.println();
+    }
+}
+
+What is the result?",aAbBcC,abcABC,ABCabc,AaBbCc
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream<String> s = Stream.of(""x"", ""y"");
+        s.forEach(System.out::print);
+        s.forEach(System.out::print);
+    }
+}
+
+What is the result?","xy is printed, then an IllegalStateException is thrown",xyxy,xy,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        long n = Stream.of(5, 3, 5, 1, 3, 9).distinct().filter(x -> x > 2).count();
+        System.out.println(n);
+    }
+}
+
+What is the result?",3,4,5,6
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.iterate(1, x -> x * 2).skip(2).limit(4).toList());
+    }
+}
+
+What is the result?","[4, 8, 16, 32]","[1, 2, 4, 8]","[2, 4, 8, 16]",The stream never ends
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.iterate(1, x -> x < 50, x -> x * 3).toList());
+    }
+}
+
+What is the result?","[1, 3, 9, 27]","[1, 3, 9, 27, 81]","[3, 9, 27]",The stream never ends
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream.generate(() -> ""z"").forEach(System.out::print);
+    }
+}
+
+What is the result?",It prints z repeatedly and never ends,z,Nothing is printed,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = Stream.generate(() -> ""ab"").limit(3).collect(Collectors.joining());
+        System.out.println(s);
+    }
+}
+
+What is the result?",ababab,ab,"[ab, ab, ab]",The stream never ends
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(1, 2, 3, 10, 4, 1).takeWhile(x -> x < 5).toList() + "" ""
+            + Stream.of(1, 2, 3, 10, 4, 1).dropWhile(x -> x < 5).toList());
+    }
+}
+
+What is the result?","[1, 2, 3] [10, 4, 1]","[1, 2, 3, 4, 1] [10]","[1, 2, 3, 4, 1] [10, 4, 1]","[1, 2, 3] [10]"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> words = List.of(""banana"", ""Apple"", ""cherry"");
+        System.out.println(words.stream().sorted().toList() + "" ""
+            + words.stream().sorted(String.CASE_INSENSITIVE_ORDER).toList());
+    }
+}
+
+What is the result?","[Apple, banana, cherry] [Apple, banana, cherry]","[banana, cherry, Apple] [Apple, banana, cherry]","[Apple, banana, cherry] [banana, Apple, cherry]",Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(""ccc"", ""a"", ""bb"").sorted(Comparator.comparing(String::length).reversed()).toList());
+    }
+}
+
+What is the result?","[ccc, bb, a]","[a, bb, ccc]","[ccc, a, bb]",Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    record Dog(String name) {}
+    public static void main(String[] args) {
+        Stream.of(new Dog(""Rex""), new Dog(""Ace"")).sorted().forEach(System.out::println);
+    }
+}
+
+What is the result?",A ClassCastException is thrown,Ace then Rex,Dog[name=Ace] then Dog[name=Rex],Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<List<Integer>> nested = List.of(List.of(1, 2), List.of(), List.of(3));
+        System.out.println(nested.stream().flatMap(List::stream).map(x -> x * 10).toList());
+    }
+}
+
+What is the result?","[10, 20, 30]","[[10, 20], [], [30]]","[10, 20, 0, 30]",Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> words = List.of(""hi"", ""yo"");
+        System.out.println(words.stream().map(w -> w.split("""")).toList().size() + "" ""
+            + words.stream().flatMap(w -> Arrays.stream(w.split(""""))).toList());
+    }
+}
+
+What is the result?","2 [h, i, y, o]","4 [h, i, y, o]","2 [hi, yo]","2 [[h, i], [y, o]]"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Optional<String> first = Stream.of(""kiwi"", ""plum"", ""fig"").filter(s -> s.startsWith(""p"")).findFirst();
+        Optional<String> none = Stream.of(""kiwi"").filter(s -> s.startsWith(""z"")).findFirst();
+        System.out.println(first + "" "" + none + "" "" + none.orElse(""none""));
+    }
+}
+
+What is the result?",Optional[plum] Optional.empty none,plum null none,Optional[plum] null none,plum Optional.empty none
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Optional<String> o = Optional.empty();
+        System.out.println(o.get());
+    }
+}
+
+What is the result?",A NoSuchElementException is thrown,null,Optional.empty,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Optional<String> o = Optional.of(null);
+        System.out.println(o.isPresent());
+    }
+}
+
+What is the result?",A NullPointerException is thrown,false,true,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Optional<String> o = Optional.ofNullable(null);
+        System.out.println(o.isEmpty() + "" "" + o.map(String::length).orElse(-1) + "" "" + o.or(() -> Optional.of(""b"")).get());
+    }
+}
+
+What is the result?",true -1 b,true 0 b,false -1 b,A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    static String fallback() { System.out.print(""called ""); return ""fb""; }
+    public static void main(String[] args) {
+        Optional<String> o = Optional.of(""val"");
+        System.out.println(o.orElse(fallback()) + "" "" + o.orElseGet(Test::fallback));
+    }
+}
+
+What is the result?",called val val,val val,called val called val,called fb fb
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Optional<String> o = Optional.of(""  "");
+        o.filter(s -> !s.isBlank()).ifPresentOrElse(System.out::println, () -> System.out.println(""blank""));
+    }
+}
+
+What is the result?",blank,Two spaces are printed,Nothing is printed,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Optional<String> name = Optional.of(""ann"");
+        Optional<Optional<Integer>> a = name.map(s -> Optional.of(s.length()));
+        Optional<Integer> b = name.flatMap(s -> Optional.of(s.length()));
+        System.out.println(a + "" "" + b);
+    }
+}
+
+What is the result?",Optional[Optional[3]] Optional[3],Optional[3] Optional[3],Compilation error,Optional[3] Optional[Optional[3]]
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Optional.of(5).stream().count() + Optional.empty().stream().count());
+    }
+}
+
+What is the result?",1,0,2,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = Stream.of(3, 1, 2).toList();
+        list.add(4);
+        System.out.println(list);
+    }
+}
+
+What is the result?",An UnsupportedOperationException is thrown,"[3, 1, 2, 4]","[1, 2, 3, 4]",Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = Stream.of(3, 1, 2).collect(Collectors.toList());
+        list.add(4);
+        System.out.println(list);
+    }
+}
+
+What is the result?","[3, 1, 2, 4]",An UnsupportedOperationException is thrown,"[1, 2, 3, 4]",Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        boolean a = Stream.of(1, 2, 3).anyMatch(x -> x > 2);
+        boolean b = Stream.of(1, 2, 3).allMatch(x -> x > 0);
+        boolean c = Stream.of(1, 2, 3).noneMatch(x -> x > 2);
+        boolean d = Stream.<Integer>empty().allMatch(x -> x > 100);
+        System.out.println(a + "" "" + b + "" "" + c + "" "" + d);
+    }
+}
+
+What is the result?",true true false true,true true false false,true false false true,false true true true
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream.of(""a"", ""bb"", ""ccc"", ""dddd"")
+              .filter(s -> { System.out.print(""f"" + s.length() + "" ""); return s.length() > 1; })
+              .anyMatch(s -> s.length() == 2);
+        System.out.println();
+    }
+}
+
+What is the result?",f1 f2,f1 f2 f3 f4,f2,No output
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream.of(3, 1, 2)
+              .peek(x -> System.out.print(""p"" + x + "" ""))
+              .sorted()
+              .forEach(x -> System.out.print(""f"" + x + "" ""));
+        System.out.println();
+    }
+}
+
+What is the result?",p3 p1 p2 f1 f2 f3,p3 f3 p1 f1 p2 f2,p1 f1 p2 f2 p3 f3,p3 p1 p2 f3 f1 f2
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] arr = {4, 5, 6, 7};
+        String[] words = {""x"", ""y"", ""z""};
+        System.out.println(Arrays.stream(arr, 1, 3).sum() + "" "" + Arrays.stream(words).skip(1).collect(Collectors.joining()));
+    }
+}
+
+What is the result?",11 yz,18 yz,11 xyz,15 yz
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream<Integer> a = Stream.ofNullable(null);
+        Stream<Integer> b = Stream.of((Integer) null);
+        System.out.println(a.count() + "" "" + b.count());
+    }
+}
+
+What is the result?",0 1,0 0,1 1,A NullPointerException is thrown
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> m = new TreeMap<>(Map.of(""b"", 2, ""a"", 1, ""c"", 3));
+        System.out.println(m.entrySet().stream()
+            .filter(e -> e.getValue() > 1)
+            .map(Map.Entry::getKey)
+            .collect(Collectors.joining("","", ""["", ""]"")));
+    }
+}
+
+What is the result?","[b,c]","b,c","[a,b,c]","[c,b]"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(""one"", ""two"", ""three"").max(Comparator.naturalOrder()).get() + "" ""
+            + Stream.of(""one"", ""two"", ""three"").min(Comparator.comparing(String::length)).get());
+    }
+}
+
+What is the result?",two one,three one,two two,three two
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream.of(1, 2, 3, 4).mapMulti((Integer n, java.util.function.Consumer<Object> down) -> {
+            if (n % 2 == 0) { down.accept(n); down.accept(-n); }
+        }).forEach(x -> System.out.print(x + "" ""));
+        System.out.println();
+    }
+}
+
+What is the result?",2 -2 4 -4,1 2 3 4,2 4 -2 -4,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""a"", ""b""));
+        Stream<String> s = list.stream();
+        list.add(""c"");
+        System.out.println(s.count());
+    }
+}
+
+What is the result?",3,2,A ConcurrentModificationException is thrown,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""a"", ""b"", ""c""));
+        list.stream().forEach(s -> { if (s.equals(""a"")) list.remove(s); });
+    }
+}
+
+What is the result?",A ConcurrentModificationException or NullPointerException may be thrown because the source is modified during the stream,"The list becomes [b, c] without error",Compilation error,Nothing happens
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    record Item(String name, double price) {}
+    public static void main(String[] args) {
+        List<Item> items = List.of(new Item(""pen"", 2.5), new Item(""book"", 12.0), new Item(""cup"", 6.0));
+        System.out.println(items.stream()
+            .filter(i -> i.price() > 3)
+            .sorted(Comparator.comparingDouble(Item::price))
+            .map(Item::name)
+            .toList());
+    }
+}
+
+What is the result?","[cup, book]","[book, cup]","[pen, cup, book]",[cup]
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(""a"", ""b"", ""c"").count() + Stream.of(""a"", ""b"").skip(5).count());
+    }
+}
+
+What is the result?",3,Compilation error,An IllegalArgumentException is thrown,5
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream.of(""a"", ""b"").limit(-1).forEach(System.out::print);
+    }
+}
+
+What is the result?",An IllegalArgumentException is thrown,ab,Nothing is printed,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        var it = Stream.of(1, 2, 3).iterator();
+        int sum = 0;
+        while (it.hasNext()) sum += it.next();
+        System.out.println(sum + "" "" + Stream.of(1, 2, 3).map(String::valueOf).toArray().length);
+    }
+}
+
+What is the result?",6 3,6 1,Compilation error,3 3
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String[] arr = Stream.of(""q"", ""r"").toArray(String[]::new);
+        System.out.println(arr.length + arr[1]);
+    }
+}
+
+What is the result?",2r,2q,Compilation error,An ArrayStoreException is thrown
+Which statement about stream laziness is true?,Intermediate operations are not executed until a terminal operation is invoked,Each intermediate operation processes the whole stream immediately,Terminal operations are optional; the pipeline runs when it is declared,peek() forces a stream to run
+Which of these is a terminal operation?,collect(),map(),filter(),sorted()
+Which of these is a stateful intermediate operation?,sorted(),map(),filter(),peek()
+Which operations are short-circuiting?,"anyMatch(), findFirst() and limit()","map(), filter() and sorted()","count(), collect() and reduce()","forEach(), peek() and distinct()"
+What happens when the same Stream object is used for a second terminal operation?,An IllegalStateException is thrown because a stream can be consumed only once,The stream restarts from the beginning,The second operation sees an empty stream,The code does not compile
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(IntStream.range(1, 5).sum() + "" "" + IntStream.rangeClosed(1, 5).sum());
+    }
+}
+
+What is the result?",10 15,15 15,10 10,15 10
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(IntStream.of(2, 4, 9).average());
+    }
+}
+
+What is the result?",OptionalDouble[5.0],5.0,OptionalInt[5],5
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(IntStream.empty().average() + "" "" + IntStream.empty().sum() + "" "" + IntStream.empty().max());
+    }
+}
+
+What is the result?",OptionalDouble.empty 0 OptionalInt.empty,0.0 0 0,OptionalDouble.empty OptionalInt.empty OptionalInt.empty,A NoSuchElementException is thrown
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int max = IntStream.of(3, 8, 1).max();
+        System.out.println(max);
+    }
+}
+
+What is the result?",Compilation error,8,OptionalInt[8],A ClassCastException is thrown
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        IntSummaryStatistics s = IntStream.of(4, 1, 7).summaryStatistics();
+        System.out.println(s.getMin() + "" "" + s.getMax() + "" "" + s.getSum() + "" "" + s.getAverage() + "" "" + s.getCount());
+    }
+}
+
+What is the result?",1 7 12 4.0 3,1 7 12 4 3,4 7 12 4.0 3,1 7 12.0 4.0 3
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        IntSummaryStatistics s = IntStream.empty().summaryStatistics();
+        System.out.println(s.getMin() == Integer.MAX_VALUE && s.getAverage() == 0.0);
+    }
+}
+
+What is the result?",true,false,A NoSuchElementException is thrown,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = IntStream.rangeClosed(1, 3).boxed().toList();
+        List<String> s = IntStream.rangeClosed(1, 3).mapToObj(i -> ""#"" + i).toList();
+        System.out.println(list + "" "" + s);
+    }
+}
+
+What is the result?","[1, 2, 3] [#1, #2, #3]","[1, 2, 3] [#1#2#3]",Compilation error,"[0, 1, 2] [#0, #1, #2]"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = IntStream.rangeClosed(1, 3).toList();
+        System.out.println(list);
+    }
+}
+
+What is the result?",Compilation error,"[1, 2, 3]","[0, 1, 2]",An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> words = List.of(""a"", ""bbb"", ""cc"");
+        int total = words.stream().mapToInt(String::length).sum();
+        double avg = words.stream().mapToInt(String::length).average().orElse(0);
+        System.out.println(total + "" "" + avg);
+    }
+}
+
+What is the result?",6 2.0,6 2,3 2.0,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> nums = List.of(1, 2, 3);
+        int total = nums.stream().sum();
+        System.out.println(total);
+    }
+}
+
+What is the result?",Compilation error,6,0,A ClassCastException is thrown
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(""hello"".chars().filter(c -> c == 'l').count() + "" ""
+            + ""abc"".chars().mapToObj(c -> String.valueOf((char) (c + 1))).collect(Collectors.joining()));
+    }
+}
+
+What is the result?",2 bcd,2 989900,1 bcd,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(""abc"".chars().map(c -> c + 1).sum());
+    }
+}
+
+What is the result?",297,bcd,294,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        DoubleStream d = IntStream.of(1, 2).asDoubleStream();
+        LongStream l = IntStream.of(1, 2).asLongStream();
+        System.out.println(d.sum() + "" "" + l.sum());
+    }
+}
+
+What is the result?",3.0 3,3 3,3.0 3.0,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(DoubleStream.of(1.5, 2.5).mapToInt(d -> (int) d).sum() + "" ""
+            + LongStream.rangeClosed(1, 20).reduce(1L, (a, b) -> a * b));
+    }
+}
+
+What is the result?",3 2432902008176640000,4 2432902008176640000,3 -2102132736,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        IntStream s = IntStream.iterate(1, i -> i <= 100, i -> i * 10);
+        System.out.println(s.mapToObj(Integer::toString).collect(Collectors.joining(""-"")));
+    }
+}
+
+What is the result?",1-10-100,1-10,10-100,1-10-100-1000
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int r = IntStream.of(3, 1, 2).sorted().map(x -> x * x).reduce(0, (a, b) -> a * 10 + b);
+        System.out.println(r);
+    }
+}
+
+What is the result?",149,914,14,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(IntStream.of(5, 3, 9).min().getAsInt() + "" "" + DoubleStream.of(2.0, 4.0).average().getAsDouble());
+    }
+}
+
+What is the result?",3 3.0,3 3,OptionalInt[3] OptionalDouble[3.0],Compilation error: getAsInt does not exist
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        IntStream.of(1, 2, 3).mapToObj(i -> i).forEach(i -> System.out.print(i.getClass().getSimpleName().charAt(0)));
+        System.out.println();
+    }
+}
+
+What is the result?",III,111,Compilation error,iii
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] arr = IntStream.rangeClosed(1, 4).filter(i -> i % 2 == 0).toArray();
+        System.out.println(Arrays.toString(arr) + "" "" + IntStream.of(arr).anyMatch(i -> i > 3));
+    }
+}
+
+What is the result?","[2, 4] true","[2, 4] false","[1, 3] true",Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        OptionalInt o = IntStream.empty().findFirst();
+        System.out.println(o.orElse(-1) + "" "" + o.isPresent());
+    }
+}
+
+What is the result?",-1 false,0 false,A NoSuchElementException is thrown,null false
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream<Integer> boxed = IntStream.of(1, 2).boxed();
+        IntStream back = boxed.mapToInt(Integer::intValue);
+        System.out.println(back.sum());
+    }
+}
+
+What is the result?",3,Compilation error,"[1, 2]",12
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = List.of(""x"", ""yy"");
+        IntStream lens = list.stream().map(String::length);
+        System.out.println(lens.sum());
+    }
+}
+
+What is the result?",Compilation error,3,2,A ClassCastException is thrown
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(IntStream.rangeClosed(1, 5).mapToLong(i -> i * 1_000_000_000L).sum() + "" ""
+            + IntStream.rangeClosed(1, 3).mapToDouble(i -> i / 2.0).sum());
+    }
+}
+
+What is the result?",15000000000 3.0,-2147483648 3.0,15000000000 2.0,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(IntStream.concat(IntStream.of(1, 2), IntStream.range(5, 7)).boxed().toList());
+    }
+}
+
+What is the result?","[1, 2, 5, 6]","[1, 2, 5, 6, 7]","[1, 2, 5, 7]",Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        IntStream.rangeClosed(1, 3).flatMap(i -> IntStream.range(0, i)).forEach(System.out::print);
+        System.out.println();
+    }
+}
+
+What is the result?",001012,123,012,000112
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        DoubleSummaryStatistics s = Stream.of(""a"", ""bb"", ""ccc"").collect(Collectors.summarizingDouble(String::length));
+        System.out.println(s.getAverage() + "" "" + s.getMax());
+    }
+}
+
+What is the result?",2.0 3.0,2 3,2.0 3,Compilation error
+Which primitive stream method returns an OptionalDouble?,average(),sum(),count(),max() on an IntStream
+Which primitive stream types are provided by the java.util.stream package?,"IntStream, LongStream and DoubleStream","IntStream, CharStream and DoubleStream","ByteStream, IntStream and FloatStream","IntStream, LongStream, FloatStream and DoubleStream"
+Which method converts a Stream<T> to an IntStream?,mapToInt(ToIntFunction<? super T>),boxed(),asIntStream(),mapToObj(IntFunction)
+Which method converts an IntStream to a Stream<Integer>?,boxed(),mapToInt(),asStream(),unboxed()
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Optional<Integer> a = Stream.of(1, 2, 3).reduce(Integer::sum);
+        int b = Stream.of(1, 2, 3).reduce(10, Integer::sum);
+        Optional<Integer> c = Stream.<Integer>empty().reduce(Integer::sum);
+        System.out.println(a + "" "" + b + "" "" + c);
+    }
+}
+
+What is the result?",Optional[6] 16 Optional.empty,6 16 0,Optional[6] 6 Optional.empty,Optional[6] 16 Optional[0]
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int len = Stream.of(""ab"", ""cde"", ""f"").reduce(0, (acc, s) -> acc + s.length(), Integer::sum);
+        String cat = Stream.of(""x"", ""y"", ""z"").reduce("""", String::concat);
+        System.out.println(len + "" "" + cat);
+    }
+}
+
+What is the result?",6 xyz,3 xyz,6 zyx,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int len = Stream.of(""ab"", ""cde"").reduce(0, (acc, s) -> acc + s.length());
+        System.out.println(len);
+    }
+}
+
+What is the result?",Compilation error,5,0,A ClassCastException is thrown
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Integer, List<String>> m = Stream.of(""ant"", ""bee"", ""wasp"", ""fly"")
+            .collect(Collectors.groupingBy(String::length));
+        System.out.println(m);
+    }
+}
+
+What is the result?","{3=[ant, bee, fly], 4=[wasp]}","{3=3, 4=1}","{ant=3, bee=3, wasp=4, fly=3}","{4=[wasp], 3=[ant, bee, fly]}"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Integer, Long> m = Stream.of(""ant"", ""bee"", ""wasp"", ""fly"")
+            .collect(Collectors.groupingBy(String::length, Collectors.counting()));
+        System.out.println(m);
+    }
+}
+
+What is the result?","{3=3, 4=1}","{3=[ant, bee, fly], 4=[wasp]}","{3=3L, 4=1L}",Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        TreeMap<Character, Set<String>> m = Stream.of(""cat"", ""cow"", ""ant"", ""cat"")
+            .collect(Collectors.groupingBy(s -> s.charAt(0), TreeMap::new, Collectors.toCollection(TreeSet::new)));
+        System.out.println(m);
+    }
+}
+
+What is the result?","{a=[ant], c=[cat, cow]}","{a=[ant], c=[cat, cow, cat]}","{c=[cat, cow], a=[ant]}",Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Boolean, List<Integer>> m = Stream.of(1, 2, 3, 4, 5)
+            .collect(Collectors.partitioningBy(n -> n % 2 == 0));
+        System.out.println(m);
+    }
+}
+
+What is the result?","{false=[1, 3, 5], true=[2, 4]}","{true=[2, 4], false=[1, 3, 5]}","{even=[2, 4], odd=[1, 3, 5]}","[[1, 3, 5], [2, 4]]"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Boolean, Long> p = Stream.of(1, 3, 5).collect(Collectors.partitioningBy(n -> n > 10, Collectors.counting()));
+        Map<Boolean, List<Integer>> g = Stream.of(1, 3, 5).collect(Collectors.groupingBy(n -> n > 10));
+        System.out.println(p + "" "" + g);
+    }
+}
+
+What is the result?","{false=3, true=0} {false=[1, 3, 5]}","{false=3} {false=[1, 3, 5]}","{false=3, true=0} {false=[1, 3, 5], true=[]}","{false=3, true=null} {false=[1, 3, 5]}"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Integer, String> m = Stream.of(""ab"", ""cd"", ""efg"")
+            .collect(Collectors.toMap(String::length, s -> s));
+        System.out.println(m);
+    }
+}
+
+What is the result?",An IllegalStateException is thrown because of the duplicate key 2,"{2=cd, 3=efg}","{2=ab, 3=efg}","{2=[ab, cd], 3=[efg]}"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Integer, String> m = Stream.of(""ab"", ""cd"", ""efg"")
+            .collect(Collectors.toMap(String::length, s -> s, (a, b) -> a + ""+"" + b, TreeMap::new));
+        System.out.println(m + "" "" + m.getClass().getSimpleName());
+    }
+}
+
+What is the result?","{2=ab+cd, 3=efg} TreeMap","{2=cd, 3=efg} TreeMap","{2=ab+cd, 3=efg} HashMap",An IllegalStateException is thrown
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> m = Stream.of(""a"", ""b"").collect(Collectors.toMap(s -> s, s -> null));
+        System.out.println(m);
+    }
+}
+
+What is the result?",A NullPointerException is thrown,"{a=null, b=null}",{},Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = Stream.of(""a"", ""b"", ""c"").collect(Collectors.joining("", "", ""<"", "">""));
+        String e = Stream.<String>empty().collect(Collectors.joining("", "", ""<"", "">""));
+        System.out.println(s + "" "" + e);
+    }
+}
+
+What is the result?","<a, b, c> <>","<a>, <b>, <c> <>","<a, b, c> null","<a, b, c> An empty string"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    record Emp(String dept, int salary) {}
+    public static void main(String[] args) {
+        List<Emp> emps = List.of(new Emp(""IT"", 100), new Emp(""HR"", 80), new Emp(""IT"", 140));
+        Map<String, Integer> total = emps.stream().collect(Collectors.groupingBy(Emp::dept, TreeMap::new, Collectors.summingInt(Emp::salary)));
+        Map<String, Double> avg = emps.stream().collect(Collectors.groupingBy(Emp::dept, TreeMap::new, Collectors.averagingInt(Emp::salary)));
+        System.out.println(total + "" "" + avg);
+    }
+}
+
+What is the result?","{HR=80, IT=240} {HR=80.0, IT=120.0}","{HR=80, IT=240} {HR=80, IT=120}","{IT=240, HR=80} {IT=120.0, HR=80.0}",Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    record Emp(String name, String dept) {}
+    public static void main(String[] args) {
+        List<Emp> emps = List.of(new Emp(""Ann"", ""IT""), new Emp(""Bob"", ""HR""), new Emp(""Cal"", ""IT""));
+        Map<String, List<String>> names = emps.stream().collect(
+            Collectors.groupingBy(Emp::dept, TreeMap::new, Collectors.mapping(Emp::name, Collectors.toList())));
+        System.out.println(names);
+    }
+}
+
+What is the result?","{HR=[Bob], IT=[Ann, Cal]}","{HR=[Emp[name=Bob, dept=HR]], IT=[Emp[name=Ann, dept=IT], Emp[name=Cal, dept=IT]]}","{IT=[Ann, Cal], HR=[Bob]}",Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Integer, List<Integer>> a = Stream.of(1, 2, 3, 4).collect(
+            Collectors.groupingBy(n -> n % 2, Collectors.filtering(n -> n > 2, Collectors.toList())));
+        System.out.println(a);
+    }
+}
+
+What is the result?","{0=[4], 1=[3]}",{0=[4]},"{0=[2, 4], 1=[1, 3]}","{0=[4], 1=[]}"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Integer, List<Integer>> a = Stream.of(1, 2, 3, 4).filter(n -> n > 2)
+            .collect(Collectors.groupingBy(n -> n % 2));
+        System.out.println(a);
+    }
+}
+
+What is the result?","{0=[4], 1=[3]}","{0=[4], 1=[]}","{0=[2, 4], 1=[1, 3]}",{1=[3]}
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Integer, Set<Character>> m = Stream.of(""ab"", ""cd"", ""abc"").collect(
+            Collectors.groupingBy(String::length, TreeMap::new,
+                Collectors.flatMapping(s -> s.chars().mapToObj(c -> (char) c), Collectors.toCollection(TreeSet::new))));
+        System.out.println(m);
+    }
+}
+
+What is the result?","{2=[a, b, c, d], 3=[a, b, c]}","{2=[ab, cd], 3=[abc]}","{2=[[a, b], [c, d]], 3=[[a, b, c]]}",Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = Stream.of(""b"", ""a"").collect(Collectors.collectingAndThen(Collectors.toList(), Collections::unmodifiableList));
+        int size = Stream.of(1, 2, 3).collect(Collectors.collectingAndThen(Collectors.toSet(), Set::size));
+        System.out.println(list + "" "" + size);
+    }
+}
+
+What is the result?","[b, a] 3","[a, b] 3","[b, a] [1, 2, 3]",Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        double avg = Stream.of(2, 4, 9).collect(Collectors.teeing(
+            Collectors.summingInt(n -> n),
+            Collectors.counting(),
+            (sum, count) -> (double) sum / count));
+        System.out.println(avg);
+    }
+}
+
+What is the result?",5.0,15.0,3.0,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Optional<String> longest = Stream.of(""aa"", ""b"", ""cccc"").collect(Collectors.maxBy(Comparator.comparing(String::length)));
+        Optional<String> first = Stream.of(""aa"", ""b"", ""cccc"").collect(Collectors.minBy(Comparator.naturalOrder()));
+        System.out.println(longest.get() + "" "" + first.get());
+    }
+}
+
+What is the result?",cccc aa,cccc b,aa b,Optional[cccc] Optional[aa]
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Boolean, Optional<Integer>> m = Stream.of(4, 7, 1, 10).collect(
+            Collectors.partitioningBy(n -> n > 5, Collectors.maxBy(Integer::compare)));
+        System.out.println(m);
+    }
+}
+
+What is the result?","{false=Optional[4], true=Optional[10]}","{false=4, true=10}","{false=[4, 1], true=[7, 10]}","{true=Optional[10], false=Optional[4]}"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int product = Stream.of(2, 3, 4).collect(Collectors.reducing(1, (a, b) -> a * b));
+        System.out.println(product);
+    }
+}
+
+What is the result?",24,9,1,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<Integer> s = Stream.of(3, 1, 3, 2).collect(Collectors.toCollection(TreeSet::new));
+        List<Integer> u = Stream.of(1, 2).collect(Collectors.toUnmodifiableList());
+        System.out.println(s);
+        u.add(3);
+    }
+}
+
+What is the result?","[1, 2, 3] is printed, then an UnsupportedOperationException is thrown","[3, 1, 2] is printed, then an UnsupportedOperationException is thrown","[1, 2, 3] and the list becomes [1, 2, 3]",Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> u = Stream.of(""a"", null).collect(Collectors.toUnmodifiableList());
+        System.out.println(u);
+    }
+}
+
+What is the result?",A NullPointerException is thrown,"[a, null]",[a],Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> l = Stream.of(""a"", null).toList();
+        System.out.println(l);
+    }
+}
+
+What is the result?","[a, null]",A NullPointerException is thrown,[a],Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder sb = Stream.of(""a"", ""b"", ""c"").collect(StringBuilder::new, StringBuilder::append, StringBuilder::append);
+        ArrayList<Integer> list = Stream.of(1, 2).collect(ArrayList::new, ArrayList::add, ArrayList::addAll);
+        System.out.println(sb + "" "" + list);
+    }
+}
+
+What is the result?","abc [1, 2]","cba [1, 2]",Compilation error,"abc [[1], [2]]"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    record City(String country, String name, int pop) {}
+    public static void main(String[] args) {
+        List<City> cities = List.of(new City(""FR"", ""Paris"", 2100), new City(""FR"", ""Lyon"", 500), new City(""DE"", ""Berlin"", 3600));
+        Map<String, Optional<City>> biggest = cities.stream().collect(Collectors.groupingBy(City::country, TreeMap::new,
+            Collectors.maxBy(Comparator.comparingInt(City::pop))));
+        biggest.forEach((k, v) -> System.out.print(k + "":"" + v.get().name() + "" ""));
+        System.out.println();
+    }
+}
+
+What is the result?",DE:Berlin FR:Paris,FR:Paris DE:Berlin,DE:Berlin FR:Lyon,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Boolean, Map<Integer, List<String>>> m = Stream.of(""a"", ""bb"", ""cc"", ""ddd"").collect(
+            Collectors.partitioningBy(s -> s.length() > 1, Collectors.groupingBy(String::length)));
+        System.out.println(m.get(true));
+    }
+}
+
+What is the result?","{2=[bb, cc], 3=[ddd]}","[bb, cc, ddd]",{1=[a]},"{true={2=[bb, cc], 3=[ddd]}}"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        long count = Stream.of(1, 2, 3).collect(Collectors.counting());
+        int sum = Stream.of(""1"", ""2"").collect(Collectors.summingInt(Integer::parseInt));
+        double avg = Stream.of(1, 2).collect(Collectors.averagingDouble(n -> n));
+        System.out.println(count + "" "" + sum + "" "" + avg);
+    }
+}
+
+What is the result?",3 3 1.5,3 12 1.5,3 3 1,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> wordLengths = Stream.of(""hi"", ""hey"", ""hi"")
+            .distinct()
+            .collect(Collectors.toMap(w -> w, String::length));
+        System.out.println(new TreeMap<>(wordLengths));
+    }
+}
+
+What is the result?","{hey=3, hi=2}",An IllegalStateException is thrown because of the duplicate key hi,"{hi=2, hey=3}","{hey=3, hi=4}"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Long> freq = Stream.of(""b"", ""a"", ""b"", ""c"", ""b"", ""a"")
+            .collect(Collectors.groupingBy(s -> s, Collectors.counting()));
+        String top = freq.entrySet().stream()
+            .max(Map.Entry.comparingByValue())
+            .map(Map.Entry::getKey).orElse("""");
+        System.out.println(top + "" "" + freq.get(""a""));
+    }
+}
+
+What is the result?",b 2,a 2,b 3,c 1
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> m = Map.of(""x"", 3, ""y"", 1, ""z"", 2);
+        System.out.println(m.entrySet().stream()
+            .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
+            .map(Map.Entry::getKey)
+            .toList());
+    }
+}
+
+What is the result?","[x, z, y]","[y, z, x]","[x, y, z]",Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<String> s = Stream.of(""a"", ""b"", ""a"").collect(Collectors.toSet());
+        Set<String> u = Stream.of(""a"", ""b"", ""a"").collect(Collectors.toUnmodifiableSet());
+        System.out.println(s.size() + "" "" + u.size());
+    }
+}
+
+What is the result?",2 2,3 3,2 3,An IllegalArgumentException is thrown because of the duplicate element
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Integer, String> m = Stream.of(""a"", ""bb"", ""cc"").collect(Collectors.toUnmodifiableMap(String::length, s -> s));
+        System.out.println(m);
+    }
+}
+
+What is the result?",An IllegalStateException is thrown because of the duplicate key 2,"{1=a, 2=cc}","{1=a, 2=bb}",An UnsupportedOperationException is thrown
+Which statement about Collectors.partitioningBy() is true?,"The result map always contains both the true and false keys, even if one partition is empty",The result map only contains keys for partitions that have elements,It can split elements into any number of groups,"It returns a Map<String, List<T>>"
+Which Map implementation does Collectors.groupingBy(classifier) create when no map factory is given?,"A HashMap, with no guarantee of key order",A TreeMap sorted by key,A LinkedHashMap in encounter order,A ConcurrentHashMap
+Which collector should be passed to groupingBy() to transform each element before it is collected into the group?,"Collectors.mapping(mapper, downstream)","Collectors.toMap(keyMapper, valueMapper)","Collectors.teeing(a, b, merger)",Collectors.joining()
+"What does Collectors.teeing(c1, c2, merger) do?",It sends every element to two collectors and combines both results with the merger function,It splits the stream into two streams of equal size,It collects only the first two elements,It copies the stream so it can be consumed twice
+"Which is the identity value required for a correct reduce(identity, accumulator) that multiplies integers?",1,0,-1,Integer.MAX_VALUE
+What is the difference between Stream.toList() and collect(Collectors.toList())?,toList() returns an unmodifiable list that allows null elements; Collectors.toList() makes no guarantee of modifiability and currently returns an ArrayList,They are identical in every way,toList() returns an ArrayList that can be modified,Collectors.toList() returns an unmodifiable list and rejects null elements
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream<String> a = Stream.of(""a"", ""b"");
+        Stream<String> b = Stream.of(""c"");
+        System.out.println(Stream.concat(a, b).toList());
+    }
+}
+
+What is the result?","[a, b, c]","[[a, b], [c]]","[c, a, b]",Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream<String> a = Stream.of(""a"", ""b"");
+        Stream<String> joined = Stream.concat(a, Stream.of(""c""));
+        System.out.println(a.count());
+    }
+}
+
+What is the result?",An IllegalStateException is thrown,2,3,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream<Integer> s = Stream.concat(Stream.of(1, 2), Stream.of(""x""));
+        System.out.println(s.count());
+    }
+}
+
+What is the result?",Compilation error,3,A ClassCastException is thrown,2
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream<? extends Object> s = Stream.concat(Stream.of(1, 2), Stream.of(""x""));
+        System.out.println(s.count());
+    }
+}
+
+What is the result?",3,Compilation error,A ClassCastException is thrown,2
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream<String> s = Stream.of(Stream.of(""a""), Stream.of(""b"", ""c""), Stream.<String>empty())
+                                 .reduce(Stream.empty(), Stream::concat);
+        System.out.println(s.toList());
+    }
+}
+
+What is the result?","[a, b, c]","[[a], [b, c], []]",[],Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        boolean p = Stream.concat(Stream.of(1).parallel(), Stream.of(2)).isParallel();
+        boolean q = Stream.concat(Stream.of(1), Stream.of(2)).isParallel();
+        System.out.println(p + "" "" + q);
+    }
+}
+
+What is the result?",true false,false false,true true,false true
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String text = ""to be or not to be"";
+        System.out.println(Arrays.stream(text.split("" "")).distinct().count() + "" ""
+            + Pattern.compile("" "").splitAsStream(text).filter(w -> w.length() == 2).count());
+    }
+}
+
+What is the result?",Compilation error,4 5,6 5,4 6
+"Given:
+import java.util.*;
+import java.util.regex.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String text = ""to be or not to be"";
+        System.out.println(Arrays.stream(text.split("" "")).distinct().count() + "" ""
+            + Pattern.compile("" "").splitAsStream(text).filter(w -> w.length() == 2).count());
+    }
+}
+
+What is the result?",4 5,6 5,4 6,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    record Order(String id, List<String> items) {}
+    public static void main(String[] args) {
+        List<Order> orders = List.of(new Order(""o1"", List.of(""pen"", ""ink"")), new Order(""o2"", List.of(""pen"")));
+        Map<String, Long> counts = orders.stream()
+            .flatMap(o -> o.items().stream())
+            .collect(Collectors.groupingBy(i -> i, TreeMap::new, Collectors.counting()));
+        System.out.println(counts);
+    }
+}
+
+What is the result?","{ink=1, pen=2}","{o1=2, o2=1}","{pen=2, ink=1}","{[pen, ink]=1, [pen]=1}"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> lines = List.of(""a b"", ""c"");
+        System.out.println(lines.stream().flatMap(l -> Stream.of(l.split("" ""))).toList() + "" ""
+            + lines.stream().map(l -> l.split("" "").length).toList());
+    }
+}
+
+What is the result?","[a, b, c] [2, 1]","[a b, c] [2, 1]","[a, b, c] [3]","[[a, b], [c]] [2, 1]"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, List<Integer>> m = new TreeMap<>(Map.of(""a"", List.of(1, 2), ""b"", List.of(3)));
+        System.out.println(m.values().stream().flatMap(Collection::stream).mapToInt(Integer::intValue).sum() + "" ""
+            + m.entrySet().stream().flatMap(e -> e.getValue().stream().map(v -> e.getKey() + v)).toList());
+    }
+}
+
+What is the result?","6 [a1, a2, b3]","6 [a12, b3]","3 [a1, a2, b3]",Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> data = List.of(1, 2, 3, 4, 5, 6, 7);
+        int size = 3;
+        List<List<Integer>> chunks = IntStream.range(0, (data.size() + size - 1) / size)
+            .mapToObj(i -> data.subList(i * size, Math.min(data.size(), (i + 1) * size)))
+            .toList();
+        System.out.println(chunks);
+    }
+}
+
+What is the result?","[[1, 2, 3], [4, 5, 6], [7]]","[[1, 2, 3], [4, 5, 6]]","[[1, 4, 7], [2, 5], [3, 6]]",An IndexOutOfBoundsException is thrown
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Spliterator<Integer> all = List.of(1, 2, 3, 4, 5, 6, 7, 8).spliterator();
+        Spliterator<Integer> firstHalf = all.trySplit();
+        System.out.println(StreamSupport.stream(firstHalf, false).toList() + "" "" + StreamSupport.stream(all, false).toList());
+    }
+}
+
+What is the result?","[1, 2, 3, 4] [5, 6, 7, 8]","[5, 6, 7, 8] [1, 2, 3, 4]","[1, 2, 3, 4, 5, 6, 7, 8] []",Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> names = List.of(""Ann"", ""Bob"");
+        List<Integer> ages = List.of(30, 40);
+        System.out.println(IntStream.range(0, names.size())
+            .mapToObj(i -> names.get(i) + ""="" + ages.get(i))
+            .collect(Collectors.joining("","")));
+    }
+}
+
+What is the result?","Ann=30,Bob=40",Ann=30,"Ann=40,Bob=30",Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(""a,b"", ""c,d,e"").<String>mapMulti((s, sink) -> {
+            for (String part : s.split("","")) sink.accept(part.toUpperCase());
+        }).toList());
+    }
+}
+
+What is the result?","[A, B, C, D, E]","[A,B, C,D,E]","[[A, B], [C, D, E]]",Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stream<Integer> evens = Stream.of(1, 2, 3, 4).filter(n -> n % 2 == 0);
+        Stream<Integer> odds = Stream.of(1, 2, 3, 4).filter(n -> n % 2 != 0);
+        System.out.println(Stream.concat(evens, odds).sorted(Comparator.reverseOrder()).toList());
+    }
+}
+
+What is the result?","[4, 3, 2, 1]","[2, 4, 1, 3]","[1, 2, 3, 4]","[4, 2, 3, 1]"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[][] grid = {{1, 2}, {3, 4}, {5}};
+        System.out.println(Arrays.stream(grid).flatMapToInt(Arrays::stream).sum() + "" ""
+            + Arrays.stream(grid).mapToInt(r -> r.length).max().getAsInt());
+    }
+}
+
+What is the result?",15 2,15 3,6 2,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        var first = Stream.of(1, 2, 3).onClose(() -> System.out.print(""A ""));
+        var second = Stream.of(4).onClose(() -> System.out.print(""B ""));
+        try (var all = Stream.concat(first, second)) {
+            System.out.print(all.count() + "" "");
+        }
+        System.out.println();
+    }
+}
+
+What is the result?",4 A B,4,A B 4,4 B A
+"Which statement about Stream.concat(a, b) is true?",It lazily creates a stream of all elements of a followed by all elements of b; the result is parallel if either input is parallel,It eagerly copies both streams into a list,It can concatenate any number of streams in a single call,The input streams can still be used afterwards
+Which operation is used to decompose each element of a stream into zero or more elements and flatten the results into one stream?,flatMap(),map(),peek(),reduce()
+When can mapMulti() be preferred over flatMap()?,"When each element is replaced by a small, often zero or one, number of elements, because it avoids creating a new Stream for each element",When the stream must be sorted,When the result must be a Map,mapMulti() only works on parallel streams
+What does Spliterator.trySplit() do?,"It tries to split off a portion of the remaining elements into a new Spliterator, which parallel streams use to divide work",It splits a String into words,It divides a stream into two Lists,It splits a stream into one stream per element
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = List.of(1, 2, 3);
+        Stream<Integer> s = list.parallelStream().sequential().parallel();
+        System.out.println(s.isParallel() + "" "" + list.stream().isParallel());
+    }
+}
+
+What is the result?",true false,false false,true true,false true
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(IntStream.rangeClosed(1, 1000).parallel().map(i -> i * 2).sum());
+    }
+}
+
+What is the result?",1001000,A value that varies between runs,500500,2000
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(List.of(""d"", ""a"", ""c"", ""b"").parallelStream().sorted().toList());
+    }
+}
+
+What is the result?","[a, b, c, d]",The elements in an unpredictable order,"[d, a, c, b]","[d, c, b, a]"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List.of(""d"", ""a"", ""c"", ""b"").parallelStream().sorted().forEach(System.out::print);
+    }
+}
+
+What is the result?","The four letters, each once, in an order that may vary between runs",Always abcd,Always dacb,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Optional<Integer> any = Stream.of(1, 2, 3, 4, 5).parallel().filter(n -> n > 2).findAny();
+        System.out.println(any.isPresent() && any.get() > 2);
+    }
+}
+
+What is the result?",true,false,It depends on which element is found,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = Stream.of(""a"", ""b"", ""c"", ""d"").parallel().reduce("""", String::concat);
+        System.out.println(s);
+    }
+}
+
+What is the result?",abcd,A random order of the letters,dcba,An empty string
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = Stream.of(""a"", ""b"", ""c"", ""d"").parallel().reduce(""_"", String::concat);
+        System.out.println(s);
+    }
+}
+
+What is the result?","A result that may contain several underscores, because ""_"" is not a true identity for concatenation",Always _abcd,Always abcd,Compilation error
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> out = Collections.synchronizedList(new ArrayList<>());
+        List<Integer> result = IntStream.range(0, 100).parallel().boxed()
+            .map(i -> { out.add(i); return i; })
+            .toList();
+        System.out.println(result.equals(IntStream.range(0, 100).boxed().toList()) + "" "" + out.size());
+    }
+}
+
+What is the result?",true 100,false 100,"true, followed by a size that varies",A ConcurrentModificationException is thrown
+"Given:
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ConcurrentMap<Boolean, List<Integer>> m = IntStream.rangeClosed(1, 6).parallel().boxed()
+            .collect(Collectors.groupingByConcurrent(n -> n % 2 == 0));
+        System.out.println(m.get(true).size() + "" "" + m.get(false).stream().mapToInt(i -> i).sum());
+    }
+}
+
+What is the result?",3 9,3 12,6 21,A ClassCastException is thrown
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        long c = IntStream.range(0, 10_000).parallel().filter(i -> i % 7 == 0).count();
+        System.out.println(c);
+    }
+}
+
+What is the result?",1429,1428,A value that varies between runs,10000
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(5, 3, 8, 1).parallel().unordered().max(Integer::compare).get());
+    }
+}
+
+What is the result?",8,5,1,A value that varies between runs
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Integer, Long> m = Stream.of(""aa"", ""b"", ""cc"", ""ddd"").parallel()
+            .collect(Collectors.groupingBy(String::length, TreeMap::new, Collectors.counting()));
+        System.out.println(m);
+    }
+}
+
+What is the result?","{1=1, 2=2, 3=1}",A result that varies between runs,"{2=2, 1=1, 3=1}",A ConcurrentModificationException is thrown
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] total = {0};
+        IntStream.rangeClosed(1, 100_000).parallel().forEach(i -> total[0] += 1);
+        System.out.println(total[0]);
+    }
+}
+
+What is the result?","A value up to 100000 that may differ between runs, because the shared array is updated without synchronization",Always 100000,Compilation error: total is not effectively final,Always 0
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<String> threads = Collections.synchronizedSet(new HashSet<>());
+        IntStream.range(0, 1000).parallel().forEach(i -> threads.add(Thread.currentThread().isVirtual() ? ""V"" : ""P""));
+        System.out.println(threads);
+    }
+}
+
+What is the result?",[P],[V],"[P, V]",[]
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> nums = List.of(1, 2, 3, 4, 5, 6, 7, 8);
+        System.out.println(nums.parallelStream().skip(2).limit(3).toList());
+    }
+}
+
+What is the result?","[3, 4, 5]",Three elements chosen at random,"[1, 2, 3]","[3, 4, 5, 6, 7, 8]"
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = Stream.of(""x"", ""y"", ""z"").parallel().collect(Collectors.joining(""|""));
+        System.out.println(s);
+    }
+}
+
+What is the result?",x|y|z,The letters joined in an unpredictable order,xyz,z|y|x
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int sum = List.of(1, 2, 3, 4).parallelStream().reduce(0, (a, b) -> a + b, (x, y) -> x + y);
+        int sq = List.of(1, 2, 3).parallelStream().reduce(0, (acc, n) -> acc + n * n, Integer::sum);
+        System.out.println(sum + "" "" + sq);
+    }
+}
+
+What is the result?",10 14,10 36,A value that varies between runs,Compilation error
+"Which conditions make the reduce(identity, accumulator, combiner) operation give the same result on parallel and sequential streams?","identity is a true identity, the accumulator is associative, and the combiner is compatible with the accumulator",The accumulator must be commutative but need not be associative,The stream must be sorted first,"The combiner is only used on sequential streams, so it can be any function"
+When does Collectors.groupingByConcurrent() help with a parallel stream?,"When the order of elements in each group does not matter, because all threads can insert into one shared ConcurrentMap instead of merging maps",When the elements in each group must stay in encounter order,When the stream is sequential,It is required for groupingBy() to compile on parallel streams
+"Which method guarantees processing elements in encounter order, even on a parallel stream?",forEachOrdered(),forEach(),peek(),unordered()
+Which statement about the threads used by parallel streams is true?,"They use the ForkJoinPool common pool by default, whose size is normally based on the number of available processors",They create a new virtual thread for each element,They create a new platform thread for each element,They always run on a single background thread
+Which operation can be expensive on an ordered parallel stream and may run faster after calling unordered()?,limit(n),map(),filter(),mapToInt()
+Which statement about side effects in parallel stream pipelines is true?,Behavioral parameters should avoid modifying shared state; use collectors such as toList() or groupingByConcurrent() instead,Adding to a shared ArrayList from forEach() is always safe,The stream framework automatically synchronizes all lambdas,Side effects are allowed only in map()
+Which data source usually splits best for parallel streams?,"An ArrayList or array, because it can be split cheaply by index",A LinkedList,Stream.iterate() with a seed,A BufferedReader.lines() stream
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Integer, String> m = Stream.of(""a"", ""bb"", ""c"").parallel()
+            .collect(Collectors.toConcurrentMap(String::length, s -> s, (x, y) -> ""dup""));
+        System.out.println(m.get(1) + "" "" + m.get(2));
+    }
+}
+
+What is the result?",dup bb,a bb,c bb,An IllegalStateException is thrown
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Optional<Integer> f = Stream.of(9, 8, 7, 6).parallel().filter(n -> n < 9).findFirst();
+        System.out.println(f.get());
+    }
+}
+
+What is the result?",8,"Any of 8, 7 or 6",9,Optional[8]
+"Given:
+import java.util.concurrent.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) throws Exception {
+        ForkJoinPool pool = new ForkJoinPool(3);
+        long n = pool.submit(() -> IntStream.range(0, 100).parallel().filter(i -> i % 2 == 0).count()).get();
+        pool.close();
+        System.out.println(n);
+    }
+}
+
+What is the result?",50,100,A value that varies between runs,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(1, 2, 3, 4, 5).gather(Gatherers.windowFixed(2)).toList());
+    }
+}
+
+What is the result?","[[1, 2], [3, 4], [5]]","[[1, 2], [3, 4]]","[[1, 2], [2, 3], [3, 4], [4, 5]]",Compilation error: gather requires --enable-preview
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(1, 2, 3, 4, 5).gather(Gatherers.windowSliding(3)).toList());
+    }
+}
+
+What is the result?","[[1, 2, 3], [2, 3, 4], [3, 4, 5]]","[[1, 2, 3], [4, 5]]","[[1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5], [5]]","[[1], [1, 2], [1, 2, 3], [2, 3, 4], [3, 4, 5]]"
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(1, 2).gather(Gatherers.windowSliding(5)).toList());
+    }
+}
+
+What is the result?","[[1, 2]]",[],An IllegalArgumentException is thrown,"[[1, 2, null, null, null]]"
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(1, 2, 3).gather(Gatherers.windowFixed(0)).toList());
+    }
+}
+
+What is the result?",An IllegalArgumentException is thrown,[],"[[1, 2, 3]]","[[1], [2], [3]]"
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.<Integer>empty().gather(Gatherers.windowFixed(3)).toList());
+    }
+}
+
+What is the result?",[],[[]],An IllegalStateException is thrown,[null]
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<List<Integer>> w = Stream.of(1, 2, 3).gather(Gatherers.windowFixed(2)).toList();
+        w.get(0).add(99);
+    }
+}
+
+What is the result?",An UnsupportedOperationException is thrown because each window is an unmodifiable list,"The first window becomes [1, 2, 99]",Compilation error,An IndexOutOfBoundsException is thrown
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(1, 2, 3, 4).gather(Gatherers.scan(() -> 0, Integer::sum)).toList());
+    }
+}
+
+What is the result?","[1, 3, 6, 10]","[0, 1, 3, 6, 10]",[10],"[1, 2, 3, 4]"
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(1, 2, 3, 4).gather(Gatherers.fold(() -> 0, Integer::sum)).toList());
+    }
+}
+
+What is the result?",[10],"[1, 3, 6, 10]",10,"[0, 10]"
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = Stream.of(""a"", ""b"", ""c"").gather(Gatherers.fold(() -> "">"", (acc, x) -> acc + x)).findFirst().get();
+        System.out.println(s);
+    }
+}
+
+What is the result?",>abc,abc,[>abc],>a>b>c
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.<Integer>empty().gather(Gatherers.fold(() -> 100, Integer::sum)).toList()
+            + "" "" + Stream.<Integer>empty().gather(Gatherers.scan(() -> 100, Integer::sum)).toList());
+    }
+}
+
+What is the result?",[100] [],[] [],[100] [100],[] [100]
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(""a"", ""b"", ""c"").gather(Gatherers.scan(() -> """", String::concat)).toList());
+    }
+}
+
+What is the result?","[a, ab, abc]","[, a, ab, abc]",[abc],"[a, b, c]"
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(1, 2, 3, 4, 5)
+            .gather(Gatherers.mapConcurrent(4, n -> {
+                try { Thread.sleep((6 - n) * 20); } catch (InterruptedException e) { }
+                return n * 10;
+            }))
+            .toList());
+    }
+}
+
+What is the result?","[10, 20, 30, 40, 50]","[50, 40, 30, 20, 10]","The results in completion order, which varies",Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(1, 2, 3)
+            .gather(Gatherers.mapConcurrent(2, n -> Thread.currentThread().isVirtual()))
+            .toList());
+    }
+}
+
+What is the result?","[true, true, true]","[false, false, false]","[true, false, true]",Compilation error
+"Which statement about Gatherers.mapConcurrent(maxConcurrency, mapper) is true?","It runs the mapper on virtual threads with at most maxConcurrency running at once, and keeps the results in encounter order",It runs the mapper on the ForkJoinPool common pool and emits results in completion order,It makes the whole stream parallel,It requires the stream to be parallel
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.iterate(1, n -> n + 1)
+            .gather(Gatherers.windowFixed(3))
+            .limit(2)
+            .toList());
+    }
+}
+
+What is the result?","[[1, 2, 3], [4, 5, 6]]",The stream never ends,"[[1, 2], [3, 4]]","[[1, 2, 3]]"
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Gatherer<Integer, ?, Integer> doubler = Gatherer.of((state, element, downstream) -> downstream.push(element * 2));
+        System.out.println(Stream.of(1, 2, 3).gather(doubler).toList());
+    }
+}
+
+What is the result?","[2, 4, 6]","[1, 2, 3]","[[2], [4], [6]]",Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Gatherer<String, ?, String> dup = Gatherer.of((Void state, String s, Gatherer.Downstream<? super String> d) -> {
+            d.push(s);
+            return d.push(s);
+        });
+        System.out.println(Stream.of(""a"", ""b"").gather(dup).toList());
+    }
+}
+
+What is the result?","[a, a, b, b]","[a, b, a, b]","[a, b]",Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Gatherer<Integer, ?, Integer> untilNegative = Gatherer.ofSequential(
+            (state, n, down) -> n >= 0 && down.push(n));
+        System.out.println(Stream.of(3, 5, -1, 7).gather(untilNegative).toList());
+    }
+}
+
+What is the result?","[3, 5]","[3, 5, 7]","[3, 5, -1]",[-1]
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Gatherer<Integer, int[], Integer> runningMax = Gatherer.ofSequential(
+            () -> new int[]{Integer.MIN_VALUE},
+            (max, n, down) -> {
+                max[0] = Math.max(max[0], n);
+                return down.push(max[0]);
+            });
+        System.out.println(Stream.of(3, 1, 4, 1, 5, 2).gather(runningMax).toList());
+    }
+}
+
+What is the result?","[3, 3, 4, 4, 5, 5]","[3, 1, 4, 1, 5, 2]",[5],"[3, 4, 5]"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Gatherer<String, Set<Integer>, String> distinctByLength = Gatherer.ofSequential(
+            HashSet::new,
+            (seen, s, down) -> !seen.add(s.length()) || down.push(s));
+        System.out.println(Stream.of(""ab"", ""cd"", ""e"", ""fgh"", ""ij"").gather(distinctByLength).toList());
+    }
+}
+
+What is the result?","[ab, e, fgh]","[ab, cd, e, fgh, ij]","[cd, e, fgh]",[ab]
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Gatherer<Integer, List<Integer>, List<Integer>> pairs = Gatherer.ofSequential(
+            ArrayList::new,
+            (buf, n, down) -> {
+                buf.add(n);
+                if (buf.size() == 2) {
+                    List<Integer> out = List.copyOf(buf);
+                    buf.clear();
+                    return down.push(out);
+                }
+                return true;
+            },
+            (buf, down) -> { if (!buf.isEmpty()) down.push(List.copyOf(buf)); });
+        System.out.println(Stream.of(1, 2, 3, 4, 5).gather(pairs).toList());
+    }
+}
+
+What is the result?","[[1, 2], [3, 4], [5]]","[[1, 2], [3, 4]]","[[1, 2], [2, 3], [3, 4], [4, 5]]","[1, 2, 3, 4, 5]"
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Gatherer<Integer, List<Integer>, List<Integer>> pairs = Gatherer.ofSequential(
+            ArrayList::new,
+            (buf, n, down) -> {
+                buf.add(n);
+                if (buf.size() == 2) {
+                    List<Integer> out = List.copyOf(buf);
+                    buf.clear();
+                    return down.push(out);
+                }
+                return true;
+            });
+        System.out.println(Stream.of(1, 2, 3, 4, 5).gather(pairs).toList());
+    }
+}
+
+What is the result?","[[1, 2], [3, 4]]","[[1, 2], [3, 4], [5]]","[[1, 2], [3, 4], []]",Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Gatherer<Integer, ?, Integer> plusOne = Gatherer.of((s, n, d) -> d.push(n + 1));
+        Gatherer<Integer, ?, Integer> timesTen = Gatherer.of((s, n, d) -> d.push(n * 10));
+        System.out.println(Stream.of(1, 2).gather(plusOne.andThen(timesTen)).toList() + "" ""
+            + Stream.of(1, 2).gather(timesTen).gather(plusOne).toList());
+    }
+}
+
+What is the result?","[20, 30] [11, 21]","[11, 21] [20, 30]","[20, 30] [20, 30]",Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(1, 2, 3, 4, 5, 6)
+            .gather(Gatherers.windowFixed(2))
+            .map(w -> w.get(0) * w.get(1))
+            .gather(Gatherers.scan(() -> 0, Integer::sum))
+            .toList());
+    }
+}
+
+What is the result?","[2, 14, 44]","[2, 12, 30]",[44],"[3, 7, 11]"
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(10, 12, 9, 15)
+            .gather(Gatherers.windowSliding(2))
+            .map(w -> w.get(1) - w.get(0))
+            .toList());
+    }
+}
+
+What is the result?","[2, -3, 6]","[2, 3, 6]","[-2, 3, -6]","[10, 2, -3, 6]"
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Gatherer<Integer, ?, Integer> g = Gatherer.ofSequential(
+            Gatherer.Integrator.ofGreedy((Void s, Integer n, Gatherer.Downstream<? super Integer> d) -> d.push(n)));
+        System.out.println(Stream.of(1, 2, 3).gather(g).count());
+    }
+}
+
+What is the result?",3,0,1,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Gatherer<Integer, ?, Integer> g = Gatherer.ofSequential((s, n, d) -> {
+            System.out.print(""i"" + n + "" "");
+            return d.push(n);
+        });
+        Stream.of(1, 2, 3).gather(g);
+        System.out.println(""end"");
+    }
+}
+
+What is the result?",end,i1 i2 i3 end,i1 end,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Gatherer<Integer, ?, Integer> g = Gatherer.ofSequential((s, n, d) -> {
+            System.out.print(""i"" + n + "" "");
+            return d.push(n);
+        });
+        Stream.of(1, 2, 3, 4).gather(g).filter(n -> n % 2 == 0).findFirst();
+        System.out.println();
+    }
+}
+
+What is the result?",i1 i2,i1 i2 i3 i4,i2,No output
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Gatherer<Integer, ?, String> g = Gatherer.of((s, n, d) -> d.push(""#"" + n));
+        Stream<String> out = Stream.of(1, 2).gather(g);
+        System.out.println(out.collect(Collectors.joining()));
+    }
+}
+
+What is the result?",#1#2,"[#1, #2]",12,Compilation error
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int total = IntStream.rangeClosed(1, 6).boxed()
+            .gather(Gatherers.windowFixed(3))
+            .mapToInt(w -> w.stream().mapToInt(Integer::intValue).sum())
+            .max().getAsInt();
+        System.out.println(total);
+    }
+}
+
+What is the result?",15,6,21,Compilation error: IntStream has no gather method
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(IntStream.of(1, 2, 3).gather(Gatherers.windowFixed(2)).toList());
+    }
+}
+
+What is the result?",Compilation error,"[[1, 2], [3]]","[1, 2, 3]",An UnsupportedOperationException is thrown
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Stream.of(1, 2, 3, 4, 5, 6, 7, 8).parallel()
+            .gather(Gatherers.windowFixed(3))
+            .toList());
+    }
+}
+
+What is the result?","[[1, 2, 3], [4, 5, 6], [7, 8]]",Windows whose contents vary between runs,"[[1, 2, 3], [4, 5, 6]]",An UnsupportedOperationException is thrown on a parallel stream
+"Given:
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Gatherer<Integer, ?, Integer> g = Gatherer.ofSequential((s, n, d) -> {
+            if (d.isRejecting()) return false;
+            d.push(n);
+            return true;
+        });
+        System.out.println(Stream.of(1, 2, 3, 4, 5).gather(g).limit(2).toList());
+    }
+}
+
+What is the result?","[1, 2]","[1, 2, 3, 4, 5]",[],An IllegalStateException is thrown
+"Given:
+import java.util.*;
+import java.util.stream.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Gatherer<Integer, int[], Integer> sum = Gatherer.of(
+            () -> new int[1],
+            (st, n, d) -> { st[0] += n; return true; },
+            (a, b) -> { a[0] += b[0]; return a; },
+            (st, d) -> d.push(st[0]));
+        System.out.println(IntStream.rangeClosed(1, 100).boxed().parallel().gather(sum).toList());
+    }
+}
+
+What is the result?",[5050],A list of partial sums that varies between runs,[],Compilation error
+What is a gather operation in the Stream API?,"An intermediate operation, Stream.gather(Gatherer), that applies a custom transformation which can be one-to-one, one-to-many, many-to-one or many-to-many and can keep state",A terminal operation that collects elements into a Collection,A method that merges several streams into one,A short name for Collectors.groupingBy()
+"In which Java release did Stream Gatherers become a final, standard feature?",Java 24,Java 21,Java 25,Java 17
+Which package contains the Gatherer interface and the Gatherers class?,java.util.stream,java.util.function,java.util.concurrent,jdk.incubator.stream
+Which are the four functions that define a Gatherer?,"initializer, integrator, combiner and finisher","supplier, accumulator, combiner and finisher","source, filter, mapper and collector","initializer, accumulator, splitter and reducer"
+What does the boolean returned by a Gatherer's integrator mean?,true means more elements should be sent; false means the gatherer wants to stop receiving elements,true means the element was pushed downstream,false means an error occurred and an exception should be thrown,It decides whether the stream runs in parallel
+What is the purpose of a Gatherer's finisher?,"It runs after the last input element and can push remaining elements downstream, such as a final partial window",It closes the underlying data source,It sorts the output,It is called once for each element
+What is the purpose of a Gatherer's combiner?,It merges two states when the gatherer is evaluated in parallel,It joins the output elements into a String,It is called once for every input element,It merges two different streams
+What does Gatherer.ofSequential(...) create?,"A gatherer without a combiner, which is evaluated sequentially even when the stream is parallel",A gatherer that can only be used with sequential streams; using it on a parallel stream throws an exception,A gatherer that sorts its input,A gatherer that runs each element on its own thread
+What does Gatherer.Integrator.ofGreedy(...) indicate?,"That the integrator never initiates short-circuiting by itself, which allows some optimizations",That the integrator consumes the whole stream before pushing anything,That the integrator runs on all available processors,That the integrator ignores the downstream
+"Which Gatherers method emits an accumulated value for every element, such as a running total?",Gatherers.scan(),Gatherers.fold(),Gatherers.windowFixed(),Gatherers.mapConcurrent()
+Which Gatherers method produces exactly one result element from all input elements?,Gatherers.fold(),Gatherers.scan(),Gatherers.windowSliding(),Gatherers.windowFixed()
+How does a Gatherer differ from a Collector?,A Gatherer is used by the intermediate operation gather() and produces a new stream; a Collector is used by the terminal operation collect() and produces a final result,A Gatherer can only be used with parallel streams,A Collector can short-circuit but a Gatherer cannot,They are the same interface with different names
+Which method composes two gatherers so the output of the first becomes the input of the second?,andThen(),compose(),concat(),thenGather()
+What does Gatherer.Downstream.push(element) return?,"true if the downstream accepts more elements, false if it no longer wants elements",The number of elements pushed so far,void,The element that was pushed

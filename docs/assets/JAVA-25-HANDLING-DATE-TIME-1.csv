@@ -1,0 +1,2392 @@
+Question,Correct Answer,Wrong Answer 1,Wrong Answer 2,Wrong Answer 3
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = 1_000_000;
+        long y = 0x1F;
+        int z = 0b101;
+        System.out.println(x + "" "" + y + "" "" + z);
+    }
+}
+
+What is the result?",1000000 31 5,1_000_000 31 5,1000000 1F 101,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int a = _100;
+        int b = 100_;
+        System.out.println(a + b);
+    }
+}
+
+What is the result?",Compilation error,200,0,100
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        long big = 3000000000;
+        System.out.println(big);
+    }
+}
+
+What is the result?",Compilation error,3000000000,-1294967296,A NumberFormatException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        float f = 2.5;
+        System.out.println(f);
+    }
+}
+
+What is the result?",Compilation error,2.5,2.5f,2
+"Given:
+public class Test {
+    static int i; static double d; static boolean b; static char c; static Integer w;
+    public static void main(String[] args) {
+        System.out.println(i + "" "" + d + "" "" + b + "" "" + (int) c + "" "" + w);
+    }
+}
+
+What is the result?",0 0.0 false 0 null,0 0 false 0 0,0 0.0 false 32 null,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int count;
+        System.out.println(count);
+    }
+}
+
+What is the result?",Compilation error,0,null,A NullPointerException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int i = 130;
+        byte b = (byte) i;
+        System.out.println(b);
+    }
+}
+
+What is the result?",-126,130,126,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        byte b = 10;
+        b = b + 5;
+        System.out.println(b);
+    }
+}
+
+What is the result?",Compilation error,15,105,A ClassCastException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        byte b = 10;
+        b += 300;
+        System.out.println(b);
+    }
+}
+
+What is the result?",54,310,Compilation error,-54
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        final int x = 10;
+        byte b = x;
+        int y = 10;
+        byte c = y;
+        System.out.println(b + c);
+    }
+}
+
+What is the result?",Compilation error at the line byte c = y;,Compilation error at the line byte b = x;,20,1010
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        double d = 9.99;
+        int i = (int) d;
+        long l = Math.round(d);
+        System.out.println(i + "" "" + l);
+    }
+}
+
+What is the result?",9 10,10 10,9 9,10 9
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int max = Integer.MAX_VALUE;
+        System.out.println(max + 1 == Integer.MIN_VALUE);
+    }
+}
+
+What is the result?",true,false,An ArithmeticException is thrown,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        long l = 123_456_789_123L;
+        float f = l;
+        int i = (int) 3.99e10;
+        System.out.println(i == Integer.MAX_VALUE);
+    }
+}
+
+What is the result?",true,false,Compilation error: long cannot be assigned to float without a cast,An ArithmeticException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Integer a = 127, b = 127;
+        Integer c = 128, d = 128;
+        System.out.println((a == b) + "" "" + (c == d) + "" "" + c.equals(d));
+    }
+}
+
+What is the result?",true false true,true true true,false false true,true false false
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Long l = 10L;
+        Integer i = 10;
+        System.out.println(l.equals(i) + "" "" + l.equals(10L) + "" "" + (l == 10));
+    }
+}
+
+What is the result?",false true true,true true true,false false true,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Integer value = null;
+        int x = value;
+        System.out.println(x);
+    }
+}
+
+What is the result?",A NullPointerException is thrown,0,null,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Long l = 5;
+        System.out.println(l);
+    }
+}
+
+What is the result?",Compilation error,5,5L,A ClassCastException is thrown
+"Given:
+public class Test {
+    static void m(long x)    { System.out.print(""long ""); }
+    static void m(Integer x) { System.out.print(""Integer ""); }
+    static void m(int... x)  { System.out.print(""varargs ""); }
+    public static void main(String[] args) {
+        m(5);
+        System.out.println();
+    }
+}
+
+What is the result?",long,Integer,varargs,Compilation error: ambiguous method call
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int a = Integer.parseInt(""42"");
+        Integer b = Integer.valueOf(""42"");
+        System.out.println(a + b + Integer.parseInt(""10"", 2));
+    }
+}
+
+What is the result?",86,4242 2,84,A NumberFormatException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int n = Integer.parseInt(""12.5"");
+        System.out.println(n);
+    }
+}
+
+What is the result?",A NumberFormatException is thrown,12,13,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        char c = 'A';
+        c += 2;
+        int i = c + 1;
+        System.out.println(c + "" "" + i);
+    }
+}
+
+What is the result?",C 68,C D,67 68,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        char c = 'a';
+        System.out.println(c + 1);
+        System.out.println((char) (c + 1));
+    }
+}
+
+What is the result?",98 then b,b then b,a1 then b,98 then 98
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Character.isDigit('7') + "" "" + Character.isLetter('_')
+            + "" "" + Character.toUpperCase('q') + "" "" + Character.getNumericValue('9'));
+    }
+}
+
+What is the result?",true false Q 9,true true Q 9,false false Q 57,true false q 9
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        double d = 0.1 + 0.2;
+        System.out.println(d == 0.3);
+    }
+}
+
+What is the result?",false,true,Compilation error,An ArithmeticException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(10.0 / 0 + "" "" + -10.0 / 0 + "" "" + 0.0 / 0);
+    }
+}
+
+What is the result?",Infinity -Infinity NaN,An ArithmeticException is thrown,0.0 0.0 0.0,Infinity Infinity NaN
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = 10 / 0;
+        System.out.println(x);
+    }
+}
+
+What is the result?",An ArithmeticException is thrown,Infinity,0,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        double nan = Double.NaN;
+        System.out.println((nan == nan) + "" "" + Double.isNaN(nan) + "" "" + Double.valueOf(nan).equals(nan));
+    }
+}
+
+What is the result?",false true true,true true true,false true false,true false true
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var a = 10;
+        var b = 10L;
+        var c = 'x';
+        var d = a + b;
+        System.out.println(((Object) d).getClass().getSimpleName() + "" "" + ((Object) c).getClass().getSimpleName());
+    }
+}
+
+What is the result?",Long Character,Integer Character,Long String,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var x;
+        x = 10;
+        System.out.println(x);
+    }
+}
+
+What is the result?",Compilation error,10,null,0
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        short s = 10;
+        char c = 'a';
+        s = c;
+        System.out.println(s);
+    }
+}
+
+What is the result?",Compilation error,97,a,10
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Integer.MAX_VALUE + "" "" + Byte.MIN_VALUE + "" "" + Short.MAX_VALUE + "" "" + (int) Character.MAX_VALUE);
+    }
+}
+
+What is the result?",2147483647 -128 32767 65535,2147483647 -127 32767 65535,2147483647 -128 32768 65536,2147483648 -128 32767 65535
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Integer a = 5;
+        Double b = a;
+        System.out.println(b);
+    }
+}
+
+What is the result?",Compilation error,5.0,5,A ClassCastException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Integer a = 5;
+        double b = a;
+        Object o = 3.0f;
+        System.out.println(b + "" "" + o.getClass().getSimpleName());
+    }
+}
+
+What is the result?",5.0 Float,5 Float,5.0 Double,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Integer.compare(3, 7) + "" "" + Integer.sum(3, 7) + "" "" + Integer.max(3, 7)
+            + "" "" + Integer.toBinaryString(10) + "" "" + Integer.toHexString(255));
+    }
+}
+
+What is the result?",-1 10 7 1010 ff,-4 10 7 1010 FF,1 10 7 1010 ff,-1 10 7 0101 ff
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        boolean b1 = Boolean.parseBoolean(""TRUE"");
+        boolean b2 = Boolean.parseBoolean(""yes"");
+        Boolean b3 = Boolean.valueOf(""tRuE"");
+        System.out.println(b1 + "" "" + b2 + "" "" + b3);
+    }
+}
+
+What is the result?",true false true,true true true,false false false,A NumberFormatException is thrown for yes
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Integer i = 10;
+        Integer j = i;
+        i++;
+        System.out.println(i + "" "" + j + "" "" + (i == j));
+    }
+}
+
+What is the result?",11 10 false,11 11 true,10 10 true,11 11 false
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        double d = 1e3;
+        float f = 1.5e2f;
+        long l = 077;
+        System.out.println(d + "" "" + f + "" "" + l);
+    }
+}
+
+What is the result?",1000.0 150.0 63,1e3 150.0 77,1000 150 63,Compilation error
+Which statement about Java primitive types is true?,"char is an unsigned 16-bit type; byte, short, int and long are signed",char is a signed 8-bit type,boolean can be cast to int,long is a 32-bit type on 32-bit platforms
+Which conversion is a widening primitive conversion that needs no cast?,int to double,double to float,long to int,char to short
+Which statement about the wrapper classes is true?,"Integer.valueOf(int) may return a cached object for values from -128 to 127, while new Integer(int) is deprecated for removal",Wrapper objects are mutable,== always compares wrapper values numerically,"Boolean.valueOf(""yes"") returns true"
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = x++ + ++x;
+        System.out.println(x + "" "" + y);
+    }
+}
+
+What is the result?",7 12,7 11,6 11,7 13
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = 3;
+        x = x++;
+        System.out.println(x);
+    }
+}
+
+What is the result?",3,4,Compilation error,Undefined behavior; the result varies
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int a = 2, b = 3, c = 4;
+        System.out.println(a + b * c - c / a % b);
+    }
+}
+
+What is the result?",12,13,18,10
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(7 / 2 + "" "" + 7 % 3 + "" "" + -7 / 2 + "" "" + -7 % 3 + "" "" + 7 % -3);
+    }
+}
+
+What is the result?",3 1 -3 -1 1,3.5 1 -3.5 -1 1,3 1 -4 2 -2,3 1 -3 1 -1
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Math.floorDiv(-7, 2) + "" "" + Math.floorMod(-7, 3));
+    }
+}
+
+What is the result?",-4 2,-3 -1,-4 -1,-3 2
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(5.5 % 2);
+    }
+}
+
+What is the result?",1.5,1,Compilation error,0.5
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(1 + 2 + ""3"" + 4 + 5);
+    }
+}
+
+What is the result?",3345,12345,15,339
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println("""" + 'a' + 'b' + "" "" + ('a' + 'b'));
+    }
+}
+
+What is the result?",ab 195,ab ab,195 195,97 98 195
+"Given:
+public class Test {
+    static int count = 0;
+    static boolean check() { count++; return true; }
+    public static void main(String[] args) {
+        boolean r = false && check();
+        r = true || check();
+        r = false & check();
+        r = true | check();
+        System.out.println(count);
+    }
+}
+
+What is the result?",2,4,0,3
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = 0;
+        if (x != 0 && 10 / x > 1) System.out.print(""A"");
+        if (x == 0 || 10 / x > 1) System.out.print(""B"");
+        System.out.println();
+    }
+}
+
+What is the result?",B,AB,An ArithmeticException is thrown,No output
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = 0;
+        if (x != 0 & 10 / x > 1) System.out.print(""A"");
+        System.out.println(""End"");
+    }
+}
+
+What is the result?",An ArithmeticException is thrown,End,AEnd,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        boolean a = true, b = false;
+        System.out.println((a ^ b) + "" "" + (a ^ a) + "" "" + !(a & b) + "" "" + (a | b && b));
+    }
+}
+
+What is the result?",true false true false,true false true true,false true false false,true true true true
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = 10;
+        String s = x > 5 ? x > 8 ? ""big"" : ""medium"" : ""small"";
+        System.out.println(s);
+    }
+}
+
+What is the result?",big,medium,small,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = x > 3 ? 10 : ""ten"";
+        System.out.println(y);
+    }
+}
+
+What is the result?",Compilation error,10,ten,A ClassCastException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = true ? 1 : 2.0;
+        System.out.println(o);
+    }
+}
+
+What is the result?",1.0,1,2.0,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = 6;
+        System.out.println((x & 3) + "" "" + (x | 3) + "" "" + (x ^ 3) + "" "" + ~x);
+    }
+}
+
+What is the result?",2 7 5 -7,2 7 5 -6,3 7 4 -7,2 6 5 7
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = -16;
+        System.out.println((x >> 2) + "" "" + (x << 1) + "" "" + ((x >>> 28)));
+    }
+}
+
+What is the result?",-4 -32 15,-4 -32 -1,4 -32 15,-4 32 15
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = 10;
+        x += x++ + ++x;
+        System.out.println(x);
+    }
+}
+
+What is the result?",32,33,34,22
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = 4;
+        x *= 2 + 3;
+        System.out.println(x);
+    }
+}
+
+What is the result?",20,11,14,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int a = 10, b = 20;
+        boolean r = a < b == b > a;
+        System.out.println(r + "" "" + (a = b));
+    }
+}
+
+What is the result?",true 20,true false,Compilation error,false 20
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = 5;
+        if (x = 5) System.out.println(""Five"");
+    }
+}
+
+What is the result?",Compilation error,Five,No output,A ClassCastException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        boolean flag = false;
+        if (flag = true) System.out.println(""Yes"");
+        else System.out.println(""No"");
+    }
+}
+
+What is the result?",Yes,No,Compilation error,No output
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Math.round(2.5) + "" "" + Math.round(-2.5) + "" "" + Math.round(2.4f));
+    }
+}
+
+What is the result?",3 -2 2,3 -3 2,2 -2 2,3.0 -2.0 2.0
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Math.floor(-2.5) + "" "" + Math.ceil(-2.5) + "" "" + Math.rint(2.5));
+    }
+}
+
+What is the result?",-3.0 -2.0 2.0,-2.0 -3.0 3.0,-3 -2 3,-3.0 -2.0 3.0
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        var r = Math.pow(2, 3);
+        int s = (int) Math.sqrt(16);
+        System.out.println(r + "" "" + s + "" "" + Math.sqrt(-1));
+    }
+}
+
+What is the result?",8.0 4 NaN,8 4 NaN,8.0 4 An ArithmeticException is thrown,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = Math.pow(2, 3);
+        System.out.println(x);
+    }
+}
+
+What is the result?",Compilation error,8,8.0,A ClassCastException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Math.abs(-7) + "" "" + Math.abs(Integer.MIN_VALUE) + "" "" + Math.max(3, 4L));
+    }
+}
+
+What is the result?",7 -2147483648 4,7 2147483648 4,An ArithmeticException is thrown,7 2147483647 4
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int r = Math.addExact(Integer.MAX_VALUE, 1);
+        System.out.println(r);
+    }
+}
+
+What is the result?",An ArithmeticException is thrown,-2147483648,2147483648,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Math.clamp(15, 0, 10) + "" "" + Math.clamp(-3, 0, 10) + "" "" + Math.clamp(5.5, 0.0, 10.0));
+    }
+}
+
+What is the result?",10 0 5.5,15 -3 5.5,10 0 5,Compilation error: Math has no clamp method
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        double r = Math.random();
+        System.out.println(r >= 0.0 && r < 1.0);
+    }
+}
+
+What is the result?",true,false,It depends on the random value,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Math.min(-0.0, 0.0) + "" "" + Math.signum(-4.2) + "" "" + Math.cbrt(27));
+    }
+}
+
+What is the result?",-0.0 -1.0 3.0,0.0 -1.0 3.0,-0.0 -4.2 3.0,0.0 -1 3
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int i = 7;
+        double d = i / 2;
+        double e = i / 2.0;
+        System.out.println(d + "" "" + e);
+    }
+}
+
+What is the result?",3.0 3.5,3.5 3.5,3 3.5,3.0 3.0
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        short a = 10, b = 20;
+        short c = a + b;
+        System.out.println(c);
+    }
+}
+
+What is the result?",Compilation error,30,1020,A ClassCastException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        long l = 5;
+        int i = 2;
+        var r = l * i;
+        float f = 1.5f;
+        var s = f * l;
+        System.out.println(((Object) r).getClass().getSimpleName() + "" "" + ((Object) s).getClass().getSimpleName());
+    }
+}
+
+What is the result?",Long Float,Integer Float,Long Double,Long Long
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int x = 2;
+        int y = -x++ * --x;
+        System.out.println(x + "" "" + y);
+    }
+}
+
+What is the result?",2 -4,2 -6,3 -4,1 -2
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        boolean b = !true == false;
+        System.out.println(b + "" "" + (5 > 3 != true));
+    }
+}
+
+What is the result?",true false,false false,true true,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = ""Java"";
+        if (o instanceof String s && s.length() > 3) {
+            System.out.println(s.toUpperCase());
+        }
+    }
+}
+
+What is the result?",JAVA,Java,No output,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Integer i = 10;
+        System.out.println(i instanceof String);
+    }
+}
+
+What is the result?",Compilation error,false,true,A ClassCastException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        long big = Integer.MAX_VALUE * 2;
+        long ok = Integer.MAX_VALUE * 2L;
+        System.out.println(big + "" "" + ok);
+    }
+}
+
+What is the result?",-2 4294967294,4294967294 4294967294,-2 -2,An ArithmeticException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        int i = 0;
+        i = i++ + i++;
+        System.out.println(i);
+    }
+}
+
+What is the result?",1,2,0,3
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        char c = 'x';
+        c++;
+        System.out.println(c);
+        c = c + 1;
+    }
+}
+
+What is the result?",Compilation error,y then z,y,121
+Which operator has the highest precedence?,The postfix increment operator x++,The multiplication operator *,The conditional AND operator &&,The assignment operator =
+Which operator has the lowest precedence?,The compound assignment operator +=,The ternary operator ? :,The logical OR operator ||,The equality operator ==
+In which order are the operands of the binary operators evaluated in Java?,Left to right; the left operand is fully evaluated before the right operand,Right to left,In an order chosen by the JVM,"Operands with higher precedence are evaluated first, wherever they appear"
+Which statement about binary numeric promotion is true?,"Operands of type byte, short and char are promoted to at least int before an arithmetic operation",byte + byte produces a byte,int + long produces an int,float + double produces a float
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""java"";
+        s.toUpperCase();
+        s.concat(""25"");
+        System.out.println(s);
+    }
+}
+
+What is the result?",java,JAVA25,java25,JAVA
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String a = ""hello"";
+        String b = ""hello"";
+        String c = new String(""hello"");
+        System.out.println((a == b) + "" "" + (a == c) + "" "" + (a == c.intern()) + "" "" + a.equals(c));
+    }
+}
+
+What is the result?",true false true true,true false false true,true true true true,false false true true
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String a = ""ja"" + ""va"";
+        String part = ""ja"";
+        String b = part + ""va"";
+        System.out.println((a == ""java"") + "" "" + (b == ""java""));
+    }
+}
+
+What is the result?",true false,true true,false false,false true
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""certification"";
+        System.out.println(s.substring(4, 8) + "" "" + s.substring(9) + "" "" + s.charAt(2));
+    }
+}
+
+What is the result?",ific tion r,ifica tion r,tifi ation e,ific ation r
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""abc"";
+        System.out.println(s.substring(3) + ""|"" + s.substring(1, 1) + ""|"");
+    }
+}
+
+What is the result?",||,c|b|,A StringIndexOutOfBoundsException is thrown,c||
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""abc"";
+        System.out.println(s.substring(2, 1));
+    }
+}
+
+What is the result?",A StringIndexOutOfBoundsException is thrown,b,An empty string,cb
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""abc"";
+        System.out.println(s.charAt(3));
+    }
+}
+
+What is the result?",A StringIndexOutOfBoundsException is thrown,c,An empty line,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""banana"";
+        System.out.println(s.indexOf('a') + "" "" + s.indexOf(""an"", 2) + "" "" + s.lastIndexOf('a') + "" "" + s.indexOf('z'));
+    }
+}
+
+What is the result?",1 3 5 -1,1 1 5 -1,0 3 5 -1,1 3 5 6
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""  \tHi there \u2003"";
+        System.out.println(""["" + s.trim() + ""]["" + s.strip() + ""]"");
+    }
+}
+
+What is the result?",trim() keeps the trailing em space but strip() removes it,Both trim() and strip() remove the em space,Neither trim() nor strip() removes the em space,trim() removes the em space but strip() keeps it
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""  x  "";
+        System.out.println(""["" + s.stripLeading() + ""]["" + s.stripTrailing() + ""]"");
+    }
+}
+
+What is the result?",[x  ][  x],[  x][x  ],[x][x],Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String a = """";
+        String b = ""   "";
+        System.out.println(a.isEmpty() + "" "" + b.isEmpty() + "" "" + a.isBlank() + "" "" + b.isBlank());
+    }
+}
+
+What is the result?",true false true true,true true true true,true false true false,false false true true
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(""ab"".repeat(3) + ""|"" + ""x"".repeat(0) + ""|"");
+    }
+}
+
+What is the result?",ababab||,ababab|x|,ab ab ab||,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(""a,b,,c,"".split("","").length + "" "" + ""a,b,,c,"".split("","", -1).length);
+    }
+}
+
+What is the result?",4 5,5 5,4 4,3 5
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(String.join(""-"", ""a"", ""b"", ""c"") + "" "" + String.join(""/"", java.util.List.of(""x"", ""y"")));
+    }
+}
+
+What is the result?",a-b-c x/y,-a-b-c x/y,abc xy,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""Mississippi"";
+        System.out.println(s.replace('s', 'z') + "" "" + s.replace(""ss"", ""S"") + "" "" + s.replaceAll(""i."", ""_""));
+    }
+}
+
+What is the result?",Mizzizzippi MiSiSippi M_s_s_pi,Mizzissippi MiSissippi M_ssissippi,Mizzizzippi MiSiSippi M___ppi,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(""apple"".compareTo(""banana"") < 0);
+        System.out.println(""Apple"".compareTo(""apple"") < 0);
+        System.out.println(""Apple"".compareToIgnoreCase(""apple""));
+    }
+}
+
+What is the result?",true then true then 0,true then false then 0,false then true then 0,true then true then 32
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""Java"";
+        System.out.println(s.equalsIgnoreCase(""JAVA"") + "" "" + s.startsWith(""av"", 1) + "" "" + s.endsWith(""A"") + "" "" + s.contains(""va""));
+    }
+}
+
+What is the result?",true true false true,true false false true,true true true true,false true false true
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = null;
+        s += ""x"";
+        System.out.println(s);
+    }
+}
+
+What is the result?",nullx,x,A NullPointerException is thrown,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = null;
+        System.out.println(s.length());
+    }
+}
+
+What is the result?",A NullPointerException is thrown,0,4,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""Hello"";
+        long n = s.chars().filter(c -> c == 'l').count();
+        System.out.println(n + "" "" + s.toLowerCase().indexOf('h'));
+    }
+}
+
+What is the result?",2 0,2 -1,1 0,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""%s is %d years old"".formatted(""Duke"", 30);
+        System.out.println(s + "" "" + String.format(""%.2f|%5d|%-3s|"", 3.14159, 42, ""x""));
+    }
+}
+
+What is the result?",Duke is 30 years old 3.14|   42|x  |,Duke is 30 years old 3.14159|42|x|,Compilation error,Duke is 30 years old 3.1|00042|  x|
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(String.format(""%d"", 3.5));
+    }
+}
+
+What is the result?",An IllegalFormatConversionException is thrown,3,3.5,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""line1\nline2\n\nline4"";
+        System.out.println(s.lines().count());
+    }
+}
+
+What is the result?",4,3,5,1
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""Hi"";
+        String t = s.concat("" there"").toUpperCase().substring(3);
+        System.out.println(t + "" "" + t.length());
+    }
+}
+
+What is the result?",THERE 5,there 5,HERE 4, THERE 6
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        char[] chars = {'a', 'b', 'c'};
+        String s1 = String.valueOf(chars);
+        String s2 = String.valueOf(10.0);
+        System.out.println(s1 + s2 + String.valueOf(true).length());
+    }
+}
+
+What is the result?",abc10.04,abc104,[C@ followed by a hash code then 10.04,abc10.0true
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder(""abc"");
+        sb.append(1).append('d').append(true);
+        System.out.println(sb + "" "" + sb.length());
+    }
+}
+
+What is the result?",abc1dtrue 9,abc1dtrue 6,abc 3,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder(""12345"");
+        sb.insert(2, ""-"").delete(0, 1).deleteCharAt(sb.length() - 1).reverse();
+        System.out.println(sb);
+    }
+}
+
+What is the result?",43-2,4-32,54-32,432
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder(""abcdef"");
+        sb.replace(1, 4, ""XY"");
+        System.out.println(sb + "" "" + sb.indexOf(""Y""));
+    }
+}
+
+What is the result?",aXYef 2,aXYdef 2,aXYcdef 2,aXYef 3
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder(""abcdef"");
+        sb.setLength(3);
+        sb.append(""Z"");
+        System.out.println(sb);
+    }
+}
+
+What is the result?",abcZ,abcdefZ,abZ,Zabc
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder a = new StringBuilder(""x"");
+        StringBuilder b = new StringBuilder(""x"");
+        System.out.println(a.equals(b) + "" "" + a.toString().equals(b.toString()) + "" "" + (a.compareTo(b) == 0));
+    }
+}
+
+What is the result?",false true true,true true true,false true false,false false true
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder();
+        System.out.println(sb.length() + "" "" + sb.capacity() + "" "" + new StringBuilder(""abc"").capacity());
+    }
+}
+
+What is the result?",0 16 19,0 0 3,16 16 19,0 16 16
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder(""abc"");
+        sb.delete(1, 100);
+        System.out.println(sb);
+    }
+}
+
+What is the result?",a,A StringIndexOutOfBoundsException is thrown,abc,An empty string
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder(""abc"");
+        sb.insert(5, ""x"");
+        System.out.println(sb);
+    }
+}
+
+What is the result?",A StringIndexOutOfBoundsException is thrown,abcx,abc  x,xabc
+"Given:
+public class Test {
+    static void change(StringBuilder sb, String s) {
+        sb.append(""!"");
+        s = s + ""!"";
+    }
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder(""Hi"");
+        String s = ""Hi"";
+        change(sb, s);
+        System.out.println(sb + "" "" + s);
+    }
+}
+
+What is the result?",Hi! Hi,Hi! Hi!,Hi Hi,Hi Hi!
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder();
+        sb.repeat(""ab"", 2).repeat('-', 3);
+        System.out.println(sb);
+    }
+}
+
+What is the result?",abab---,Compilation error: StringBuilder has no repeat method,ab---,abab-
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder sb = ""text"";
+        System.out.println(sb);
+    }
+}
+
+What is the result?",Compilation error,text,A ClassCastException is thrown,null
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder(""ab"");
+        String s = sb + ""c"";
+        sb.append(""d"");
+        System.out.println(s + "" "" + sb);
+    }
+}
+
+What is the result?",abc abd,abcd abd,abc abcd,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""abc"";
+        s.append(""d"");
+        System.out.println(s);
+    }
+}
+
+What is the result?",Compilation error,abcd,abc,An UnsupportedOperationException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""a-b-c"";
+        System.out.println(s.indexOf('-', 2, 5) + "" "" + java.util.Arrays.toString(s.splitWithDelimiters(""-"", 0)));
+    }
+}
+
+What is the result?","3 [a, -, b, -, c]","1 [a, b, c]","3 [a, b, c]",Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String cmd = ""STOP"";
+        switch (cmd.toLowerCase()) {
+            case ""start"" -> System.out.println(""Starting"");
+            case ""stop"" -> System.out.println(""Stopping"");
+            default -> System.out.println(""Unknown"");
+        }
+    }
+}
+
+What is the result?",Stopping,Unknown,Stopping then Unknown,Compilation error
+Why is StringBuilder usually preferred over String concatenation inside a long loop?,"StringBuilder is mutable, so appending changes one object instead of creating a new String each time",StringBuilder is immutable and therefore thread-safe,String concatenation is not allowed inside loops,StringBuilder automatically removes duplicate characters
+What is the difference between StringBuilder and StringBuffer?,"StringBuffer's methods are synchronized; StringBuilder's are not, so StringBuilder is faster in single-threaded code",StringBuilder is immutable; StringBuffer is mutable,StringBuffer cannot be converted to a String,There is no difference; they are aliases
+"Which method returns a String with all leading and trailing white space removed, using Character.isWhitespace() to decide what is white space?",strip(),trim(),clean(),removeBlank()
+Which statement about the String pool is true?,"String literals with the same content refer to the same pooled object, and intern() returns the pooled instance","Every call to new String(""x"") returns the pooled instance",Strings created at runtime with + are always added to the pool automatically,The pool only stores strings longer than 16 characters
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = """"""Hello"""""";
+        System.out.println(s);
+    }
+}
+
+What is the result?",Compilation error,Hello,"""Hello""",An empty line
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = """"""
+            Hello
+            World"""""";
+        System.out.print(""["" + s + ""]"");
+    }
+}
+
+What is the result?","[Hello on one line and World] on the next, with no indentation and no trailing newline","[            Hello on one line and World] on the next, keeping the indentation on the first line","[Hello on one line, World on the next, and ] on a third line because of a trailing newline",Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = """"""
+            A
+            B
+            """""";
+        System.out.println(s.length());
+    }
+}
+
+What is the result?",4,3,2,28
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = """"""
+              a
+            b
+            """""";
+        System.out.print(s.replace(' ', '.'));
+    }
+}
+
+What is the result?",Two lines: ..a and b,Two lines: a and b,Two lines: ..............a and ............b,Two lines: a and ..b
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = """"""
+            a
+            b
+        """""";
+        System.out.print(s.replace(' ', '.'));
+    }
+}
+
+What is the result?",Two lines: ....a and ....b,Two lines: a and b,Two lines: ........a and ........b,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = """"""
+            end
+            """""";
+        System.out.println(s.length());
+    }
+}
+
+What is the result?",4,7,3,6
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = """"""
+            red\s
+            green
+            """""";
+        System.out.print(s.replace(' ', '.'));
+    }
+}
+
+What is the result?",Two lines: red. and green,Two lines: red\s and green,Two lines: red and green,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = """"""
+            one \
+            two
+            """""";
+        System.out.print(s);
+    }
+}
+
+What is the result?",One line: one two,Two lines: one \ and two,Two lines: one and two,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = """"""
+            She said ""hi"" and """"bye""""
+            """""";
+        System.out.print(s);
+    }
+}
+
+What is the result?","She said ""hi"" and """"bye""""",Compilation error,She said hi and bye,"She said ""hi"" and ""bye"""
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = """"""
+            A \"""""" quote
+            """""";
+        System.out.print(s);
+    }
+}
+
+What is the result?","A """""" quote","A \"""""" quote",Compilation error,"A "" quote"
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = """"""
+            x\ty\nz"""""";
+        System.out.print(s.replace('\t', '_'));
+    }
+}
+
+What is the result?",Two lines: x_y and z,One line: x\ty\nz,One line: x_y\nz,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String a = """"""
+            Java"""""";
+        String b = ""Java"";
+        System.out.println((a == b) + "" "" + a.equals(b));
+    }
+}
+
+What is the result?",true true,false true,false false,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String json = """"""
+            {""name"": ""%s"", ""age"": %d}"""""".formatted(""Ann"", 41);
+        System.out.println(json);
+    }
+}
+
+What is the result?","{""name"": ""Ann"", ""age"": 41}","{""name"": ""%s"", ""age"": %d}",A MissingFormatArgumentException is thrown,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = """"""
+            """""";
+        System.out.println(s.isEmpty());
+    }
+}
+
+What is the result?",true,false,Compilation error,A NullPointerException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""a\nb"".indent(2);
+        System.out.print(s.replace(' ', '.'));
+    }
+}
+
+What is the result?","Two lines: ..a and ..b, followed by a line terminator",Two lines: ..a and b,One line: ..a\nb,Two lines: a and b
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = ""    x\n      y"".stripIndent();
+        System.out.print(s.replace(' ', '.'));
+    }
+}
+
+What is the result?",Two lines: x and ..y,Two lines: x and y,Two lines: ....x and ......y,One line: xy
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String raw = ""a\\tb"";
+        System.out.println(raw.length() + "" "" + raw.translateEscapes().length());
+    }
+}
+
+What is the result?",4 3,3 3,4 4,5 3
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = """"""
+            Line1
+            Line2
+            """""";
+        System.out.println(s.lines().count() + "" "" + s.endsWith(""\n""));
+    }
+}
+
+What is the result?",2 true,3 true,2 false,3 false
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String s = """"""
+            Hello \s
+            """""";
+        System.out.println(s.length());
+    }
+}
+
+What is the result?",8,7,9,6
+Which statement about text blocks is true?,"Incidental white space is removed, trailing spaces on each line are stripped, and line terminators are normalized to \n",All indentation inside a text block is always preserved exactly as written,Escape sequences such as \n are not processed inside text blocks,A text block must be written on a single line
+"Which escape sequence, used at the end of a line in a text block, joins that line with the next line without inserting a line terminator?",A backslash immediately before the line end,\s,\n,\r
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2025, 2, 29);
+        System.out.println(d);
+    }
+}
+
+What is the result?",A DateTimeException is thrown,2025-03-01,2025-02-28,2025-02-29
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2024, 2, 29);
+        System.out.println(d + "" "" + d.isLeapYear() + "" "" + d.lengthOfMonth());
+    }
+}
+
+What is the result?",2024-02-29 true 29,2024-02-29 true 28,2024-2-29 true 29,A DateTimeException is thrown
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2025, 0, 10);
+        System.out.println(d);
+    }
+}
+
+What is the result?",A DateTimeException is thrown,2025-01-10,2024-12-10,Compilation error
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2025, Month.MARCH, 15);
+        d.plusDays(10);
+        System.out.println(d);
+    }
+}
+
+What is the result?",2025-03-15,2025-03-25,2025-3-15,Compilation error
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2025, 1, 31);
+        System.out.println(d.plusMonths(1) + "" "" + d.plusMonths(1).plusMonths(1));
+    }
+}
+
+What is the result?",2025-02-28 2025-03-28,2025-02-28 2025-03-31,2025-03-03 2025-04-03,A DateTimeException is thrown
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2024, 2, 29);
+        System.out.println(d.plusYears(1) + "" "" + d.minusYears(4));
+    }
+}
+
+What is the result?",2025-02-28 2020-02-29,2025-03-01 2020-02-29,A DateTimeException is thrown,2025-02-28 2020-02-28
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2025, 12, 25);
+        System.out.println(d.getDayOfWeek() + "" "" + d.getDayOfYear() + "" "" + d.getMonth() + "" "" + d.getMonthValue());
+    }
+}
+
+What is the result?",THURSDAY 359 DECEMBER 12,Thursday 359 December 12,THURSDAY 358 DECEMBER 11,WEDNESDAY 359 DECEMBER 12
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(DayOfWeek.SATURDAY.plus(3) + "" "" + Month.NOVEMBER.plus(3) + "" "" + DayOfWeek.MONDAY.getValue());
+    }
+}
+
+What is the result?",TUESDAY FEBRUARY 1,TUESDAY FEBRUARY 0,A DateTimeException is thrown,WEDNESDAY JANUARY 1
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2025, 6, 10);
+        System.out.println(d.withDayOfMonth(1) + "" "" + d.withMonth(2).withDayOfMonth(28) + "" "" + d.withYear(2030));
+    }
+}
+
+What is the result?",2025-06-01 2025-02-28 2030-06-10,2025-06-01 2025-02-10 2030-06-10,A DateTimeException is thrown,2025-06-10 2025-02-28 2030-06-10
+"Given:
+import java.time.*;
+import java.time.temporal.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2025, 5, 14);
+        System.out.println(d.with(TemporalAdjusters.lastDayOfMonth()) + "" ""
+            + d.with(TemporalAdjusters.next(DayOfWeek.MONDAY)) + "" ""
+            + d.with(TemporalAdjusters.firstDayOfNextYear()));
+    }
+}
+
+What is the result?",2025-05-31 2025-05-19 2026-01-01,2025-05-30 2025-05-19 2026-01-01,2025-05-31 2025-05-12 2026-01-01,2025-05-31 2025-05-19 2025-12-31
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate a = LocalDate.of(2025, 1, 1);
+        LocalDate b = LocalDate.of(2025, 1, 1);
+        LocalDate c = LocalDate.of(2025, 6, 1);
+        System.out.println((a == b) + "" "" + a.equals(b) + "" "" + a.isBefore(c) + "" "" + c.isAfter(c) + "" "" + a.isEqual(b));
+    }
+}
+
+What is the result?",false true true false true,true true true false true,false true true true true,false false true false true
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalTime t = LocalTime.of(23, 45);
+        System.out.println(t.plusMinutes(30) + "" "" + t.minusHours(24) + "" "" + LocalTime.of(9, 5, 0));
+    }
+}
+
+What is the result?",00:15 23:45 09:05,24:15 23:45 09:05:00,A DateTimeException is thrown,00:15 -00:15 9:05
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalTime t = LocalTime.of(24, 0);
+        System.out.println(t);
+    }
+}
+
+What is the result?",A DateTimeException is thrown,00:00,24:00,Compilation error
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDateTime dt = LocalDateTime.of(2025, 12, 31, 23, 30);
+        System.out.println(dt.plusHours(1) + "" "" + dt.toLocalDate() + "" "" + dt.toLocalTime());
+    }
+}
+
+What is the result?",2026-01-01T00:30 2025-12-31 23:30,2025-12-31T24:30 2025-12-31 23:30,2026-01-01 00:30 2025-12-31 23:30,2026-01-01T00:30:00 2025-12-31 23:30:00
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2025, 4, 1);
+        LocalDateTime a = d.atStartOfDay();
+        LocalDateTime b = d.atTime(14, 30);
+        System.out.println(a + "" "" + b);
+    }
+}
+
+What is the result?",2025-04-01T00:00 2025-04-01T14:30,2025-04-01T00:00:00 2025-04-01T14:30:00,2025-04-01 2025-04-01T14:30,Compilation error
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2025, 1, 1);
+        d = d.plusHours(5);
+        System.out.println(d);
+    }
+}
+
+What is the result?",Compilation error,2025-01-01,2025-01-01T05:00,An UnsupportedTemporalTypeException is thrown
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2025, 1, 1);
+        System.out.println(d.plus(Duration.ofDays(1)));
+    }
+}
+
+What is the result?",An UnsupportedTemporalTypeException is thrown,2025-01-02,Compilation error,2025-01-01
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalTime t = LocalTime.of(10, 0);
+        System.out.println(t.plus(Period.ofDays(1)));
+    }
+}
+
+What is the result?",An UnsupportedTemporalTypeException is thrown,10:00,Compilation error,10:00 on the next day
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Period.of(1, 14, 3) + "" "" + Period.ofWeeks(2) + "" "" + Period.ofMonths(14).normalized());
+    }
+}
+
+What is the result?",P1Y14M3D P14D P1Y2M,P2Y2M3D P2W P1Y2M,P1Y14M3D P2W P14M,P2Y2M3D P14D P1Y2M
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Period p = Period.ofYears(1).ofMonths(2).ofDays(3);
+        System.out.println(p);
+    }
+}
+
+What is the result?",P3D,P1Y2M3D,Compilation error,P1Y
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Period p = Period.ofYears(1).plusMonths(2).withDays(3);
+        System.out.println(p + "" "" + Period.ZERO + "" "" + Period.ofDays(-5));
+    }
+}
+
+What is the result?",P1Y2M3D P0D P-5D,P1Y2M3D P0 -P5D,P3D P0D P-5D,P1Y2M3D PT0S P-5D
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate start = LocalDate.of(2025, 1, 15);
+        LocalDate end = LocalDate.of(2026, 3, 10);
+        Period p = Period.between(start, end);
+        System.out.println(p + "" "" + p.getMonths() + "" "" + p.toTotalMonths());
+    }
+}
+
+What is the result?",P1Y1M23D 1 13,P1Y2M-5D 2 14,P1Y1M23D 13 13,P420D 0 13
+"Given:
+import java.time.*;
+import java.time.temporal.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate a = LocalDate.of(2025, 1, 1);
+        LocalDate b = LocalDate.of(2025, 3, 1);
+        System.out.println(ChronoUnit.DAYS.between(a, b) + "" "" + ChronoUnit.MONTHS.between(a, b) + "" "" + ChronoUnit.DAYS.between(b, a));
+    }
+}
+
+What is the result?",59 2 -59,60 2 59,59 2 59,58 1 -58
+"Given:
+import java.time.*;
+import java.time.temporal.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate a = LocalDate.of(2025, 1, 31);
+        LocalDate b = LocalDate.of(2025, 2, 28);
+        System.out.println(ChronoUnit.MONTHS.between(a, b) + "" "" + a.until(b, ChronoUnit.WEEKS));
+    }
+}
+
+What is the result?",0 4,1 4,1 3,0 3
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Duration.ofMinutes(90) + "" "" + Duration.ofDays(1) + "" "" + Duration.ofSeconds(3661) + "" "" + Duration.ofMillis(1500));
+    }
+}
+
+What is the result?",PT1H30M PT24H PT1H1M1S PT1.5S,PT90M P1D PT1H1M1S PT1.5S,PT1H30M P1D PT3661S PT1500MS,PT1.5H PT24H PT1H1M1S PT1S
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Duration d = Duration.ofHours(2).plusMinutes(75);
+        System.out.println(d.toMinutes() + "" "" + d.toHours() + "" "" + d.toMinutesPart() + "" "" + d.toHoursPart());
+    }
+}
+
+What is the result?",195 3 15 3,195 3 75 2,75 2 15 3,195 3.25 15 3
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalTime a = LocalTime.of(22, 0);
+        LocalTime b = LocalTime.of(1, 30);
+        System.out.println(Duration.between(a, b));
+    }
+}
+
+What is the result?",PT-20H-30M,PT3H30M,An UnsupportedTemporalTypeException is thrown,PT20H30M
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDateTime a = LocalDateTime.of(2025, 1, 1, 22, 0);
+        LocalDateTime b = LocalDateTime.of(2025, 1, 2, 1, 30);
+        System.out.println(Duration.between(a, b) + "" "" + Duration.between(a, b).isNegative());
+    }
+}
+
+What is the result?",PT3H30M false,PT-20H-30M true,P1DT3H30M false,PT27H30M false
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate a = LocalDate.of(2025, 1, 1);
+        LocalDate b = LocalDate.of(2025, 1, 2);
+        System.out.println(Duration.between(a, b));
+    }
+}
+
+What is the result?",An UnsupportedTemporalTypeException is thrown,PT24H,P1D,Compilation error
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDateTime dt = LocalDateTime.of(2025, 3, 1, 8, 0);
+        System.out.println(dt.plus(Period.ofDays(1)) + "" "" + dt.plus(Duration.ofHours(36)));
+    }
+}
+
+What is the result?",2025-03-02T08:00 2025-03-02T20:00,2025-03-02T08:00 2025-03-03T08:00,An UnsupportedTemporalTypeException is thrown,2025-03-02T08:00 2025-03-02T08:00
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Period p = Period.parse(""P2Y3M"");
+        Duration d = Duration.parse(""PT1H15M"");
+        System.out.println(p.getYears() + "" "" + p.getMonths() + "" "" + d.toMinutes());
+    }
+}
+
+What is the result?",2 3 75,2 27 75,2 3 15,A DateTimeParseException is thrown
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Duration d = Duration.parse(""P1D"");
+        Period p = Period.parse(""PT1H"");
+        System.out.println(d + "" "" + p);
+    }
+}
+
+What is the result?",A DateTimeParseException is thrown when parsing PT1H as a Period,PT24H PT1H,P1D PT1H,Compilation error
+"Given:
+import java.time.*;
+import java.time.format.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDateTime dt = LocalDateTime.of(2025, 7, 4, 15, 5, 9);
+        DateTimeFormatter f = DateTimeFormatter.ofPattern(""yyyy/MM/dd HH:mm:ss"");
+        System.out.println(dt.format(f));
+    }
+}
+
+What is the result?",2025/07/04 15:05:09,2025/7/4 15:5:9,2025/05/04 15:07:09,2025/07/04 03:05:09
+"Given:
+import java.time.*;
+import java.time.format.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDateTime dt = LocalDateTime.of(2025, 7, 4, 15, 5);
+        System.out.println(dt.format(DateTimeFormatter.ofPattern(""dd-mm-yyyy"")));
+    }
+}
+
+What is the result?","04-05-2025, because mm means minute-of-hour",04-07-2025,A DateTimeException is thrown,4-5-2025
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDateTime dt = LocalDateTime.of(2025, 9, 3, 14, 7);
+        DateTimeFormatter f = DateTimeFormatter.ofPattern(""EEE, MMM d, yyyy h:mm a"", Locale.US);
+        System.out.println(dt.format(f));
+    }
+}
+
+What is the result?","Wed, Sep 3, 2025 2:07 PM","Wednesday, September 03, 2025 14:07 PM","Wed, 09 3, 2025 2:07 PM","Wed, Sep 03, 2025 02:07 pm"
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2025, 1, 5);
+        System.out.println(d.format(DateTimeFormatter.ofPattern(""MMMM dd"", Locale.US)) + "" / ""
+            + d.format(DateTimeFormatter.ofPattern(""M/d/yy"")));
+    }
+}
+
+What is the result?",January 05 / 1/5/25,Jan 05 / 01/05/25,January 5 / 1/5/2025,JANUARY 05 / 1/5/25
+"Given:
+import java.time.*;
+import java.time.format.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2025, 1, 5);
+        System.out.println(d.format(DateTimeFormatter.ofPattern(""yyyy-MM-dd HH:mm"")));
+    }
+}
+
+What is the result?",An UnsupportedTemporalTypeException is thrown,2025-01-05 00:00,2025-01-05,Compilation error
+"Given:
+import java.time.*;
+import java.time.format.*;
+
+public class Test {
+    public static void main(String[] args) {
+        DateTimeFormatter f = DateTimeFormatter.ofPattern(""'Day' d 'of' M"");
+        System.out.println(LocalDate.of(2025, 3, 8).format(f));
+    }
+}
+
+What is the result?",Day 8 of 3,'Day' 8 'of' 3,Day d of M,An IllegalArgumentException is thrown
+"Given:
+import java.time.*;
+import java.time.format.*;
+
+public class Test {
+    public static void main(String[] args) {
+        DateTimeFormatter f = DateTimeFormatter.ofPattern(""Day d of M"");
+        System.out.println(LocalDate.of(2025, 3, 8).format(f));
+    }
+}
+
+What is the result?",An IllegalArgumentException is thrown because the unquoted letter o is not a valid pattern letter,Day 8 of 3,Compilation error,D8y 8 of 3
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.parse(""2025-03-08"");
+        LocalTime t = LocalTime.parse(""07:30"");
+        System.out.println(d.getDayOfMonth() + "" "" + t.getHour());
+    }
+}
+
+What is the result?",8 7,3 7,8 30,A DateTimeParseException is thrown
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.parse(""2025/03/08"");
+        System.out.println(d);
+    }
+}
+
+What is the result?",A DateTimeParseException is thrown,2025-03-08,Compilation error,2025/03/08
+"Given:
+import java.time.*;
+import java.time.format.*;
+
+public class Test {
+    public static void main(String[] args) {
+        DateTimeFormatter f = DateTimeFormatter.ofPattern(""dd.MM.yyyy"");
+        LocalDate d = LocalDate.parse(""31.12.2025"", f);
+        System.out.println(d.plusDays(1));
+    }
+}
+
+What is the result?",2026-01-01,01.01.2026,2025-12-32,A DateTimeParseException is thrown
+"Given:
+import java.time.*;
+import java.time.format.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(DateTimeFormatter.ISO_LOCAL_DATE.format(LocalDate.of(2025, 5, 6)) + "" ""
+            + LocalTime.of(8, 0, 30).format(DateTimeFormatter.ISO_LOCAL_TIME));
+    }
+}
+
+What is the result?",2025-05-06 08:00:30,2025-5-6 8:00:30,06/05/2025 08:00:30,2025-05-06 08:00
+"Given:
+import java.time.*;
+import java.time.temporal.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalTime t = LocalTime.of(10, 47, 33, 500);
+        System.out.println(t.truncatedTo(ChronoUnit.MINUTES) + "" "" + t.truncatedTo(ChronoUnit.HOURS));
+    }
+}
+
+What is the result?",10:47 10:00,10:48 11:00,10:47:00 10:00:00,10:47:33 10:47
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Year.of(2100).isLeap() + "" "" + Year.of(2000).isLeap() + "" "" + YearMonth.of(2025, 2).lengthOfMonth()
+            + "" "" + MonthDay.of(2, 29).isValidYear(2025));
+    }
+}
+
+What is the result?",false true 28 false,true true 28 false,false true 29 true,false false 28 false
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate.of(2025, 1, 30).datesUntil(LocalDate.of(2025, 2, 2))
+                 .forEach(d -> System.out.print(d.getDayOfMonth() + "" ""));
+        System.out.println();
+    }
+}
+
+What is the result?",30 31 1,30 31 1 2,31 1 2,30 1 2
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = new LocalDate(2025, 1, 1);
+        System.out.println(d);
+    }
+}
+
+What is the result?",Compilation error,2025-01-01,A DateTimeException is thrown,2025-1-1
+"Given:
+import java.time.*;
+import java.time.temporal.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate d = LocalDate.of(2025, 8, 20);
+        System.out.println(d.plus(1, ChronoUnit.DECADES) + "" "" + d.minus(2, ChronoUnit.WEEKS) + "" "" + d.get(ChronoField.DAY_OF_WEEK));
+    }
+}
+
+What is the result?",2035-08-20 2025-08-06 3,2035-08-20 2025-08-06 WEDNESDAY,2026-08-20 2025-08-06 3,2035-08-20 2025-08-18 3
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDate a = LocalDate.of(2025, 5, 1);
+        LocalDate b = LocalDate.of(2025, 4, 1);
+        System.out.println(a.compareTo(b) > 0);
+        System.out.println(LocalDate.EPOCH + "" "" + LocalDate.MIN.isBefore(LocalDate.EPOCH));
+    }
+}
+
+What is the result?",true then 1970-01-01 true,false then 1970-01-01 true,true then 0000-01-01 true,true then 1970-01-01 false
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Duration d = Duration.ofSeconds(-90);
+        System.out.println(d + "" "" + d.abs() + "" "" + d.negated().getSeconds());
+    }
+}
+
+What is the result?",PT-1M-30S PT1M30S 90,PT-90S PT90S 90,-PT1M30S PT1M30S 90,PT-1M-30S PT1M30S -90
+Which statement about the java.time types is true?,They are immutable and thread-safe; methods such as plusDays() return a new object,They are mutable; plusDays() changes the object it is called on,LocalDate stores a time zone,LocalDateTime represents an exact instant on the timeline
+What is the main difference between Period and Duration?,"Period is a date-based amount in years, months and days; Duration is a time-based amount in seconds and nanoseconds",Period is time-based and Duration is date-based,Duration can only store whole days,Period stores a time zone while Duration does not
+"Which class represents a date without a time and without a time zone, such as a birthday?",LocalDate,LocalDateTime,Instant,ZonedDateTime
+Which pattern letters mean month-of-year and minute-of-hour in a DateTimeFormatter pattern?,M is month-of-year and m is minute-of-hour,m is month-of-year and M is minute-of-hour,Both mean month-of-year,mm is month and MM is minute only when used with HH
+Which pattern letters format the hour of the day from 0 to 23 and the clock hour from 1 to 12?,H formats 0-23 and h formats 1-12,h formats 0-23 and H formats 1-12,k formats 0-23 and K formats 1-12,Both H and h format 0-23
+Which method returns the number of whole days between two LocalDate objects as a long?,"ChronoUnit.DAYS.between(start, end)","Period.between(start, end).getDays()","Duration.between(start, end).toDays()",start.minus(end).getDays()
+"Which class represents a combination of a year and a month without a day, such as a credit card expiry date?",YearMonth,MonthDay,Period,LocalDate
+Which class lets you easily calculate dates such as the last day of the month or the next Friday?,TemporalAdjusters,ChronoUnit,DateTimeFormatter,ZoneRules
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZoneId ny = ZoneId.of(""America/New_York"");
+        ZonedDateTime z = ZonedDateTime.of(2025, 3, 9, 2, 30, 0, 0, ny);
+        System.out.println(z);
+    }
+}
+
+What is the result?",2025-03-09T03:30-04:00[America/New_York],2025-03-09T02:30-05:00[America/New_York],2025-03-09T01:30-05:00[America/New_York],A DateTimeException is thrown because 02:30 does not exist
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZoneId ny = ZoneId.of(""America/New_York"");
+        ZonedDateTime z = ZonedDateTime.of(2025, 11, 2, 1, 30, 0, 0, ny);
+        System.out.println(z.getOffset() + "" "" + z.withLaterOffsetAtOverlap().getOffset());
+    }
+}
+
+What is the result?",-04:00 -05:00,-05:00 -04:00,-05:00 -05:00,A DateTimeException is thrown because 01:30 is ambiguous
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZoneId ny = ZoneId.of(""America/New_York"");
+        ZonedDateTime z = ZonedDateTime.of(2025, 3, 9, 1, 30, 0, 0, ny);
+        System.out.println(z.plusHours(1).toLocalTime() + "" "" + z.plusHours(1).getOffset());
+    }
+}
+
+What is the result?",03:30 -04:00,02:30 -05:00,02:30 -04:00,03:30 -05:00
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZoneId ny = ZoneId.of(""America/New_York"");
+        ZonedDateTime z = ZonedDateTime.of(2025, 3, 8, 12, 0, 0, 0, ny);
+        System.out.println(z.plusDays(1).toLocalTime() + "" "" + z.plusHours(24).toLocalTime());
+    }
+}
+
+What is the result?",12:00 13:00,12:00 12:00,13:00 12:00,12:00 11:00
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZoneId ny = ZoneId.of(""America/New_York"");
+        ZonedDateTime a = ZonedDateTime.of(2025, 3, 9, 0, 0, 0, 0, ny);
+        ZonedDateTime b = ZonedDateTime.of(2025, 3, 10, 0, 0, 0, 0, ny);
+        System.out.println(Duration.between(a, b) + "" "" + Period.between(a.toLocalDate(), b.toLocalDate()));
+    }
+}
+
+What is the result?",PT23H P1D,PT24H P1D,PT25H P1D,PT23H PT23H
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZoneId ny = ZoneId.of(""America/New_York"");
+        ZonedDateTime a = ZonedDateTime.of(2025, 11, 2, 0, 0, 0, 0, ny);
+        ZonedDateTime b = a.plusDays(1);
+        System.out.println(Duration.between(a, b).toHours());
+    }
+}
+
+What is the result?",25,24,23,1
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDateTime a = LocalDateTime.of(2025, 3, 9, 0, 0);
+        LocalDateTime b = LocalDateTime.of(2025, 3, 10, 0, 0);
+        System.out.println(Duration.between(a, b));
+    }
+}
+
+What is the result?","PT24H, because LocalDateTime has no time zone and ignores daylight saving time",PT23H,PT25H,P1D
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZoneId ny = ZoneId.of(""America/New_York"");
+        ZonedDateTime z = ZonedDateTime.of(2025, 11, 2, 1, 30, 0, 0, ny);
+        ZonedDateTime later = z.plusHours(1);
+        System.out.println(later.toLocalTime() + "" "" + later.getOffset());
+    }
+}
+
+What is the result?",01:30 -05:00,02:30 -04:00,02:30 -05:00,01:30 -04:00
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Instant.ofEpochSecond(0) + "" "" + Instant.ofEpochMilli(1500) + "" "" + Instant.EPOCH.equals(Instant.ofEpochSecond(0)));
+    }
+}
+
+What is the result?",1970-01-01T00:00:00Z 1970-01-01T00:00:01.500Z true,1970-01-01T00:00Z 1970-01-01T00:00:01.5Z true,0 1500 true,1970-01-01 1970-01-01 false
+"Given:
+import java.time.*;
+import java.time.temporal.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Instant i = Instant.parse(""2025-01-01T10:00:00Z"");
+        System.out.println(i.plus(1, ChronoUnit.HOURS) + "" "" + i.plus(Duration.ofDays(1)));
+    }
+}
+
+What is the result?",2025-01-01T11:00:00Z 2025-01-02T10:00:00Z,2025-01-01T11:00Z 2025-01-02T10:00Z,An UnsupportedTemporalTypeException is thrown,2025-01-01T11:00:00 2025-01-02T10:00:00
+"Given:
+import java.time.*;
+import java.time.temporal.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Instant i = Instant.parse(""2025-01-31T10:00:00Z"");
+        System.out.println(i.plus(1, ChronoUnit.MONTHS));
+    }
+}
+
+What is the result?",An UnsupportedTemporalTypeException is thrown,2025-02-28T10:00:00Z,2025-03-03T10:00:00Z,Compilation error
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Instant i = Instant.parse(""2025-01-31T10:00:00Z"");
+        System.out.println(i.getYear());
+    }
+}
+
+What is the result?",Compilation error,2025,An UnsupportedTemporalTypeException is thrown,1970
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZonedDateTime paris = ZonedDateTime.of(2025, 6, 1, 12, 0, 0, 0, ZoneId.of(""Europe/Paris""));
+        System.out.println(paris.toInstant());
+    }
+}
+
+What is the result?",2025-06-01T10:00:00Z,2025-06-01T12:00:00Z,2025-06-01T11:00:00Z,2025-06-01T14:00:00Z
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZonedDateTime ny = ZonedDateTime.of(2025, 1, 15, 9, 0, 0, 0, ZoneId.of(""America/New_York""));
+        ZoneId tokyo = ZoneId.of(""Asia/Tokyo"");
+        System.out.println(ny.withZoneSameInstant(tokyo).toLocalTime() + "" "" + ny.withZoneSameLocal(tokyo).toLocalTime());
+    }
+}
+
+What is the result?",23:00 09:00,09:00 23:00,23:00 23:00,19:00 09:00
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZonedDateTime ny = ZonedDateTime.of(2025, 1, 15, 9, 0, 0, 0, ZoneId.of(""America/New_York""));
+        ZonedDateTime london = ZonedDateTime.of(2025, 1, 15, 14, 0, 0, 0, ZoneId.of(""Europe/London""));
+        System.out.println(ny.isEqual(london) + "" "" + ny.equals(london));
+    }
+}
+
+What is the result?",true false,true true,false false,false true
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZonedDateTime depart = ZonedDateTime.of(2025, 7, 1, 10, 0, 0, 0, ZoneId.of(""America/New_York""));
+        ZonedDateTime arrive = ZonedDateTime.of(2025, 7, 1, 13, 30, 0, 0, ZoneId.of(""America/Los_Angeles""));
+        System.out.println(Duration.between(depart, arrive));
+    }
+}
+
+What is the result?",PT6H30M,PT3H30M,PT-0H30M,PT9H30M
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZoneId ny = ZoneId.of(""America/New_York"");
+        Instant summer = Instant.parse(""2025-07-01T12:00:00Z"");
+        Instant winter = Instant.parse(""2025-01-01T12:00:00Z"");
+        System.out.println(ny.getRules().isDaylightSavings(summer) + "" "" + ny.getRules().getOffset(winter));
+    }
+}
+
+What is the result?",true -05:00,true -04:00,false -05:00,false -04:00
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZoneId ny = ZoneId.of(""America/New_York"");
+        LocalDateTime gap = LocalDateTime.of(2025, 3, 9, 2, 30);
+        LocalDateTime overlap = LocalDateTime.of(2025, 11, 2, 1, 30);
+        System.out.println(ny.getRules().getValidOffsets(gap).size() + "" "" + ny.getRules().getValidOffsets(overlap).size());
+    }
+}
+
+What is the result?",0 2,1 1,2 0,1 2
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        OffsetDateTime o = OffsetDateTime.of(2025, 3, 8, 12, 0, 0, 0, ZoneOffset.ofHours(-5));
+        System.out.println(o.plusDays(1));
+    }
+}
+
+What is the result?",2025-03-09T12:00-05:00,2025-03-09T13:00-04:00,2025-03-09T12:00-04:00,2025-03-09T11:00-05:00
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        OffsetDateTime o = OffsetDateTime.of(LocalDateTime.of(2025, 5, 1, 8, 0), ZoneOffset.of(""+05:30""));
+        System.out.println(o + "" "" + o.toInstant());
+    }
+}
+
+What is the result?",2025-05-01T08:00+05:30 2025-05-01T02:30:00Z,2025-05-01T08:00+05:30 2025-05-01T13:30:00Z,2025-05-01T08:00 2025-05-01T08:00:00Z,2025-05-01T13:30Z 2025-05-01T13:30:00Z
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZoneId z = ZoneId.of(""Mars/Olympus_Mons"");
+        System.out.println(z);
+    }
+}
+
+What is the result?",A ZoneRulesException is thrown,Mars/Olympus_Mons,UTC,Compilation error
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZonedDateTime z = ZonedDateTime.parse(""2025-07-01T10:00-04:00[America/New_York]"");
+        System.out.println(z.getOffset() + "" "" + z.getZone() + "" "" + z.getHour());
+    }
+}
+
+What is the result?",-04:00 America/New_York 10,-05:00 America/New_York 10,-04:00 -04:00 14,A DateTimeParseException is thrown
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Instant i = Instant.parse(""2025-03-15T18:30:00Z"");
+        LocalDateTime ldt = LocalDateTime.ofInstant(i, ZoneId.of(""Asia/Kolkata""));
+        System.out.println(ldt);
+    }
+}
+
+What is the result?",2025-03-16T00:00,2025-03-15T18:30,2025-03-15T13:00,2025-03-16T00:00+05:30
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Instant i = Instant.ofEpochSecond(90, 500_000_000);
+        System.out.println(i.getEpochSecond() + "" "" + i.toEpochMilli() + "" "" + i.getNano());
+    }
+}
+
+What is the result?",90 90500 500000000,90 90 500000000,90 90500 500,90500 90500 500000000
+"Given:
+import java.time.*;
+import java.time.format.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Instant i = Instant.parse(""2025-01-01T00:00:00Z"");
+        System.out.println(DateTimeFormatter.ofPattern(""yyyy-MM-dd"").format(i));
+    }
+}
+
+What is the result?",An UnsupportedTemporalTypeException is thrown because an Instant has no year field without a time zone,2025-01-01,2024-12-31,Compilation error
+"Given:
+import java.time.*;
+import java.time.format.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Instant i = Instant.parse(""2025-01-01T00:00:00Z"");
+        DateTimeFormatter f = DateTimeFormatter.ofPattern(""yyyy-MM-dd HH:mm"").withZone(ZoneId.of(""America/Chicago""));
+        System.out.println(f.format(i));
+    }
+}
+
+What is the result?",2024-12-31 18:00,2025-01-01 00:00,2025-01-01 06:00,An UnsupportedTemporalTypeException is thrown
+"Given:
+import java.time.*;
+import java.time.format.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZonedDateTime z = ZonedDateTime.of(2025, 2, 1, 9, 15, 0, 0, ZoneId.of(""Europe/Berlin""));
+        System.out.println(DateTimeFormatter.ISO_INSTANT.format(z) + "" "" + z.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME));
+    }
+}
+
+What is the result?",2025-02-01T08:15:00Z 2025-02-01T09:15:00+01:00,2025-02-01T09:15:00Z 2025-02-01T09:15:00+01:00,2025-02-01T08:15:00Z 2025-02-01T08:15:00Z,2025-02-01T10:15:00Z 2025-02-01T09:15:00+01:00
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZoneId ny = ZoneId.of(""America/New_York"");
+        DateTimeFormatter f = DateTimeFormatter.ofPattern(""HH:mm z"", Locale.US);
+        System.out.println(ZonedDateTime.of(2025, 1, 10, 9, 0, 0, 0, ny).format(f) + "" / ""
+            + ZonedDateTime.of(2025, 7, 10, 9, 0, 0, 0, ny).format(f));
+    }
+}
+
+What is the result?",09:00 EST / 09:00 EDT,09:00 EST / 09:00 EST,09:00 -05:00 / 09:00 -04:00,14:00 UTC / 13:00 UTC
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZoneId sydney = ZoneId.of(""Australia/Sydney"");
+        ZoneId phoenix = ZoneId.of(""America/Phoenix"");
+        LocalDateTime jan = LocalDateTime.of(2025, 1, 15, 12, 0);
+        LocalDateTime jul = LocalDateTime.of(2025, 7, 15, 12, 0);
+        System.out.println(jan.atZone(sydney).getOffset() + "" "" + jul.atZone(sydney).getOffset() + "" ""
+            + jan.atZone(phoenix).getOffset() + "" "" + jul.atZone(phoenix).getOffset());
+    }
+}
+
+What is the result?",+11:00 +10:00 -07:00 -07:00,+10:00 +11:00 -07:00 -06:00,+11:00 +10:00 -07:00 -06:00,+10:00 +10:00 -07:00 -07:00
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(ZoneId.of(""Z"").equals(ZoneOffset.UTC) + "" "" + ZoneId.of(""UTC"").equals(ZoneOffset.UTC)
+            + "" "" + ZoneId.of(""UTC"").normalized().equals(ZoneOffset.UTC));
+    }
+}
+
+What is the result?",true false true,true true true,false false true,true false false
+"Given:
+import java.time.*;
+import java.time.temporal.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Instant i = Instant.parse(""2025-08-20T17:45:30Z"");
+        System.out.println(i.truncatedTo(ChronoUnit.DAYS) + "" "" + i.truncatedTo(ChronoUnit.HOURS));
+    }
+}
+
+What is the result?",2025-08-20T00:00:00Z 2025-08-20T17:00:00Z,2025-08-20 2025-08-20T17,An UnsupportedTemporalTypeException is thrown,2025-08-21T00:00:00Z 2025-08-20T18:00:00Z
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LocalDateTime ldt = LocalDateTime.of(2025, 10, 26, 2, 30);
+        ZonedDateTime z = ldt.atZone(ZoneId.of(""Europe/Paris""));
+        System.out.println(z.getOffset() + "" "" + z.withLaterOffsetAtOverlap().toInstant());
+    }
+}
+
+What is the result?",+02:00 2025-10-26T01:30:00Z,+01:00 2025-10-26T00:30:00Z,+02:00 2025-10-26T00:30:00Z,+01:00 2025-10-26T01:30:00Z
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZonedDateTime z = ZonedDateTime.of(2025, 3, 30, 1, 15, 0, 0, ZoneId.of(""Europe/London""));
+        System.out.println(z.toLocalTime() + "" "" + z.getOffset());
+    }
+}
+
+What is the result?",02:15 +01:00,01:15 Z,01:15 +01:00,A DateTimeException is thrown
+"Given:
+import java.time.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ZonedDateTime z = LocalDate.of(2025, 3, 9).atStartOfDay(ZoneId.of(""America/New_York""));
+        System.out.println(z.plusHours(3).toLocalTime());
+    }
+}
+
+What is the result?",04:00,03:00,02:00,05:00
+"Given:
+import java.time.*;
+import java.util.Date;
+
+public class Test {
+    public static void main(String[] args) {
+        Instant i = Instant.ofEpochMilli(86_400_000L);
+        Date d = Date.from(i);
+        System.out.println(d.getTime() + "" "" + d.toInstant());
+    }
+}
+
+What is the result?",86400000 1970-01-02T00:00:00Z,86400 1970-01-02T00:00:00Z,86400000 1970-01-01T00:00:00Z,Compilation error
+"Which class is the best choice for recording the exact moment an event happened, such as a log timestamp?",Instant,LocalDateTime,LocalDate,Period
+"When a LocalDateTime falls in a daylight saving gap and is converted to a ZonedDateTime, what does the Date-Time API do?","It shifts the time forward by the length of the gap, usually one hour",It throws a DateTimeException,It keeps the invalid local time and uses the old offset,It moves the time back to the last valid minute before the gap
+"When a LocalDateTime falls in a daylight saving overlap and is converted to a ZonedDateTime with atZone(), which offset is used by default?","The earlier offset, the one in effect before the clocks went back",The later offset,UTC,A DateTimeException is thrown because the time is ambiguous
+What is the difference between ZoneOffset and ZoneId such as America/New_York?,"A ZoneOffset is a fixed difference from UTC; a region ZoneId has rules that can change the offset, for example for daylight saving time",A ZoneOffset changes for daylight saving time; a region ZoneId never does,There is no difference; they are aliases,A ZoneId can only represent UTC
+What is the difference between OffsetDateTime and ZonedDateTime?,OffsetDateTime keeps a fixed offset; ZonedDateTime keeps a region ZoneId and adjusts its offset for daylight saving rules,OffsetDateTime adjusts for daylight saving time; ZonedDateTime does not,ZonedDateTime cannot be converted to an Instant,OffsetDateTime does not contain a time
+Which statement about adding one day to a ZonedDateTime on a daylight saving transition day is true?,"plusDays(1) keeps the same local time on the next day, while plusHours(24) adds exactly 24 hours of elapsed time",plusDays(1) and plusHours(24) always give the same result,plusDays(1) throws a DateTimeException on transition days,plusHours(24) keeps the same local time on the next day
+Which method converts a ZonedDateTime to the same moment in another time zone?,withZoneSameInstant(ZoneId),withZoneSameLocal(ZoneId),atZone(ZoneId),toZone(ZoneId)

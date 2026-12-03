@@ -1,0 +1,2446 @@
+Question,Correct Answer,Wrong Answer 1,Wrong Answer 2,Wrong Answer 3
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = new int[3];
+        String[] s = new String[2];
+        boolean[] b = new boolean[1];
+        double[] d = new double[1];
+        System.out.println(a[0] + "" "" + s[1] + "" "" + b[0] + "" "" + d[0]);
+    }
+}
+
+What is the result?",0 null false 0.0,0 null false 0,null null null null,Compilation error: the arrays are not initialized
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a, b[];
+        a = new int[2];
+        b = new int[2][3];
+        int c[], d;
+        d = 5;
+        System.out.println(a.length + "" "" + b.length + "" "" + b[0].length + "" "" + d);
+    }
+}
+
+What is the result?",2 2 3 5,2 6 3 5,Compilation error,2 3 2 5
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = new int[] {1, 2, 3};
+        int[] b = {4, 5};
+        int[] c = new int[2] {6, 7};
+    }
+}
+
+What is the result?",Compilation error,The arrays are created normally,An ArrayIndexOutOfBoundsException is thrown,c contains 0 and 0
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a;
+        a = {1, 2, 3};
+        System.out.println(a.length);
+    }
+}
+
+What is the result?",Compilation error,3,0,A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = new int[3];
+        a[3] = 1;
+    }
+}
+
+What is the result?",An ArrayIndexOutOfBoundsException is thrown,The array grows to length 4,Compilation error,Nothing happens
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int size = -1;
+        int[] a = new int[size];
+    }
+}
+
+What is the result?",A NegativeArraySizeException is thrown,Compilation error,An empty array is created,An ArrayIndexOutOfBoundsException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = new int[0];
+        System.out.println(a.length + "" "" + Arrays.toString(a));
+    }
+}
+
+What is the result?",0 [],Compilation error,A NegativeArraySizeException is thrown,1 [0]
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object[] objs = new String[2];
+        objs[0] = ""ok"";
+        objs[1] = Integer.valueOf(1);
+    }
+}
+
+What is the result?",An ArrayStoreException is thrown,Compilation error,The array holds ok and 1,A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[][] grid = new int[3][];
+        grid[0] = new int[1];
+        grid[1] = new int[]{1, 2, 3};
+        System.out.println(grid[1].length + "" "" + grid[2]);
+    }
+}
+
+What is the result?",3 null,3 [],A NullPointerException is thrown,3 0
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[][] grid = new int[2][];
+        System.out.println(grid[1][0]);
+    }
+}
+
+What is the result?",A NullPointerException is thrown,0,An ArrayIndexOutOfBoundsException is thrown,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[][] grid = new int[][3];
+    }
+}
+
+What is the result?",Compilation error,An empty 0x3 array is created,A NegativeArraySizeException is thrown,A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[][] m = {{1, 2}, {3, 4, 5}};
+        int sum = 0;
+        for (int[] row : m)
+            for (int v : row) sum += v;
+        System.out.println(sum + "" "" + m[1][2] + "" "" + Arrays.deepToString(m));
+    }
+}
+
+What is the result?","15 5 [[1, 2], [3, 4, 5]]",15 5 [[I@ followed by hash codes,"10 5 [[1, 2], [3, 4]]",An ArrayIndexOutOfBoundsException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = {3, 1, 2};
+        System.out.println(a);
+        System.out.println(Arrays.toString(a));
+    }
+}
+
+What is the result?","[I@ followed by a hash code, then [3, 1, 2]","[3, 1, 2] twice","3 1 2 then [3, 1, 2]",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3};
+        int[] b = {1, 2, 3};
+        System.out.println((a == b) + "" "" + a.equals(b) + "" "" + Arrays.equals(a, b));
+    }
+}
+
+What is the result?",false false true,false true true,true true true,false false false
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[][] a = {{1}, {2}};
+        int[][] b = {{1}, {2}};
+        System.out.println(Arrays.equals(a, b) + "" "" + Arrays.deepEquals(a, b));
+    }
+}
+
+What is the result?",false true,true true,false false,true false
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String[] names = {""pear"", ""Apple"", ""banana"", ""apple""};
+        Arrays.sort(names);
+        System.out.println(Arrays.toString(names));
+    }
+}
+
+What is the result?","[Apple, apple, banana, pear]","[apple, Apple, banana, pear]","[Apple, banana, pear, apple]","[apple, Apple, banana, pear] in an unpredictable order"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String[] s = {""10"", ""9"", ""100"", ""1""};
+        Arrays.sort(s);
+        int[] n = {10, 9, 100, 1};
+        Arrays.sort(n);
+        System.out.println(Arrays.toString(s) + "" "" + Arrays.toString(n));
+    }
+}
+
+What is the result?","[1, 10, 100, 9] [1, 9, 10, 100]","[1, 9, 10, 100] [1, 9, 10, 100]","[1, 10, 100, 9] [1, 10, 100, 9]","[9, 1, 10, 100] [1, 9, 10, 100]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Integer[] a = {3, 1, 2};
+        Arrays.sort(a, Comparator.reverseOrder());
+        System.out.println(Arrays.toString(a));
+    }
+}
+
+What is the result?","[3, 2, 1]","[1, 2, 3]",Compilation error,"[2, 1, 3]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = {3, 1, 2};
+        Arrays.sort(a, Comparator.reverseOrder());
+    }
+}
+
+What is the result?",Compilation error,"a becomes [3, 2, 1]","a becomes [1, 2, 3]",A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = {9, 5, 7, 1, 3};
+        Arrays.sort(a, 1, 4);
+        System.out.println(Arrays.toString(a));
+    }
+}
+
+What is the result?","[9, 1, 5, 7, 3]","[1, 3, 5, 7, 9]","[9, 1, 3, 5, 7]","[9, 5, 7, 1, 3]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = {1, 3, 5, 7};
+        System.out.println(Arrays.binarySearch(a, 5) + "" "" + Arrays.binarySearch(a, 4) + "" "" + Arrays.binarySearch(a, 9));
+    }
+}
+
+What is the result?",2 -3 -5,2 -1 -1,2 -2 -4,3 -3 -5
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = {5, 1, 3};
+        System.out.println(Arrays.binarySearch(a, 1));
+    }
+}
+
+What is the result?",The result is undefined because the array is not sorted,1,0,-1
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = new int[4];
+        Arrays.fill(a, 7);
+        Arrays.fill(a, 1, 3, 0);
+        System.out.println(Arrays.toString(a));
+    }
+}
+
+What is the result?","[7, 0, 0, 7]","[7, 0, 0, 0]","[0, 0, 0, 7]","[7, 7, 7, 7]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3};
+        int[] b = Arrays.copyOf(a, 5);
+        int[] c = Arrays.copyOf(a, 2);
+        int[] d = Arrays.copyOfRange(a, 1, 3);
+        System.out.println(Arrays.toString(b) + Arrays.toString(c) + Arrays.toString(d));
+    }
+}
+
+What is the result?","[1, 2, 3, 0, 0][1, 2][2, 3]",An ArrayIndexOutOfBoundsException is thrown,"[1, 2, 3][1, 2][2, 3]","[1, 2, 3, 0, 0][1, 2][1, 2, 3]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3};
+        int[] b = a.clone();
+        b[0] = 99;
+        int[][] m = {{1}, {2}};
+        int[][] n = m.clone();
+        n[0][0] = 99;
+        System.out.println(a[0] + "" "" + m[0][0]);
+    }
+}
+
+What is the result?",1 99,99 99,1 1,99 1
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] src = {1, 2, 3, 4, 5};
+        int[] dst = new int[5];
+        System.arraycopy(src, 1, dst, 0, 3);
+        System.out.println(Arrays.toString(dst));
+    }
+}
+
+What is the result?","[2, 3, 4, 0, 0]","[1, 2, 3, 0, 0]","[0, 2, 3, 4, 0]","[2, 3, 4, 5, 0]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Arrays.compare(new int[]{1, 2}, new int[]{1, 3}) + "" ""
+            + Arrays.compare(new int[]{1, 2, 3}, new int[]{1, 2}) + "" ""
+            + Arrays.mismatch(new int[]{1, 2, 3}, new int[]{1, 9, 3}) + "" ""
+            + Arrays.mismatch(new int[]{1}, new int[]{1}));
+    }
+}
+
+What is the result?",-1 1 1 -1,-1 1 1 0,1 -1 1 -1,-1 1 2 -1
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = Arrays.asList(""a"", ""b"", ""c"");
+        list.set(0, ""z"");
+        System.out.println(list);
+        list.add(""d"");
+    }
+}
+
+What is the result?","[z, b, c] is printed, then an UnsupportedOperationException is thrown","[z, b, c] then the list becomes [z, b, c, d]",An UnsupportedOperationException is thrown by set(),Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String[] arr = {""a"", ""b""};
+        List<String> view = Arrays.asList(arr);
+        arr[0] = ""x"";
+        view.set(1, ""y"");
+        System.out.println(view + "" "" + Arrays.toString(arr));
+    }
+}
+
+What is the result?","[x, y] [x, y]","[a, y] [x, b]","[x, b] [x, b]",An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String[] arr = {""a"", ""b""};
+        List<String> copy = List.of(arr);
+        arr[0] = ""x"";
+        System.out.println(copy);
+    }
+}
+
+What is the result?","[a, b]","[x, b]",An UnsupportedOperationException is thrown,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] nums = {1, 2, 3};
+        List<int[]> a = Arrays.asList(nums);
+        List<Integer> b = Arrays.asList(1, 2, 3);
+        System.out.println(a.size() + "" "" + b.size());
+    }
+}
+
+What is the result?",1 3,3 3,Compilation error,1 1
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""x"", ""y""));
+        String[] a = list.toArray(new String[0]);
+        Object[] b = list.toArray();
+        String[] c = list.toArray(String[]::new);
+        System.out.println(a.length + b.length + c.length);
+    }
+}
+
+What is the result?",6,Compilation error,2,A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = new int[5];
+        Arrays.setAll(a, i -> i * i);
+        System.out.println(Arrays.toString(a) + "" "" + Arrays.stream(a).sum());
+    }
+}
+
+What is the result?","[0, 1, 4, 9, 16] 30","[1, 4, 9, 16, 25] 55","[0, 1, 2, 3, 4] 10",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        char[] c = {'d', 'a', 'c'};
+        Arrays.sort(c);
+        System.out.println(new String(c) + "" "" + String.valueOf(c, 1, 2));
+    }
+}
+
+What is the result?",acd cd,dac ac,acd ac,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        var a = new int[]{1, 2};
+        var b = new String[2][2];
+        System.out.println(a.getClass().getSimpleName() + "" "" + b.getClass().getSimpleName());
+    }
+}
+
+What is the result?",int[] String[][],Array Array,Integer[] String[],Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        var arr = {1, 2, 3};
+    }
+}
+
+What is the result?",Compilation error,arr is an int[] of length 3,arr is an Integer[],arr is a List<Integer>
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3};
+        for (int x : a) x *= 10;
+        System.out.println(Arrays.toString(a));
+    }
+}
+
+What is the result?","[1, 2, 3]","[10, 20, 30]",Compilation error,"[10, 2, 3]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String[][] s = new String[2][3];
+        System.out.println(s.length + "" "" + s[0].length + "" "" + s[1][2]);
+    }
+}
+
+What is the result?",2 3 null,3 2 null,2 3 An empty string,6 3 null
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = {4, 2};
+        int[] b = a;
+        b[0] = 9;
+        a = new int[]{7};
+        System.out.println(b[0] + "" "" + a[0] + "" "" + b.length);
+    }
+}
+
+What is the result?",9 7 2,7 7 1,9 9 2,4 7 2
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3, 4};
+        int count = 0;
+        for (int i = 0; i <= a.length; i++) count++;
+        System.out.println(count);
+    }
+}
+
+What is the result?",5,4,An ArrayIndexOutOfBoundsException is thrown,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = {5, 6};
+        System.out.println(a.length() );
+    }
+}
+
+What is the result?",Compilation error,2,A NoSuchMethodError is thrown,5
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Integer[] a = {3, null, 1};
+        Arrays.sort(a);
+    }
+}
+
+What is the result?",A NullPointerException is thrown,"a becomes [null, 1, 3]","a becomes [1, 3, null]",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String[] a = {""bb"", ""a"", ""ccc""};
+        Arrays.sort(a, Comparator.comparing(String::length));
+        System.out.println(String.join("","", a) + "" "" + Arrays.asList(a).indexOf(""ccc""));
+    }
+}
+
+What is the result?","a,bb,ccc 2","a,bb,ccc -1","bb,a,ccc 2","ccc,bb,a 0"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3};
+        System.out.println(Arrays.hashCode(a) == Arrays.hashCode(new int[]{1, 2, 3}));
+        System.out.println(Arrays.asList(1, 2).equals(List.of(1, 2)));
+    }
+}
+
+What is the result?",true then true,false then true,true then false,false then false
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] a = new int[]{};
+        int[] b = {};
+        System.out.println(a.length == b.length);
+        System.out.println(Arrays.stream(a).max().isPresent());
+    }
+}
+
+What is the result?",true then false,true then true,Compilation error,An ArrayIndexOutOfBoundsException is thrown
+Which statement about arrays in Java is true?,An array is an object with a fixed length set when it is created; the length is read with the length field,An array grows automatically when elements are added,The length of an array is read with size(),Arrays of primitives are created with all elements set to null
+What does Arrays.binarySearch() return when the key is not found?,-(insertion point) - 1,-1 always,The length of the array,It throws NoSuchElementException
+Which statement about Arrays.asList(T... a) is true?,"It returns a fixed-size list backed by the array: set() works and writes through, but add() and remove() throw UnsupportedOperationException",It returns a fully modifiable ArrayList copy,It returns an immutable list that rejects set(),"It copies the array, so later changes to the array are not visible"
+What is the difference between Arrays.equals() and Arrays.deepEquals()?,deepEquals() also compares nested arrays element by element; equals() compares nested arrays with ==,equals() compares references; deepEquals() compares lengths only,There is no difference,deepEquals() works only for primitive arrays
+"What does Arrays.compare(a, b) return for int arrays?","A negative, zero or positive value based on lexicographic comparison of the elements",true or false,The index of the first difference,The difference in length
+"Which method returns the index of the first element that differs between two arrays, or -1 if they are equal?",Arrays.mismatch(),Arrays.compare(),Arrays.equals(),Arrays.binarySearch()
+How does Arrays.sort() order String elements by default?,"By natural order, which compares Unicode values, so uppercase letters come before lowercase and ""10"" comes before ""9""",Case-insensitive alphabetical order,"By length, shortest first",In random order
+Which statement about multidimensional arrays is true?,"A two-dimensional array is an array of arrays, and the rows can have different lengths",All rows must have the same length,The last dimension must always be specified,Multidimensional arrays cannot be created with initializers
+What does array.clone() return for a two-dimensional array?,A shallow copy: a new outer array whose elements refer to the same inner arrays,A deep copy of every inner array,The same array reference,A List of the elements
+Which method can be used to print the contents of an int[][] in a readable form?,Arrays.deepToString(),Arrays.toString(),String.valueOf(),System.out.println() directly on the array
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(10, 20, 30, 40));
+        list.remove(1);
+        list.remove(Integer.valueOf(40));
+        System.out.println(list);
+    }
+}
+
+What is the result?","[10, 30]","[20, 30]","[10, 20, 30]",An IndexOutOfBoundsException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(1, 2, 3));
+        list.remove(3);
+    }
+}
+
+What is the result?",An IndexOutOfBoundsException is thrown,"list becomes [1, 2]",Nothing happens; 3 is removed as an object,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""a"", ""b"", ""c""));
+        String old = list.set(1, ""B"");
+        list.add(1, ""x"");
+        System.out.println(old + "" "" + list);
+    }
+}
+
+What is the result?","b [a, x, B, c]","B [a, x, B, c]","b [a, B, x, c]","b [x, a, B, c]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>();
+        list.add(1, ""a"");
+    }
+}
+
+What is the result?",An IndexOutOfBoundsException is thrown,"list becomes [null, a]",list becomes [a],Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""a"", ""b""));
+        list.add(2, ""c"");
+        System.out.println(list);
+    }
+}
+
+What is the result?","[a, b, c]",An IndexOutOfBoundsException is thrown,"[a, c, b]","[c, a, b]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""a"", ""b"", ""a"", ""c""));
+        System.out.println(list.indexOf(""a"") + "" "" + list.lastIndexOf(""a"") + "" "" + list.indexOf(""z"") + "" "" + list.contains(""c""));
+    }
+}
+
+What is the result?",0 2 -1 true,0 2 0 true,1 3 -1 true,0 0 -1 true
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = List.of(""a"", ""b"");
+        list.add(""c"");
+    }
+}
+
+What is the result?",An UnsupportedOperationException is thrown,"list becomes [a, b, c]",Compilation error,An IllegalStateException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = List.of(""a"", null);
+    }
+}
+
+What is the result?",A NullPointerException is thrown,list contains a and null,Compilation error,An IllegalArgumentException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = List.of(""a"", ""b"");
+        System.out.println(list.contains(null));
+    }
+}
+
+What is the result?",A NullPointerException is thrown,false,true,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>();
+        list.add(null);
+        list.add(null);
+        System.out.println(list.size() + "" "" + list.contains(null));
+    }
+}
+
+What is the result?",2 true,1 true,A NullPointerException is thrown,0 false
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> src = new ArrayList<>(List.of(1, 2));
+        List<Integer> copy = List.copyOf(src);
+        List<Integer> view = Collections.unmodifiableList(src);
+        src.add(3);
+        System.out.println(copy + "" "" + view);
+    }
+}
+
+What is the result?","[1, 2] [1, 2, 3]","[1, 2, 3] [1, 2, 3]","[1, 2] [1, 2]",An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(1, 2, 3, 4, 5));
+        List<Integer> sub = list.subList(1, 4);
+        sub.set(0, 20);
+        sub.remove(Integer.valueOf(3));
+        System.out.println(sub + "" "" + list);
+    }
+}
+
+What is the result?","[20, 4] [1, 20, 4, 5]","[20, 4] [1, 2, 3, 4, 5]","[20, 3, 4] [1, 20, 3, 4, 5]",An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(1, 2, 3));
+        List<Integer> sub = list.subList(0, 2);
+        list.add(4);
+        System.out.println(sub);
+    }
+}
+
+What is the result?",A ConcurrentModificationException is thrown,"[1, 2]","[1, 2, 4]",An IndexOutOfBoundsException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(5, 6, 7, 8));
+        list.subList(1, 3).clear();
+        System.out.println(list);
+    }
+}
+
+What is the result?","[5, 8]","[5, 6, 7, 8]",[8],An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""a"", ""b"", ""c""));
+        for (String s : list) {
+            if (s.equals(""b"")) list.remove(s);
+        }
+        System.out.println(list);
+    }
+}
+
+What is the result?","[a, c]",A ConcurrentModificationException is thrown,"[a, b, c]",[c]
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""a"", ""b"", ""c""));
+        for (String s : list) {
+            if (s.equals(""a"")) list.remove(s);
+        }
+        System.out.println(list);
+    }
+}
+
+What is the result?",A ConcurrentModificationException is thrown,"[b, c]","[a, b, c]",[c]
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""a"", ""b"", ""c""));
+        Iterator<String> it = list.iterator();
+        while (it.hasNext()) {
+            if (it.next().equals(""a"")) it.remove();
+        }
+        list.removeIf(s -> s.equals(""c""));
+        System.out.println(list);
+    }
+}
+
+What is the result?",[b],"[b, c]",A ConcurrentModificationException is thrown,"[a, b]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""a"", ""b""));
+        Iterator<String> it = list.iterator();
+        it.remove();
+    }
+}
+
+What is the result?",An IllegalStateException is thrown,a is removed,Nothing happens,A NoSuchElementException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""a"", ""b"", ""c""));
+        ListIterator<String> it = list.listIterator();
+        while (it.hasNext()) {
+            String s = it.next();
+            if (s.equals(""b"")) { it.set(""B""); it.add(""b2""); }
+        }
+        while (it.hasPrevious()) System.out.print(it.previous());
+        System.out.println();
+    }
+}
+
+What is the result?",cb2Ba,aBb2c,cBa,A ConcurrentModificationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""pear"", ""Fig"", ""apple""));
+        list.sort(null);
+        System.out.print(list + "" "");
+        Collections.sort(list, String.CASE_INSENSITIVE_ORDER);
+        System.out.println(list);
+    }
+}
+
+What is the result?","[Fig, apple, pear] [apple, Fig, pear]","[apple, Fig, pear] [apple, Fig, pear]",A NullPointerException is thrown,"[Fig, apple, pear] [Fig, apple, pear]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(3, 1, 2));
+        Collections.sort(list, Collections.reverseOrder());
+        System.out.println(list + "" "" + Collections.max(list) + "" "" + Collections.min(list, Comparator.reverseOrder()));
+    }
+}
+
+What is the result?","[3, 2, 1] 3 3","[3, 2, 1] 3 1","[1, 2, 3] 3 1","[3, 2, 1] 1 3"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(1, 3, 5, 7));
+        System.out.println(Collections.binarySearch(list, 5) + "" "" + Collections.binarySearch(list, 6));
+    }
+}
+
+What is the result?",2 -4,2 -1,2 -3,3 -4
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""a"", ""b"", ""c"", ""d""));
+        Collections.reverse(list);
+        Collections.swap(list, 0, 3);
+        System.out.println(list + "" "" + Collections.frequency(List.of(1, 2, 1, 1), 1));
+    }
+}
+
+What is the result?","[a, c, b, d] 3","[d, c, b, a] 3","[a, b, c, d] 3","[a, c, b, d] 1"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = Collections.nCopies(3, ""x"");
+        System.out.println(list + "" "" + list.size());
+        list.set(0, ""y"");
+    }
+}
+
+What is the result?","[x, x, x] 3 is printed, then an UnsupportedOperationException is thrown","[x, x, x] 3, then the list becomes [y, x, x]",[xxx] 1,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> a = new ArrayList<>(List.of(1, 2));
+        List<Integer> b = new LinkedList<>(List.of(1, 2));
+        List<Integer> c = List.of(1, 2);
+        System.out.println(a.equals(b) + "" "" + b.equals(c) + "" "" + (a.hashCode() == c.hashCode()));
+    }
+}
+
+What is the result?",true true true,false false true,false false false,true false true
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> a = new ArrayList<>(List.of(1, 2, 3));
+        List<Integer> b = new ArrayList<>(List.of(2, 3, 4));
+        a.retainAll(b);
+        b.removeAll(List.of(4));
+        a.addAll(0, List.of(9));
+        System.out.println(a + "" "" + b + "" "" + a.containsAll(b));
+    }
+}
+
+What is the result?","[9, 2, 3] [2, 3] true","[2, 3, 9] [2, 3] true","[9, 1, 2, 3] [2, 3] false","[9, 2, 3] [2, 3, 4] false"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""a"", ""b""));
+        list.replaceAll(String::toUpperCase);
+        list.forEach(System.out::print);
+        System.out.println("" "" + list.isEmpty());
+    }
+}
+
+What is the result?",AB false,ab false,AB true,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(10);
+        System.out.println(list.size());
+        list.set(0, 5);
+    }
+}
+
+What is the result?","0 is printed, then an IndexOutOfBoundsException is thrown","10, then the first element becomes 5","0, then the list becomes [5]",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Object> list = new ArrayList<>();
+        list.add(1);
+        list.add(""two"");
+        list.add(3.0);
+        System.out.println(list.size() + "" "" + list.get(2).getClass().getSimpleName());
+    }
+}
+
+What is the result?",3 Double,3 Object,Compilation error,3 double
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Number> nums = new ArrayList<Integer>();
+    }
+}
+
+What is the result?",Compilation error,Creates an empty list,A ClassCastException is thrown,An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<? extends Number> nums = new ArrayList<Integer>(List.of(1, 2));
+        Number n = nums.get(0);
+        nums.add(3);
+    }
+}
+
+What is the result?",Compilation error,"The list becomes [1, 2, 3]",An UnsupportedOperationException is thrown,A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<? super Integer> list = new ArrayList<Number>();
+        list.add(5);
+        Object o = list.get(0);
+        System.out.println(o);
+    }
+}
+
+What is the result?",5,Compilation error,A ClassCastException is thrown,null
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        var list = new ArrayList<>();
+        list.add(""a"");
+        list.add(1);
+        System.out.println(list);
+    }
+}
+
+What is the result?","[a, 1]",Compilation error,A ClassCastException is thrown,[a]
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LinkedList<Integer> list = new LinkedList<>(List.of(2, 3));
+        list.addFirst(1);
+        list.addLast(4);
+        System.out.println(list.getFirst() + "" "" + list.getLast() + "" "" + list.removeFirst() + "" "" + list);
+    }
+}
+
+What is the result?","1 4 1 [2, 3, 4]","1 4 1 [1, 2, 3, 4]",2 3 2 [3],Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""c"", ""a"", ""b""));
+        List<String> sorted = list.stream().sorted().toList();
+        System.out.println(list + "" "" + sorted);
+    }
+}
+
+What is the result?","[c, a, b] [a, b, c]","[a, b, c] [a, b, c]","[c, a, b] [c, a, b]",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(4, 5, 6));
+        int total = 0;
+        for (int i = 0; i < list.size(); i++) total += list.get(i) * i;
+        System.out.println(total);
+    }
+}
+
+What is the result?",17,15,32,11
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""x""));
+        list.clear();
+        System.out.println(list.size() + "" "" + list.isEmpty());
+        list.get(0);
+    }
+}
+
+What is the result?","0 true is printed, then an IndexOutOfBoundsException is thrown","0 true, then null",1 false,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""b"", ""a""));
+        List<String> unmod = Collections.unmodifiableList(list);
+        unmod.sort(null);
+    }
+}
+
+What is the result?",An UnsupportedOperationException is thrown,"unmod becomes [a, b]",Nothing happens,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = List.of(""b"", ""a"");
+        List<String> copy = new ArrayList<>(list);
+        copy.sort(Comparator.naturalOrder());
+        System.out.println(copy + "" "" + list);
+    }
+}
+
+What is the result?","[a, b] [b, a]","[a, b] [a, b]",An UnsupportedOperationException is thrown,"[b, a] [b, a]"
+What is the difference between ArrayList and LinkedList?,ArrayList is backed by a resizable array with fast random access; LinkedList is a doubly linked list that also implements Deque,LinkedList allows duplicates and ArrayList does not,ArrayList is synchronized and LinkedList is not,Only ArrayList preserves insertion order
+Which statement about List.of() is true?,It returns an unmodifiable list that rejects null elements,It returns an ArrayList,It allows null elements but not duplicates,It returns a list backed by an array that can be modified with set()
+What is the difference between List.copyOf(c) and Collections.unmodifiableList(list)?,copyOf() makes an unmodifiable copy that does not change later; unmodifiableList() is a read-only view that shows later changes to the original,Both are views of the original list,copyOf() returns a modifiable ArrayList,unmodifiableList() copies the elements
+"For a List<Integer>, what does list.remove(1) do?","It removes the element at index 1, because remove(int) is chosen over remove(Object)",It removes the first element equal to 1,It removes all elements equal to 1,It does not compile because the call is ambiguous
+"Which statement about subList(from, to) is true?","It returns a view of the range, so changes through the view affect the original list",It returns an independent copy,The to index is inclusive,It returns an unmodifiable list
+Which method safely removes elements from a list while iterating over it?,Iterator.remove() or Collection.removeIf(),List.remove() inside a for-each loop,List.clear() inside a for-each loop,"Calling set(index, null)"
+What does Collections.sort(list) require of the elements?,"They must implement Comparable, or a ClassCastException is thrown",They must be Strings,They must override equals(),Nothing; any objects can be sorted
+What does list.sort(null) do?,It sorts the list by the elements' natural order,It throws NullPointerException,It does nothing,It shuffles the list
+What does the initial capacity in new ArrayList<>(10) affect?,Only the size of the internal array; the list is still empty with size() 0,The list starts with 10 null elements,The list can never hold more than 10 elements,It sets the list's size() to 10
+Which interface method returns a ListIterator that can move backward and forward and replace elements?,listIterator(),iterator(),spliterator(),descendingIterator()
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<String> set = new HashSet<>();
+        System.out.println(set.add(""a"") + "" "" + set.add(""a"") + "" "" + set.size());
+    }
+}
+
+What is the result?",true false 1,true true 2,true true 1,An IllegalArgumentException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<String> lhs = new LinkedHashSet<>(List.of(""c"", ""a"", ""b"", ""a""));
+        Set<String> ts = new TreeSet<>(List.of(""c"", ""a"", ""b"", ""a""));
+        System.out.println(lhs + "" "" + ts);
+    }
+}
+
+What is the result?","[c, a, b] [a, b, c]","[a, b, c] [a, b, c]","[c, a, b, a] [a, a, b, c]","[c, a, b] [c, a, b]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<Integer> set = Set.of(1, 2, 2);
+    }
+}
+
+What is the result?",An IllegalArgumentException is thrown because of the duplicate element,set contains 1 and 2,Compilation error,A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<Integer> a = new HashSet<>(List.of(1, 2, 2));
+        Set<Integer> b = Set.copyOf(List.of(1, 2, 2));
+        System.out.println(a.size() + "" "" + b.size());
+    }
+}
+
+What is the result?",2 2,3 2,An IllegalArgumentException is thrown,2 3
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<String> set = new TreeSet<>();
+        set.add(null);
+    }
+}
+
+What is the result?",A NullPointerException is thrown,set contains null,Compilation error,Nothing happens
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<String> set = new HashSet<>();
+        set.add(null);
+        set.add(null);
+        System.out.println(set.size() + "" "" + set.contains(null));
+    }
+}
+
+What is the result?",1 true,2 true,A NullPointerException is thrown,0 false
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        record Point(int x, int y) {}
+        Set<Object> set = new TreeSet<>();
+        set.add(new Point(1, 2));
+    }
+}
+
+What is the result?",A ClassCastException is thrown because Point does not implement Comparable,"set contains Point[x=1, y=2]",Compilation error,A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<Object> set = new TreeSet<>();
+        set.add(""a"");
+        set.add(1);
+    }
+}
+
+What is the result?",A ClassCastException is thrown,set contains a and 1,Compilation error,An IllegalArgumentException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    static class Key {
+        int id;
+        Key(int id) { this.id = id; }
+        @Override public boolean equals(Object o) { return o instanceof Key k && k.id == id; }
+    }
+    public static void main(String[] args) {
+        Set<Key> set = new HashSet<>();
+        set.add(new Key(1));
+        set.add(new Key(1));
+        System.out.println(set.size());
+    }
+}
+
+What is the result?","Probably 2, because hashCode() is not overridden so equal keys usually land in different buckets",1,0,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    record Key(int id) {}
+    public static void main(String[] args) {
+        Set<Key> set = new HashSet<>(List.of(new Key(1), new Key(2)));
+        System.out.println(set.add(new Key(1)) + "" "" + set.contains(new Key(2)) + "" "" + set.size());
+    }
+}
+
+What is the result?",false true 2,true true 3,true false 3,false false 2
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        TreeSet<Integer> set = new TreeSet<>(List.of(10, 20, 30, 40));
+        System.out.println(set.floor(25) + "" "" + set.ceiling(25) + "" "" + set.lower(20) + "" "" + set.higher(40));
+    }
+}
+
+What is the result?",20 30 10 null,20 30 20 40,30 20 10 null,20 30 10 An exception is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        TreeSet<Integer> set = new TreeSet<>(List.of(10, 20, 30, 40));
+        System.out.println(set.headSet(30) + "" "" + set.tailSet(30) + "" "" + set.subSet(15, 35) + "" "" + set.headSet(30, true));
+    }
+}
+
+What is the result?","[10, 20] [30, 40] [20, 30] [10, 20, 30]","[10, 20, 30] [40] [20, 30] [10, 20, 30]","[10, 20] [40] [20, 30] [10, 20, 30]","[10, 20] [30, 40] [15, 35] [10, 20, 30]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        TreeSet<Integer> set = new TreeSet<>(List.of(10, 20, 30));
+        SortedSet<Integer> head = set.headSet(25);
+        set.add(5);
+        set.add(28);
+        System.out.println(head);
+    }
+}
+
+What is the result?","[5, 10, 20]","[10, 20]","[5, 10, 20, 28]",A ConcurrentModificationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        TreeSet<Integer> set = new TreeSet<>(List.of(10, 20, 30));
+        SortedSet<Integer> head = set.headSet(25);
+        head.add(40);
+    }
+}
+
+What is the result?",An IllegalArgumentException is thrown because 40 is out of the view's range,40 is added to both sets,An UnsupportedOperationException is thrown,Nothing happens
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        TreeSet<String> set = new TreeSet<>(List.of(""b"", ""c"", ""a""));
+        System.out.println(set.first() + "" "" + set.last() + "" "" + set.pollFirst() + "" "" + set + "" "" + set.descendingSet());
+    }
+}
+
+What is the result?","a c a [b, c] [c, b]","a c a [a, b, c] [c, b, a]","b a b [c, a] [a, c]","a c c [a, b] [b, a]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        TreeSet<String> set = new TreeSet<>();
+        System.out.println(set.pollFirst() + "" "" + set.floor(""x""));
+        set.first();
+    }
+}
+
+What is the result?","null null is printed, then a NoSuchElementException is thrown",null null then null,A NoSuchElementException is thrown immediately,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<String> set = new TreeSet<>(Comparator.comparing(String::length));
+        set.addAll(List.of(""aa"", ""b"", ""cc"", ""ddd""));
+        System.out.println(set);
+    }
+}
+
+What is the result?","[b, aa, ddd]","[b, aa, cc, ddd]","[aa, b, cc, ddd]","[b, cc, ddd]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<String> set = new TreeSet<>(Comparator.reverseOrder());
+        set.addAll(List.of(""b"", ""a"", ""c""));
+        System.out.println(set);
+    }
+}
+
+What is the result?","[c, b, a]","[a, b, c]","[b, a, c]",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<Integer> a = new TreeSet<>(List.of(1, 2, 3));
+        Set<Integer> b = Set.of(2, 3, 4);
+        Set<Integer> union = new TreeSet<>(a); union.addAll(b);
+        Set<Integer> inter = new TreeSet<>(a); inter.retainAll(b);
+        Set<Integer> diff = new TreeSet<>(a); diff.removeAll(b);
+        System.out.println(union + "" "" + inter + "" "" + diff);
+    }
+}
+
+What is the result?","[1, 2, 3, 4] [2, 3] [1]","[1, 2, 3, 4] [2, 3] [1, 4]","[1, 2, 2, 3, 3, 4] [2, 3] [1]",An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<Integer> s1 = new HashSet<>(List.of(1, 2));
+        Set<Integer> s2 = new TreeSet<>(List.of(2, 1));
+        System.out.println(s1.equals(s2) + "" "" + s1.equals(List.of(1, 2)));
+    }
+}
+
+What is the result?",true false,false false,true true,false true
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<String> set = new HashSet<>(Set.of(""a"", ""b""));
+        Set<String> view = Collections.unmodifiableSet(set);
+        set.add(""c"");
+        System.out.println(view.size());
+        view.remove(""a"");
+    }
+}
+
+What is the result?","3 is printed, then an UnsupportedOperationException is thrown","2, then an UnsupportedOperationException is thrown","3, then a is removed",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<String> set = new HashSet<>(Set.of(""apple"", ""avocado"", ""banana""));
+        set.removeIf(s -> s.startsWith(""a""));
+        System.out.println(set);
+    }
+}
+
+What is the result?",[banana],"[apple, avocado]",A ConcurrentModificationException is thrown,An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<StringBuilder> set = new HashSet<>();
+        set.add(new StringBuilder(""x""));
+        set.add(new StringBuilder(""x""));
+        Set<String> strings = new HashSet<>(List.of(""x"", new String(""x"")));
+        System.out.println(set.size() + "" "" + strings.size());
+    }
+}
+
+What is the result?",2 1,1 1,2 2,1 2
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NavigableSet<Integer> set = new TreeSet<>(List.of(1, 5, 9));
+        Iterator<Integer> it = set.descendingIterator();
+        while (it.hasNext()) System.out.print(it.next());
+        System.out.println();
+    }
+}
+
+What is the result?",951,159,915,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<Character> chars = new TreeSet<>();
+        for (char c : ""banana"".toCharArray()) chars.add(c);
+        System.out.println(chars);
+    }
+}
+
+What is the result?","[a, b, n]","[b, a, n]","[a, a, a, b, n, n]",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        EnumSet<java.time.DayOfWeek> weekend = EnumSet.of(java.time.DayOfWeek.SUNDAY, java.time.DayOfWeek.SATURDAY);
+        System.out.println(weekend + "" "" + EnumSet.complementOf(weekend).size());
+    }
+}
+
+What is the result?","[SATURDAY, SUNDAY] 5","[SUNDAY, SATURDAY] 5","[SATURDAY, SUNDAY] 7",Compilation error
+Which Set implementation keeps elements in insertion order?,LinkedHashSet,HashSet,TreeSet,EnumSet
+Which Set implementation keeps elements sorted?,TreeSet,HashSet,LinkedHashSet,Set.of()
+How does a HashSet decide whether two elements are duplicates?,It uses hashCode() to find a bucket and equals() to compare elements,It uses == only,It uses compareTo(),It uses toString()
+How does a TreeSet decide whether two elements are duplicates?,It uses compareTo() or the Comparator; a result of 0 means the element is a duplicate,It uses equals() and hashCode(),It uses ==,TreeSet allows duplicates
+Which statement about Set.of() is true?,It returns an unmodifiable set and throws IllegalArgumentException for duplicate elements and NullPointerException for null,It silently removes duplicate elements,It returns a TreeSet,Its iteration order is always the insertion order
+Which NavigableSet method returns the greatest element less than or equal to the given element?,floor(),lower(),ceiling(),higher()
+Which NavigableSet method returns the least element strictly greater than the given element?,higher(),ceiling(),floor(),lower()
+"Which statement about headSet(), tailSet() and subSet() of a TreeSet is true?",They return views backed by the original set; by default the lower bound is inclusive and the upper bound is exclusive,They return independent copies,Both bounds are always exclusive,They return unmodifiable sets
+What happens when a mutable object stored in a HashSet is changed so that its hashCode() changes?,"The set may no longer find it with contains() or remove(), because it is in the bucket for the old hash code",The set automatically moves it to the right bucket,A ConcurrentModificationException is thrown,The object is removed from the set
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>();
+        Integer a = map.put(""x"", 1);
+        Integer b = map.put(""x"", 2);
+        System.out.println(a + "" "" + b + "" "" + map.get(""x"") + "" "" + map.get(""y""));
+    }
+}
+
+What is the result?",null 1 2 null,1 2 2 null,null 1 2 0,A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>(Map.of(""a"", 1));
+        System.out.println(map.getOrDefault(""a"", 0) + "" "" + map.getOrDefault(""b"", 0) + "" "" + map.containsKey(""b"") + "" "" + map.containsValue(1));
+    }
+}
+
+What is the result?",1 0 false true,1 0 true true,1 null false true,0 0 false true
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>();
+        map.put(""a"", null);
+        System.out.println(map.putIfAbsent(""a"", 1) + "" "" + map.putIfAbsent(""b"", 2) + "" "" + map.putIfAbsent(""b"", 3) + "" "" + new TreeMap<>(map));
+    }
+}
+
+What is the result?","null null 2 {a=1, b=2}","null null 2 {a=null, b=2}","null null 3 {a=1, b=3}",A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new TreeMap<>();
+        for (String w : ""to be or not to be"".split("" "")) map.merge(w, 1, Integer::sum);
+        System.out.println(map);
+    }
+}
+
+What is the result?","{be=2, not=1, or=1, to=2}","{to=2, be=2, or=1, not=1}","{be=1, not=1, or=1, to=1}","{be=2, not=1, or=1, to=2, be=2}"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>(Map.of(""a"", 5));
+        map.merge(""a"", 1, (oldV, newV) -> null);
+        System.out.println(map.containsKey(""a"") + "" "" + map.size());
+    }
+}
+
+What is the result?",false 0,true 1,A NullPointerException is thrown,true 0
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new TreeMap<>(Map.of(""a"", 1, ""b"", 2));
+        map.compute(""a"", (k, v) -> v * 10);
+        map.compute(""c"", (k, v) -> v == null ? 100 : v + 1);
+        map.computeIfPresent(""b"", (k, v) -> null);
+        map.computeIfAbsent(""d"", k -> k.length());
+        System.out.println(map);
+    }
+}
+
+What is the result?","{a=10, c=100, d=1}","{a=10, b=null, c=100, d=1}","{a=10, b=2, c=100, d=1}",A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, List<String>> groups = new TreeMap<>();
+        groups.computeIfAbsent(""fruit"", k -> new ArrayList<>()).add(""apple"");
+        groups.computeIfAbsent(""fruit"", k -> new ArrayList<>()).add(""pear"");
+        groups.computeIfAbsent(""veg"", k -> new ArrayList<>()).add(""kale"");
+        System.out.println(groups);
+    }
+}
+
+What is the result?","{fruit=[apple, pear], veg=[kale]}","{fruit=[pear], veg=[kale]}","{fruit=[apple], veg=[kale]}",A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = Map.of(""a"", 1, ""b"", 2);
+        map.put(""c"", 3);
+    }
+}
+
+What is the result?",An UnsupportedOperationException is thrown,map gets a third entry,Compilation error,An IllegalStateException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = Map.of(""a"", 1, ""a"", 2);
+    }
+}
+
+What is the result?",An IllegalArgumentException is thrown because of the duplicate key,map contains a=2,map contains a=1,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = Map.of(""a"", 1, ""b"");
+    }
+}
+
+What is the result?",Compilation error,map contains a=1 and b=null,An IllegalArgumentException is thrown,A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = Map.ofEntries(Map.entry(""x"", 1), Map.entry(""y"", 2));
+        Map.Entry<String, Integer> e = Map.entry(""z"", 3);
+        System.out.println(map.size() + "" "" + e.getKey() + e.getValue());
+    }
+}
+
+What is the result?",2 z3,3 z3,Compilation error,2 x1
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>();
+        map.put(null, 1);
+        map.put(null, 2);
+        System.out.println(map.get(null) + "" "" + map.size());
+    }
+}
+
+What is the result?",2 1,1 1,2 2,A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new TreeMap<>();
+        map.put(null, 1);
+    }
+}
+
+What is the result?",A NullPointerException is thrown,map contains null=1,Compilation error,An IllegalArgumentException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new TreeMap<>(Map.of(""b"", 2, ""a"", 1, ""c"", 3));
+        for (Map.Entry<String, Integer> e : map.entrySet()) {
+            e.setValue(e.getValue() * 10);
+        }
+        StringBuilder sb = new StringBuilder();
+        map.forEach((k, v) -> sb.append(k).append(v));
+        System.out.println(sb);
+    }
+}
+
+What is the result?",a10b20c30,a1b2c3,b20a10c30,An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>(Map.of(""a"", 1, ""b"", 2, ""c"", 3));
+        map.keySet().remove(""a"");
+        map.values().removeIf(v -> v > 2);
+        System.out.println(map);
+    }
+}
+
+What is the result?",{b=2},"{a=1, b=2, c=3}",An UnsupportedOperationException is thrown,"{b=2, c=3}"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>(Map.of(""a"", 1));
+        map.keySet().add(""b"");
+    }
+}
+
+What is the result?",An UnsupportedOperationException is thrown,map gets the key b with value null,Compilation error,Nothing happens
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>(Map.of(""a"", 1, ""b"", 2));
+        for (String k : map.keySet()) {
+            if (k.equals(""a"")) map.put(""c"", 3);
+        }
+    }
+}
+
+What is the result?",A ConcurrentModificationException is thrown,map gets c=3,Nothing happens,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>(Map.of(""a"", 1, ""b"", 2));
+        System.out.println(map.remove(""a"", 2) + "" "" + map.remove(""a"", 1) + "" "" + map.remove(""z""));
+    }
+}
+
+What is the result?",false true null,true true null,false false null,false true false
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, String> map = new HashMap<>(Map.of(""k"", ""v""));
+        System.out.println(map.replace(""k"", ""w"") + "" "" + map.replace(""x"", ""y"") + "" "" + map.replace(""k"", ""w"", ""z"") + "" "" + map);
+    }
+}
+
+What is the result?",v null true {k=z},w null true {k=z},"v x true {k=z, x=y}",v null false {k=w}
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new TreeMap<>(Map.of(""a"", 1, ""b"", 2));
+        map.replaceAll((k, v) -> v + k.length());
+        System.out.println(map + "" "" + map.keySet() + "" "" + map.values());
+    }
+}
+
+What is the result?","{a=2, b=3} [a, b] [2, 3]","{a=1, b=2} [a, b] [1, 2]","{a=2, b=3} [a=2, b=3] [2, 3]",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        TreeMap<Integer, String> map = new TreeMap<>(Map.of(10, ""ten"", 20, ""twenty"", 30, ""thirty""));
+        System.out.println(map.firstKey() + "" "" + map.lastEntry().getValue() + "" "" + map.floorKey(25) + "" "" + map.ceilingEntry(25).getValue() + "" "" + map.higherKey(30));
+    }
+}
+
+What is the result?",10 thirty 20 thirty null,10 thirty 30 twenty null,10 ten 20 thirty 30,A NoSuchElementException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        TreeMap<Integer, String> map = new TreeMap<>(Map.of(1, ""a"", 2, ""b"", 3, ""c"", 4, ""d""));
+        System.out.println(map.headMap(3) + "" "" + map.tailMap(3) + "" "" + map.subMap(2, 4) + "" "" + map.descendingMap());
+    }
+}
+
+What is the result?","{1=a, 2=b} {3=c, 4=d} {2=b, 3=c} {4=d, 3=c, 2=b, 1=a}","{1=a, 2=b, 3=c} {4=d} {2=b, 3=c, 4=d} {4=d, 3=c, 2=b, 1=a}","{1=a, 2=b} {4=d} {2=b, 3=c} {1=a, 2=b, 3=c, 4=d}",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        TreeMap<String, Integer> map = new TreeMap<>(Map.of(""x"", 1, ""y"", 2));
+        Map.Entry<String, Integer> first = map.pollFirstEntry();
+        System.out.println(first + "" "" + map + "" "" + map.pollLastEntry() + "" "" + map.pollFirstEntry());
+    }
+}
+
+What is the result?",x=1 {y=2} y=2 null,"x=1 {x=1, y=2} y=2 x=1",x=1 {y=2} y=2 A NoSuchElementException is thrown,{x=1} {y=2} {y=2} {}
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new TreeMap<>(Comparator.reverseOrder());
+        map.put(""a"", 1); map.put(""c"", 3); map.put(""b"", 2);
+        System.out.println(map);
+    }
+}
+
+What is the result?","{c=3, b=2, a=1}","{a=1, b=2, c=3}","{a=1, c=3, b=2}",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> lhm = new LinkedHashMap<>();
+        lhm.put(""z"", 1); lhm.put(""a"", 2); lhm.put(""z"", 3);
+        System.out.println(lhm);
+    }
+}
+
+What is the result?","{z=3, a=2}","{a=2, z=3}","{z=1, a=2, z=3}","{a=2, z=3} in an unpredictable order"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> lru = new LinkedHashMap<>(16, 0.75f, true);
+        lru.put(""a"", 1); lru.put(""b"", 2); lru.put(""c"", 3);
+        lru.get(""a"");
+        System.out.println(lru.keySet());
+    }
+}
+
+What is the result?","[b, c, a]","[a, b, c]","[c, b, a]",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>(Map.of(""a"", 1));
+        Map<String, Integer> copy = Map.copyOf(map);
+        Map<String, Integer> view = Collections.unmodifiableMap(map);
+        map.put(""b"", 2);
+        System.out.println(copy.size() + "" "" + view.size());
+    }
+}
+
+What is the result?",1 2,2 2,1 1,An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Integer, String> map = new HashMap<>();
+        map.put(1, ""a"");
+        map.put(1L == 1 ? 1 : 2, ""b"");
+        Map<Object, String> m2 = new HashMap<>();
+        m2.put(1, ""int"");
+        m2.put(1L, ""long"");
+        System.out.println(map.size() + "" "" + m2.size());
+    }
+}
+
+What is the result?",1 2,1 1,2 2,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> scores = new TreeMap<>(Map.of(""ann"", 90, ""bob"", 75, ""cy"", 82));
+        String best = Collections.max(scores.entrySet(), Map.Entry.comparingByValue()).getKey();
+        System.out.println(best + "" "" + scores.values().stream().mapToInt(Integer::intValue).sum());
+    }
+}
+
+What is the result?",ann 247,cy 247,ann 90,bob 247
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> a = new HashMap<>(Map.of(""x"", 1));
+        Map<String, Integer> b = new TreeMap<>(Map.of(""x"", 1));
+        System.out.println(a.equals(b) + "" "" + a.entrySet().equals(b.entrySet()));
+    }
+}
+
+What is the result?",true true,false false,true false,false true
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>();
+        map.putAll(Map.of(""a"", 1, ""b"", 2));
+        map.clear();
+        System.out.println(map.isEmpty() + "" "" + map.get(""a""));
+    }
+}
+
+What is the result?",true null,false 1,true 0,A NoSuchElementException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>();
+        int v = map.get(""missing"");
+    }
+}
+
+What is the result?",A NullPointerException is thrown,v is 0,Compilation error,A NoSuchElementException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Character, Integer> counts = new TreeMap<>();
+        for (char c : ""hello"".toCharArray()) counts.put(c, counts.getOrDefault(c, 0) + 1);
+        System.out.println(counts);
+    }
+}
+
+What is the result?","{e=1, h=1, l=2, o=1}","{h=1, e=1, l=2, o=1}","{e=1, h=1, l=1, o=1}",A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Map<String, Integer>> nested = new TreeMap<>();
+        nested.computeIfAbsent(""x"", k -> new TreeMap<>()).put(""a"", 1);
+        nested.computeIfAbsent(""x"", k -> new TreeMap<>()).merge(""a"", 5, Integer::sum);
+        System.out.println(nested);
+    }
+}
+
+What is the result?",{x={a=6}},{x={a=5}},{x={a=1}},"{x={a=1, a=5}}"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        EnumMap<java.time.DayOfWeek, String> plan = new EnumMap<>(java.time.DayOfWeek.class);
+        plan.put(java.time.DayOfWeek.FRIDAY, ""gym"");
+        plan.put(java.time.DayOfWeek.MONDAY, ""work"");
+        System.out.println(plan);
+    }
+}
+
+What is the result?","{MONDAY=work, FRIDAY=gym}","{FRIDAY=gym, MONDAY=work}",Compilation error,The order is unpredictable
+Which Map implementation keeps its keys sorted?,TreeMap,HashMap,LinkedHashMap,Hashtable
+Which Map implementation keeps insertion order by default?,LinkedHashMap,HashMap,TreeMap,EnumMap with String keys
+Which statement about null keys and values is true?,HashMap allows one null key and null values; TreeMap with natural ordering rejects null keys; Map.of() rejects both,All Map implementations allow null keys,TreeMap allows null keys but HashMap does not,Map.of() allows null values but not null keys
+What does Map.put() return?,"The previous value for the key, or null if there was none",true if the map changed,The new value,void
+"What does Map.merge(key, value, function) do when the key is absent?",It puts the given value without calling the function,It throws NoSuchElementException,It calls the function with null,It does nothing
+What happens when the remapping function passed to compute() or merge() returns null?,The entry is removed from the map,null is stored as the value,A NullPointerException is thrown,The old value is kept
+Which statement about Map.of() is true?,It accepts up to 10 key-value pairs and returns an unmodifiable map; use Map.ofEntries() for more entries,It accepts any number of pairs,It returns a HashMap that can be modified,It keeps keys in insertion order
+"Which statement about keySet(), values() and entrySet() is true?","They are views backed by the map; removing through them removes entries, but adding through keySet() is not supported",They are independent copies,They can be used to add new entries,They are always sorted
+Which statement about the Map interface is true?,"Map does not extend Collection, so a Map cannot be passed where a Collection is expected","Map extends Collection<Map.Entry<K, V>>","Map extends List, with keys as indexes","Map is an abstract class, not an interface"
+Which method returns the entry with the least key greater than or equal to the given key in a TreeMap?,ceilingEntry(),floorEntry(),higherEntry(),firstEntry()
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Deque<Integer> stack = new ArrayDeque<>();
+        stack.push(1);
+        stack.push(2);
+        stack.push(3);
+        System.out.println(stack.pop() + "" "" + stack.peek() + "" "" + stack);
+    }
+}
+
+What is the result?","3 2 [2, 1]","1 2 [2, 3]","3 2 [1, 2]","3 3 [2, 1]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Queue<Integer> q = new ArrayDeque<>();
+        q.offer(1);
+        q.offer(2);
+        q.add(3);
+        System.out.println(q.poll() + "" "" + q.peek() + "" "" + q);
+    }
+}
+
+What is the result?","1 2 [2, 3]","3 2 [1, 2]","1 1 [2, 3]","1 2 [3, 2]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Deque<String> d = new ArrayDeque<>();
+        d.offerFirst(""b"");
+        d.offerLast(""c"");
+        d.addFirst(""a"");
+        d.addLast(""d"");
+        System.out.println(d.pollLast() + d.pollFirst() + "" "" + d);
+    }
+}
+
+What is the result?","da [b, c]","ad [b, c]","da [c, b]","dc [a, b]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Queue<String> q = new ArrayDeque<>();
+        System.out.println(q.poll() + "" "" + q.peek());
+        q.remove();
+    }
+}
+
+What is the result?","null null is printed, then a NoSuchElementException is thrown",null null then null,A NoSuchElementException is thrown immediately,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Queue<String> q = new ArrayDeque<>();
+        q.element();
+    }
+}
+
+What is the result?",A NoSuchElementException is thrown,null is returned,An IllegalStateException is thrown,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Deque<String> d = new ArrayDeque<>();
+        d.pop();
+    }
+}
+
+What is the result?",A NoSuchElementException is thrown,null is returned,An EmptyStackException is thrown,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Deque<String> d = new ArrayDeque<>();
+        d.offer(null);
+    }
+}
+
+What is the result?",A NullPointerException is thrown,null is added,false is returned,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Deque<String> d = new LinkedList<>();
+        d.offer(null);
+        d.offer(""x"");
+        System.out.println(d.size() + "" "" + d.poll() + "" "" + d.poll() + "" "" + d.poll());
+    }
+}
+
+What is the result?",2 null x null,A NullPointerException is thrown,1 x null null,2 x null null
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Queue<Integer> pq = new PriorityQueue<>(List.of(5, 1, 4, 2));
+        StringBuilder sb = new StringBuilder();
+        while (!pq.isEmpty()) sb.append(pq.poll());
+        System.out.println(sb);
+    }
+}
+
+What is the result?",1245,5142,5421,1452
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Queue<String> pq = new PriorityQueue<>(Comparator.comparing(String::length).reversed());
+        pq.addAll(List.of(""bb"", ""a"", ""cccc"", ""ddd""));
+        System.out.println(pq.poll() + "" "" + pq.poll() + "" "" + pq.size());
+    }
+}
+
+What is the result?",cccc ddd 2,a bb 2,bb a 2,cccc ddd 4
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        PriorityQueue<Integer> pq = new PriorityQueue<>(List.of(3, 1, 2));
+        System.out.println(pq.peek() + "" "" + pq.size() + "" "" + pq.contains(3));
+    }
+}
+
+What is the result?",1 3 true,3 3 true,1 2 true,1 3 false
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Queue<Object> pq = new PriorityQueue<>();
+        pq.add(new Object());
+        pq.add(new Object());
+    }
+}
+
+What is the result?",A ClassCastException is thrown because Object does not implement Comparable,Both objects are added,Compilation error,A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Deque<Integer> d = new ArrayDeque<>(List.of(1, 2, 3, 4));
+        Iterator<Integer> it = d.descendingIterator();
+        StringBuilder sb = new StringBuilder();
+        while (it.hasNext()) sb.append(it.next());
+        System.out.println(sb + "" "" + d.peekFirst() + "" "" + d.peekLast());
+    }
+}
+
+What is the result?",4321 1 4,1234 1 4,4321 4 1,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Deque<Integer> d = new ArrayDeque<>(List.of(1, 2, 1, 3, 1));
+        d.removeFirstOccurrence(1);
+        d.removeLastOccurrence(1);
+        System.out.println(d);
+    }
+}
+
+What is the result?","[2, 1, 3]","[2, 3]","[1, 2, 3]","[2, 1, 3, 1]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Deque<Character> stack = new ArrayDeque<>();
+        String s = ""({[]})"";
+        boolean ok = true;
+        for (char c : s.toCharArray()) {
+            if (""({["".indexOf(c) >= 0) stack.push(c);
+            else {
+                char open = stack.pop();
+                ok &= ""({["".indexOf(open) == "")}]"".indexOf(c);
+            }
+        }
+        System.out.println(ok && stack.isEmpty());
+    }
+}
+
+What is the result?",true,false,A NoSuchElementException is thrown,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Deque<Integer> d = new ArrayDeque<>();
+        d.push(1);
+        d.offer(2);
+        d.addFirst(3);
+        System.out.println(d + "" "" + d.peek());
+    }
+}
+
+What is the result?","[3, 1, 2] 3","[1, 2, 3] 1","[3, 2, 1] 3","[2, 1, 3] 2"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LinkedList<String> list = new LinkedList<>(List.of(""b"", ""c""));
+        list.push(""a"");
+        list.offer(""d"");
+        System.out.println(list.get(1) + "" "" + list.indexOf(""d"") + "" "" + list.pop() + "" "" + list);
+    }
+}
+
+What is the result?","b 3 a [b, c, d]","a 3 a [b, c, d]","b 3 d [a, b, c]",Compilation error: LinkedList has no push method
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stack<Integer> s = new Stack<>();
+        s.push(1); s.push(2);
+        System.out.println(s.peek() + "" "" + s.pop() + "" "" + s + "" "" + s.search(1));
+    }
+}
+
+What is the result?",2 2 [1] 1,1 2 [1] 0,2 2 [2] 1,2 1 [2] 1
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Stack<Integer> s = new Stack<>();
+        s.pop();
+    }
+}
+
+What is the result?",An EmptyStackException is thrown,A NoSuchElementException is thrown,null is returned,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Queue<Integer> q = new LinkedList<>(List.of(1, 2, 3));
+        q.add(4);
+        q.remove(Integer.valueOf(2));
+        System.out.println(q + "" "" + q.remove());
+    }
+}
+
+What is the result?","[1, 3, 4] 1","[1, 3, 4] 4","[3, 4] 1","[1, 2, 3, 4] 1"
+Which statement about ArrayDeque is true?,"It can be used as a stack or a FIFO queue, it is usually faster than Stack and LinkedList for these uses, and it does not allow null elements",It allows null elements,It is synchronized like Stack,It can only be used as a FIFO queue
+"For a Queue, what is the difference between add() and offer()?",add() throws an exception if the element cannot be added; offer() returns false,offer() throws an exception; add() returns false,There is no difference for any queue,add() inserts at the head; offer() inserts at the tail
+"For a Queue, what is the difference between remove() and poll() on an empty queue?",remove() throws NoSuchElementException; poll() returns null,poll() throws NoSuchElementException; remove() returns null,Both return null,Both throw NoSuchElementException
+"For a Queue, what is the difference between element() and peek() on an empty queue?",element() throws NoSuchElementException; peek() returns null,peek() throws NoSuchElementException; element() returns null,Both remove the head,Both return null
+"When a Deque is used as a stack, which methods are equivalent to push() and pop()?",addFirst() and removeFirst(),addLast() and removeLast(),offerLast() and pollFirst(),add() and remove(Object)
+"When a Deque is used as a FIFO queue, which methods are equivalent to offer() and poll()?",offerLast() and pollFirst(),offerFirst() and pollFirst(),push() and pop(),offerFirst() and pollLast()
+Which statement about PriorityQueue is true?,"poll() returns elements in priority order, but iterating over it or printing it does not show a fully sorted order",It keeps elements in insertion order,Its toString() always shows elements in sorted order,It allows null elements
+Which class is the legacy stack implementation that extends Vector?,Stack,ArrayDeque,LinkedList,PriorityQueue
+Which interfaces does LinkedList implement?,List and Deque,Only List,Only Queue,Set and Deque
+What does Deque.peekLast() return for an empty deque?,null,It throws NoSuchElementException,-1,An empty Optional
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(2, 3));
+        list.addFirst(1);
+        list.addLast(4);
+        System.out.println(list.getFirst() + "" "" + list.getLast() + "" "" + list);
+    }
+}
+
+What is the result?","1 4 [1, 2, 3, 4]",Compilation error: List has no addFirst method,"2 3 [1, 2, 3, 4]","1 4 [2, 3, 1, 4]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>(List.of(""a"", ""b"", ""c""));
+        String f = list.removeFirst();
+        String l = list.removeLast();
+        System.out.println(f + l + "" "" + list);
+    }
+}
+
+What is the result?",ac [b],ca [b],ab [c],Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>();
+        list.getFirst();
+    }
+}
+
+What is the result?",A NoSuchElementException is thrown,null is returned,An IndexOutOfBoundsException is thrown,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(1, 2, 3));
+        List<Integer> rev = list.reversed();
+        list.add(4);
+        System.out.println(rev);
+    }
+}
+
+What is the result?","[4, 3, 2, 1]","[3, 2, 1]",A ConcurrentModificationException is thrown,"[1, 2, 3, 4]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(1, 2, 3));
+        List<Integer> rev = list.reversed();
+        rev.add(0);
+        rev.set(0, 9);
+        System.out.println(list);
+    }
+}
+
+What is the result?","[0, 1, 2, 9]","[9, 1, 2, 3]","[1, 2, 3, 0]",An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = List.of(""x"", ""y"", ""z"");
+        System.out.println(list.reversed() + "" "" + list.getLast());
+        list.reversed().add(""w"");
+    }
+}
+
+What is the result?","[z, y, x] z is printed, then an UnsupportedOperationException is thrown","[z, y, x] z, then w is added",An UnsupportedOperationException is thrown by reversed(),Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = List.of(""a"", ""b"");
+        list.addFirst(""z"");
+    }
+}
+
+What is the result?",An UnsupportedOperationException is thrown,"list becomes [z, a, b]",Compilation error,Nothing happens
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LinkedHashSet<String> set = new LinkedHashSet<>(List.of(""a"", ""b"", ""c""));
+        set.addFirst(""c"");
+        set.addLast(""a"");
+        System.out.println(set);
+    }
+}
+
+What is the result?","[c, b, a]","[c, a, b, c, a]","[a, b, c]",An IllegalArgumentException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LinkedHashSet<Integer> set = new LinkedHashSet<>(List.of(5, 6, 7));
+        System.out.println(set.getFirst() + "" "" + set.reversed() + "" "" + set.removeLast() + "" "" + set);
+    }
+}
+
+What is the result?","5 [7, 6, 5] 7 [5, 6]","5 [5, 6, 7] 7 [5, 6]",Compilation error: Set has no getFirst method,"7 [7, 6, 5] 5 [6, 7]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        TreeSet<Integer> set = new TreeSet<>(List.of(3, 1, 2));
+        System.out.println(set.getFirst() + "" "" + set.getLast() + "" "" + set.reversed());
+        set.addFirst(0);
+    }
+}
+
+What is the result?","1 3 [3, 2, 1] is printed, then an UnsupportedOperationException is thrown","1 3 [3, 2, 1], then 0 is added","3 2 [2, 1, 3], then an UnsupportedOperationException is thrown",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<String> set = new HashSet<>(Set.of(""a""));
+        System.out.println(set.getFirst());
+    }
+}
+
+What is the result?",Compilation error,a,A NoSuchElementException is thrown,An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Deque<Integer> d = new ArrayDeque<>(List.of(1, 2, 3));
+        Deque<Integer> rev = d.reversed();
+        rev.push(0);
+        System.out.println(d + "" "" + rev.peekFirst());
+    }
+}
+
+What is the result?","[1, 2, 3, 0] 0","[0, 1, 2, 3] 0","[1, 2, 3] 0",Compilation error: reversed() returns a SequencedCollection
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        SequencedCollection<String> sc = new ArrayList<>(List.of(""m"", ""n""));
+        sc.addFirst(""l"");
+        System.out.println(sc + "" "" + sc.reversed().getFirst());
+    }
+}
+
+What is the result?","[l, m, n] n","[l, m, n] l",Compilation error,"[m, n, l] l"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        SequencedCollection<Integer> sc = new ArrayDeque<>(List.of(1, 2));
+        SequencedSet<Integer> ss = new TreeSet<>(List.of(1, 2));
+        List<Integer> list = sc;
+    }
+}
+
+What is the result?",Compilation error,All three variables refer to collections without error,A ClassCastException is thrown,An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LinkedHashMap<String, Integer> map = new LinkedHashMap<>();
+        map.put(""b"", 2);
+        map.put(""c"", 3);
+        map.putFirst(""a"", 1);
+        map.putLast(""b"", 20);
+        System.out.println(map + "" "" + map.firstEntry() + "" "" + map.lastEntry());
+    }
+}
+
+What is the result?","{a=1, c=3, b=20} a=1 b=20","{a=1, b=20, c=3} a=1 c=3","{b=20, c=3, a=1} b=20 a=1",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LinkedHashMap<String, Integer> map = new LinkedHashMap<>(Map.of(""x"", 1));
+        map.put(""y"", 2);
+        Map.Entry<String, Integer> first = map.pollFirstEntry();
+        System.out.println(first + "" "" + map + "" "" + map.reversed());
+    }
+}
+
+What is the result?",x=1 {y=2} {y=2},"x=1 {x=1, y=2} {y=2, x=1}",y=2 {x=1} {x=1},Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LinkedHashMap<String, Integer> map = new LinkedHashMap<>();
+        map.put(""a"", 1);
+        map.put(""b"", 2);
+        map.put(""c"", 3);
+        System.out.println(map.sequencedKeySet().reversed() + "" "" + map.sequencedValues().getLast() + "" "" + map.reversed().firstEntry());
+    }
+}
+
+What is the result?","[c, b, a] 3 c=3","[a, b, c] 3 a=1","[c, b, a] 1 c=3",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LinkedHashMap<String, Integer> map = new LinkedHashMap<>(Map.of(""k"", 1));
+        map.firstEntry().setValue(5);
+    }
+}
+
+What is the result?",An UnsupportedOperationException is thrown,The value of k becomes 5,Compilation error,Nothing happens
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LinkedHashMap<String, Integer> map = new LinkedHashMap<>();
+        System.out.println(map.firstEntry() + "" "" + map.pollLastEntry());
+        map.sequencedKeySet().getFirst();
+    }
+}
+
+What is the result?","null null is printed, then a NoSuchElementException is thrown",A NoSuchElementException is thrown immediately,null null then null,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        TreeMap<Integer, String> map = new TreeMap<>(Map.of(2, ""b"", 1, ""a""));
+        System.out.println(map.firstEntry() + "" "" + map.reversed());
+        map.putFirst(0, ""z"");
+    }
+}
+
+What is the result?","1=a {2=b, 1=a} is printed, then an UnsupportedOperationException is thrown","1=a {2=b, 1=a}, then 0=z is added","2=b {1=a, 2=b}, then an UnsupportedOperationException is thrown",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>(Map.of(""a"", 1));
+        System.out.println(map.firstEntry());
+    }
+}
+
+What is the result?",Compilation error,a=1,null,An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        SequencedMap<String, Integer> map = new LinkedHashMap<>();
+        map.put(""one"", 1);
+        map.put(""two"", 2);
+        SequencedMap<String, Integer> rev = map.reversed();
+        rev.put(""three"", 3);
+        System.out.println(map.keySet() + "" "" + rev.keySet());
+    }
+}
+
+What is the result?","[one, two, three] [three, two, one]","[three, one, two] [two, one, three]","[one, two] [three, two, one]",An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(1, 2, 3));
+        SequencedCollection<Integer> ro = Collections.unmodifiableSequencedCollection(list);
+        list.addLast(4);
+        System.out.println(ro.getLast() + "" "" + ro.reversed());
+        ro.removeFirst();
+    }
+}
+
+What is the result?","4 [4, 3, 2, 1] is printed, then an UnsupportedOperationException is thrown","3 [3, 2, 1], then an UnsupportedOperationException is thrown","4 [4, 3, 2, 1], then 1 is removed",Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        var list = new ArrayList<>(List.of(""b"", ""a"", ""c""));
+        list.sort(null);
+        for (String s : list.reversed()) System.out.print(s);
+        System.out.println();
+    }
+}
+
+What is the result?",cba,bac,abc,cab
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Deque<String> d = new ArrayDeque<>(List.of(""p"", ""q""));
+        System.out.println(d.getFirst() + d.getLast() + "" "" + d.reversed().getFirst());
+    }
+}
+
+What is the result?",pq q,qp p,pq p,Compilation error: Deque has no getFirst method
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        LinkedHashSet<String> set = new LinkedHashSet<>(List.of(""a"", ""b""));
+        SequencedSet<String> rev = set.reversed();
+        rev.add(""c"");
+        System.out.println(set + "" "" + rev);
+    }
+}
+
+What is the result?","[a, b, c] [c, b, a]","[c, a, b] [b, a, c]",An UnsupportedOperationException is thrown,"[a, b] [c, b, a]"
+"In which Java release were sequenced collections (SequencedCollection, SequencedSet and SequencedMap) added?",Java 21,Java 17,Java 11,Java 25
+Which methods does SequencedCollection declare?,"addFirst(), addLast(), getFirst(), getLast(), removeFirst(), removeLast() and reversed()","push(), pop() and peek()","first(), last(), floor() and ceiling()","head(), tail() and reverse()"
+Which of these types is NOT a SequencedCollection?,HashSet,ArrayList,ArrayDeque,LinkedHashSet
+Which of these types is NOT a SequencedMap?,HashMap,LinkedHashMap,TreeMap,ConcurrentSkipListMap
+What does reversed() return for a modifiable ArrayList?,A reverse-ordered view; changes to the view or the original list are visible in both,A new reversed copy that is independent of the original,"void, after reversing the list in place",An unmodifiable reversed list
+Why does TreeSet.addFirst() throw UnsupportedOperationException?,"Elements of a sorted set are positioned by their sort order, so they cannot be placed at an explicit position",TreeSet does not implement SequencedCollection,TreeSet is unmodifiable,addFirst() is only supported on Deque
+What happens when addFirst() is called on a LinkedHashSet with an element that is already present?,The element is moved to the first position,A duplicate is added at the front,An IllegalArgumentException is thrown,Nothing happens; the position does not change
+What does SequencedMap.firstEntry() return for an empty map?,null,It throws NoSuchElementException,An empty Optional,An entry with null key and value
+Which statement about the Map.Entry returned by SequencedMap.firstEntry() is true?,"It is an unmodifiable snapshot, so setValue() throws UnsupportedOperationException",setValue() changes the value in the map,It is always null for LinkedHashMap,It is a copy of the last entry
+Which SequencedMap method returns the keys as a SequencedSet so that methods such as reversed() can be used?,sequencedKeySet(),keySet(),navigableKeySet(),orderedKeys()

@@ -1,0 +1,2379 @@
+Question,Correct Answer,Wrong Answer 1,Wrong Answer 2,Wrong Answer 3
+How many classes can a Java class directly extend?,One,Two,Any number,None; classes can only implement interfaces
+"If a class declaration has no extends clause, what is its direct superclass?",java.lang.Object,None,java.lang.Class,java.lang.Record
+Which members of a superclass are inherited by a subclass in a different package?,"public and protected members, but not private or package-private members, and never constructors","All members, including private ones",Only public members,All members except static ones
+Which statement about a final class is true?,It cannot be extended,It cannot be instantiated,All its fields are final,All its methods are static
+How many interfaces can a class implement?,Any number,One,Two,None if it already extends a class
+How many interfaces can an interface extend?,Any number,One,None,Only interfaces in the same package
+Which statement about an abstract class is true?,"It cannot be instantiated directly, and it may contain both abstract and concrete methods, fields and constructors",It cannot have constructors,All its methods must be abstract,It cannot have fields
+Why does an abstract class have constructors if it cannot be instantiated?,Subclass constructors call them through super(...) to initialize the inherited state,They are only used by reflection,They are never called,They create a default anonymous subclass
+Which statement about a concrete subclass of an abstract class is true?,"It must implement every inherited abstract method, or else it must itself be declared abstract",It may leave abstract methods unimplemented,It must override every concrete method too,It cannot add new methods
+Which combination of modifiers is NOT allowed on a method?,abstract and final,public and static,protected and final,private and static
+Which pair of modifiers cannot be used together on a method?,abstract and private,abstract and protected,abstract and public,public and final
+Which combination of modifiers is NOT allowed on a class?,abstract and final,public and abstract,public and final,abstract and sealed
+Which statement about abstract methods in an interface is true?,Interface methods without a body are implicitly public and abstract,They are implicitly protected,They must be marked abstract explicitly,They are implicitly static
+Which kinds of methods can an interface declare in Java 25?,"abstract, default, static, private and private static methods",Only abstract methods,abstract and default methods only,"abstract, default and protected methods"
+Which statement about fields declared in an interface is true?,"They are implicitly public, static and final",They are instance fields of each implementing class,They are implicitly private,They can be reassigned by implementing classes
+"Given:
+abstract class Shape {
+    abstract double area();
+    String describe() { return getClass().getSimpleName() + "" "" + area(); }
+}
+class Square extends Shape {
+    double side = 2;
+    double area() { return side * side; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Shape s = new Square();
+        System.out.println(s.describe());
+    }
+}
+
+What is the result?",Square 4.0,Shape 4.0,Square 0.0,Compilation error
+"Given:
+abstract class Shape {
+    abstract double area();
+}
+class Circle extends Shape { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because Circle does not implement area()",It compiles and runs,"It compiles, and area() returns 0.0",A runtime AbstractMethodError is thrown
+"Given:
+abstract class Shape {
+    abstract double area();
+}
+abstract class Polygon extends Shape {
+    abstract int sides();
+}
+class Triangle extends Polygon {
+    double area() { return 1.5; }
+    int sides() { return 3; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Shape s = new Triangle();
+        System.out.println(s.area() + "" "" + ((Polygon) s).sides());
+    }
+}
+
+What is the result?",1.5 3,"Compilation error, because Polygon does not implement area()",1.5 0,A ClassCastException is thrown
+"Given:
+abstract class Shape {
+    abstract double area() { return 0; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because an abstract method cannot have a body",It compiles and runs,"It compiles, and area() returns 0",It compiles with a warning
+"Given:
+class Shape {
+    abstract double area();
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a class with an abstract method must be abstract",It compiles and runs,"It compiles, and Shape cannot be instantiated",It compiles with a warning
+"Given:
+abstract class Shape {
+    String name() { return ""shape""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Shape s = new Shape() { };
+        System.out.println(s.name());
+    }
+}
+
+What is the result?",shape,"Compilation error, because Shape is abstract",null,An InstantiationException is thrown
+"Given:
+abstract class Base {
+    Base() { System.out.print(""Base ""); }
+}
+class Impl extends Base {
+    Impl() { System.out.print(""Impl ""); }
+}
+public class Test {
+    public static void main(String[] args) { new Impl(); }
+}
+
+What is the result?",Base Impl,Impl,Impl Base,"Compilation error, because abstract classes cannot have constructors"
+"Given:
+final class Utility { }
+class Extra extends Utility { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?",Compilation error,It compiles and runs,It compiles with a warning,A runtime error occurs
+"Given:
+class A { }
+class B { }
+class C extends A, B { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a class can extend only one class",It compiles and runs,"It compiles, and C inherits from both",It compiles with a warning
+"Given:
+interface Flyer { default String move() { return ""fly""; } }
+interface Swimmer { default String move() { return ""swim""; } }
+class Duck implements Flyer, Swimmer { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because Duck inherits conflicting default methods","It compiles, and move() returns fly","It compiles, and move() returns swim",A runtime error occurs
+"Given:
+interface Flyer { default String move() { return ""fly""; } }
+interface Swimmer { default String move() { return ""swim""; } }
+class Duck implements Flyer, Swimmer {
+    public String move() { return Flyer.super.move() + ""+"" + Swimmer.super.move(); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Duck().move());
+    }
+}
+
+What is the result?",fly+swim,fly,swim,Compilation error
+"Given:
+interface Named { default String name() { return ""interface""; } }
+class Base { public String name() { return ""class""; } }
+class Child extends Base implements Named { }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Child().name());
+    }
+}
+
+What is the result?","class, because a superclass method wins over an interface default method",interface,"Compilation error, because the methods conflict",null
+"Given:
+interface Animal { default String sound() { return ""...""; } }
+interface Dog extends Animal { default String sound() { return ""woof""; } }
+class Puppy implements Animal, Dog { }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Puppy().sound());
+    }
+}
+
+What is the result?","woof, because the more specific interface wins",...,"Compilation error, because the defaults conflict",woof...
+"Given:
+interface Calc {
+    static int twice(int x) { return x * 2; }
+}
+class Impl implements Calc { }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Calc.twice(4));
+        System.out.println(new Impl().twice(4));
+    }
+}
+
+What is the result?","Compilation error, because static interface methods are not inherited by implementing classes",8 then 8,8 then 0,A runtime error occurs
+"Given:
+interface Greeter {
+    default String greet() { return prefix() + ""Hi""; }
+    private String prefix() { return ""> ""; }
+}
+public class Test implements Greeter {
+    public static void main(String[] args) {
+        System.out.println(new Test().greet());
+    }
+}
+
+What is the result?",> Hi,Hi,"Compilation error, because interfaces cannot have private methods",null
+"Given:
+interface Limits { int MAX = 10; }
+public class Test implements Limits {
+    public static void main(String[] args) {
+        MAX = 20;
+    }
+}
+
+What is the result?","Compilation error, because interface fields are implicitly final",It compiles and MAX becomes 20,An UnsupportedOperationException is thrown,It compiles with a warning
+"Given:
+interface Shape { double area(); }
+class Square implements Shape {
+    double area() { return 4; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because area() must be public in Square",It compiles and runs,It compiles with a warning,A runtime error occurs
+"Given:
+class Parent {
+    protected String name = ""parent"";
+    String hello() { return ""Hello from "" + name; }
+}
+class Child extends Parent {
+    Child() { name = ""child""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Child().hello());
+    }
+}
+
+What is the result?",Hello from child,Hello from parent,Compilation error,Hello from null
+"Given:
+class Parent {
+    String greet() { return ""parent""; }
+}
+class Child extends Parent {
+    String greet() { return ""child+"" + super.greet(); }
+}
+class GrandChild extends Child {
+    String greet() { return ""grand+"" + super.greet(); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new GrandChild().greet());
+    }
+}
+
+What is the result?",grand+child+parent,grand+parent,grand+child,Compilation error
+"Given:
+class A { String id() { return ""A""; } }
+class B extends A { String id() { return ""B""; } }
+class C extends B {
+    String id() { return super.super.id(); }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because super.super is not allowed","It compiles, and id() returns A","It compiles, and id() returns B",A runtime error occurs
+"Given:
+class Vehicle {
+    int wheels = 4;
+}
+class Bike extends Vehicle {
+    int wheels = 2;
+    int both() { return wheels * 10 + super.wheels; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Bike().both());
+    }
+}
+
+What is the result?",24,42,22,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = new Test();
+        System.out.println((o instanceof Object) + "" "" + Test.class.getSuperclass().getName());
+    }
+}
+
+What is the result?",true java.lang.Object,true null,false java.lang.Object,Compilation error
+"Given:
+abstract class Account {
+    private double balance;
+    protected Account(double initial) { balance = initial; }
+    double balance() { return balance; }
+    abstract double fee();
+    final double net() { return balance - fee(); }
+}
+class Checking extends Account {
+    Checking(double initial) { super(initial); }
+    double fee() { return 2.5; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Checking(100).net());
+    }
+}
+
+What is the result?",97.5,100.0,"Compilation error, because the constructor of Account is protected",-2.5
+"Given:
+abstract class Account {
+    final double net() { return 0; }
+}
+class Checking extends Account {
+    double net() { return 1; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a final method cannot be overridden",It compiles and runs,"It compiles, and net() returns 1","It compiles, and net() returns 0"
+Which statement about the template method pattern with abstract classes is true?,A final concrete method defines the algorithm's steps and calls abstract methods that subclasses implement,All methods in the template must be abstract,The template method must be static,Subclasses must override the template method
+When should you choose an abstract class over an interface?,When subclasses should share state (instance fields) or constructors as well as behavior,When a class needs several supertypes,When all methods are abstract,When the type will be implemented by records
+"Given:
+interface Walker { default String move() { return ""walk""; } }
+abstract class Robot implements Walker {
+    public abstract String move();
+}
+class R2 extends Robot {
+    public String move() { return ""roll""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Walker w = new R2();
+        System.out.println(w.move());
+    }
+}
+
+What is the result?",roll,walk,"Compilation error, because an abstract method cannot override a default method",walkroll
+"Given:
+interface Walker { default String move() { return ""walk""; } }
+abstract class Robot implements Walker {
+    public abstract String move();
+}
+class R2 extends Robot { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because R2 must implement move()","It compiles, and move() returns walk",It compiles and runs,A runtime AbstractMethodError is thrown
+"Given:
+record Point(int x, int y) implements Comparable<Point> {
+    public int compareTo(Point o) { return Integer.compare(x * x + y * y, o.x * o.x + o.y * o.y); }
+}
+public class Test {
+    public static void main(String[] args) {
+        var list = new java.util.ArrayList<>(java.util.List.of(new Point(3, 4), new Point(1, 1), new Point(0, 2)));
+        java.util.Collections.sort(list);
+        System.out.println(list.get(0) + "" "" + list.get(2));
+    }
+}
+
+What is the result?","Point[x=1, y=1] Point[x=3, y=4]","Point[x=0, y=2] Point[x=3, y=4]","Point[x=3, y=4] Point[x=1, y=1]",Compilation error
+"Given:
+abstract class Base { }
+record Item(String name) extends Base { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a record cannot extend a class",It compiles and runs,"It compiles, because Base is abstract",It compiles with a warning
+"Given:
+record Item(String name) { }
+class Special extends Item {
+    Special() { super(""x""); }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because records are implicitly final",It compiles and runs,"It compiles, and Special inherits name()",A runtime error occurs
+"Given:
+interface HasArea { double area(); default String label() { return ""area="" + area(); } }
+record Rect(double w, double h) implements HasArea {
+    public double area() { return w * h; }
+}
+public class Test {
+    public static void main(String[] args) {
+        HasArea a = new Rect(2, 3);
+        System.out.println(a.label());
+    }
+}
+
+What is the result?",area=6.0,area=0.0,"Compilation error, because records cannot inherit default methods",area=6
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        record P(int x) { }
+        System.out.println(P.class.getSuperclass().getSimpleName() + "" "" + java.lang.reflect.Modifier.isFinal(P.class.getModifiers()));
+    }
+}
+
+What is the result?",Record true,Object true,Record false,Object false
+"Given:
+enum Level { LOW, HIGH }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Level.LOW.getClass().getSuperclass().getSimpleName() + "" "" + (Level.HIGH instanceof Comparable<?>));
+    }
+}
+
+What is the result?",Enum true,Object true,Enum false,Level true
+"Given:
+enum Op {
+    ADD { int apply(int a, int b) { return a + b; } },
+    MUL { int apply(int a, int b) { return a * b; } };
+    abstract int apply(int a, int b);
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Op.ADD.apply(3, 4) + "" "" + Op.MUL.apply(3, 4));
+    }
+}
+
+What is the result?",7 12,"Compilation error, because enums cannot have abstract methods",12 7,7 7
+"Given:
+class Parent {
+    static String type() { return ""Parent""; }
+}
+class Child extends Parent { }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Child.type());
+    }
+}
+
+What is the result?","Parent, because static methods are inherited","Compilation error, because static methods are not inherited",Child,null
+"Given:
+class Parent {
+    Parent(int x) { System.out.print(""P"" + x + "" ""); }
+}
+class Child extends Parent {
+    Child() { super(7); System.out.print(""C""); }
+}
+public class Test {
+    public static void main(String[] args) { new Child(); }
+}
+
+What is the result?",P7 C,C P7,Compilation error,C
+Which statement about java.lang.Object as the root of the class hierarchy is true?,"Every class, including arrays, has Object as an ancestor, so any reference can be assigned to an Object variable",Interfaces extend Object as a class,Primitive values are subclasses of Object,Only classes without an extends clause inherit Object's methods
+Which statement about multiple inheritance in Java is true?,"Java supports multiple inheritance of type and behavior through interfaces, but not multiple inheritance of state through classes",Java allows a class to extend several classes,Java forbids implementing more than one interface,Interfaces can declare instance fields to share state
+What does declaring a class or interface sealed do?,It restricts which classes or interfaces may directly extend or implement it,It prevents the type from being instantiated,It makes all its fields final,It prevents the type from having methods
+Which modifier must every permitted direct subclass of a sealed class declare?,"One of final, sealed or non-sealed",Only final,abstract,static
+What does the non-sealed modifier mean on a permitted subclass?,"The subclass reopens the hierarchy, so any class may extend it",The subclass cannot be extended,The subclass is sealed with an empty permits list,The subclass cannot be instantiated
+When can the permits clause of a sealed class be omitted?,When all the permitted subclasses are declared in the same source file; the compiler infers them,Never,When the class is abstract,When the subclasses are in the same package
+Where must the permitted subclasses of a sealed class be located?,"In the same module as the sealed class, or, if it is in the unnamed module, in the same package",Anywhere on the class path,Always in the same source file,In a subpackage of the sealed class's package
+Which statement about permitted subclasses is true?,Each permitted subclass must directly extend the sealed class,A permitted subclass may extend the sealed class indirectly through another class,A permitted subclass must be in a different package,A permitted subclass must be abstract
+Which kinds of types can be permitted subtypes of a sealed interface?,"Classes, records, enums and interfaces",Only classes,Only records,Only interfaces
+Why are records a good fit for the permitted subtypes of a sealed interface?,"Records are implicitly final, so they satisfy the final, sealed or non-sealed requirement without extra modifiers",Records are implicitly sealed,Records are implicitly non-sealed,Records cannot implement any other interface
+Which feature lets a switch over a sealed type compile without a default branch?,"Exhaustiveness checking: the compiler knows every permitted subtype, so covering them all is exhaustive",Sealed types cannot be used in switch,A switch never needs a default branch,The JVM adds a default branch at runtime
+"What happens at runtime if a switch over a sealed type without default encounters an unexpected subtype, for example after separate compilation?",A MatchException is thrown,The switch silently does nothing,A NullPointerException is thrown,The first case is chosen
+Which method reports whether a Class object represents a sealed class or interface?,isSealed(),isFinal(),getSealed(),isRestricted()
+Which method returns the permitted subclasses of a sealed class?,getPermittedSubclasses(),getSubclasses(),permits(),getSealedSubclasses()
+Which statement about sealed types compared with final classes is true?,"A final class allows no subclasses, while a sealed class allows only a specific, listed set of direct subclasses",They are the same,A sealed class allows no subclasses,A final class allows subclasses only in the same package
+"Given:
+sealed class Shape permits Circle, Square { }
+final class Circle extends Shape { }
+final class Square extends Shape { }
+public class Test {
+    public static void main(String[] args) {
+        Shape s = new Circle();
+        System.out.println(s.getClass().getSimpleName());
+    }
+}
+
+What is the result?",Circle,Shape,"Compilation error, because Shape is sealed",Square
+"Given:
+sealed class Shape permits Circle { }
+class Circle extends Shape { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because Circle must be final, sealed or non-sealed",It compiles and runs,"It compiles, and Circle is implicitly final",It compiles with a warning
+"Given:
+sealed class Shape permits Circle { }
+final class Circle extends Shape { }
+final class Square extends Shape { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because Square is not listed in permits",It compiles and runs,"It compiles, because Square is final",It compiles with a warning
+"Given:
+sealed class Shape { }
+final class Circle extends Shape { }
+non-sealed class Polygon extends Shape { }
+class Hexagon extends Polygon { }
+public class Test {
+    public static void main(String[] args) {
+        Shape s = new Hexagon();
+        System.out.println(s instanceof Polygon);
+    }
+}
+
+What is the result?",true,false,"Compilation error, because Hexagon is not permitted","Compilation error, because permits is missing"
+"Given:
+sealed class Shape permits Circle, Polygon { }
+final class Circle extends Shape { }
+sealed class Polygon extends Shape permits Triangle { }
+final class Triangle extends Polygon { }
+final class Pentagon extends Polygon { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because Pentagon is not permitted to extend Polygon",It compiles and runs,"It compiles, because Pentagon is final",It compiles with a warning
+"Given:
+sealed class Shape permits Circle { }
+final class Circle { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a permitted class must extend the sealed class",It compiles and runs,"It compiles, and Circle extends Shape implicitly",It compiles with a warning
+"Given:
+non-sealed class Free { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because non-sealed is only allowed on a direct subtype of a sealed type",It compiles and runs,"It compiles, and Free can be extended by anyone",It compiles with a warning
+"Given:
+sealed class Shape permits Square { }
+final class Square extends Shape { }
+public class Test {
+    public static void main(String[] args) {
+        Shape s = new Shape() { };
+    }
+}
+
+What is the result?","Compilation error, because an anonymous class cannot extend a sealed class",It compiles and runs,"It compiles, because the anonymous class is implicitly final",A runtime error occurs
+"Given:
+sealed class Shape permits Square { }
+final class Square extends Shape { }
+public class Test {
+    public static void main(String[] args) {
+        Shape s = new Shape();
+        System.out.println(s.getClass().getSimpleName());
+    }
+}
+
+What is the result?",Shape,"Compilation error, because a sealed class cannot be instantiated",Square,An InstantiationException is thrown
+"Given:
+sealed abstract class Shape permits Circle, Square {
+    abstract double area();
+}
+final class Circle extends Shape {
+    double r = 1;
+    double area() { return 3 * r * r; }
+}
+final class Square extends Shape {
+    double s = 2;
+    double area() { return s * s; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Shape[] shapes = { new Circle(), new Square() };
+        double total = 0;
+        for (Shape sh : shapes) total += sh.area();
+        System.out.println(total);
+    }
+}
+
+What is the result?",7.0,0.0,"Compilation error, because sealed and abstract cannot be combined",3.0
+"Given:
+sealed interface Expr permits Num, Add, Mul { }
+record Num(int v) implements Expr { }
+record Add(Expr l, Expr r) implements Expr { }
+record Mul(Expr l, Expr r) implements Expr { }
+public class Test {
+    static int eval(Expr e) {
+        return switch (e) {
+            case Num n -> n.v();
+            case Add(Expr l, Expr r) -> eval(l) + eval(r);
+            case Mul(Expr l, Expr r) -> eval(l) * eval(r);
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(eval(new Add(new Num(2), new Mul(new Num(3), new Num(4)))));
+    }
+}
+
+What is the result?",14,20,"Compilation error, because the switch has no default",9
+"Given:
+sealed interface Expr permits Num, Add, Mul { }
+record Num(int v) implements Expr { }
+record Add(Expr l, Expr r) implements Expr { }
+record Mul(Expr l, Expr r) implements Expr { }
+public class Test {
+    static int eval(Expr e) {
+        return switch (e) {
+            case Num n -> n.v();
+            case Add a -> eval(a.l()) + eval(a.r());
+        };
+    }
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the switch does not cover Mul","It compiles, and Mul throws a MatchException","It compiles, and Mul returns 0",It compiles with a warning
+"Given:
+sealed interface Vehicle permits Car, Truck { }
+final class Car implements Vehicle { }
+non-sealed class Truck implements Vehicle { }
+class Pickup extends Truck { }
+public class Test {
+    static String kind(Vehicle v) {
+        return switch (v) {
+            case Car c -> ""car"";
+            case Truck t -> ""truck"";
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(kind(new Pickup()));
+    }
+}
+
+What is the result?",truck,car,"Compilation error, because Pickup is not covered",A MatchException is thrown
+"Given:
+sealed interface Vehicle permits Car, Truck { }
+final class Car implements Vehicle { }
+final class Truck implements Vehicle { }
+public class Test {
+    static String kind(Vehicle v) {
+        return switch (v) {
+            case Car c -> ""car"";
+            case Truck t -> ""truck"";
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(kind(null));
+    }
+}
+
+What is the result?",A NullPointerException is thrown,null,car,Compilation error
+"Given:
+sealed interface Vehicle permits Car, Truck { }
+final class Car implements Vehicle { }
+final class Truck implements Vehicle { }
+public class Test {
+    static String kind(Vehicle v) {
+        return switch (v) {
+            case null -> ""none"";
+            case Car c -> ""car"";
+            case Truck t -> ""truck"";
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(kind(null));
+    }
+}
+
+What is the result?",none,A NullPointerException is thrown,"Compilation error, because case null is not allowed",car
+"Given:
+sealed interface Animal permits Dog, Cat { }
+final class Dog implements Animal { }
+final class Cat implements Animal { }
+public class Test {
+    static String kind(Animal a) {
+        if (a instanceof Dog) return ""dog"";
+        else if (a instanceof Cat) return ""cat"";
+    }
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the if statements are not checked for exhaustiveness","It compiles, because Animal is sealed",It compiles and returns null for other types,A MatchException is thrown at runtime
+"Given:
+sealed interface Animal permits Dog, Cat { }
+final class Dog implements Animal { }
+final class Cat implements Animal { }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Animal.class.isSealed() + "" "" + Animal.class.getPermittedSubclasses().length + "" "" + Dog.class.isSealed());
+    }
+}
+
+What is the result?",true 2 false,true 0 false,false 2 false,true 2 true
+"Given:
+sealed interface Animal permits Dog, Cat { }
+final class Dog implements Animal { }
+final class Cat implements Animal { }
+public class Test {
+    public static void main(String[] args) {
+        for (Class<?> c : Animal.class.getPermittedSubclasses()) System.out.print(c.getSimpleName() + "" "");
+    }
+}
+
+What is the result?",Dog Cat,Cat Dog,Animal,No output
+"Given:
+sealed interface Animal permits Dog, Cat, Bird { }
+final class Dog implements Animal { }
+final class Cat implements Animal { }
+sealed interface Bird extends Animal permits Parrot { }
+record Parrot(String word) implements Bird { }
+public class Test {
+    static String sound(Animal a) {
+        return switch (a) {
+            case Dog d -> ""woof"";
+            case Cat c -> ""meow"";
+            case Parrot(String w) -> w;
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(sound(new Parrot(""hello"")));
+    }
+}
+
+What is the result?",hello,"Compilation error, because Bird is not covered","Compilation error, because interfaces cannot be permitted subtypes",woof
+"Given:
+sealed interface Animal permits Dog, Cat { }
+final class Dog implements Animal { }
+final class Cat implements Animal { }
+interface Pet { }
+public class Test {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        System.out.println(a instanceof Pet);
+    }
+}
+
+What is the result?","Compilation error, because no permitted subtype of Animal can also be a Pet",false,true,A ClassCastException is thrown
+"Given:
+sealed interface Animal permits Dog, Cat { }
+final class Dog implements Animal { }
+non-sealed class Cat implements Animal { }
+interface Pet { }
+public class Test {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        System.out.println(a instanceof Pet);
+    }
+}
+
+What is the result?",false,true,Compilation error,A ClassCastException is thrown
+"Given:
+sealed interface Paint permits Color2, Mix { }
+enum Color2 implements Paint { RED, BLUE }
+record Mix(Paint a, Paint b) implements Paint { }
+public class Test {
+    static String show(Paint p) {
+        return switch (p) {
+            case Color2 c -> c.name();
+            case Mix(var a, var b) -> show(a) + ""+"" + show(b);
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(show(new Mix(Color2.RED, Color2.BLUE)));
+    }
+}
+
+What is the result?",RED+BLUE,"Compilation error, because enums cannot implement sealed interfaces","Mix[a=RED, b=BLUE]",RED
+"Given:
+sealed interface Paint permits Color2 { }
+enum Color2 implements Paint { RED, BLUE }
+public class Test {
+    static String show(Paint p) {
+        return switch (p) {
+            case Color2.RED -> ""r"";
+            case Color2.BLUE -> ""b"";
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(show(Color2.BLUE));
+    }
+}
+
+What is the result?",b,r,"Compilation error, because qualified enum constants are not allowed as case labels",A MatchException is thrown
+"Given:
+sealed class Result<T> permits Ok, Err { }
+final class Ok<T> extends Result<T> {
+    final T value;
+    Ok(T value) { this.value = value; }
+}
+final class Err<T> extends Result<T> {
+    final String msg;
+    Err(String msg) { this.msg = msg; }
+}
+public class Test {
+    static <T> String show(Result<T> r) {
+        return switch (r) {
+            case Ok<T> ok -> ""ok "" + ok.value;
+            case Err<T> err -> ""err "" + err.msg;
+            default -> ""?"";
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(show(new Ok<>(5)) + "", "" + show(new Err<>(""bad"")));
+    }
+}
+
+What is the result?","ok 5, err bad","?, ?","Compilation error, because sealed classes cannot be generic","ok 5, ?"
+"Given:
+sealed interface Shape permits Circle, Square { }
+record Circle(double r) implements Shape { }
+record Square(double s) implements Shape { }
+public class Test {
+    static String size(Shape sh) {
+        return switch (sh) {
+            case Circle c when c.r() > 10 -> ""big circle"";
+            case Circle c -> ""circle"";
+            case Square s -> ""square"";
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(size(new Circle(20)) + "", "" + size(new Circle(1)));
+    }
+}
+
+What is the result?","big circle, circle","circle, circle","Compilation error, because Circle appears twice","big circle, big circle"
+"Given:
+sealed interface Shape permits Circle, Square { }
+record Circle(double r) implements Shape { }
+record Square(double s) implements Shape { }
+public class Test {
+    static String size(Shape sh) {
+        return switch (sh) {
+            case Circle c when c.r() > 10 -> ""big circle"";
+            case Square s -> ""square"";
+        };
+    }
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a guarded case does not make the switch exhaustive","It compiles, and small circles throw a MatchException","It compiles, and small circles return null",It compiles with a warning
+"Given:
+sealed interface Shape permits Circle, Square { }
+record Circle(double r) implements Shape { }
+record Square(double s) implements Shape { }
+public class Test {
+    static String size(Shape sh) {
+        return switch (sh) {
+            case Shape s -> ""shape"";
+            case Circle c -> ""circle"";
+        };
+    }
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because case Circle is dominated by case Shape","It compiles, and always returns shape","It compiles, and circles return circle",It compiles with a warning
+"Given:
+public class Test {
+    sealed interface Node permits Leaf, Branch { }
+    record Leaf(int value) implements Node { }
+    record Branch(Node left, Node right) implements Node { }
+    static int sum(Node n) {
+        return switch (n) {
+            case Leaf(int v) -> v;
+            case Branch(Node l, Node r) -> sum(l) + sum(r);
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(sum(new Branch(new Leaf(1), new Branch(new Leaf(2), new Leaf(3)))));
+    }
+}
+
+What is the result?",6,1,"Compilation error, because nested types cannot be sealed",3
+"Given:
+sealed interface Shape permits Circle { }
+record Circle(double r) implements Shape { }
+non-sealed record Square(double s) implements Shape { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?",Compilation error,It compiles and runs,"It compiles, and Square can be extended",It compiles with a warning
+"Given:
+sealed class Account permits Savings { }
+final class Savings extends Account {
+    final double rate = 0.02;
+}
+public class Test {
+    public static void main(String[] args) {
+        Account a = new Savings();
+        if (a instanceof Savings s) System.out.println(s.rate);
+    }
+}
+
+What is the result?",0.02,Compilation error,No output,A ClassCastException is thrown
+Which statement about sealed types and pattern matching for switch is true?,"Sealed hierarchies let the compiler check that a switch covers every case, so adding a new permitted subtype causes compile errors where cases are missing",Sealed types cannot be used with pattern matching,A switch on a sealed type always needs a default case,Pattern matching ignores the permits clause
+Which declaration is valid?,"public sealed interface Shape permits Circle, Square { }","public interface sealed Shape permits Circle, Square { }",public sealed interface Shape extends permits Circle { },public final sealed class Shape permits Circle { }
+Which statement about a sealed class and the final modifier is true?,A class cannot be both sealed and final,Every sealed class is implicitly final,A sealed class must be final,final and sealed mean the same thing
+Which rule must an overriding method follow?,"Same name and parameter types, a return type that is the same or a subtype, access that is the same or wider, and no new or broader checked exceptions",Same name only,"Same name and return type, but parameters may differ",Access that is the same or narrower
+What is a covariant return type?,An overriding method returning a subtype of the overridden method's return type,A method returning either of two types,A generic return type,A return type that is wider than the overridden method's
+Which statement about covariant returns and primitives is true?,Primitive return types must match exactly; an override of int m() cannot return long or Integer,An override of int m() may return long,An override of int m() may return Integer,An override of int m() may return short
+What does the @Override annotation do?,"It asks the compiler to verify that the method really overrides or implements a supertype method, causing an error if it does not",It makes a method overridable,It changes the method's behavior at runtime,It is required for every overriding method
+Which methods cannot be overridden?,"final, static and private methods",public and protected methods,abstract methods,default interface methods
+What happens when a subclass declares a static method with the same signature as a static method in its superclass?,The subclass method hides the superclass method; the call is chosen by the reference type at compile time,It overrides the method and is chosen at runtime,It is a compilation error,Both methods run
+What happens when a subclass declares a field with the same name as a superclass field?,"The field hides the superclass field; field access uses the reference type, not the object type",The field overrides the superclass field polymorphically,It is a compilation error,The superclass field is deleted
+Which statement about overriding and checked exceptions is true?,"An override may declare fewer, narrower or no checked exceptions, and any unchecked exceptions, but not new or broader checked exceptions",An override must declare exactly the same exceptions,An override may declare broader checked exceptions,An override cannot throw unchecked exceptions
+"Given:
+class Animal {
+    Animal create() { return new Animal(); }
+}
+class Dog extends Animal {
+    @Override Dog create() { return new Dog(); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        System.out.println(a.create().getClass().getSimpleName());
+    }
+}
+
+What is the result?",Dog,Animal,"Compilation error, because the return types differ",A ClassCastException is thrown
+"Given:
+class Animal {
+    Dog create() { return null; }
+}
+class Dog extends Animal {
+    @Override Animal create() { return null; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the return type is wider than the overridden method's",It compiles and runs,"It compiles, because Dog extends Animal",It compiles with a warning
+"Given:
+class A { int value() { return 1; } }
+class B extends A { long value() { return 2; } }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?",Compilation error,"It compiles, because long is wider than int",It compiles and overloads value(),It compiles with a warning
+"Given:
+class A { Object value() { return ""A""; } }
+class B extends A { @Override String value() { return ""B""; } }
+public class Test {
+    public static void main(String[] args) {
+        A a = new B();
+        Object o = a.value();
+        System.out.println(o);
+    }
+}
+
+What is the result?",B,A,Compilation error,null
+"Given:
+class A {
+    void show(int x) { System.out.print(""A.int ""); }
+}
+class B extends A {
+    @Override void show(long x) { System.out.print(""B.long ""); }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because show(long) does not override a superclass method",It compiles and runs,"It compiles, and B.show overloads A.show",It compiles with a warning
+"Given:
+class A {
+    void show(int x) { System.out.print(""A.int ""); }
+}
+class B extends A {
+    void show(long x) { System.out.print(""B.long ""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        B b = new B();
+        b.show(1);
+        b.show(1L);
+        A a = b;
+        a.show(1);
+    }
+}
+
+What is the result?",A.int B.long A.int,B.long B.long B.long,B.long B.long A.int,Compilation error
+"Given:
+class Parent {
+    protected void go() { }
+}
+class Child extends Parent {
+    void go() { }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because package-private is weaker than protected",It compiles and runs,"It compiles, because both are in the same package",It compiles with a warning
+"Given:
+class Parent {
+    void go() { System.out.print(""parent""); }
+}
+class Child extends Parent {
+    public void go() { System.out.print(""child""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Parent p = new Child();
+        p.go();
+    }
+}
+
+What is the result?",child,parent,"Compilation error, because the access modifier changed",parentchild
+"Given:
+import java.io.*;
+class Reader1 {
+    void read() throws IOException { }
+}
+class Reader2 extends Reader1 {
+    @Override void read() throws FileNotFoundException { }
+}
+class Reader3 extends Reader1 {
+    @Override void read() { }
+}
+public class Test {
+    public static void main(String[] args) { System.out.println(""ok""); }
+}
+
+What is the result?",ok,Compilation error in Reader2,Compilation error in Reader3,Compilation error in both subclasses
+"Given:
+import java.io.*;
+class Reader1 {
+    void read() throws FileNotFoundException { }
+}
+class Reader2 extends Reader1 {
+    @Override void read() throws IOException { }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because IOException is broader than FileNotFoundException",It compiles and runs,It compiles with a warning,A runtime error occurs
+"Given:
+class Task {
+    void run() { }
+}
+class Risky extends Task {
+    @Override void run() throws IllegalStateException { throw new IllegalStateException(""x""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Task t = new Risky();
+        t.run();
+    }
+}
+
+What is the result?",An IllegalStateException is thrown,"Compilation error, because the override adds an exception",No output,"Compilation error, because the exception must be caught"
+"Given:
+class Task {
+    void run() { }
+}
+class Risky extends Task {
+    @Override void run() throws Exception { }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?",Compilation error,It compiles and runs,"It compiles, because Exception is unchecked",It compiles with a warning
+"Given:
+class Parent {
+    static String who() { return ""Parent""; }
+}
+class Child extends Parent {
+    @Override static String who() { return ""Child""; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because static methods cannot be overridden",It compiles and runs,"It compiles, and Child.who() hides Parent.who()",It compiles with a warning
+"Given:
+class Parent {
+    static String who() { return ""Parent""; }
+    String call() { return who(); }
+}
+class Child extends Parent {
+    static String who() { return ""Child""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Child().call() + "" "" + Child.who());
+    }
+}
+
+What is the result?",Parent Child,Child Child,Parent Parent,Child Parent
+"Given:
+class Parent {
+    String who() { return ""Parent""; }
+    String call() { return who(); }
+}
+class Child extends Parent {
+    String who() { return ""Child""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Child().call());
+    }
+}
+
+What is the result?",Child,Parent,Compilation error,ParentChild
+"Given:
+class Parent {
+    static void m() { }
+}
+class Child extends Parent {
+    void m() { }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because an instance method cannot override a static method",It compiles and runs,"It compiles, and Child.m() hides Parent.m()",It compiles with a warning
+"Given:
+class Parent {
+    private String id() { return ""P""; }
+}
+class Child extends Parent {
+    @Override private String id() { return ""C""; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because a private method cannot be overridden",It compiles and runs,It compiles with a warning,"It compiles, and Child.id() replaces Parent.id()"
+"Given:
+class Parent {
+    String name = ""parent"";
+    String getName() { return name; }
+}
+class Child extends Parent {
+    String name = ""child"";
+    @Override String getName() { return name; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Parent p = new Child();
+        System.out.println(p.name + "" "" + p.getName() + "" "" + ((Child) p).name);
+    }
+}
+
+What is the result?",parent child child,child child child,parent parent child,parent child parent
+"Given:
+interface Greeter { String greet(); }
+abstract class Base implements Greeter { }
+class Impl extends Base {
+    @Override public String greet() { return ""hi""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Greeter g = new Impl();
+        System.out.println(g.greet());
+    }
+}
+
+What is the result?",hi,"Compilation error, because Base does not implement greet()","Compilation error, because @Override cannot be used for interface methods",null
+"Given:
+import java.util.*;
+class Source {
+    List<String> items() { return new ArrayList<>(); }
+}
+class Better extends Source {
+    @Override ArrayList<String> items() { return new ArrayList<>(List.of(""x"")); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Better().items().size());
+    }
+}
+
+What is the result?",1,0,"Compilation error, because the return type changed",A ClassCastException is thrown
+"Given:
+import java.util.*;
+class Source {
+    List<Object> items() { return null; }
+}
+class Better extends Source {
+    @Override List<String> items() { return null; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because List<String> is not a subtype of List<Object>",It compiles and runs,"It compiles, because String is a subtype of Object",It compiles with a warning
+"Given:
+class Base {
+    void m(Object o) { System.out.print(""Base ""); }
+}
+class Sub extends Base {
+    void m(String s) { System.out.print(""Sub ""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Base b = new Sub();
+        b.m(""x"");
+        ((Sub) b).m(""x"");
+    }
+}
+
+What is the result?",Base Sub,Sub Sub,Base Base,Compilation error
+"Given:
+class Parent {
+    final void lock() { }
+}
+class Child extends Parent {
+    void lock(int level) { System.out.println(""lock "" + level); }
+}
+public class Test {
+    public static void main(String[] args) { new Child().lock(2); }
+}
+
+What is the result?",lock 2,"Compilation error, because lock is final",No output,A runtime error occurs
+"Given:
+abstract class Shape {
+    abstract String name();
+    public String toString() { return ""Shape:"" + name(); }
+}
+class Circle extends Shape {
+    String name() { return ""circle""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Circle());
+    }
+}
+
+What is the result?",Shape:circle,Circle@<hash>,Shape:null,Compilation error
+"Given:
+class Parent {
+    Parent() { init(); }
+    void init() { System.out.print(""P-init ""); }
+}
+class Child extends Parent {
+    String label = ""set"";
+    @Override void init() { System.out.print(""C-init "" + label + "" ""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        new Child();
+    }
+}
+
+What is the result?",C-init null,P-init,C-init set,P-init C-init set
+"Given:
+interface Shape { default String name() { return ""shape""; } }
+class Circle implements Shape {
+    @Override public String name() { return ""circle/"" + Shape.super.name(); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Circle().name());
+    }
+}
+
+What is the result?",circle/shape,circle,shape,"Compilation error, because Shape.super is not valid syntax"
+"Given:
+interface Shape { default String name() { return ""shape""; } }
+class Circle implements Shape {
+    @Override String name() { return ""circle""; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the override must be public",It compiles and runs,It compiles with a warning,"It compiles, and name() becomes package-private"
+"Given:
+class Box<T> {
+    T get() { return null; }
+}
+class StringBox extends Box<String> {
+    @Override String get() { return ""boxed""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Box<String> b = new StringBox();
+        System.out.println(b.get().length());
+    }
+}
+
+What is the result?",5,A NullPointerException is thrown,Compilation error,0
+"Given:
+class Parent {
+    void print(String... words) { System.out.print(""parent ""); }
+}
+class Child extends Parent {
+    @Override void print(String[] words) { System.out.print(""child ""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Parent p = new Child();
+        p.print(""a"", ""b"");
+    }
+}
+
+What is the result?",child,parent,"Compilation error, because String[] does not override String...",parent child
+Which statement about overriding a method that is package-private in a class in another package is true?,"A subclass in a different package does not inherit it, so a method with the same signature there is a new method, not an override",It is always overridden,It causes a compilation error,It is overridden only if the subclass method is public
+Which statement about calling an overridden method from the overriding method is true?,super.method() invokes the superclass version from within the subclass,this.method() invokes the superclass version,The superclass version can never be called once overridden,Parent.method() calls the superclass instance version
+"Which statement about overriding and synchronized, strictfp or native modifiers is true?","They are not part of the method signature, so an override may add or remove them",An override must keep the synchronized modifier,An override cannot add synchronized,native methods cannot be overridden
+Which statement about overriding an abstract method with a concrete one is true?,"The concrete method implements the abstract method and must follow the same override rules for return type, access and exceptions",The concrete method may use any return type,The concrete method must be final,The concrete method may reduce access
+Which statement about overriding a method and also making it abstract in a subclass is true?,"An abstract class may redeclare an inherited concrete method as abstract, forcing its own subclasses to implement it",It is never allowed,It is allowed only for interface default methods,It makes the original method unreachable from all subclasses
+"Given:
+class Printer {
+    void print() { System.out.print(""print ""); }
+}
+abstract class Strict extends Printer {
+    @Override abstract void print();
+}
+class Fancy extends Strict {
+    void print() { System.out.print(""fancy ""); super.print(); }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because super.print() refers to an abstract method",It compiles and runs,"It compiles, and super.print() calls Printer.print()",It compiles with a warning
+What is the difference between the reference type and the object type?,The reference type is the declared type of the variable and decides which members can be accessed at compile time; the object type is the actual class of the object and decides which overridden method runs,They are always the same,The reference type decides which overridden method runs,The object type decides which members can be accessed at compile time
+"Given Animal a = new Dog();, which members can be called through a without a cast?",Only the members declared in (or inherited by) Animal,All members of Dog,Only members declared in Dog,Only static members
+What is polymorphism in Java?,"The ability of a reference of a supertype to refer to objects of different subtypes, with overridden methods chosen at runtime",The ability of a class to extend several classes,Declaring several variables of the same type,Converting primitives into wrapper objects
+What is dynamic (virtual) method dispatch?,The JVM selects the overriding instance method to run based on the actual object type at runtime,The compiler selects the method based on the object type,Static methods are chosen based on the object type,Field access chosen based on the object type
+Which statement about casting object references is true?,Upcasting to a supertype is implicit; downcasting to a subtype needs an explicit cast and may throw ClassCastException at runtime,Downcasting is implicit,Upcasting needs an explicit cast,Casting changes the object's actual class
+When does a cast between two class types cause a compilation error?,"When the types are unrelated classes, so the cast could never succeed",Whenever the cast is a downcast,Never; all casts compile,Whenever the target type is an interface
+Which statement about casting to an interface type is true?,"A cast from a non-final class to an interface compiles even if the class doesn't implement it, because a subclass might",It never compiles unless the class implements the interface,It always succeeds at runtime,Casting to an interface is not allowed
+Which statement about instanceof with null is true?,null instanceof AnyType is always false,null instanceof Object is true,It throws a NullPointerException,It does not compile
+"Given:
+class Animal {
+    String name = ""animal"";
+    String sound() { return ""...""; }
+    static String kind() { return ""Animal""; }
+}
+class Dog extends Animal {
+    String name = ""dog"";
+    @Override String sound() { return ""woof""; }
+    static String kind() { return ""Dog""; }
+    String fetch() { return ""fetching""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        System.out.println(a.sound() + "" "" + a.name + "" "" + a.kind());
+    }
+}
+
+What is the result?",woof animal Animal,woof dog Dog,... animal Animal,woof dog Animal
+"Given:
+class Animal {
+    String name = ""animal"";
+    String sound() { return ""...""; }
+    static String kind() { return ""Animal""; }
+}
+class Dog extends Animal {
+    String name = ""dog"";
+    @Override String sound() { return ""woof""; }
+    static String kind() { return ""Dog""; }
+    String fetch() { return ""fetching""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        System.out.println(a.fetch());
+    }
+}
+
+What is the result?","Compilation error, because Animal has no fetch() method",fetching,A ClassCastException is thrown,null
+"Given:
+class Animal {
+    String name = ""animal"";
+    String sound() { return ""...""; }
+    static String kind() { return ""Animal""; }
+}
+class Dog extends Animal {
+    String name = ""dog"";
+    @Override String sound() { return ""woof""; }
+    static String kind() { return ""Dog""; }
+    String fetch() { return ""fetching""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        System.out.println(((Dog) a).fetch() + "" "" + ((Dog) a).name);
+    }
+}
+
+What is the result?",fetching dog,fetching animal,Compilation error,A ClassCastException is thrown
+"Given:
+class Animal {
+    String name = ""animal"";
+    String sound() { return ""...""; }
+    static String kind() { return ""Animal""; }
+}
+class Dog extends Animal {
+    String name = ""dog"";
+    @Override String sound() { return ""woof""; }
+    static String kind() { return ""Dog""; }
+    String fetch() { return ""fetching""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Animal a = new Animal();
+        Dog d = (Dog) a;
+        System.out.println(d.sound());
+    }
+}
+
+What is the result?",A ClassCastException is thrown,...,woof,Compilation error
+"Given:
+class Animal {
+    String name = ""animal"";
+    String sound() { return ""...""; }
+    static String kind() { return ""Animal""; }
+}
+class Dog extends Animal {
+    String name = ""dog"";
+    @Override String sound() { return ""woof""; }
+    static String kind() { return ""Dog""; }
+    String fetch() { return ""fetching""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        Dog d = a;
+    }
+}
+
+What is the result?","Compilation error, because a downcast needs an explicit cast",It compiles and runs,A ClassCastException is thrown,It compiles with a warning
+"Given:
+class Cat { }
+class Car { }
+public class Test {
+    public static void main(String[] args) {
+        Cat c = new Cat();
+        Car car = (Car) c;
+    }
+}
+
+What is the result?","Compilation error, because Cat and Car are unrelated",A ClassCastException is thrown,It compiles and runs,car is null
+"Given:
+interface Swimmer { }
+class Cat { }
+public class Test {
+    public static void main(String[] args) {
+        Cat c = new Cat();
+        Swimmer s = (Swimmer) c;
+    }
+}
+
+What is the result?",A ClassCastException is thrown,"Compilation error, because Cat does not implement Swimmer",It runs and s is a Cat,It runs and s is null
+"Given:
+interface Swimmer { }
+final class Cat { }
+public class Test {
+    public static void main(String[] args) {
+        Cat c = new Cat();
+        Swimmer s = (Swimmer) c;
+    }
+}
+
+What is the result?","Compilation error, because the final class Cat cannot implement Swimmer",A ClassCastException is thrown,It runs and s is a Cat,It runs and s is null
+"Given:
+class Animal { }
+class Dog extends Animal { }
+public class Test {
+    public static void main(String[] args) {
+        Animal a = null;
+        Dog d = (Dog) a;
+        System.out.println(d + "" "" + (a instanceof Dog));
+    }
+}
+
+What is the result?",null false,A ClassCastException is thrown,A NullPointerException is thrown,null true
+"Given:
+class Animal { }
+class Dog extends Animal { }
+class Cat extends Animal { }
+public class Test {
+    public static void main(String[] args) {
+        Dog d = new Dog();
+        System.out.println(d instanceof Cat);
+    }
+}
+
+What is the result?","Compilation error, because Dog can never be a Cat",false,true,A ClassCastException is thrown
+"Given:
+class Animal { }
+class Dog extends Animal { }
+class Cat extends Animal { }
+public class Test {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        System.out.println((a instanceof Animal) + "" "" + (a instanceof Dog) + "" "" + (a instanceof Cat));
+    }
+}
+
+What is the result?",true true false,true false false,false true false,Compilation error
+"Given:
+class Shape { double area() { return 0; } }
+class Sq extends Shape { double s; Sq(double s) { this.s = s; } double area() { return s * s; } }
+class Ci extends Shape { double r; Ci(double r) { this.r = r; } double area() { return 3 * r * r; } }
+public class Test {
+    public static void main(String[] args) {
+        Shape[] shapes = { new Sq(2), new Ci(1), new Shape() };
+        double sum = 0;
+        for (Shape s : shapes) sum += s.area();
+        System.out.println(sum);
+    }
+}
+
+What is the result?",7.0,0.0,4.0,Compilation error
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>();
+        Collection<String> c = list;
+        Object o = c;
+        System.out.println(o.getClass().getSimpleName() + "" "" + (o instanceof List<?>));
+    }
+}
+
+What is the result?",ArrayList true,Object true,Collection true,List false
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayList<>();
+        list.add(""a"");
+        list.trimToSize();
+    }
+}
+
+What is the result?","Compilation error, because trimToSize() is not declared in List",It compiles and runs,An UnsupportedOperationException is thrown,A ClassCastException is thrown
+"Given:
+class Parent {
+    void show() { System.out.print(""P ""); }
+    void run() { show(); this.show(); }
+}
+class Child extends Parent {
+    void show() { System.out.print(""C ""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        new Child().run();
+    }
+}
+
+What is the result?",C C,P P,P C,C P
+"Given:
+class Parent {
+    String label = ""P"";
+    String label() { return label; }
+}
+class Child extends Parent {
+    String label = ""C"";
+}
+public class Test {
+    public static void main(String[] args) {
+        Child c = new Child();
+        System.out.println(c.label + "" "" + c.label());
+    }
+}
+
+What is the result?",C P,C C,P P,Compilation error
+"Given:
+class Account {
+    double rate() { return 0.01; }
+    double interest(double bal) { return bal * rate(); }
+}
+class Premium extends Account {
+    @Override double rate() { return 0.05; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Account a = new Premium();
+        System.out.println(a.interest(100));
+    }
+}
+
+What is the result?",5.0,1.0,Compilation error,0.05
+"Given:
+class A { String m() { return ""A""; } }
+class B extends A { String m() { return ""B""; } }
+class C extends B { }
+public class Test {
+    public static void main(String[] args) {
+        A x = new C();
+        B y = new C();
+        System.out.println(x.m() + y.m() + new A().m());
+    }
+}
+
+What is the result?",BBA,AAA,CCA,"Compilation error, because C does not override m()"
+"Given:
+class Base {
+    static String s() { return ""Base.s""; }
+    String i() { return ""Base.i""; }
+}
+class Derived extends Base {
+    static String s() { return ""Derived.s""; }
+    String i() { return ""Derived.i""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Base b = new Derived();
+        Derived d = (Derived) b;
+        System.out.println(b.s() + "" "" + b.i() + "" "" + d.s() + "" "" + d.i());
+    }
+}
+
+What is the result?",Base.s Derived.i Derived.s Derived.i,Derived.s Derived.i Derived.s Derived.i,Base.s Base.i Derived.s Derived.i,Base.s Derived.i Base.s Derived.i
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = ""hello"";
+        String s = (String) o;
+        Integer i = (Integer) o;
+    }
+}
+
+What is the result?",A ClassCastException is thrown on the cast to Integer,"Compilation error, because String cannot be cast to Integer",It compiles and runs,A ClassCastException is thrown on the cast to String
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = 42;
+        if (o instanceof Integer i && i > 40) {
+            System.out.println(""big "" + (i + 1));
+        }
+    }
+}
+
+What is the result?",big 43,big 421,No output,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Integer n = 5;
+        if (n instanceof Integer i) System.out.println(i);
+    }
+}
+
+What is the result?",5,"Compilation error, because the pattern is always true",No output,A ClassCastException is thrown
+"Given:
+public class Test {
+    static String describe(Object o) {
+        return switch (o) {
+            case Integer i when i > 10 -> ""big int"";
+            case Integer i -> ""int"";
+            case String s -> ""string of "" + s.length();
+            case int[] arr -> ""array of "" + arr.length;
+            default -> ""other"";
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(describe(42) + "", "" + describe(3) + "", "" + describe(""abc"") + "", "" + describe(new int[2]) + "", "" + describe(1.5));
+    }
+}
+
+What is the result?","big int, int, string of 3, array of 2, other","int, int, string of 3, array of 2, other","big int, int, string of 3, other, other",Compilation error
+"Given:
+interface Speaker { String speak(); }
+class Robot implements Speaker {
+    public String speak() { return ""beep""; }
+    public String recharge() { return ""charging""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Speaker s = new Robot();
+        if (s instanceof Robot r) System.out.println(s.speak() + "" "" + r.recharge());
+    }
+}
+
+What is the result?",beep charging,"Compilation error, because Speaker has no recharge()",beep,A ClassCastException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object[] objs = new String[2];
+        objs[0] = ""ok"";
+        objs[1] = 1;
+    }
+}
+
+What is the result?",An ArrayStoreException is thrown,Compilation error,"It runs, and objs[1] holds 1",A ClassCastException is thrown
+"Given:
+class Animal { }
+class Dog extends Animal { }
+public class Test {
+    public static void main(String[] args) {
+        Dog[] dogs = { new Dog() };
+        Animal[] animals = dogs;
+        Dog[] back = (Dog[]) animals;
+        System.out.println(back.length + "" "" + (animals instanceof Dog[]));
+    }
+}
+
+What is the result?",1 true,1 false,"Compilation error, because arrays cannot be cast",A ClassCastException is thrown
+"Given:
+import java.util.*;
+class Animal { }
+class Dog extends Animal { }
+public class Test {
+    public static void main(String[] args) {
+        List<Dog> dogs = new ArrayList<>();
+        List<Animal> animals = dogs;
+    }
+}
+
+What is the result?","Compilation error, because List<Dog> is not a subtype of List<Animal>",It compiles and runs,A ClassCastException is thrown,It compiles with a warning
+"Given:
+import java.util.*;
+class Animal { String id() { return ""animal""; } }
+class Dog extends Animal { String id() { return ""dog""; } }
+public class Test {
+    static String first(List<? extends Animal> list) { return list.get(0).id(); }
+    public static void main(String[] args) {
+        List<Dog> dogs = List.of(new Dog());
+        System.out.println(first(dogs));
+    }
+}
+
+What is the result?",dog,animal,Compilation error,A ClassCastException is thrown
+"Given:
+class Parent {
+    void greet(Parent p) { System.out.print(""P-P ""); }
+}
+class Child extends Parent {
+    void greet(Parent p) { System.out.print(""C-P ""); }
+    void greet(Child c) { System.out.print(""C-C ""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Parent p = new Child();
+        Child c = new Child();
+        p.greet(c);
+        c.greet(p);
+        c.greet(c);
+    }
+}
+
+What is the result?",C-P C-P C-C,C-C C-P C-C,P-P C-P C-C,C-P C-C C-C
+"Given:
+class Engine {
+    String start() { return ""vroom""; }
+}
+class Electric extends Engine {
+    @Override String start() { return ""hum""; }
+}
+class Car {
+    private final Engine engine;
+    Car(Engine e) { engine = e; }
+    String go() { return engine.start(); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Car(new Engine()).go() + "" "" + new Car(new Electric()).go());
+    }
+}
+
+What is the result?",vroom hum,vroom vroom,hum hum,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Number n = 3;
+        System.out.println(n.getClass().getSimpleName() + "" "" + n.doubleValue());
+    }
+}
+
+What is the result?",Integer 3.0,Number 3.0,Integer 3,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        CharSequence cs = new StringBuilder(""ab"");
+        cs = ""cd"";
+        System.out.println(cs.length() + "" "" + cs.getClass().getSimpleName());
+    }
+}
+
+What is the result?",2 String,2 StringBuilder,2 CharSequence,Compilation error
+"Given:
+class Animal { }
+class Dog extends Animal { }
+public class Test {
+    static String id(Animal a) { return ""animal""; }
+    static String id(Dog d) { return ""dog""; }
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        System.out.println(id(a));
+    }
+}
+
+What is the result?","animal, because overloads are chosen from the reference type",dog,"Compilation error, because the call is ambiguous",A ClassCastException is thrown
+Which statement about calling an overridden method through a superclass reference is true?,The compiler checks that the method exists in the reference type; the JVM runs the version from the object's actual class,The superclass version always runs,The compiler picks the version from the object type,It is a compilation error unless the reference is cast
+Which statement about fields and polymorphism is true?,Fields are not polymorphic; the field used depends on the reference type at compile time,Fields are chosen by the object type at runtime,Subclasses cannot declare fields with the same name,Fields are always accessed through getters by the JVM
+Which statement about the type pattern in o instanceof String s is true?,"If the test succeeds, o is cast and bound to s, so no explicit cast is needed","s is always assigned, even when the test fails",It works only for final classes,It requires a separate cast to use s
+Which statement best describes programming to an interface?,"Declare variables and parameters with a supertype such as List, so the implementation, such as ArrayList, can be replaced without changing client code",Always declare variables with the concrete class,Implement every interface in the JDK,Avoid inheritance entirely
+What does Object.toString() return by default?,"The class name, an @ sign and the unsigned hexadecimal hash code, such as Dog@1b6d3586",The values of all fields,An empty string,The simple class name only
+What does Object.equals(Object) do by default?,"It compares references, returning true only if both refer to the same object",It compares all fields,It compares hash codes,It compares toString() results
+Which properties does the equals() contract require?,"Reflexive, symmetric, transitive, consistent, and x.equals(null) returns false",Reflexive and commutative only,Only that equal objects have equal toString() values,That equals() throws for null arguments
+Which rule links equals() and hashCode()?,"If two objects are equal according to equals(), they must return the same hashCode()","If two objects have the same hashCode(), they must be equal",Unequal objects must have different hash codes,hashCode() must return the same value for all objects
+What is the correct signature for overriding equals?,public boolean equals(Object o),public boolean equals(Dog o),boolean equals(Object o),"public static boolean equals(Object a, Object b)"
+What is the correct signature for overriding hashCode?,public int hashCode(),public long hashCode(),int hashCode(),public int hashCode(Object o)
+Which helper is convenient for writing hashCode() from several fields?,"Objects.hash(field1, field2, ...)",Object.hash(),Arrays.equals(),System.identityHashCode(field1)
+Which helper compares two possibly-null references for equality without throwing?,"Objects.equals(a, b)",a.equals(b),a == b only,"Objects.compare(a, b)"
+What happens if a class overrides equals() but not hashCode() and its objects are used as HashSet elements?,"Equal objects may land in different buckets, so the set may contain duplicates and contains() may fail",It does not compile,"HashSet calls equals() only, so it works correctly",A runtime exception is thrown when adding
+Which statement about using getClass() versus instanceof in equals() is true?,"getClass() requires exactly the same class, while instanceof also accepts subclasses and can break symmetry if subclasses add state",They behave identically,instanceof requires exactly the same class,getClass() is not allowed in equals()
+Which methods of java.lang.Object are final and cannot be overridden?,"getClass(), notify(), notifyAll() and the wait() methods",equals() and hashCode(),toString() and clone(),finalize() and hashCode()
+Which statement about Object.clone() is true?,It is protected and throws CloneNotSupportedException unless the class implements Cloneable,It is public and always performs a deep copy,It is final and cannot be overridden,It is available only for records
+"Given:
+class Dog {
+    String name;
+    Dog(String n) { name = n; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Dog a = new Dog(""Rex""), b = new Dog(""Rex"");
+        System.out.println(a.equals(b) + "" "" + (a == b));
+    }
+}
+
+What is the result?",false false,true false,true true,false true
+"Given:
+import java.util.Objects;
+class Dog {
+    String name;
+    Dog(String n) { name = n; }
+    @Override public boolean equals(Object o) {
+        return o instanceof Dog d && Objects.equals(name, d.name);
+    }
+    @Override public int hashCode() { return Objects.hashCode(name); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Dog a = new Dog(""Rex""), b = new Dog(""Rex"");
+        System.out.println(a.equals(b) + "" "" + (a == b) + "" "" + (a.hashCode() == b.hashCode()));
+    }
+}
+
+What is the result?",true false true,false false true,true true true,true false false
+"Given:
+class Dog {
+    String name;
+    Dog(String n) { name = n; }
+    public boolean equals(Dog d) { return d != null && name.equals(d.name); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Dog a = new Dog(""Rex"");
+        Object b = new Dog(""Rex"");
+        System.out.println(a.equals(new Dog(""Rex"")) + "" "" + a.equals(b));
+    }
+}
+
+What is the result?","true false, because equals(Dog) overloads rather than overrides equals(Object)",true true,false false,Compilation error
+"Given:
+import java.util.*;
+class Dog {
+    String name;
+    Dog(String n) { name = n; }
+    @Override public boolean equals(Object o) { return o instanceof Dog d && name.equals(d.name); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Set<Dog> set = new HashSet<>();
+        set.add(new Dog(""Rex""));
+        set.add(new Dog(""Rex""));
+        System.out.println(set.size() > 1);
+    }
+}
+
+What is the result?","true, almost certainly, because hashCode() was not overridden","false, because equals() says they are equal",Compilation error,A runtime exception is thrown
+"Given:
+import java.util.*;
+class Dog {
+    String name;
+    Dog(String n) { name = n; }
+    @Override public boolean equals(Object o) { return o instanceof Dog d && name.equals(d.name); }
+    @Override public int hashCode() { return name.hashCode(); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Set<Dog> set = new HashSet<>(List.of(new Dog(""Rex"")));
+        System.out.println(set.contains(new Dog(""Rex"")) + "" "" + set.size());
+    }
+}
+
+What is the result?",true 1,false 1,true 2,Compilation error
+"Given:
+import java.util.*;
+class Key {
+    int id;
+    Key(int id) { this.id = id; }
+    @Override public boolean equals(Object o) { return o instanceof Key k && k.id == id; }
+    @Override public int hashCode() { return id; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Key k = new Key(1);
+        Set<Key> set = new HashSet<>();
+        set.add(k);
+        k.id = 2;
+        System.out.println(set.contains(k) + "" "" + set.contains(new Key(1)));
+    }
+}
+
+What is the result?","false false, because the key's hash code changed after it was added",true false,true true,false true
+"Given:
+class Point {
+    int x, y;
+    Point(int x, int y) { this.x = x; this.y = y; }
+    @Override public String toString() { return ""("" + x + "", "" + y + "")""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Point p = new Point(1, 2);
+        System.out.println(""P="" + p + "" "" + String.valueOf(p).length());
+    }
+}
+
+What is the result?","P=(1, 2) 6",P=Point@<hash> 6,"P=(1, 2) 2",Compilation error
+"Given:
+class Point {
+    int x;
+    String toString() { return ""P"" + x; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because toString() must be public",It compiles and runs,It compiles with a warning,"It compiles, and toString() becomes package-private"
+"Given:
+class Point {
+    int x;
+    @Override public String tostring() { return ""P"" + x; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because tostring() does not override any method",It compiles and runs,"It compiles, and println uses tostring()",It compiles with a warning
+"Given:
+class Point {
+    int x;
+    public String tostring() { return ""P"" + x; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Point().toString().startsWith(""Point@""));
+    }
+}
+
+What is the result?","true, because tostring() is a new method and Object.toString() still runs",false,Compilation error,P0
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = null;
+        System.out.println(""value: "" + o);
+        System.out.println(o.toString());
+    }
+}
+
+What is the result?",value: null then a NullPointerException is thrown,value: null then null,A NullPointerException is thrown before anything is printed,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = new Object();
+        System.out.println(o.equals(null) + "" "" + o.equals(o));
+    }
+}
+
+What is the result?",false true,A NullPointerException is thrown,true true,false false
+"Given:
+import java.util.Objects;
+public class Test {
+    public static void main(String[] args) {
+        String a = null, b = null;
+        System.out.println(Objects.equals(a, b) + "" "" + Objects.equals(a, ""x"") + "" "" + (Objects.hash(1, 2) == Objects.hash(1, 2)));
+    }
+}
+
+What is the result?",true false true,A NullPointerException is thrown,false false true,true false false
+"Given:
+class Animal {
+    String name;
+    Animal(String n) { name = n; }
+    @Override public boolean equals(Object o) { return o instanceof Animal a && name.equals(a.name); }
+    @Override public int hashCode() { return name.hashCode(); }
+}
+class Dog extends Animal {
+    String breed;
+    Dog(String n, String b) { super(n); breed = b; }
+    @Override public boolean equals(Object o) { return o instanceof Dog d && name.equals(d.name) && breed.equals(d.breed); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Animal a = new Animal(""Rex"");
+        Dog d = new Dog(""Rex"", ""lab"");
+        System.out.println(a.equals(d) + "" "" + d.equals(a));
+    }
+}
+
+What is the result?","true false, which breaks the symmetry rule",true true,false false,false true
+"Given:
+class Animal {
+    String name;
+    Animal(String n) { name = n; }
+    @Override public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        return name.equals(((Animal) o).name);
+    }
+    @Override public int hashCode() { return name.hashCode(); }
+}
+class Dog extends Animal {
+    Dog(String n) { super(n); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Animal(""Rex"").equals(new Dog(""Rex"")) + "" "" + new Dog(""Rex"").equals(new Dog(""Rex"")));
+    }
+}
+
+What is the result?",false true,true true,false false,true false
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = ""text"";
+        System.out.println(o.getClass().getName() + "" "" + (o.getClass() == String.class));
+    }
+}
+
+What is the result?",java.lang.String true,java.lang.Object false,java.lang.String false,Compilation error
+"Given:
+class Thing {
+    @Override public Class<?> getClass() { return Thing.class; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because getClass() is final",It compiles and runs,It compiles with a warning,A runtime error occurs
+"Given:
+class Sheep implements Cloneable {
+    String name = ""Dolly"";
+    int[] scores = { 1, 2 };
+    @Override public Sheep clone() {
+        try { return (Sheep) super.clone(); }
+        catch (CloneNotSupportedException e) { throw new AssertionError(e); }
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        Sheep a = new Sheep();
+        Sheep b = a.clone();
+        b.scores[0] = 9;
+        System.out.println((a != b) + "" "" + a.scores[0]);
+    }
+}
+
+What is the result?","true 9, because clone() makes a shallow copy",true 1,false 9,A CloneNotSupportedException is thrown
+"Given:
+class Sheep {
+    @Override public Object clone() throws CloneNotSupportedException { return super.clone(); }
+}
+public class Test {
+    public static void main(String[] args) throws Exception {
+        new Sheep().clone();
+    }
+}
+
+What is the result?","A CloneNotSupportedException is thrown, because Sheep does not implement Cloneable",It runs and returns a copy,Compilation error,A ClassCastException is thrown
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        Object o = new Object();
+        o.clone();
+    }
+}
+
+What is the result?","Compilation error, because clone() is protected in Object",A CloneNotSupportedException is thrown,It runs and returns a copy,It runs with no output
+"Given:
+record Point(int x, int y) {
+    @Override public boolean equals(Object o) { return o instanceof Point p && p.x == x; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Point(1, 2).equals(new Point(1, 9)));
+    }
+}
+
+What is the result?",true,false,"Compilation error, because records cannot override equals()",A runtime exception is thrown
+"Given:
+record Email(String value) {
+    @Override public boolean equals(Object o) {
+        return o instanceof Email e && value.equalsIgnoreCase(e.value);
+    }
+    @Override public int hashCode() { return value.toLowerCase().hashCode(); }
+}
+public class Test {
+    public static void main(String[] args) {
+        var set = new java.util.HashSet<Email>();
+        set.add(new Email(""A@x.com""));
+        set.add(new Email(""a@X.com""));
+        System.out.println(set.size() + "" "" + set.iterator().next());
+    }
+}
+
+What is the result?",1 Email[value=A@x.com],2 Email[value=A@x.com],1 Email[value=a@x.com],Compilation error
+"Given:
+record Secret(String user, String password) {
+    @Override public String toString() { return ""Secret[user="" + user + "", password=***]""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Secret(""ann"", ""pw123""));
+    }
+}
+
+What is the result?","Secret[user=ann, password=***]","Secret[user=ann, password=pw123]","Compilation error, because records cannot override toString()",Secret@<hash>
+"Given:
+record Point(int x, int y) {
+    public boolean equals(Point p) { return p != null && p.x == x; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Object other = new Point(1, 9);
+        System.out.println(new Point(1, 2).equals(other) + "" "" + new Point(1, 2).equals(new Point(1, 9)));
+    }
+}
+
+What is the result?",false true,true true,false false,Compilation error
+"Given:
+record Arr(int[] values) { }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Arr(new int[] { 1 }).equals(new Arr(new int[] { 1 })));
+    }
+}
+
+What is the result?","false, because array components are compared by reference",true,"Compilation error, because records cannot hold arrays",A ClassCastException is thrown
+"Given:
+record Pair(String a, Double b) { }
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Pair(null, Double.NaN).equals(new Pair(null, Double.NaN)));
+    }
+}
+
+What is the result?",true,"false, because NaN is never equal to NaN",A NullPointerException is thrown,Compilation error
+How does a record's implicitly generated equals() compare components?,"Reference components with Objects.equals-style comparison, and primitive components with the wrapper's compare semantics, so all components must match",Only the first component is compared,By comparing hash codes,By comparing toString() output
+"Which statement about overriding equals, hashCode or toString in a record is true?","It is allowed; the explicit method replaces the generated one, and it should still respect the Object contracts",It is a compilation error,Only toString can be overridden,The generated methods run as well as the explicit ones
+"Given:
+sealed interface Shape permits Circle, Square {
+    double area();
+    default String describe() { return getClass().getSimpleName() + "" with area "" + area(); }
+}
+record Circle(double r) implements Shape { public double area() { return 3 * r * r; } }
+record Square(double s) implements Shape {
+    public double area() { return s * s; }
+    @Override public String describe() { return ""a square""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        for (Shape sh : new Shape[] { new Circle(1), new Square(2) }) System.out.println(sh.describe());
+    }
+}
+
+What is the result?",Circle with area 3.0 then a square,Circle with area 3.0 then Square with area 4.0,"Compilation error, because records cannot override default methods",a square then a square
+"Given:
+interface Named { String name(); }
+record Person(String name, int age) implements Named { }
+public class Test {
+    public static void main(String[] args) {
+        Named n = new Person(""Ida"", 30);
+        System.out.println(n.name());
+    }
+}
+
+What is the result?","Ida, because the generated accessor implements Named.name()","Compilation error, because Person does not implement name()",null,"Person[name=Ida, age=30]"
+"Given:
+interface Sized { int size(); }
+record Box(long size) implements Sized { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the accessor long size() cannot implement int size()",It compiles and runs,"It compiles, because long is wider than int",It compiles with a warning
+"Given:
+abstract class Base {
+    @Override public abstract String toString();
+}
+class Impl extends Base { }
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because Impl must implement toString()","It compiles, because Object.toString() is inherited",It compiles and runs,It compiles with a warning
+"Given:
+interface Shape {
+    String toString();
+    double area();
+}
+class Sq implements Shape {
+    public double area() { return 1; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Shape s = new Sq();
+        System.out.println(s.toString().startsWith(""Sq@""));
+    }
+}
+
+What is the result?","true, because Object's public toString() satisfies the interface method","Compilation error, because Sq does not implement toString()",false,A runtime AbstractMethodError is thrown
+"Given:
+interface Bad {
+    default String toString() { return ""bad""; }
+}
+public class Test {
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because an interface cannot declare a default method that overrides a public Object method",It compiles and runs,"It compiles, and implementing classes print bad",It compiles with a warning
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        String a = ""Aa"", b = ""BB"";
+        System.out.println((a.hashCode() == b.hashCode()) + "" "" + a.equals(b));
+    }
+}
+
+What is the result?","true false, because unequal objects may share a hash code",false false,true true,false true
+"Given:
+import java.util.*;
+class Item implements Comparable<Item> {
+    final String name;
+    Item(String n) { name = n; }
+    public int compareTo(Item o) { return name.compareTo(o.name); }
+    @Override public String toString() { return name; }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new TreeSet<>(List.of(new Item(""b""), new Item(""a""), new Item(""b""))));
+    }
+}
+
+What is the result?","[a, b]","[b, a, b]","[a, b, b]",Compilation error
+Which statement about compareTo() and equals() is recommended?,compareTo should be consistent with equals: x.compareTo(y) == 0 exactly when x.equals(y),compareTo must return 0 for unequal objects,equals must call compareTo,They are unrelated and should never agree
+Why should the hash code of a mutable object not depend on fields that change while it is in a HashSet?,"Changing those fields changes the hash code, so the set looks in the wrong bucket and can no longer find the object",Because hashCode() is final,Because HashSet copies its elements,Because changing a field throws ConcurrentModificationException
+What is System.identityHashCode(obj)?,"The hash code that Object.hashCode() would return for obj, even if its class overrides hashCode()",The same as obj.hashCode() in every case,The memory address of obj,A unique ID that never repeats
+"Given:
+class Temp {
+    double deg;
+    Temp(double d) { deg = d; }
+    @Override public boolean equals(Object o) { return o instanceof Temp t && Double.compare(t.deg, deg) == 0; }
+    @Override public int hashCode() { return Double.hashCode(deg); }
+}
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(new Temp(0.0).equals(new Temp(-0.0)) + "" "" + (0.0 == -0.0));
+    }
+}
+
+What is the result?",false true,true true,false false,true false
+"Given:
+class Node {
+    String id;
+    Node(String id) { this.id = id; }
+    @Override public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Node other)) return false;
+        return id.equals(other.id);
+    }
+    @Override public int hashCode() { return id.hashCode(); }
+    @Override public String toString() { return ""Node("" + id + "")""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        var map = new java.util.HashMap<Node, Integer>();
+        map.put(new Node(""a""), 1);
+        map.put(new Node(""a""), 2);
+        System.out.println(map);
+    }
+}
+
+What is the result?",{Node(a)=2},"{Node(a)=1, Node(a)=2}",{Node(a)=1},Compilation error
+"Given:
+interface Loader { void load() throws Exception; }
+class FastLoader implements Loader {
+    public void load() { System.out.println(""loaded""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        Loader l = new FastLoader();
+        l.load();
+    }
+}
+
+What is the result?","Compilation error, because Loader.load() declares Exception, which must be handled",loaded,An Exception is thrown,No output
+"Given:
+interface Loader { void load() throws Exception; }
+class FastLoader implements Loader {
+    public void load() { System.out.println(""loaded""); }
+}
+public class Test {
+    public static void main(String[] args) {
+        FastLoader l = new FastLoader();
+        l.load();
+    }
+}
+
+What is the result?",loaded,"Compilation error, because the exception must be handled",An Exception is thrown,No output
+"Given:
+class Animal { String sound() { return ""...""; } }
+class Dog extends Animal { String sound() { return ""woof""; } }
+class Cat extends Animal { String sound() { return ""meow""; } }
+public class Test {
+    public static void main(String[] args) {
+        boolean flag = args.length == 0;
+        Animal a = flag ? new Dog() : new Cat();
+        System.out.println(a.sound());
+    }
+}
+
+What is the result?",woof,meow,...,"Compilation error, because the ternary branches have different types"
+"Given:
+class Animal { }
+class Dog extends Animal { }
+public class Test {
+    static String classify(Object o) {
+        return switch (o) {
+            case Dog d -> ""dog"";
+            case Animal a -> ""animal"";
+            default -> ""object"";
+        };
+    }
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        Object o = new Animal();
+        System.out.println(classify(a) + "" "" + classify(o) + "" "" + classify(""x""));
+    }
+}
+
+What is the result?",dog animal object,animal animal object,dog dog object,Compilation error
+"Given:
+class Animal { String eat() { return ""eats food""; } }
+class Dog extends Animal { String eat() { return ""eats kibble""; } }
+class Puppy extends Dog { String eat() { return ""eats milk""; } }
+public class Test {
+    static String feed(Animal a) { return a.eat(); }
+    public static void main(String[] args) {
+        System.out.println(feed(new Dog()) + "", "" + feed(new Puppy()));
+    }
+}
+
+What is the result?","eats kibble, eats milk","eats food, eats food","eats kibble, eats kibble",Compilation error
+"Given:
+class Animal { }
+class Dog extends Animal { }
+public class Test {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        System.out.println(a.getClass().getSimpleName() + "" "" + Animal.class.isInstance(a) + "" "" + Dog.class.isInstance(new Animal()));
+    }
+}
+
+What is the result?",Dog true false,Animal true false,Dog true true,Animal false false
+"Given:
+interface Reader { String read(); }
+interface Source { String read(); }
+interface Both extends Reader, Source { }
+class Impl implements Both {
+    public String read() { return ""data""; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Reader r = new Impl();
+        Source s = new Impl();
+        System.out.println(r.read() + "" "" + s.read());
+    }
+}
+
+What is the result?",data data,"Compilation error, because Both inherits read() twice","Compilation error, because Impl must implement read() twice",data
+"Given:
+interface Shape { double area(); double perimeter(); }
+abstract class Partial implements Shape {
+    public double perimeter() { return 0; }
+}
+class Dot extends Partial {
+    public double area() { return 0; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Shape s = new Dot();
+        System.out.println(s.area() + s.perimeter());
+    }
+}
+
+What is the result?",0.0,"Compilation error, because Partial does not implement area()",0,A runtime AbstractMethodError is thrown
+Which statement about an abstract class that implements an interface is true?,It does not have to implement the interface's abstract methods; its first concrete subclass must implement any that remain,It must implement every interface method,It cannot implement interfaces,Its subclasses cannot implement the interface methods
