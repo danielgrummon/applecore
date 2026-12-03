@@ -1,0 +1,3018 @@
+Question,Correct Answer,Wrong Answer 1,Wrong Answer 2,Wrong Answer 3
+What type must the condition of an if statement have?,boolean or Boolean,"int, where 0 means false",Any type,Object
+Which statement about the dangling else problem in Java is true?,"An else always belongs to the nearest preceding if that does not already have an else, whatever the indentation",An else belongs to the outermost if,The indentation decides which if an else belongs to,A nested if without braces is a compilation error
+Which statement about braces in an if statement is true?,"Without braces, only the single statement immediately after the condition belongs to the if","Without braces, every statement up to the next blank line belongs to the if",Braces are required when there is an else,Braces are required when the body contains a method call
+"Which operator chooses between two values in a single expression, like a compact if/else?",The ternary conditional operator ?:,The && operator,The instanceof operator,The -> operator
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 5;
+        if (x = 5) System.out.println(""five"");
+    }
+}
+
+What is the result?","Compilation error, because x = 5 is an int, not a boolean",five,No output,A runtime exception is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        boolean done = false;
+        if (done = true) System.out.println(""done"");
+        else System.out.println(""not done"");
+    }
+}
+
+What is the result?",done,not done,Compilation error,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        if (x) System.out.println(""true"");
+    }
+}
+
+What is the result?",Compilation error,true,No output,A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Boolean flag = null;
+        if (flag) System.out.println(""yes"");
+        else System.out.println(""no"");
+    }
+}
+
+What is the result?",A NullPointerException is thrown,no,yes,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int a = 10;
+        if (a > 5)
+            if (a > 20)
+                System.out.println(""big"");
+        else
+            System.out.println(""medium"");
+    }
+}
+
+What is the result?",medium,No output,big,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int a = 3;
+        if (a > 5)
+            if (a > 20)
+                System.out.println(""big"");
+        else
+            System.out.println(""medium"");
+        System.out.println(""end"");
+    }
+}
+
+What is the result?",end,medium end,big end,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int a = 3;
+        if (a > 5) {
+            if (a > 20) System.out.println(""big"");
+        } else {
+            System.out.println(""small"");
+        }
+    }
+}
+
+What is the result?",small,No output,big,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int n = 0;
+        if (n > 0)
+            System.out.print(""positive "");
+            System.out.print(""checked"");
+    }
+}
+
+What is the result?",checked,No output,positive checked,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int n = 7;
+        if (n % 2 == 0) System.out.println(""even"");
+        else if (n % 3 == 0) System.out.println(""three"");
+        else if (n % 7 == 0) System.out.println(""seven"");
+        else System.out.println(""other"");
+    }
+}
+
+What is the result?",seven,other,three,even
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int n = 6;
+        if (n % 2 == 0) System.out.print(""even "");
+        else if (n % 3 == 0) System.out.print(""three "");
+        if (n % 3 == 0) System.out.print(""three-again"");
+    }
+}
+
+What is the result?",even three-again,even three three-again,even,three three-again
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 10;
+        if (x > 5);
+        {
+            System.out.println(""inside"");
+        }
+    }
+}
+
+What is the result?",inside,No output,"Compilation error, because of the semicolon after the condition",inside inside
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        if (x > 5);
+        else System.out.println(""small"");
+    }
+}
+
+What is the result?",small,"Compilation error, because the if has an empty statement",No output,A runtime exception is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        if (x > 5) int y = 2;
+    }
+}
+
+What is the result?","Compilation error, because a declaration cannot be the body of an if without braces",It compiles and runs,No output,y is 2
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 4;
+        else System.out.println(""x"");
+    }
+}
+
+What is the result?","Compilation error, because else needs a matching if",x,No output,A runtime exception is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int a = 5, b = 10;
+        if (a > 3 || ++b > 10) System.out.print(""yes "");
+        System.out.println(b);
+    }
+}
+
+What is the result?",yes 10,yes 11,10,11
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int a = 5, b = 10;
+        if (a > 3 | ++b > 10) System.out.print(""yes "");
+        System.out.println(b);
+    }
+}
+
+What is the result?",yes 11,yes 10,11,10
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int a = 1, b = 10;
+        if (a > 3 && ++b > 10) System.out.print(""yes "");
+        System.out.println(b);
+    }
+}
+
+What is the result?",10,11,yes 11,yes 10
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = null;
+        if (s != null && s.length() > 2) System.out.println(""long"");
+        else System.out.println(""short or null"");
+    }
+}
+
+What is the result?",short or null,A NullPointerException is thrown,long,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = null;
+        if (s != null & s.length() > 2) System.out.println(""long"");
+        else System.out.println(""short or null"");
+    }
+}
+
+What is the result?",A NullPointerException is thrown,short or null,long,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 7;
+        String r = x > 5 ? ""big"" : x > 2 ? ""medium"" : ""small"";
+        System.out.println(r);
+    }
+}
+
+What is the result?",big,medium,small,"Compilation error, because ternaries cannot be nested"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 3;
+        String r = x > 5 ? ""big"" : x > 2 ? ""medium"" : ""small"";
+        System.out.println(r);
+    }
+}
+
+What is the result?",medium,big,small,"Compilation error, because ternaries cannot be nested"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = x > 3 ? x++ : x--;
+        System.out.println(x + "" "" + y);
+    }
+}
+
+What is the result?",6 5,6 6,4 5,5 5
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 5;
+        x > 3 ? System.out.println(""a"") : System.out.println(""b"");
+    }
+}
+
+What is the result?","Compilation error, because a ternary expression cannot be used as a statement",a,b,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 5;
+        int r = x > 3 ? ""yes"" : 0;
+    }
+}
+
+What is the result?",Compilation error,r is 0,r is 1,A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        boolean flag = true;
+        Object o = flag ? 1 : ""one"";
+        System.out.println(o.getClass().getSimpleName());
+    }
+}
+
+What is the result?",Integer,String,Object,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        boolean flag = true;
+        Object o = flag ? 1 : 2.0;
+        System.out.println(o);
+    }
+}
+
+What is the result?","1.0, because numeric promotion makes the result double",1,2.0,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Integer a = null;
+        boolean flag = false;
+        int r = flag ? 0 : a;
+    }
+}
+
+What is the result?","A NullPointerException is thrown, because a is unboxed",r is 0,Compilation error,r is null
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = ""hello"";
+        if (o instanceof String s && s.length() > 3) {
+            System.out.println(s.toUpperCase());
+        } else {
+            System.out.println(""no"");
+        }
+    }
+}
+
+What is the result?",HELLO,no,hello,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = 42;
+        if (!(o instanceof Integer i)) {
+            System.out.println(""not an integer"");
+        } else {
+            System.out.println(i + 1);
+        }
+    }
+}
+
+What is the result?",43,421,not an integer,"Compilation error, because i is not in scope in the else branch"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = 42;
+        if (o instanceof Integer i || i > 0) {
+            System.out.println(i);
+        }
+    }
+}
+
+What is the result?",Compilation error,42,No output,A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = ""text"";
+        if (o instanceof String s) {
+            s = s + ""!"";
+            System.out.println(s);
+        }
+    }
+}
+
+What is the result?","text!, because a pattern variable is not implicitly final","Compilation error, because pattern variables are final",text,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int score = 85;
+        String grade;
+        if (score >= 90) grade = ""A"";
+        else if (score >= 80) grade = ""B"";
+        else if (score >= 70) grade = ""C"";
+        System.out.println(grade);
+    }
+}
+
+What is the result?","Compilation error, because grade might not have been assigned",B,null,A
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int score = 85;
+        String grade;
+        if (score >= 90) grade = ""A"";
+        else if (score >= 80) grade = ""B"";
+        else grade = ""C"";
+        System.out.println(grade);
+    }
+}
+
+What is the result?",B,"Compilation error, because grade might not have been assigned",A,C
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int a = 5;
+        if (a > 1) {
+            if (a > 3) {
+                if (a > 10) System.out.print(""x"");
+                else System.out.print(""y"");
+            }
+        } else System.out.print(""z"");
+    }
+}
+
+What is the result?",y,x,z,No output
+"Given:
+public class Test {
+    static String classify(int n) {
+        if (n < 0) return ""negative"";
+        if (n == 0) return ""zero"";
+        return ""positive"";
+    }
+    public static void main(String[] args) {
+        System.out.println(classify(-2) + "" "" + classify(0) + "" "" + classify(9));
+    }
+}
+
+What is the result?",negative zero positive,negative negative positive,"Compilation error, because the method has several return statements",zero zero positive
+"Given:
+public class Test {
+    static String classify(int n) {
+        if (n < 0) return ""negative"";
+        else if (n >= 0) return ""non-negative"";
+    }
+    public static void main(String[] args) { }
+}
+
+What is the result?","Compilation error, because the compiler cannot prove that a value is always returned",It compiles and runs,It compiles with a warning,A runtime exception is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        final boolean DEBUG = false;
+        if (DEBUG) {
+            System.out.println(""debugging"");
+        }
+        System.out.println(""done"");
+    }
+}
+
+What is the result?",done,"Compilation error, because the if body is unreachable",debugging done,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 0;
+        if (x == 0) System.out.print(""A"");
+        if (x == 0) System.out.print(""B"");
+        else System.out.print(""C"");
+    }
+}
+
+What is the result?",AB,A,AC,ABC
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 15;
+        boolean inRange = x >= 10 && x <= 20;
+        if (inRange == true) System.out.print(""in "");
+        if (!inRange) System.out.print(""out"");
+    }
+}
+
+What is the result?",in,in out,out,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String a = new String(""hi"");
+        String b = ""hi"";
+        if (a == b) System.out.print(""same "");
+        else if (a.equals(b)) System.out.print(""equal "");
+        else System.out.print(""different"");
+    }
+}
+
+What is the result?",equal,same,different,same equal
+"Without preview features, which primitive and reference types can a switch use as a selector with constant case labels?","char, byte, short, int, their wrapper classes, String and enum types","Any primitive type, including long and double",Only int and String,Any object type
+What must a case constant in a classic switch on an int be?,"A compile-time constant expression assignable to the selector type, such as a literal or a final variable initialized with a constant",Any int variable,"Any expression, evaluated at runtime",Only an integer literal
+What is fall-through in a switch statement with colon (case X:) labels?,"After a matching case runs, execution continues into the following case groups until a break or the end of the switch",Only the matching case runs,The default case always runs after the match,The switch restarts from the first case
+Which statement about the default label in a switch statement is true?,"It may appear anywhere among the cases, runs only when no case matches, and is optional in a switch statement on an int",It must be the last label,"It runs every time, after the matching case",It is required in every switch statement
+Which statement about arrow labels (case X ->) in a switch statement is true?,"Only the matching arm runs; there is no fall-through, and each arm is an expression, a block or a throw statement",They fall through like colon labels,They can only be used in switch expressions,Each arm must end with break
+Can colon labels (case X:) and arrow labels (case X ->) be mixed in one switch?,"No, a switch must use one style throughout","Yes, freely","Yes, but only the default label may differ","Yes, but only in switch expressions"
+How do you match several constants in one case with modern syntax?,"List them separated by commas, as in case 1, 2, 3 ->",Use case 1 | 2 | 3 ->,Use case 1..3 ->,It is not possible; each constant needs its own case
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int day = 2;
+        switch (day) {
+            case 1: System.out.print(""Mon "");
+            case 2: System.out.print(""Tue "");
+            case 3: System.out.print(""Wed "");
+            default: System.out.print(""Other "");
+        }
+    }
+}
+
+What is the result?",Tue Wed Other,Tue,Tue Other,Mon Tue Wed Other
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int day = 2;
+        switch (day) {
+            case 1: System.out.print(""Mon ""); break;
+            case 2: System.out.print(""Tue ""); break;
+            case 3: System.out.print(""Wed ""); break;
+            default: System.out.print(""Other "");
+        }
+    }
+}
+
+What is the result?",Tue,Tue Wed Other,Tue Other,Other
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int day = 9;
+        switch (day) {
+            default: System.out.print(""Other "");
+            case 1: System.out.print(""Mon "");
+            case 2: System.out.print(""Tue ""); break;
+            case 3: System.out.print(""Wed "");
+        }
+    }
+}
+
+What is the result?",Other Mon Tue,Other,Other Mon Tue Wed,"Compilation error, because default must be last"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int day = 3;
+        switch (day) {
+            default: System.out.print(""Other "");
+            case 1: System.out.print(""Mon "");
+            case 2: System.out.print(""Tue ""); break;
+            case 3: System.out.print(""Wed "");
+        }
+    }
+}
+
+What is the result?",Wed,Other Mon Tue Wed,Wed Other,"Compilation error, because default must be last"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 4;
+        switch (x) {
+            case 1: System.out.print(""one"");
+        }
+        System.out.print(""done"");
+    }
+}
+
+What is the result?",done,onedone,"Compilation error, because the switch has no default",No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 2;
+        switch (x) {
+            case 1, 2, 3 -> System.out.print(""small "");
+            case 4, 5 -> System.out.print(""medium "");
+            default -> System.out.print(""large "");
+        }
+    }
+}
+
+What is the result?",small,small medium large,small medium,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 2;
+        switch (x) {
+            case 1: case 2: case 3:
+                System.out.print(""small "");
+                break;
+            case 4:
+                System.out.print(""four "");
+        }
+    }
+}
+
+What is the result?",small,small four,"Compilation error, because stacked labels are not allowed",No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 2;
+        switch (x) {
+            case 1 -> System.out.print(""one "");
+            case 2: System.out.print(""two "");
+        }
+    }
+}
+
+What is the result?","Compilation error, because arrow and colon labels are mixed",two,one two,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        switch (x) {
+            case 1: System.out.print(""a "");
+            case 1: System.out.print(""b "");
+        }
+    }
+}
+
+What is the result?","Compilation error, because of a duplicate case label",a b,a,b
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = 5;
+        switch (x) {
+            case y: System.out.print(""match"");
+        }
+    }
+}
+
+What is the result?","Compilation error, because y is not a constant expression",match,No output,A runtime exception is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 5;
+        final int y = 5;
+        switch (x) {
+            case y: System.out.print(""match"");
+        }
+    }
+}
+
+What is the result?",match,"Compilation error, because y is a variable",No output,A runtime exception is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 5;
+        final int y;
+        y = 5;
+        switch (x) {
+            case y: System.out.print(""match"");
+        }
+    }
+}
+
+What is the result?","Compilation error, because y is not initialized with its declaration and so is not a constant",match,No output,A runtime exception is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        final int BASE = 10;
+        int x = 12;
+        switch (x) {
+            case BASE + 2 -> System.out.print(""twelve"");
+            default -> System.out.print(""other"");
+        }
+    }
+}
+
+What is the result?",twelve,other,"Compilation error, because case labels cannot contain expressions",No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        long big = 1L;
+        switch (big) {
+            case 1 -> System.out.println(""one"");
+            default -> System.out.println(""other"");
+        }
+    }
+}
+
+What is the result?","Compilation error, because switching on long needs the primitive-patterns preview feature, which is disabled by default",one,other,A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        double d = 1.0;
+        switch (d) {
+            case 1.0 -> System.out.println(""one"");
+            default -> System.out.println(""other"");
+        }
+    }
+}
+
+What is the result?",Compilation error,one,other,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        boolean b = true;
+        switch (b) {
+            case true -> System.out.println(""yes"");
+            case false -> System.out.println(""no"");
+        }
+    }
+}
+
+What is the result?","Compilation error, because switching on boolean needs the primitive-patterns preview feature, which is disabled by default",yes,no,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        byte b = 10;
+        switch (b) {
+            case 10 -> System.out.print(""ten "");
+            case 200 -> System.out.print(""big "");
+            default -> System.out.print(""other "");
+        }
+    }
+}
+
+What is the result?","Compilation error, because 200 does not fit in a byte",ten,ten big,other
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        char c = 'b';
+        switch (c) {
+            case 'a' -> System.out.print(""A"");
+            case 98 -> System.out.print(""ninety-eight"");
+            default -> System.out.print(""other"");
+        }
+    }
+}
+
+What is the result?",ninety-eight,other,"Compilation error, because 98 is not a char",A
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String cmd = ""STOP"";
+        switch (cmd.toLowerCase()) {
+            case ""start"" -> System.out.print(""starting"");
+            case ""stop"" -> System.out.print(""stopping"");
+            default -> System.out.print(""unknown"");
+        }
+    }
+}
+
+What is the result?",stopping,unknown,starting,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String cmd = null;
+        switch (cmd) {
+            case ""start"" -> System.out.print(""starting"");
+            default -> System.out.print(""unknown"");
+        }
+    }
+}
+
+What is the result?",A NullPointerException is thrown,unknown,No output,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String cmd = null;
+        switch (cmd) {
+            case null -> System.out.print(""none"");
+            case ""start"" -> System.out.print(""starting"");
+            default -> System.out.print(""unknown"");
+        }
+    }
+}
+
+What is the result?",none,A NullPointerException is thrown,unknown,"Compilation error, because case null is not allowed for String"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String cmd = ""x"";
+        switch (cmd) {
+            case null, default -> System.out.print(""fallback"");
+            case ""start"" -> System.out.print(""starting"");
+        }
+    }
+}
+
+What is the result?","Compilation error, because case null, default dominates the case ""start"" label that follows it",fallback,starting,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Integer boxed = 3;
+        switch (boxed) {
+            case 3 -> System.out.print(""three"");
+            default -> System.out.print(""other"");
+        }
+    }
+}
+
+What is the result?",three,other,"Compilation error, because Integer cannot be a selector",A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Integer boxed = null;
+        switch (boxed) {
+            case 3 -> System.out.print(""three"");
+            default -> System.out.print(""other"");
+        }
+    }
+}
+
+What is the result?",A NullPointerException is thrown,other,three,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 3;
+        switch (x) {
+            case 3 -> {
+                System.out.print(""three "");
+                System.out.print(""again"");
+            }
+            default -> System.out.print(""other"");
+        }
+    }
+}
+
+What is the result?",three again,three again other,"Compilation error, because an arm cannot contain a block",three
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 3;
+        switch (x) {
+            case 3 -> throw new IllegalStateException(""bad "" + x);
+            default -> System.out.print(""other"");
+        }
+    }
+}
+
+What is the result?",An IllegalStateException with the message bad 3 is thrown,other,"Compilation error, because an arm cannot throw",No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 3;
+        switch (x) {
+            case 3 -> int y = 5;
+        }
+    }
+}
+
+What is the result?","Compilation error, because a declaration is not allowed as an arrow arm without braces",It compiles and runs,y is 5,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 2;
+        switch (x) {
+            case 1:
+                int y = 10;
+                System.out.print(y);
+                break;
+            case 2:
+                y = 20;
+                System.out.print(y);
+        }
+    }
+}
+
+What is the result?",20,10,"Compilation error, because y is declared in another case","Compilation error, because y might not be initialized"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 2;
+        switch (x) {
+            case 1:
+                int y = 10;
+                break;
+            case 2:
+                System.out.print(y);
+        }
+    }
+}
+
+What is the result?","Compilation error, because y might not have been initialized",10,0,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int count = 0;
+        for (int i = 0; i < 5; i++) {
+            switch (i % 3) {
+                case 0: count += 1;
+                case 1: count += 10; break;
+                default: count += 100;
+            }
+        }
+        System.out.println(count);
+    }
+}
+
+What is the result?",142,122,212,131
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        switch (x) {
+            case 1:
+                System.out.print(""one "");
+                x = 2;
+            case 2:
+                System.out.print(""two "");
+        }
+    }
+}
+
+What is the result?",one two,one,two,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        switch (x) {
+        }
+        System.out.print(""empty"");
+    }
+}
+
+What is the result?",empty,"Compilation error, because the switch has no cases",No output,A runtime exception is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        switch (x) {
+            case 1:
+            default:
+        }
+        System.out.print(""ok"");
+    }
+}
+
+What is the result?",ok,"Compilation error, because labels need statements",No output,A runtime exception is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 7;
+        switch (x) {
+            case 1 -> System.out.print(""one"");
+            default -> System.out.print(""default "");
+            case 7 -> System.out.print(""seven"");
+        }
+    }
+}
+
+What is the result?",seven,default seven,default,"Compilation error, because default must be last"
+"Given:
+enum Size { S, M, L }
+public class Test {
+    public static void main(String[] args) {
+        Size s = Size.L;
+        switch (s) {
+            case S, M -> System.out.print(""small or medium"");
+            case L -> System.out.print(""large"");
+        }
+    }
+}
+
+What is the result?",large,small or medium,"Compilation error, because the switch needs a default",No output
+"Given:
+enum Size { S, M, L }
+public class Test {
+    public static void main(String[] args) {
+        Size s = Size.L;
+        switch (s) {
+            case S -> System.out.print(""small"");
+        }
+        System.out.print("" end"");
+    }
+}
+
+What is the result?","end, because a switch statement on an enum need not be exhaustive","Compilation error, because M and L are not covered",small end,A MatchException is thrown
+Which statement about a switch statement compared with a switch expression is true?,"A switch statement does not produce a value; old-style switch statements on int, String or enum need not cover every value",A switch statement must always be exhaustive,A switch statement produces a value with yield,A switch expression may use break to return a value
+Why is a missing break in a colon-style switch a common bug?,"Execution falls through into the next case, running code that was meant for other values",It causes a compilation error,It causes the switch to loop forever,It makes the default case run first
+What is the key difference between a switch expression and a switch statement?,A switch expression evaluates to a value and must be exhaustive,A switch expression cannot use arrow labels,A switch statement must be exhaustive,A switch expression cannot be used with String
+Which keyword returns a value from a block or colon-style case in a switch expression?,yield,return,break,continue
+Which statement about return inside a switch expression is true?,return is not allowed to jump out of a switch expression; use yield to produce the value,return produces the value of the switch expression,return and yield are interchangeable,return is required at the end of every arm
+What makes a switch expression over an int exhaustive?,"A default label, because the possible int values cannot all be listed",Listing at least one case,Covering 0 and 1,Nothing; int switch expressions never need to be exhaustive
+What makes a switch expression over an enum exhaustive without default?,Having a case for every constant of the enum,Having a case for the first constant,Adding yield to every arm,It can never be exhaustive without default
+"What happens if a switch expression over an enum covers every constant, but at runtime the enum has gained a new constant from separate compilation?",A MatchException is thrown (an IncompatibleClassChangeError for older enum-only switches compiled before Java 21),The first case is used,null is returned,The new constant is silently ignored
+What is a guard in a pattern-matching switch?,"A when clause after a pattern that adds a boolean condition, as in case Integer i when i > 0 ->",A default label,A try block around the switch,An if statement inside an arm
+What does it mean for one case label to dominate another?,"An earlier label matches every value the later label would match, so the later label is unreachable and a compilation error",The later label runs first,Both labels run,The later label is ignored at runtime with a warning
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int day = 3;
+        String name = switch (day) {
+            case 1 -> ""Mon"";
+            case 2 -> ""Tue"";
+            case 3 -> ""Wed"";
+            default -> ""Other"";
+        };
+        System.out.println(name);
+    }
+}
+
+What is the result?",Wed,Other,"Compilation error, because of the semicolon after the switch",3
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int day = 3;
+        String name = switch (day) {
+            case 1 -> ""Mon"";
+            case 2 -> ""Tue"";
+        };
+    }
+}
+
+What is the result?","Compilation error, because the switch expression is not exhaustive",name is null,A MatchException is thrown,name is Tue
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int day = 3;
+        String name = switch (day) {
+            case 1 -> ""Mon"";
+            default -> ""Other"";
+        }
+        System.out.println(name);
+    }
+}
+
+What is the result?","Compilation error, because the declaration needs a semicolon after the switch expression",Other,Mon,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 4;
+        int r = switch (x) {
+            case 1, 2 -> 10;
+            case 3, 4 -> {
+                int t = x * 5;
+                yield t + 1;
+            }
+            default -> 0;
+        };
+        System.out.println(r);
+    }
+}
+
+What is the result?",21,20,0,"Compilation error, because blocks cannot be used in switch expressions"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 4;
+        int r = switch (x) {
+            case 4 -> {
+                int t = x * 5;
+            }
+            default -> 0;
+        };
+    }
+}
+
+What is the result?","Compilation error, because the block must yield a value",r is 0,r is 20,r is null
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 2;
+        int r = switch (x) {
+            case 1:
+                yield 10;
+            case 2:
+                System.out.print(""two "");
+            case 3:
+                yield 30;
+            default:
+                yield 0;
+        };
+        System.out.println(r);
+    }
+}
+
+What is the result?",two 30,two 0,30,"Compilation error, because colon labels cannot be used in switch expressions"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 2;
+        int r = switch (x) {
+            case 2 -> { return 5; }
+            default -> 0;
+        };
+    }
+}
+
+What is the result?","Compilation error, because return cannot be used to leave a switch expression",r is 5,r is 0,The method returns 5
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 2;
+        int r = switch (x) {
+            case 2: break;
+            default: yield 0;
+        };
+    }
+}
+
+What is the result?","Compilation error, because break cannot leave a switch expression",r is 0,r is 2,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 9;
+        String s = switch (x) {
+            case 1 -> ""one"";
+            default -> throw new IllegalArgumentException(""bad: "" + x);
+        };
+    }
+}
+
+What is the result?",An IllegalArgumentException with the message bad: 9 is thrown,s is null,"Compilation error, because an arm cannot throw",s is one
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        var v = switch (x) {
+            case 1 -> 1;
+            case 2 -> 2.5;
+            default -> 0L;
+        };
+        System.out.println(v);
+    }
+}
+
+What is the result?","1.0, because the arms are promoted to double",1,"Compilation error, because the arms have different types",1L
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        Object v = switch (x) {
+            case 1 -> ""text"";
+            default -> 42;
+        };
+        System.out.println(v.getClass().getSimpleName());
+    }
+}
+
+What is the result?",String,Integer,Object,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        int v = switch (x) {
+            case 1 -> ""text"";
+            default -> 42;
+        };
+    }
+}
+
+What is the result?",Compilation error,v is 42,v is 1,A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 3;
+        System.out.println(switch (x) {
+            case 3 -> ""three"";
+            default -> ""other"";
+        } + ""!"");
+    }
+}
+
+What is the result?",three!,"Compilation error, because a switch expression cannot be an argument",other!,three
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        switch (x) {
+            case 1 -> ""one"";
+            default -> ""other"";
+        };
+    }
+}
+
+What is the result?","Compilation error, because a switch statement's arrow arm must be a statement, not a value",It compiles and the value is discarded,one,No output
+"Given:
+enum Light { RED, YELLOW, GREEN }
+public class Test {
+    public static void main(String[] args) {
+        Light l = Light.YELLOW;
+        int seconds = switch (l) {
+            case RED -> 30;
+            case YELLOW -> 5;
+            case GREEN -> 25;
+        };
+        System.out.println(seconds);
+    }
+}
+
+What is the result?",5,"Compilation error, because the switch expression needs a default",30,25
+"Given:
+enum Light { RED, YELLOW, GREEN }
+public class Test {
+    public static void main(String[] args) {
+        Light l = null;
+        int seconds = switch (l) {
+            case RED -> 30;
+            case YELLOW -> 5;
+            case GREEN -> 25;
+        };
+    }
+}
+
+What is the result?",A NullPointerException is thrown,seconds is 0,A MatchException is thrown,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = 42;
+        String s = switch (o) {
+            case Integer i when i > 40 -> ""big int "" + i;
+            case Integer i -> ""int "" + i;
+            case String str -> ""string "" + str;
+            default -> ""other"";
+        };
+        System.out.println(s);
+    }
+}
+
+What is the result?",big int 42,int 42,other,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = 42;
+        String s = switch (o) {
+            case Integer i -> ""int"";
+            case Integer i when i > 40 -> ""big int"";
+            default -> ""other"";
+        };
+    }
+}
+
+What is the result?","Compilation error, because the guarded case is dominated by case Integer i",s is int,s is big int,s is other
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = 42;
+        String s = switch (o) {
+            case Number n -> ""number"";
+            case Integer i -> ""int"";
+            default -> ""other"";
+        };
+    }
+}
+
+What is the result?","Compilation error, because case Integer i is dominated by case Number n",s is number,s is int,s is other
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = 42;
+        String s = switch (o) {
+            case Integer i -> ""int"";
+            case Number n -> ""number"";
+        };
+    }
+}
+
+What is the result?","Compilation error, because the switch does not cover all Object values",s is int,s is number,A MatchException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = 42;
+        String s = switch (o) {
+            case Integer i -> ""int"";
+            case Object x -> ""object"";
+        };
+        System.out.println(s);
+    }
+}
+
+What is the result?",int,object,"Compilation error, because there is no default",A MatchException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = 42;
+        String s = switch (o) {
+            default -> ""other"";
+            case Integer i -> ""int"";
+        };
+    }
+}
+
+What is the result?","Compilation error, because the pattern label is dominated by default",s is int,s is other,A MatchException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = null;
+        String s = switch (o) {
+            case String str -> ""string"";
+            default -> ""other"";
+        };
+    }
+}
+
+What is the result?","A NullPointerException is thrown, because default does not match null",s is other,s is string,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = null;
+        String s = switch (o) {
+            case null -> ""null!"";
+            case String str -> ""string"";
+            default -> ""other"";
+        };
+        System.out.println(s);
+    }
+}
+
+What is the result?",null!,other,A NullPointerException is thrown,"Compilation error, because case null must be last"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = 3.5;
+        String s = switch (o) {
+            case Integer i, Long l -> ""whole"";
+            default -> ""other"";
+        };
+    }
+}
+
+What is the result?","Compilation error, because patterns that bind variables cannot be combined in one case",s is other,s is whole,A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = 7L;
+        String s = switch (o) {
+            case Integer _, Long _ -> ""whole"";
+            case Double _ -> ""decimal"";
+            default -> ""other"";
+        };
+        System.out.println(s);
+    }
+}
+
+What is the result?",whole,other,decimal,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = ""hello"";
+        int len = switch (s) {
+            case String t when t.isEmpty() -> 0;
+            case String t -> t.length();
+        };
+        System.out.println(len);
+    }
+}
+
+What is the result?",5,0,"Compilation error, because the switch has no default",A MatchException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        CharSequence cs = new StringBuilder(""ab"");
+        String r = switch (cs) {
+            case String s -> ""String "" + s;
+            case StringBuilder sb -> ""Builder "" + sb.reverse();
+            default -> ""other"";
+        };
+        System.out.println(r);
+    }
+}
+
+What is the result?",Builder ba,String ab,other,Builder ab
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] arr = { 1, 2, 3 };
+        Object o = arr;
+        String r = switch (o) {
+            case int[] a when a.length > 2 -> ""long array"";
+            case int[] a -> ""short array"";
+            default -> ""not an array"";
+        };
+        System.out.println(r);
+    }
+}
+
+What is the result?",long array,short array,not an array,"Compilation error, because arrays cannot be patterns"
+"Given:
+record Point(int x, int y) { }
+public class Test {
+    public static void main(String[] args) {
+        Object o = new Point(0, 5);
+        String r = switch (o) {
+            case Point(int x, int y) when x == 0 && y == 0 -> ""origin"";
+            case Point(int x, int y) when x == 0 -> ""on y axis at "" + y;
+            case Point p -> ""point"";
+            default -> ""other"";
+        };
+        System.out.println(r);
+    }
+}
+
+What is the result?",on y axis at 5,origin,point,other
+"Given:
+sealed interface Shape permits Circle, Rect { }
+record Circle(double r) implements Shape { }
+record Rect(double w, double h) implements Shape { }
+public class Test {
+    static double area(Shape s) {
+        return switch (s) {
+            case Circle c -> 3 * c.r() * c.r();
+            case Rect(double w, double h) -> w * h;
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(area(new Circle(1)) + area(new Rect(2, 3)));
+    }
+}
+
+What is the result?",9.0,"Compilation error, because the switch has no default",3.06.0,6.0
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = ""b"";
+        switch (s) {
+            case String t when t.equals(""a"") -> System.out.print(""a"");
+            case String t when t.equals(""b"") -> System.out.print(""b"");
+        }
+    }
+}
+
+What is the result?","Compilation error, because a pattern switch statement must be exhaustive",b,No output,A MatchException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = ""x"";
+        switch (o) {
+            case String s -> System.out.print(""string "");
+            case Integer i -> System.out.print(""int "");
+            default -> { }
+        }
+        System.out.print(""end"");
+    }
+}
+
+What is the result?",string end,string int end,end,"Compilation error, because the default block is empty"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int code = 404;
+        String msg = switch (code) {
+            case 200, 201 -> ""ok"";
+            case 404 -> {
+                String base = ""not found"";
+                yield base.toUpperCase();
+            }
+            case 500 -> ""error"";
+            default -> ""unknown"";
+        };
+        System.out.println(msg);
+    }
+}
+
+What is the result?",NOT FOUND,not found,unknown,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String day = ""SAT"";
+        boolean weekend = switch (day) {
+            case ""SAT"", ""SUN"" -> true;
+            default -> false;
+        };
+        System.out.println(weekend);
+    }
+}
+
+What is the result?",true,false,"Compilation error, because a switch cannot produce a boolean",SAT
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 5;
+        int y = switch (x) {
+            case 5 -> x++;
+            default -> x--;
+        } + x;
+        System.out.println(y);
+    }
+}
+
+What is the result?",11,10,12,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        char grade = 'B';
+        int points = switch (grade) {
+            case 'A' -> 4;
+            case 'B' -> 3;
+            case 'C' -> 2;
+            default -> 0;
+        };
+        System.out.println(points * 2);
+    }
+}
+
+What is the result?",6,8,0,"Compilation error, because char cannot be a selector"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int month = 2;
+        int days = switch (month) {
+            case 4, 6, 9, 11 -> 30;
+            case 2 -> 28;
+            default -> 31;
+        };
+        int q = switch (month) {
+            case 1, 2, 3 -> 1;
+            case 4, 5, 6 -> 2;
+            default -> 3;
+        };
+        System.out.println(days + "" "" + q);
+    }
+}
+
+What is the result?",28 1,31 1,28 3,30 1
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Object o = 5;
+        String s = switch (o) {
+            case Integer i when i > 3 && i < 10 -> ""mid"";
+            case Integer i when i >= 10 -> ""high"";
+            case Integer i -> ""low"";
+            default -> ""n/a"";
+        };
+        System.out.println(s);
+    }
+}
+
+What is the result?",mid,low,high,n/a
+Which statement about pattern-matching switch and null is true?,"Unless there is a case null label, a null selector throws NullPointerException; default does not match null",default always matches null,A null selector always returns null,case null must be the last label
+Which statement about switch expressions on sealed types is true?,"If the cases cover every permitted subtype, no default is needed, and adding a subtype later makes the switch fail to compile until it is handled",A default is always required,Sealed types cannot be used as switch selectors,Uncovered subtypes return null
+What is the key difference between a while loop and a do-while loop?,"A do-while loop always runs its body at least once, because the condition is checked after the body",A while loop always runs at least once,A do-while loop cannot use break,A while loop must have a counter variable
+Which parts of a basic for loop header are optional?,"All three: the initializer, the condition and the update; for (;;) is an infinite loop",None of them,Only the update,Only the initializer
+What can the enhanced for loop (for-each) iterate over?,Arrays and any object that implements java.lang.Iterable,Only arrays,Only List objects,"Any object, including Map"
+Which statement about modifying the loop variable in an enhanced for loop is true?,"Assigning to the loop variable changes only the local copy, not the array element or collection",It changes the array element,It is a compilation error,It throws ConcurrentModificationException
+Which statement about removing elements from a collection inside an enhanced for loop over it is true?,It usually throws ConcurrentModificationException; use Iterator.remove() or removeIf() instead,It is always safe,It is a compilation error,It removes the element and skips nothing
+Can a Map be used directly in an enhanced for loop?,"No; iterate over map.entrySet(), map.keySet() or map.values() instead","Yes, it iterates over the keys","Yes, it iterates over the entries","Yes, it iterates over the values"
+Which statement about the initializer of a basic for loop is true?,"It may declare several variables of the same type, or contain several comma-separated expression statements, but not declarations of different types",It may declare variables of different types,It may contain only one variable,It must declare an int
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int i = 0;
+        while (i < 3) {
+            System.out.print(i + "" "");
+            i++;
+        }
+        System.out.print(""end "" + i);
+    }
+}
+
+What is the result?",0 1 2 end 3,0 1 2 3 end 3,1 2 3 end 3,0 1 2 end 2
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int i = 5;
+        while (i < 3) {
+            System.out.print(i);
+        }
+        System.out.print(""done"");
+    }
+}
+
+What is the result?",done,5done,An infinite loop,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int i = 5;
+        do {
+            System.out.print(i + "" "");
+        } while (i < 3);
+        System.out.print(""done"");
+    }
+}
+
+What is the result?",5 done,done,An infinite loop,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int i = 0;
+        do {
+            i += 2;
+        } while (i < 7)
+        System.out.print(i);
+    }
+}
+
+What is the result?","Compilation error, because the do-while needs a semicolon after the condition",8,6,7
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int i = 0;
+        do
+            i++;
+        while (i < 4);
+        System.out.print(i);
+    }
+}
+
+What is the result?",4,3,5,"Compilation error, because a do-while body needs braces"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int i = 10;
+        do {
+            int j = i - 1;
+            i = j;
+        } while (j > 5);
+    }
+}
+
+What is the result?","Compilation error, because j is not in scope in the condition",i ends at 5,i ends at 4,An infinite loop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 10; i += 3) {
+            System.out.print(i + "" "");
+        }
+    }
+}
+
+What is the result?",0 3 6 9,0 3 6,3 6 9,0 3 6 9 12
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 10; i > 0; i /= 2) {
+            System.out.print(i + "" "");
+        }
+    }
+}
+
+What is the result?",10 5 2 1,10 5 2,10 5 2 1 0,An infinite loop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int sum = 0;
+        for (int i = 1; i <= 5; i++) sum += i;
+        System.out.println(sum);
+    }
+}
+
+What is the result?",15,10,14,"Compilation error, because the loop body has no braces"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int i;
+        for (i = 0; i < 5; i++);
+        System.out.println(i);
+    }
+}
+
+What is the result?",5,4,0,"Compilation error, because the loop has an empty body"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0, j = 5; i < j; i++, j--) {
+            System.out.print(i + """" + j + "" "");
+        }
+    }
+}
+
+What is the result?",05 14 23,05 14 23 32,05 14,"Compilation error, because two variables are updated"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int count = 0;
+        for (;;) {
+            if (++count == 3) break;
+        }
+        System.out.println(count);
+    }
+}
+
+What is the result?",3,2,An infinite loop,"Compilation error, because the for header is empty"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 0;
+        for (System.out.print(""init ""); x < 2; System.out.print(""update "")) {
+            System.out.print(""body "");
+            x++;
+        }
+    }
+}
+
+What is the result?",init body update body update,init body body,init update body update body,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++) {
+            i++;
+            System.out.print(i + "" "");
+        }
+    }
+}
+
+What is the result?",1 3,0 1 2,1 2 3,1 3 5
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] nums = { 1, 2, 3 };
+        for (int n : nums) {
+            n *= 10;
+        }
+        System.out.println(Arrays.toString(nums));
+    }
+}
+
+What is the result?","[1, 2, 3]","[10, 20, 30]","Compilation error, because n is final","[10, 2, 3]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] nums = { 1, 2, 3 };
+        for (int i = 0; i < nums.length; i++) {
+            nums[i] *= 10;
+        }
+        System.out.println(Arrays.toString(nums));
+    }
+}
+
+What is the result?","[10, 20, 30]","[1, 2, 3]",An ArrayIndexOutOfBoundsException is thrown,"[10, 20, 3]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] nums = { 1, 2, 3 };
+        for (int i = 0; i <= nums.length; i++) {
+            System.out.print(nums[i] + "" "");
+        }
+    }
+}
+
+What is the result?",1 2 3 then an ArrayIndexOutOfBoundsException is thrown,1 2 3,Compilation error,An ArrayIndexOutOfBoundsException is thrown before anything is printed
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> names = new ArrayList<>(List.of(""a"", ""b"", ""c""));
+        for (String n : names) {
+            if (n.equals(""a"")) names.remove(n);
+        }
+    }
+}
+
+What is the result?",A ConcurrentModificationException is thrown,"names becomes [b, c]",Compilation error,"names stays [a, b, c]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> names = new ArrayList<>(List.of(""a"", ""b"", ""c""));
+        Iterator<String> it = names.iterator();
+        while (it.hasNext()) {
+            if (it.next().equals(""a"")) it.remove();
+        }
+        System.out.println(names);
+    }
+}
+
+What is the result?","[b, c]","[a, b, c]",A ConcurrentModificationException is thrown,[c]
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(List.of(1, 2, 3, 4));
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i) % 2 == 0) list.remove(i);
+        }
+        System.out.println(list);
+    }
+}
+
+What is the result?","[1, 3]","[1, 2, 3]",A ConcurrentModificationException is thrown,"[1, 3, 4]"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> m = new TreeMap<>(Map.of(""b"", 2, ""a"", 1));
+        for (Map.Entry<String, Integer> e : m.entrySet()) {
+            System.out.print(e.getKey() + e.getValue() + "" "");
+        }
+    }
+}
+
+What is the result?",a1 b2,b2 a1,Compilation error,a b
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> m = Map.of(""a"", 1);
+        for (String k : m) {
+            System.out.print(k);
+        }
+    }
+}
+
+What is the result?","Compilation error, because Map is not Iterable",a,a=1,A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = ""abc"";
+        for (char c : s) {
+            System.out.print(c);
+        }
+    }
+}
+
+What is the result?","Compilation error, because a String is not Iterable",abc,a b c,A ClassCastException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = ""abc"";
+        for (char c : s.toCharArray()) {
+            System.out.print((char) (c + 1));
+        }
+    }
+}
+
+What is the result?",bcd,abc,989900,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[][] grid = { { 1, 2 }, { 3, 4, 5 } };
+        int total = 0;
+        for (int[] row : grid)
+            for (int v : row)
+                total += v;
+        System.out.println(total);
+    }
+}
+
+What is the result?",15,10,"Compilation error, because nested loops need braces",An ArrayIndexOutOfBoundsException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++)
+            for (int j = 0; j < i; j++)
+                System.out.print(i + """" + j + "" "");
+    }
+}
+
+What is the result?",10 20 21,00 10 11 20 21 22,10 20,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int count = 0;
+        for (int i = 0; i < 4; i++) {
+            for (int j = i; j < 4; j++) {
+                count++;
+            }
+        }
+        System.out.println(count);
+    }
+}
+
+What is the result?",10,16,6,4
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        while (x < 100) x *= 3;
+        System.out.println(x);
+    }
+}
+
+What is the result?",243,81,100,An infinite loop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int n = 12345, digits = 0;
+        while (n != 0) {
+            n /= 10;
+            digits++;
+        }
+        System.out.println(digits);
+    }
+}
+
+What is the result?",5,4,6,An infinite loop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int i = 0;
+        while (i++ < 3) {
+            System.out.print(i + "" "");
+        }
+        System.out.print(i);
+    }
+}
+
+What is the result?",1 2 3 4,0 1 2 3,1 2 3 3,0 1 2 4
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int i = 0;
+        while (++i < 3) {
+            System.out.print(i + "" "");
+        }
+        System.out.print(i);
+    }
+}
+
+What is the result?",1 2 3,1 2 3 3,0 1 2 3,1 2 2
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        while (false) {
+            System.out.println(""never"");
+        }
+    }
+}
+
+What is the result?","Compilation error, because the loop body is unreachable",No output,never,An infinite loop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        do {
+            System.out.println(""once"");
+        } while (false);
+    }
+}
+
+What is the result?",once,"Compilation error, because the condition is always false",No output,An infinite loop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; false; i++) {
+            System.out.println(""never"");
+        }
+    }
+}
+
+What is the result?","Compilation error, because the loop body is unreachable",No output,never,An infinite loop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        final boolean RUN = false;
+        while (RUN) {
+            System.out.println(""never"");
+        }
+    }
+}
+
+What is the result?","Compilation error, because RUN is a constant false, so the body is unreachable",No output,never,An infinite loop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        boolean run = false;
+        while (run) {
+            System.out.println(""never"");
+        }
+        System.out.println(""after"");
+    }
+}
+
+What is the result?",after,"Compilation error, because the body is unreachable",never after,An infinite loop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        while (true) {
+            System.out.println(""forever"");
+        }
+        System.out.println(""after"");
+    }
+}
+
+What is the result?","Compilation error, because the statement after the infinite loop is unreachable","forever, printed endlessly",after,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (var i = 0; i < 3; i++) System.out.print(i);
+        for (var s : List.of(""x"", ""y"")) System.out.print(s);
+    }
+}
+
+What is the result?",012xy,"Compilation error, because var cannot be used in loops",012,xy
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        long total = 0;
+        for (int i = 0; i < 3; i++) {
+            total += i;
+        }
+        for (int i = 10; i < 12; i++) {
+            total += i;
+        }
+        System.out.println(total);
+    }
+}
+
+What is the result?",24,"Compilation error, because i is declared twice",3,21
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int i = 0;
+        for (int i = 0; i < 3; i++) { }
+    }
+}
+
+What is the result?","Compilation error, because i is already defined",It compiles and runs,An infinite loop,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0, long j = 0; i < 3; i++) { }
+    }
+}
+
+What is the result?","Compilation error, because the variables in a for initializer must have the same type",It compiles and runs,An infinite loop,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int i, j;
+        for (i = 0, j = 10; i < j; i += 4, j -= 4) { }
+        System.out.println(i + "" "" + j);
+    }
+}
+
+What is the result?",8 2,4 6,12 -2,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        byte b = 0;
+        int iterations = 0;
+        for (b = 120; b > 0; b++) iterations++;
+        System.out.println(iterations);
+    }
+}
+
+What is the result?","8, because b overflows to a negative value after 127",An infinite loop,7,"Compilation error, because b++ needs a cast"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> words = List.of(""apple"", ""kiwi"", ""banana"");
+        int longest = 0;
+        String best = """";
+        for (String w : words) {
+            if (w.length() > longest) {
+                longest = w.length();
+                best = w;
+            }
+        }
+        System.out.println(best + "" "" + longest);
+    }
+}
+
+What is the result?",banana 6,apple 5,kiwi 4,banana 5
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder();
+        for (char c = 'a'; c <= 'e'; c += 2) sb.append(c);
+        System.out.println(sb);
+    }
+}
+
+What is the result?",ace,abcde,ac,"Compilation error, because char cannot be a loop variable"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        double d = 0.0;
+        int steps = 0;
+        while (d != 1.0 && steps < 20) {
+            d += 0.1;
+            steps++;
+        }
+        System.out.println(steps);
+    }
+}
+
+What is the result?","20, because 0.1 added ten times is not exactly 1.0",10,11,An infinite loop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        var list = new ArrayList<>(List.of(3, 1, 2));
+        list.forEach(n -> System.out.print(n * 2 + "" ""));
+    }
+}
+
+What is the result?",6 2 4,2 4 6,3 1 2,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] arr = new int[5];
+        int i = 0;
+        while (i < arr.length) arr[i] = i++ * 2;
+        System.out.println(Arrays.toString(arr));
+    }
+}
+
+What is the result?","[0, 2, 4, 6, 8]","[2, 4, 6, 8, 10]","[0, 0, 0, 0, 0]",An ArrayIndexOutOfBoundsException is thrown
+Which statement about choosing a loop is generally recommended?,"Use an enhanced for loop when you only need each element, a basic for loop when you need the index, and while or do-while when the number of iterations is not known in advance",Always use while loops,Always use do-while loops,Never use enhanced for loops with arrays
+What does an unlabeled break statement do?,It exits the innermost enclosing loop or switch statement,It exits every enclosing loop,It exits the method,It skips to the next iteration
+What does an unlabeled continue statement do?,It skips the rest of the current iteration of the innermost loop and goes on to the next iteration,It exits the innermost loop,It restarts the loop from its first iteration,It exits a switch statement
+"In a basic for loop, what runs after continue?","The update expression, then the condition check","The condition check only, skipping the update",The initializer again,Nothing; the loop ends
+"In a do-while loop, where does continue jump to?",To the condition check at the bottom of the loop,"To the top of the body, skipping the condition",Out of the loop,To the statement after the loop
+"What does a labeled break, such as break outer;, do?","It exits the statement labeled outer, which can be an outer loop or any labeled block",It jumps backwards to the label,It exits only the innermost loop,It is the same as continue outer
+"What does a labeled continue, such as continue outer;, do?",It ends the current iteration of the inner loops and continues with the next iteration of the loop labeled outer,It exits the loop labeled outer,It restarts the outer loop from the beginning,It jumps to any statement labeled outer
+Which statements may continue be used in?,"Only inside loops (for, enhanced for, while, do-while)",Loops and switch statements on their own,Any block,Only in for loops
+Which statements may an unlabeled break be used in?,Loops and switch statements,Only loops,Any block,Only switch statements
+Which statement can a label be attached to?,"Any statement, though it is only useful on loops and blocks that contain a break or continue for it",Only for loops,Only methods,Only switch statements
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 10; i++) {
+            if (i == 3) break;
+            System.out.print(i + "" "");
+        }
+    }
+}
+
+What is the result?",0 1 2,0 1 2 3,0 1 2 4 5 6 7 8 9,3
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 6; i++) {
+            if (i % 2 == 0) continue;
+            System.out.print(i + "" "");
+        }
+    }
+}
+
+What is the result?",1 3 5,0 2 4,1,0 1 2 3 4 5
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int i = 0;
+        while (i < 5) {
+            if (i == 2) continue;
+            System.out.print(i + "" "");
+            i++;
+        }
+    }
+}
+
+What is the result?","An infinite loop, after printing 0 1",0 1 3 4,0 1,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int i = 0;
+        while (i < 5) {
+            i++;
+            if (i == 2) continue;
+            System.out.print(i + "" "");
+        }
+    }
+}
+
+What is the result?",1 3 4 5,1 2 3 4 5,0 1 3 4,An infinite loop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int i = 0;
+        do {
+            i++;
+            if (i < 3) continue;
+            System.out.print(i + "" "");
+        } while (i < 5);
+    }
+}
+
+What is the result?",3 4 5,1 2 3 4 5,An infinite loop,3 4
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        outer:
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (j == 1) break outer;
+                System.out.print(i + """" + j + "" "");
+            }
+        }
+    }
+}
+
+What is the result?",00,00 10 20,00 01 02,00 10
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        outer:
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (j == 1) continue outer;
+                System.out.print(i + """" + j + "" "");
+            }
+        }
+    }
+}
+
+What is the result?",00 10 20,00,00 02 10 12 20 22,00 01 02
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (j == 1) break;
+                System.out.print(i + """" + j + "" "");
+            }
+        }
+    }
+}
+
+What is the result?",00 10 20,00,00 01,00 02 10 12 20 22
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (j == 1) continue;
+                System.out.print(i + """" + j + "" "");
+            }
+        }
+    }
+}
+
+What is the result?",00 02 10 12 20 22,00 10 20,00,01 11 21
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        outer:
+        for (int i = 0; i < 3; i++) {
+            inner:
+            for (int j = 0; j < 3; j++) {
+                if (i == j) continue inner;
+                if (i + j == 3) break outer;
+                System.out.print(i + """" + j + "" "");
+            }
+        }
+    }
+}
+
+What is the result?",01 02 10,01 02 10 12,01 02,00 11 22
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int count = 0;
+        outer:
+        while (true) {
+            while (true) {
+                count++;
+                if (count == 5) break outer;
+                if (count % 2 == 0) break;
+            }
+            count += 10;
+        }
+        System.out.println(count);
+    }
+}
+
+What is the result?",An infinite loop,5,15,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int count = 0;
+        outer:
+        while (count < 30) {
+            while (true) {
+                count++;
+                if (count % 2 == 0) break;
+            }
+            if (count > 20) break outer;
+            count += 5;
+        }
+        System.out.println(count);
+    }
+}
+
+What is the result?",26,24,30,An infinite loop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        outer:
+        for (int i = 0; i < 2; i++) {
+            System.out.print(""i"" + i + "" "");
+        }
+        break outer;
+    }
+}
+
+What is the result?","Compilation error, because break outer is outside the labeled statement",i0 i1,No output,An infinite loop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++) {
+            if (i == 1) continue missing;
+        }
+    }
+}
+
+What is the result?","Compilation error, because the label missing does not exist",It compiles and runs,An infinite loop,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        block: {
+            System.out.print(""start "");
+            if (args.length == 0) break block;
+            System.out.print(""middle "");
+        }
+        System.out.print(""end"");
+    }
+}
+
+What is the result?",start end,start middle end,"Compilation error, because break can only exit loops",end
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        block: {
+            System.out.print(""start "");
+            continue block;
+        }
+    }
+}
+
+What is the result?","Compilation error, because continue must target a loop",start,An infinite loop,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        if (x > 0) {
+            break;
+        }
+    }
+}
+
+What is the result?","Compilation error, because break is not inside a loop or switch",No output,It compiles and runs,An exception is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 1;
+        switch (x) {
+            case 1:
+                continue;
+        }
+    }
+}
+
+What is the result?","Compilation error, because continue is not inside a loop",No output,It compiles and runs,An infinite loop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 4; i++) {
+            switch (i) {
+                case 1: continue;
+                case 2: break;
+                default: System.out.print(""d"" + i + "" "");
+            }
+            System.out.print(""after"" + i + "" "");
+        }
+    }
+}
+
+What is the result?",d0 after0 after2 d3 after3,d0 after0 d3 after3,d0 after0 after1 after2 d3 after3,"Compilation error, because continue cannot be used in a switch"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 4; i++) {
+            switch (i) {
+                case 2 -> { break; }
+                default -> System.out.print(i + "" "");
+            }
+        }
+    }
+}
+
+What is the result?",0 1 3,0 1,0 1 2 3,"Compilation error, because break cannot be used in an arrow arm"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        loop:
+        for (int i = 0; i < 5; i++) {
+            switch (i) {
+                case 3: break loop;
+                default: System.out.print(i + "" "");
+            }
+        }
+        System.out.print(""done"");
+    }
+}
+
+What is the result?",0 1 2 done,0 1 2 4 done,0 1 2 3 4 done,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++) {
+            int r = switch (i) {
+                case 1 -> {
+                    continue;
+                }
+                default -> i;
+            };
+        }
+    }
+}
+
+What is the result?","Compilation error, because continue cannot jump out of a switch expression",It compiles and runs,An infinite loop,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++) {
+            break;
+            System.out.print(i);
+        }
+    }
+}
+
+What is the result?","Compilation error, because the statement after break is unreachable",No output,0,012
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++) {
+            if (true) break;
+            System.out.print(i);
+        }
+        System.out.print(""done"");
+    }
+}
+
+What is the result?",done,"Compilation error, because the print statement is unreachable",0done,012done
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int i = 0;
+        while (true) {
+            if (i++ == 3) break;
+        }
+        System.out.print(""after "" + i);
+    }
+}
+
+What is the result?",after 4,after 3,"Compilation error, because the statement after while (true) is unreachable",An infinite loop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int sum = 0;
+        for (int n : new int[] { 4, -1, 7, -3, 2 }) {
+            if (n < 0) continue;
+            sum += n;
+        }
+        System.out.println(sum);
+    }
+}
+
+What is the result?",13,9,4,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int found = -1;
+        int[] data = { 5, 8, 12, 8 };
+        for (int i = 0; i < data.length; i++) {
+            if (data[i] == 8) {
+                found = i;
+                break;
+            }
+        }
+        System.out.println(found);
+    }
+}
+
+What is the result?",1,3,-1,8
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> names = List.of(""ann"", """", ""bob"", """", ""cy"");
+        StringBuilder sb = new StringBuilder();
+        for (String n : names) {
+            if (n.isEmpty()) continue;
+            if (n.equals(""cy"")) break;
+            sb.append(n).append(',');
+        }
+        System.out.println(sb);
+    }
+}
+
+What is the result?","ann,bob,","ann,,bob,,","ann,bob,cy,","ann,"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int i = 0;
+        outer:
+        do {
+            i++;
+            for (int j = 0; j < 10; j++) {
+                if (j == 2) continue outer;
+            }
+            System.out.print(""never "");
+        } while (i < 3);
+        System.out.print(i);
+    }
+}
+
+What is the result?",3,never never never 3,An infinite loop,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int count = 0;
+        for (int i = 1; i <= 20; i++) {
+            if (i % 3 != 0) continue;
+            if (i > 12) break;
+            count += i;
+        }
+        System.out.println(count);
+    }
+}
+
+What is the result?",30,63,18,12
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 0;
+        label: x++;
+        System.out.println(x);
+    }
+}
+
+What is the result?",1,"Compilation error, because labels are only allowed on loops",0,An infinite loop
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        a: b: for (int i = 0; i < 3; i++) {
+            if (i == 1) continue a;
+            if (i == 2) break b;
+            System.out.print(i);
+        }
+    }
+}
+
+What is the result?","Compilation error, because continue a names a label that is not attached directly to a loop",0,01,012
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        outer:
+        for (int i = 0; i < 2; i++) {
+            outer:
+            for (int j = 0; j < 2; j++) { }
+        }
+    }
+}
+
+What is the result?","Compilation error, because the label outer is already in use in the enclosing statement",It compiles and runs,An infinite loop,No output
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        first:
+        for (int i = 0; i < 1; i++) { }
+        first:
+        for (int j = 0; j < 1; j++) { }
+        System.out.print(""ok"");
+    }
+}
+
+What is the result?",ok,"Compilation error, because the label first is used twice",An infinite loop,No output
+"Given:
+public class Test {
+    static int find(int[][] grid, int target) {
+        for (int r = 0; r < grid.length; r++) {
+            for (int c = 0; c < grid[r].length; c++) {
+                if (grid[r][c] == target) return r * 10 + c;
+            }
+        }
+        return -1;
+    }
+    public static void main(String[] args) {
+        int[][] g = { { 1, 2 }, { 3, 4 } };
+        System.out.println(find(g, 4) + "" "" + find(g, 9));
+    }
+}
+
+What is the result?",11 -1,4 -1,10 -1,Compilation error
+"Given:
+public class Test {
+    static String check() {
+        for (int i = 0; i < 3; i++) {
+            try {
+                if (i == 1) break;
+                System.out.print(""try"" + i + "" "");
+            } finally {
+                System.out.print(""finally"" + i + "" "");
+            }
+        }
+        return ""done"";
+    }
+    public static void main(String[] args) {
+        System.out.println(check());
+    }
+}
+
+What is the result?",try0 finally0 finally1 done,try0 finally0 done,try0 finally0 try1 finally1 done,Compilation error
+"Given:
+public class Test {
+    public static void main(String[] args) {
+        for (int i = 0; i < 3; i++) {
+            try {
+                if (i == 1) continue;
+                System.out.print(""body"" + i + "" "");
+            } finally {
+                System.out.print(""f"" + i + "" "");
+            }
+        }
+    }
+}
+
+What is the result?",body0 f0 f1 body2 f2,body0 f0 body2 f2,body0 f0 f1,"Compilation error, because continue cannot be used in try"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int[] nums = { 3, 6, 9 };
+        int i = 0;
+        while (i < nums.length) {
+            if (nums[i++] == 6) continue;
+            System.out.print(nums[i - 1] + "" "");
+        }
+    }
+}
+
+What is the result?",3 9,3 6 9,An infinite loop,3
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int total = 0;
+        outer:
+        for (int i = 1; i <= 3; i++) {
+            for (int j = 1; j <= 3; j++) {
+                if (j > i) continue outer;
+                total += j;
+            }
+        }
+        System.out.println(total);
+    }
+}
+
+What is the result?",10,18,6,14
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int steps = 0;
+        search:
+        for (int a = 1; a < 10; a++) {
+            for (int b = 1; b < 10; b++) {
+                steps++;
+                if (a * b == 12) {
+                    System.out.print(a + ""x"" + b + "" "");
+                    break search;
+                }
+            }
+        }
+        System.out.println(steps);
+    }
+}
+
+What is the result?",2x6 15,2x6 6,3x4 22,1x12 12
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        String s = ""a1b2c3"";
+        StringBuilder digits = new StringBuilder();
+        for (char c : s.toCharArray()) {
+            if (!Character.isDigit(c)) continue;
+            digits.append(c);
+        }
+        System.out.println(digits);
+    }
+}
+
+What is the result?",123,abc,a1b2c3,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Iterator<Integer> it = List.of(1, 2, 3, 4).iterator();
+        while (it.hasNext()) {
+            int n = it.next();
+            if (n == 3) break;
+            System.out.print(n + "" "");
+        }
+    }
+}
+
+What is the result?",1 2,1 2 3,1 2 4,1 2 3 4
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        int x = 10;
+        while (x > 0) {
+            x -= 3;
+            if (x < 5) break;
+        }
+        System.out.println(x);
+    }
+}
+
+What is the result?",4,1,-2,7
+Which statement about break and continue inside a try block with a finally clause is true?,The finally block still runs before control leaves the try block for the break or continue,finally is skipped by break,finally is skipped by continue,break and continue are not allowed inside try blocks
+Which statement about labeled break versus return for leaving nested loops is true?,A labeled break leaves the labeled loop and continues in the same method; return leaves the whole method,They are identical,A labeled break leaves the method,return can only leave the innermost loop
+Which statement about using break inside a switch statement that is inside a loop is true?,An unlabeled break exits only the switch; use a labeled break to exit the loop,It exits both the switch and the loop,It exits only the loop,It is a compilation error
+Which statement about the scope and naming of statement labels is true?,"A label is in scope only inside the statement it labels, and labels have their own namespace, so a label may share a name with a variable",A label is in scope for the whole method,A label cannot have the same name as a variable,Labels must be written in uppercase

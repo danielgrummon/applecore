@@ -1,0 +1,2445 @@
+Question,Correct Answer,Wrong Answer 1,Wrong Answer 2,Wrong Answer 3
+What does a java.util.Locale object represent?,"A specific geographical, political or cultural region, identified by a language and optionally a country (region), script and variant",A time zone,A character encoding,A translated message
+Which is the recommended way to create a Locale for French as spoken in Canada in Java 25?,"Locale.of(""fr"", ""CA"")","new Locale(""fr"", ""CA""), which is the only non-deprecated way","Locale.create(""fr_CA"")","Locale.valueOf(""fr-CA"")"
+"Which statement about the Locale constructors such as new Locale(""en"", ""US"") is true?","They are deprecated since Java 19; use Locale.of, Locale.forLanguageTag or Locale.Builder instead",They were removed in Java 17,They are the only way to create a Locale with a country,They throw an exception for unknown languages
+What is the conventional case for the language and country codes of a Locale?,"The language is a lowercase ISO 639 code such as fr, and the country is an uppercase ISO 3166 code such as CA",Both are uppercase,Both are lowercase,The language is uppercase and the country lowercase
+What is the difference between Locale.toString() and Locale.toLanguageTag() for French Canada?,"toString() returns fr_CA with an underscore, while toLanguageTag() returns the IETF BCP 47 tag fr-CA with a hyphen",Both return fr-CA,Both return fr_CA,toString() returns French (Canada)
+Which method creates a Locale from an IETF BCP 47 language tag such as en-GB?,"Locale.forLanguageTag(""en-GB"")","Locale.parse(""en-GB"")","Locale.of(""en-GB"")","Locale.fromTag(""en-GB"")"
+Which statement about the default locale is true?,"The JVM sets it from the host environment at startup, and Locale.setDefault changes it for the running JVM only",It is always en_US,Locale.setDefault changes the operating system's locale,It cannot be changed at runtime
+"What are the two Locale.Category values used with Locale.setDefault(Category, Locale)?","DISPLAY, for user interface text such as display names, and FORMAT, for formatting numbers, dates and currencies",LANGUAGE and COUNTRY,INPUT and OUTPUT,TEXT and NUMBER
+Which statement about Locale objects is true?,"They are immutable, so they can be shared freely between threads",They are mutable through setLanguage and setCountry,They must be created once per thread,They hold a reference to a ResourceBundle
+Which statement about Locale constants is true?,"Constants such as Locale.US, Locale.GERMANY and Locale.FRENCH exist for common locales; Locale.FRENCH has no country while Locale.FRANCE is fr_FR",Locale.FRENCH and Locale.FRANCE are the same,There is a constant for every country,Locale.US is fr_US
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale l = Locale.of(""fr"", ""CA"");
+        System.out.println(l + "" "" + l.toLanguageTag() + "" "" + l.getLanguage() + "" "" + l.getCountry());
+    }
+}
+
+What is the result?",fr_CA fr-CA fr CA,fr-CA fr_CA fr CA,fr_CA fr_CA fr CA,"Compilation error, because Locale has no of method"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale l = Locale.of(""FR"", ""ca"");
+        System.out.println(l);
+    }
+}
+
+What is the result?","fr_CA, because the language is normalized to lowercase and the country to uppercase",FR_ca,fr_ca,An IllegalArgumentException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale l = Locale.of(""de"");
+        System.out.println(""["" + l + ""] ["" + l.getCountry() + ""]"");
+    }
+}
+
+What is the result?",[de] [],[de_] [null],[de_DE] [DE],A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale l = Locale.forLanguageTag(""en-GB"");
+        System.out.println(l + "" "" + l.equals(Locale.UK));
+    }
+}
+
+What is the result?",en_GB true,en-GB true,en_GB false,en-GB false
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale l = Locale.forLanguageTag(""en_GB"");
+        System.out.println(""["" + l + ""]"");
+    }
+}
+
+What is the result?","[], because en_GB is not a well-formed language tag and the result is the root locale",[en_GB],[en],An IllformedLocaleException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale l = new Locale.Builder().setLanguage(""es"").setRegion(""MX"").build();
+        System.out.println(l + "" "" + l.toLanguageTag());
+    }
+}
+
+What is the result?",es_MX es-MX,es-MX es_MX,es_MX es_MX,"Compilation error, because Locale has no Builder"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale l = new Locale.Builder().setLanguage(""e1"").build();
+    }
+}
+
+What is the result?","An IllformedLocaleException is thrown, because e1 is not a valid language subtag",The locale e1 is created,Compilation error,A NullPointerException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale l = Locale.of(""xx"", ""YY"");
+        System.out.println(l);
+    }
+}
+
+What is the result?","xx_YY, because Locale.of does not check that the codes are real",An IllegalArgumentException is thrown,The root locale,en_US
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Locale.FRENCH + "" "" + Locale.FRANCE + "" "" + Locale.CANADA_FRENCH + "" "" + Locale.UK);
+    }
+}
+
+What is the result?",fr fr_FR fr_CA en_GB,fr_FR fr_FR fr_CA en_GB,fr fr_FR fr en_UK,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Locale.GERMANY.getDisplayCountry(Locale.US) + "" "" + Locale.GERMANY.getDisplayLanguage(Locale.GERMANY));
+    }
+}
+
+What is the result?",Germany Deutsch,Deutschland German,DE de,Germany German
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Locale.FRANCE.getDisplayName(Locale.US) + "" | "" + Locale.CANADA_FRENCH.getDisplayName(Locale.US));
+    }
+}
+
+What is the result?",French (France) | French (Canada),fr_FR | fr_CA,France | Canada,French | French
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.GERMANY);
+        System.out.println(Locale.US.getDisplayCountry());
+    }
+}
+
+What is the result?","Vereinigte Staaten, because the display name is shown in the default DISPLAY locale",United States,US,America
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        Locale.setDefault(Locale.Category.FORMAT, Locale.GERMANY);
+        System.out.println(Locale.getDefault() + "" "" + Locale.getDefault(Locale.Category.FORMAT) + "" "" + Locale.getDefault(Locale.Category.DISPLAY));
+    }
+}
+
+What is the result?",en_US de_DE en_US,de_DE de_DE en_US,en_US en_US en_US,de_DE de_DE de_DE
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        Locale.setDefault(Locale.Category.FORMAT, Locale.GERMANY);
+        System.out.println(String.format(""%.2f"", 1234.5));
+    }
+}
+
+What is the result?","1234,50, because String.format uses the default FORMAT locale",1234.50,"1.234,50","1,234.50"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.GERMANY);
+        Locale.setDefault(Locale.Category.FORMAT, Locale.US);
+        System.out.println(String.format(""%,.1f"", 9876.54));
+    }
+}
+
+What is the result?","9,876.5","9.876,5",9876.5,"9876,5"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        System.out.println(String.format(Locale.GERMANY, ""%,.2f"", 1234567.891) + "" "" + String.format(""%,.2f"", 1234567.891));
+    }
+}
+
+What is the result?","1.234.567,89 1,234,567.89","1,234,567.89 1,234,567.89","1.234.567,89 1.234.567,89","1234567,89 1234567.89"
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.of(""tr"", ""TR""));
+        System.out.println(""TITLE"".toLowerCase() + "" "" + ""TITLE"".toLowerCase(Locale.ROOT));
+    }
+}
+
+What is the result?","tıtle title, because Turkish lowercases I to a dotless i",title title,TITLE title,title tıtle
+Why should code that converts identifiers or keys to lowercase usually call toLowerCase(Locale.ROOT)?,"Case mapping depends on the default locale, and in some locales, such as Turkish, the results differ from English",Because toLowerCase() without arguments is deprecated,Because Locale.ROOT is faster,Because toLowerCase() without arguments returns null in some locales
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale a = Locale.of(""en"", ""US"");
+        Locale b = Locale.forLanguageTag(""en-US"");
+        System.out.println(a.equals(b) + "" "" + a.equals(Locale.US) + "" "" + (a.hashCode() == b.hashCode()));
+    }
+}
+
+What is the result?",true true true,false false false,false true true,Compilation error
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale root = Locale.ROOT;
+        System.out.println(""["" + root + ""] ["" + root.getLanguage() + ""]"");
+    }
+}
+
+What is the result?",[] [],[root] [root],[en] [en],[null] [null]
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale l = Locale.forLanguageTag(""zh-Hant-TW"");
+        System.out.println(l.getLanguage() + "" "" + l.getScript() + "" "" + l.getCountry());
+    }
+}
+
+What is the result?",zh Hant TW,zh TW Hant,zh-Hant TW,zh  TW
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale[] all = Locale.getAvailableLocales();
+        System.out.println(all.length > 100);
+    }
+}
+
+What is the result?",true,false,Compilation error,An UnsupportedOperationException is thrown
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale l = Locale.CANADA;
+        l.setCountry(""US"");
+    }
+}
+
+What is the result?","Compilation error, because Locale is immutable and has no setters",l becomes en_US,An UnsupportedOperationException is thrown,Locale.CANADA becomes en_US
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale l = Locale.of(""en"", ""US"", ""POSIX"");
+        System.out.println(l + "" "" + l.getVariant());
+    }
+}
+
+What is the result?",en_US_POSIX POSIX,en_US POSIX,en_US_POSIX,"Compilation error, because Locale.of takes two arguments"
+"Which locale is used to look up localized text when a program calls ResourceBundle.getBundle(""Messages"") without a Locale argument?",The default locale (Locale.getDefault()),Locale.ROOT,Locale.US,The locale of the operating system's keyboard
+Which statement about Locale.ROOT is true?,"It is the locale with empty language, country and variant, used as the language-neutral base for locale-sensitive operations",It is the same as Locale.US,It is the default locale of the JVM,It means the system administrator's locale
+Which statement about getDisplayName() and similar display methods is true?,Without an argument they use the default DISPLAY locale; with a Locale argument they return the name in that locale's language,They always return English names,They always return the ISO codes,They use the FORMAT category
+"Which Locale method returns a three-letter ISO 3166 country code, such as USA for Locale.US?",getISO3Country(),getCountry(),getDisplayCountry(),getCountryCode3()
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(Locale.US.getISO3Country() + "" "" + Locale.GERMANY.getISO3Language());
+    }
+}
+
+What is the result?",USA deu,US de,USA ger,usa DEU
+Which statement about locale-sensitive classes such as NumberFormat and DateTimeFormatter is true?,"They take a Locale (or use the default FORMAT locale) to decide symbols, separators, names and patterns",They ignore the locale and use US conventions,They read the locale from the String being formatted,They require the locale to be set with a system property
+"Since JDK 9, which source supplies most of the JDK's locale data by default?",The Unicode Common Locale Data Repository (CLDR),The operating system only,The legacy JRE data only,The user's browser
+Why can a localized number or time printed by a newer JDK fail to match a string that looks identical?,"CLDR data uses special spaces, such as the no-break space U+00A0 in German currency amounts and the narrow no-break space U+202F before AM or PM in US times, which look like ordinary spaces",Because Java strings are compared by reference,Because the JDK adds invisible random characters for security,Because format() returns a StringBuilder
+"Given:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT).format(java.time.LocalTime.of(15, 30));
+        System.out.println(s.equals(""3:30 PM"") + "" "" + (int) s.charAt(4));
+    }
+}
+
+What is the result?","false 8239, because the space before PM is a narrow no-break space (U+202F)",true 32,false 32,true 8239
+What is a resource bundle?,"A set of locale-specific objects, usually strings, looked up by key, so that program text can be translated without changing code",A JAR file containing the JDK,A collection of number formats,A compressed group of class files
+Which two kinds of resource bundles does the JDK provide out of the box?,"Property resource bundles backed by .properties files, and list resource bundles written as Java classes extending ListResourceBundle",XML bundles and JSON bundles,Map bundles and Set bundles,Text bundles and binary bundles
+"How is a resource bundle for French Canada named, if the base name is Messages?","Messages_fr_CA, for example the file Messages_fr_CA.properties or the class Messages_fr_CA",Messages-fr-CA.properties,fr_CA_Messages.properties,Messages.fr.CA.properties
+Which method loads a resource bundle?,"ResourceBundle.getBundle(baseName, locale)",new ResourceBundle(baseName),ResourceBundle.load(baseName),Locale.getBundle(baseName)
+What happens when ResourceBundle.getString is called with a key that is not in the bundle or any of its parents?,A MissingResourceException is thrown,null is returned,The key itself is returned,An empty string is returned
+"What happens when getBundle cannot find any bundle for the base name, not even the base bundle?",A MissingResourceException is thrown,null is returned,An empty bundle is returned,An IOException is thrown
+"For ResourceBundle.getBundle(""Messages"", Locale.of(""fr"", ""CA"")) with the default locale en_US, in what order are candidate bundles searched?","Messages_fr_CA, Messages_fr, then the default locale's Messages_en_US, Messages_en, and finally Messages","Messages, Messages_fr, Messages_fr_CA","Messages_en_US, Messages_en, Messages_fr_CA, Messages_fr, Messages","Messages_fr_CA, then Messages only"
+"Once a bundle is found, where does getString look when the key is not in that bundle?","In its parent chain, built from the found bundle's own locale: for Messages_fr_CA that is Messages_fr and then Messages",In the default locale's bundles,In every bundle with the same base name,Nowhere; it throws immediately
+"When both Messages_fr.class (a ListResourceBundle) and Messages_fr.properties exist, which one does getBundle use?","The class-based bundle, because classes are tried before properties files for the same candidate name",The properties file,Both are merged,Neither; it throws an exception
+"Since Java 9, which character encoding is used to read .properties files loaded as resource bundles?","UTF-8, falling back to ISO-8859-1 if the file is not valid UTF-8",Always ISO-8859-1,The operating system's default encoding,UTF-16
+Which characters start a comment line in a .properties file?,# or !,// only,; or #,-- only
+Which separators can appear between a key and a value in a .properties file?,"=, : or whitespace",Only =,Only :,Only a tab
+Which method of ListResourceBundle must a subclass implement?,protected Object[][] getContents(),"public Map<String, Object> getMap()",public String getString(String key),protected List<String> keys()
+Which statement about values in a ListResourceBundle is true?,"They can be any Object, retrieved with getObject(key), while getString(key) requires the value to be a String",They must be Strings,They must be primitive values,They are converted to Strings automatically
+Why does getBundle return the same bundle object on repeated calls?,"Loaded bundles are cached, and ResourceBundle.clearCache() can clear the cache",Bundles are singletons that are created at compile time,Because Locale objects are cached,It does not; it always creates a new bundle
+"Given the following files:
+
+Messages.properties:
+greeting=Hello
+farewell=Goodbye
+
+Messages_fr.properties:
+greeting=Bonjour
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.FRANCE);
+        System.out.println(rb.getString(""greeting"") + "" "" + rb.getString(""farewell""));
+    }
+}
+
+What is the result?",Bonjour Goodbye,Bonjour null,Hello Goodbye,A MissingResourceException is thrown
+"Given the following files:
+
+Messages.properties:
+greeting=Hello
+
+Messages_fr.properties:
+greeting=Bonjour
+
+Messages_fr_CA.properties:
+greeting=Allo
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.CANADA_FRENCH);
+        System.out.println(rb.getString(""greeting"") + "" "" + rb.getLocale());
+    }
+}
+
+What is the result?",Allo fr_CA,Bonjour fr,Hello,Allo fr
+"Given the following files:
+
+Messages.properties:
+greeting=Hello
+
+Messages_fr.properties:
+greeting=Bonjour
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.CANADA_FRENCH);
+        System.out.println(rb.getString(""greeting"") + "" ["" + rb.getLocale() + ""]"");
+    }
+}
+
+What is the result?",Bonjour [fr],Hello [],Bonjour [fr_CA],A MissingResourceException is thrown
+"Given the following files:
+
+Messages.properties:
+greeting=Hello
+
+Messages_fr.properties:
+greeting=Bonjour
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.FRANCE);
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.GERMANY);
+        System.out.println(rb.getString(""greeting""));
+    }
+}
+
+What is the result?","Bonjour, because the default locale's bundle is tried before the base bundle",Hello,A MissingResourceException is thrown,Guten Tag
+"Given the following files:
+
+Messages.properties:
+greeting=Hello
+
+Messages_fr.properties:
+greeting=Bonjour
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.GERMANY);
+        System.out.println(rb.getString(""greeting"") + "" ["" + rb.getLocale() + ""]"");
+    }
+}
+
+What is the result?",Hello [],Bonjour [fr],A MissingResourceException is thrown,Hello [de_DE]
+"Given the following files:
+
+Messages_en.properties:
+greeting=Hi
+
+Messages_fr.properties:
+greeting=Bonjour
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.GERMANY);
+        System.out.println(rb.getString(""greeting""));
+    }
+}
+
+What is the result?","Hi, because Messages_en is found through the default locale en_US",Bonjour,A MissingResourceException is thrown,null
+"Given the following files:
+
+Messages_fr.properties:
+greeting=Bonjour
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.GERMANY);
+    }
+}
+
+What is the result?",A MissingResourceException is thrown,An empty bundle is returned,The French bundle is returned,rb is null
+"Given the following files:
+
+Messages.properties:
+greeting=Hello
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.US);
+        System.out.println(rb.getString(""title""));
+    }
+}
+
+What is the result?",A MissingResourceException is thrown,null,title,An empty line
+"Given the following files:
+
+Messages.properties:
+greeting=Hello
+count=3
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.ROOT);
+        System.out.println(rb.containsKey(""count"") + "" "" + rb.containsKey(""missing"") + "" "" + new TreeSet<>(rb.keySet()));
+    }
+}
+
+What is the result?","true false [count, greeting]","true false [greeting, count]",false false [],A MissingResourceException is thrown
+"Given the following files:
+
+Messages.properties:
+count=3
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.ROOT);
+        int n = rb.getString(""count"");
+    }
+}
+
+What is the result?","Compilation error, because getString returns a String",n is 3,A ClassCastException is thrown,A NumberFormatException is thrown
+"Given the following files:
+
+Messages.properties:
+count=3
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.ROOT);
+        int n = Integer.parseInt(rb.getString(""count"")) + 1;
+        System.out.println(n);
+    }
+}
+
+What is the result?",4,31,Compilation error,A NumberFormatException is thrown
+"Given the following files:
+
+Messages.properties:
+name = Ann Lee   
+city:Paris
+country France
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.ROOT);
+        System.out.println(""["" + rb.getString(""name"") + ""]["" + rb.getString(""city"") + ""]["" + rb.getString(""country"") + ""]"");
+    }
+}
+
+What is the result?","[Ann Lee   ][Paris][France], because spaces around the separator are dropped but trailing spaces are kept",[Ann Lee][Paris][France],[ Ann Lee   ][Paris][France],A MissingResourceException is thrown for country
+"Given the following files:
+
+Messages.properties:
+# a comment
+! another comment
+key=value
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.ROOT);
+        System.out.println(rb.keySet().size() + "" "" + rb.getString(""key""));
+    }
+}
+
+What is the result?",1 value,3 value,2 value,A MissingResourceException is thrown
+"Given the following files:
+
+Messages.properties:
+long=This is \
+    one line
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.ROOT);
+        System.out.println(""["" + rb.getString(""long"") + ""]"");
+    }
+}
+
+What is the result?","[This is one line], because a trailing backslash continues the line and leading spaces on the next line are skipped",[This is \],[This is     one line],A MissingResourceException is thrown
+"Given the following files:
+
+Messages.properties:
+greeting=Hello
+greeting=Hi
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.ROOT);
+        System.out.println(rb.getString(""greeting""));
+    }
+}
+
+What is the result?","Hi, because the last value for a duplicate key wins",Hello,Hello Hi,An IllegalArgumentException is thrown
+"Given the following files:
+
+Messages.properties:
+tab=a\tb
+unicode=caf\u00e9
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.ROOT);
+        System.out.println(rb.getString(""tab"").length() + "" "" + rb.getString(""unicode"").length());
+    }
+}
+
+What is the result?",3 4,4 9,3 9,4 4
+"Given the following files:
+
+Messages.properties:
+greeting=Hello
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ResourceBundle a = ResourceBundle.getBundle(""Messages"", Locale.ROOT);
+        ResourceBundle b = ResourceBundle.getBundle(""Messages"", Locale.ROOT);
+        System.out.println(a == b);
+    }
+}
+
+What is the result?","true, because bundles are cached",false,Compilation error,A MissingResourceException is thrown
+"Given the following files:
+
+Messages.properties:
+greeting=Hello
+
+Messages_fr.properties:
+greeting=Bonjour
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.FRANCE);
+        ResourceBundle parentCheck = ResourceBundle.getBundle(""Messages"", Locale.ROOT);
+        System.out.println(rb.getString(""greeting"") + "" "" + parentCheck.getString(""greeting""));
+    }
+}
+
+What is the result?",Bonjour Hello,Bonjour Bonjour,Hello Hello,A MissingResourceException is thrown
+"Given the following files:
+
+Messages.properties:
+greeting=Hello
+
+Messages_fr.properties:
+greeting=Bonjour
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.FRANCE);
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"");
+        System.out.println(rb.getString(""greeting""));
+    }
+}
+
+What is the result?",Bonjour,Hello,A MissingResourceException is thrown,"Compilation error, because a locale is required"
+"Given the following files:
+
+Messages.properties:
+a=1
+b=2
+
+Messages_fr.properties:
+a=un
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.FRANCE);
+        System.out.println(new TreeSet<>(rb.keySet()) + "" "" + rb.getString(""a"") + rb.getString(""b""));
+    }
+}
+
+What is the result?","[a, b] un2, because keySet() includes keys from parent bundles",[a] un2,[a] un,"[a, b] 12"
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        ResourceBundle rb = ResourceBundle.getBundle(""Labels"", Locale.GERMANY);
+        System.out.println(rb.getString(""hello"") + "" "" + rb.getString(""bye""));
+    }
+}
+public class Labels extends ListResourceBundle {
+    protected Object[][] getContents() {
+        return new Object[][] { { ""hello"", ""Hello"" }, { ""bye"", ""Bye"" } };
+    }
+}
+public class Labels_de extends ListResourceBundle {
+    protected Object[][] getContents() {
+        return new Object[][] { { ""hello"", ""Hallo"" } };
+    }
+}
+
+What is the result?",Hallo Bye,Hello Bye,Hallo null,A MissingResourceException is thrown
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        ResourceBundle rb = ResourceBundle.getBundle(""Config"", Locale.ROOT);
+        int max = (Integer) rb.getObject(""max"");
+        System.out.println(max * 2);
+        System.out.println(rb.getString(""max""));
+    }
+}
+public class Config extends ListResourceBundle {
+    protected Object[][] getContents() {
+        return new Object[][] { { ""max"", 50 } };
+    }
+}
+
+What is the result?","100 then a ClassCastException is thrown, because getString requires a String value",100 then 50,Compilation error,A ClassCastException is thrown before anything is printed
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        ResourceBundle rb = ResourceBundle.getBundle(""Config"", Locale.ROOT);
+        String[] sizes = rb.getStringArray(""sizes"");
+        System.out.println(sizes.length + "" "" + sizes[1]);
+    }
+}
+public class Config extends ListResourceBundle {
+    protected Object[][] getContents() {
+        return new Object[][] { { ""sizes"", new String[] { ""S"", ""M"", ""L"" } } };
+    }
+}
+
+What is the result?",3 M,3 S,"Compilation error, because a bundle value cannot be an array",A ClassCastException is thrown
+"Given the following files:
+
+Shop_fr.properties:
+title=Boutique (properties)
+
+Test.java:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        ResourceBundle rb = ResourceBundle.getBundle(""Shop"", Locale.FRANCE);
+        System.out.println(rb.getString(""title""));
+    }
+}
+public class Shop extends ListResourceBundle {
+    protected Object[][] getContents() { return new Object[][] { { ""title"", ""Shop (class)"" } }; }
+}
+
+What is the result?","Boutique (properties), because the more specific Shop_fr candidate is found before the base Shop class",Shop (class),A MissingResourceException is thrown,null
+"Given the following files:
+
+Shop_fr.properties:
+title=Boutique (properties)
+
+Test.java:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        ResourceBundle rb = ResourceBundle.getBundle(""Shop"", Locale.FRANCE);
+        System.out.println(rb.getString(""title""));
+    }
+}
+public class Shop_fr extends ListResourceBundle {
+    protected Object[][] getContents() { return new Object[][] { { ""title"", ""Boutique (class)"" } }; }
+}
+
+What is the result?","Boutique (class), because a class bundle is preferred over a properties file with the same name",Boutique (properties),A MissingResourceException is thrown,Both values are printed
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        ResourceBundle rb = ResourceBundle.getBundle(""Labels"", Locale.ROOT);
+    }
+}
+class Labels extends ListResourceBundle {
+    protected Object[][] getContents() { return new Object[][] { { ""k"", ""v"" } }; }
+}
+
+What is the result?","A MissingResourceException is thrown, because the bundle class must be public so that it can be instantiated",The bundle is loaded,Compilation error,rb is null
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        ResourceBundle rb = ResourceBundle.getBundle(""Labels"", Locale.ROOT);
+        System.out.println(rb.getString(""k""));
+    }
+}
+public class Labels extends ListResourceBundle {
+    Object[][] getContents() { return new Object[][] { { ""k"", ""v"" } }; }
+}
+
+What is the result?","Compilation error, because getContents() is protected and cannot be overridden with weaker access",v,A MissingResourceException is thrown,null
+"Given:
+import java.util.*;
+public class Test {
+    public static void main(String[] args) {
+        ResourceBundle rb = ResourceBundle.getBundle(""Labels"", Locale.ROOT);
+        Enumeration<String> keys = rb.getKeys();
+        List<String> list = new ArrayList<>(Collections.list(keys));
+        Collections.sort(list);
+        System.out.println(list);
+    }
+}
+public class Labels extends ListResourceBundle {
+    protected Object[][] getContents() { return new Object[][] { { ""b"", ""2"" }, { ""a"", ""1"" } }; }
+}
+
+What is the result?","[a, b]","[b, a]","Compilation error, because getKeys returns a Set","[1, 2]"
+"Given the following files:
+
+Messages.properties:
+welcome=Welcome, {0}! You have {1} new messages.
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.ROOT);
+        String text = java.text.MessageFormat.format(rb.getString(""welcome""), ""Kim"", 3);
+        System.out.println(text);
+    }
+}
+
+What is the result?","Welcome, Kim! You have 3 new messages.","Welcome, {0}! You have {1} new messages.","Welcome, Kim! You have {1} new messages.",A MissingResourceException is thrown
+"Given the following files:
+
+Messages.properties:
+welcome=Welcome, {0}!
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.ROOT);
+        System.out.println(String.format(rb.getString(""welcome""), ""Kim""));
+    }
+}
+
+What is the result?","Welcome, {0}!, because String.format uses % specifiers, not MessageFormat placeholders","Welcome, Kim!",A MissingFormatArgumentException is thrown,An IllegalFormatException is thrown
+"Given the following files:
+
+Messages.properties:
+greeting=Hello
+farewell=Goodbye
+
+Messages_fr.properties:
+greeting=Bonjour
+
+Test.java:
+import java.io.*;
+import java.util.*;
+public class Test {
+    public static void main(String[] args) throws IOException {
+        Properties p = new Properties();
+        try (var in = new FileInputStream(""Messages_fr.properties"")) {
+            p.load(in);
+        }
+        System.out.println(p.getProperty(""greeting"") + "" "" + p.getProperty(""farewell"", ""n/a""));
+    }
+}
+
+What is the result?",Bonjour n/a,Bonjour null,Bonjour Hello,A MissingResourceException is thrown
+Which statement about Properties.getProperty(key) compared with ResourceBundle.getString(key) is true?,"getProperty returns null (or a supplied default) for a missing key, while getString throws MissingResourceException",Both throw for missing keys,Both return null for missing keys,getProperty throws and getString returns null
+Which statement about where property resource bundles are loaded from is true?,"getBundle finds them through the class loader, so the .properties files must be on the class path or module path",They are always loaded from the user's home directory,They must be listed in a configuration file,They are downloaded from the internet
+Which statement about a bundle's parent chain is true?,"A bundle such as Messages_fr_CA has Messages_fr as its parent, and Messages_fr has the base bundle Messages as its parent",Every bundle's parent is the default-locale bundle,Bundles do not have parents,The parent of Messages is Messages_en
+Which statement about ResourceBundle.getLocale() is true?,"It returns the locale of the bundle that was actually found, which may be less specific than the requested locale",It always returns the requested locale,It always returns the default locale,It returns null for property bundles
+Which statement about ResourceBundle.Control.getNoFallbackControl is true?,It can be passed to getBundle to stop the search from falling back to the default locale's bundles,It disables caching,It forces class bundles only,It makes missing keys return null
+"Given the following files:
+
+Messages.properties:
+greeting=Hello
+
+Messages_fr.properties:
+greeting=Bonjour
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.FRANCE);
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", Locale.GERMANY,
+            ResourceBundle.Control.getNoFallbackControl(ResourceBundle.Control.FORMAT_DEFAULT));
+        System.out.println(rb.getString(""greeting""));
+    }
+}
+
+What is the result?","Hello, because the no-fallback control skips the default locale",Bonjour,A MissingResourceException is thrown,null
+"Given the following files:
+
+Messages_en.properties:
+color=colour
+
+Messages_en_US.properties:
+color=color
+
+Messages.properties:
+color=?
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        System.out.println(ResourceBundle.getBundle(""Messages"", Locale.UK).getString(""color"") + "" ""
+            + ResourceBundle.getBundle(""Messages"", Locale.US).getString(""color""));
+    }
+}
+
+What is the result?",colour color,color color,? color,colour colour
+"Given the following files:
+
+Messages.properties:
+price=Price
+
+Messages_de.properties:
+price=Preis
+
+Test.java:
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        Locale swiss = Locale.of(""de"", ""CH"");
+        ResourceBundle rb = ResourceBundle.getBundle(""Messages"", swiss);
+        System.out.println(rb.getString(""price"") + "" "" + rb.getLocale());
+    }
+}
+
+What is the result?",Preis de,Price,Preis de_CH,A MissingResourceException is thrown
+"Which package contains NumberFormat, DecimalFormat and MessageFormat?",java.text,java.util,java.time.format,java.lang
+Which factory method returns a formatter for currency values in a given locale?,NumberFormat.getCurrencyInstance(locale),NumberFormat.getMoneyInstance(locale),Currency.getFormatter(locale),new CurrencyFormat(locale)
+Which factory method returns a formatter that shows a fraction such as 0.25 as a percentage?,NumberFormat.getPercentInstance(locale),NumberFormat.getPercentageFormat(locale),NumberFormat.getRatioInstance(locale),new PercentFormat(locale)
+What does NumberFormat.getIntegerInstance(locale) do when formatting 2.5?,"It rounds to an integer with HALF_EVEN rounding, giving 2",It truncates to 2 always,It rounds up to 3 always,It throws an exception for non-integers
+What rounding mode do NumberFormat and DecimalFormat use by default?,RoundingMode.HALF_EVEN (banker's rounding),RoundingMode.HALF_UP,RoundingMode.DOWN,RoundingMode.CEILING
+What does NumberFormat.parse(String) return?,"A Number, such as a Long or a Double depending on the value",Always a double,Always an int,A String with separators removed
+Which checked exception can NumberFormat.parse(String) throw?,java.text.ParseException,NumberFormatException,IllegalArgumentException,DateTimeParseException
+"Which statement about NumberFormat.parse(""12abc"") is true?","It parses as much as it can from the beginning, returning 12 and ignoring the rest",It throws ParseException because of the letters,It returns 0,It returns null
+Which statement about NumberFormat objects and threads is true?,"NumberFormat and DecimalFormat are not thread-safe, so each thread should use its own instance or access must be synchronized",They are immutable and thread-safe,They are thread-safe because they are cached,They can only be used on the main thread
+What does the Currency class represent?,"An ISO 4217 currency, with methods such as getCurrencyCode(), getSymbol(locale) and getDefaultFractionDigits()",An amount of money,A currency formatter,An exchange rate
+What does CompactNumberFormat (NumberFormat.getCompactNumberInstance) do?,"It formats numbers in a short, locale-specific form, such as 1K or 1 thousand for 1000 in US English",It removes grouping separators,It formats numbers in scientific notation,It compresses numbers into bytes
+"In a DecimalFormat pattern, what is the difference between 0 and #?","0 always shows a digit, padding with zeros, while # shows a digit only if it is significant",# always shows a digit and 0 is optional,They are identical,0 is for integers and # for fractions
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+        System.out.println(nf.format(1234.565) + "" "" + nf.format(-3.5));
+    }
+}
+
+What is the result?","$1,234.57 -$3.50","$1,234.56 -$3.50",$1234.57 ($3.50),"1,234.57$ -3.50$"
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+        System.out.println(nf.format(0.125) + "" "" + nf.format(0.135));
+    }
+}
+
+What is the result?","$0.12 $0.14, because HALF_EVEN rounds a 5 toward the even digit",$0.13 $0.14,$0.12 $0.13,$0.13 $0.13
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getNumberInstance(Locale.US);
+        System.out.println(nf.format(1234567.891) + "" | "" + nf.format(0.123456));
+    }
+}
+
+What is the result?","1,234,567.891 | 0.123","1,234,567.89 | 0.12",1234567.891 | 0.123456,"1,234,568 | 0"
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getNumberInstance(Locale.GERMANY);
+        System.out.println(nf.format(1234567.891));
+    }
+}
+
+What is the result?","1.234.567,891","1,234,567.891","1 234 567,891","1234567,891"
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat us = NumberFormat.getNumberInstance(Locale.US);
+        NumberFormat uk = NumberFormat.getNumberInstance(Locale.UK);
+        System.out.println(us.format(9876.5).equals(uk.format(9876.5)));
+    }
+}
+
+What is the result?","true, because both use a comma for grouping and a period for decimals",false,Compilation error,A ParseException is thrown
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getIntegerInstance(Locale.US);
+        System.out.println(nf.format(2.5) + "" "" + nf.format(3.5) + "" "" + nf.format(-2.5) + "" "" + nf.format(1234.7));
+    }
+}
+
+What is the result?","2 4 -2 1,235","3 4 -3 1,235","2 3 -2 1,234","3 4 -2 1,235"
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getPercentInstance(Locale.US);
+        System.out.println(nf.format(0.256) + "" "" + nf.format(1.5) + "" "" + nf.format(0.005));
+    }
+}
+
+What is the result?",26% 150% 0%,25.6% 1.5% 0.5%,26% 150% 1%,0.256% 1.5% 0.005%
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getPercentInstance(Locale.US);
+        nf.setMinimumFractionDigits(1);
+        System.out.println(nf.format(0.12345));
+    }
+}
+
+What is the result?",12.3%,12%,0.1%,12.345%
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getNumberInstance(Locale.US);
+        nf.setMaximumFractionDigits(2);
+        nf.setMinimumFractionDigits(2);
+        System.out.println(nf.format(3) + "" "" + nf.format(2.0049) + "" "" + nf.format(1.999));
+    }
+}
+
+What is the result?",3.00 2.00 2.00,3 2 2,3.00 2.01 1.99,3.00 2.00 1.99
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getNumberInstance(Locale.US);
+        nf.setGroupingUsed(false);
+        System.out.println(nf.format(1234567));
+    }
+}
+
+What is the result?",1234567,"1,234,567",1.234.567,1 234 567
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getNumberInstance(Locale.US);
+        nf.setRoundingMode(java.math.RoundingMode.HALF_UP);
+        nf.setMaximumFractionDigits(0);
+        System.out.println(nf.format(2.5) + "" "" + nf.format(3.5));
+    }
+}
+
+What is the result?",3 4,2 4,2 3,3 3
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getNumberInstance(Locale.US);
+        try {
+            System.out.println(nf.parse(""1,234.5"") + "" "" + nf.parse(""42"") + "" "" + nf.parse(""12abc""));
+        } catch (ParseException e) {
+            System.out.println(""error"");
+        }
+    }
+}
+
+What is the result?",1234.5 42 12,"1,234.5 42 error",error,1234.5 42.0 12.0
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getNumberInstance(Locale.US);
+        try {
+            System.out.println(nf.parse(""abc12""));
+        } catch (ParseException e) {
+            System.out.println(""error at "" + e.getErrorOffset());
+        }
+    }
+}
+
+What is the result?",error at 0,12,error at 3,A NumberFormatException is thrown
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getNumberInstance(Locale.US);
+        Number n = nf.parse(""3.75"");
+    }
+}
+
+What is the result?","Compilation error, because the ParseException is not handled",n is 3.75,A ParseException is thrown,n is 3
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getNumberInstance(Locale.US);
+        try {
+            Number a = nf.parse(""42"");
+            Number b = nf.parse(""4.2"");
+            System.out.println(a.getClass().getSimpleName() + "" "" + b.getClass().getSimpleName());
+        } catch (ParseException e) { }
+    }
+}
+
+What is the result?",Long Double,Integer Double,Double Double,Long Float
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat de = NumberFormat.getNumberInstance(Locale.GERMANY);
+        try {
+            System.out.println(de.parse(""1.234,56"") + "" "" + de.parse(""1,5""));
+        } catch (ParseException e) {
+            System.out.println(""error"");
+        }
+    }
+}
+
+What is the result?",1234.56 1.5,1.234 1,error,1234.56 15
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat us = NumberFormat.getNumberInstance(Locale.US);
+        try {
+            System.out.println(us.parse(""1.234,56""));
+        } catch (ParseException e) {
+            System.out.println(""error"");
+        }
+    }
+}
+
+What is the result?","1.234, because parsing stops at the comma after the decimal part",1234.56,error,1.23456
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat cf = NumberFormat.getCurrencyInstance(Locale.US);
+        try {
+            System.out.println(cf.parse(""$1,050.25"") + "" "");
+            System.out.println(cf.parse(""1050.25""));
+        } catch (ParseException e) {
+            System.out.println(""error"");
+        }
+    }
+}
+
+What is the result?","1050.25 then error, because a US currency string needs the $ symbol",1050.25 then 1050.25,error,"$1,050.25 then error"
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat pf = NumberFormat.getPercentInstance(Locale.US);
+        try {
+            System.out.println(pf.parse(""45%""));
+        } catch (ParseException e) {
+            System.out.println(""error"");
+        }
+    }
+}
+
+What is the result?",0.45,45,45%,error
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat c = NumberFormat.getCompactNumberInstance(Locale.US, NumberFormat.Style.SHORT);
+        NumberFormat l = NumberFormat.getCompactNumberInstance(Locale.US, NumberFormat.Style.LONG);
+        System.out.println(c.format(1_250_000) + "" "" + l.format(1_250_000) + "" "" + c.format(999));
+    }
+}
+
+What is the result?",1M 1 million 999,1.25M 1.25 million 999,1M 1 million 1K,"1,250,000 1 million 999"
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat c = NumberFormat.getCompactNumberInstance(Locale.US, NumberFormat.Style.SHORT);
+        c.setMaximumFractionDigits(1);
+        System.out.println(c.format(1_250_000) + "" "" + c.format(15_300));
+    }
+}
+
+What is the result?",1.2M 15.3K,1.3M 15.3K,1M 15K,1.25M 15.3K
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        DecimalFormat df = new DecimalFormat(""#,##0.00"");
+        System.out.println(df.format(1234.5) + "" "" + df.format(0.5) + "" "" + df.format(7));
+    }
+}
+
+What is the result?","1,234.50 0.50 7.00","1,234.5 .5 7",1234.50 0.50 7.00,"1,234.50 .50 7.00"
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        DecimalFormat df = new DecimalFormat(""###.##"");
+        System.out.println(df.format(3.0) + "" "" + df.format(0.5) + "" "" + df.format(123.456));
+    }
+}
+
+What is the result?",3 0.5 123.46,3 .5 123.46,3.00 0.50 123.46,3.0 0.5 123.45
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        DecimalFormat df = new DecimalFormat(""000.00"");
+        System.out.println(df.format(3.14159) + "" "" + df.format(1234.5));
+    }
+}
+
+What is the result?",003.14 1234.50,3.14 1234.50,003.14 234.50,"003.14 1,234.50"
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        DecimalFormat df = new DecimalFormat(""0.0%"");
+        System.out.println(df.format(0.1234));
+    }
+}
+
+What is the result?",12.3%,0.1%,12%,0.1234%
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        DecimalFormat df = new DecimalFormat(""$#,##0.00;($#,##0.00)"");
+        System.out.println(df.format(1500) + "" "" + df.format(-42.5));
+    }
+}
+
+What is the result?","$1,500.00 ($42.50)","$1,500.00 -$42.50",$1500.00 ($42.50),Compilation error
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        DecimalFormat df = new DecimalFormat(""0.###E0"");
+        System.out.println(df.format(123456));
+    }
+}
+
+What is the result?",1.235E5,123456,1.23456E5,12.346E4
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        DecimalFormat df = new DecimalFormat(""#,##0.00"", DecimalFormatSymbols.getInstance(Locale.GERMANY));
+        System.out.println(df.format(1234.5));
+    }
+}
+
+What is the result?","1.234,50","1,234.50","1234,50",1.234.50
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        DecimalFormatSymbols s = DecimalFormatSymbols.getInstance(Locale.GERMANY);
+        System.out.println(s.getDecimalSeparator() + "" "" + s.getGroupingSeparator());
+    }
+}
+
+What is the result?",", .",". ,",", ,",. .
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        DecimalFormat df = new DecimalFormat(""#,##0.0#"");
+    }
+}
+
+What is the result?",It compiles and creates a pattern that shows one or two decimal places,Compilation error,An IllegalArgumentException is thrown,A ParseException is thrown
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        DecimalFormat df = new DecimalFormat(""#,##0.0.0"");
+    }
+}
+
+What is the result?","An IllegalArgumentException is thrown, because the pattern has two decimal points",It formats with three decimals,Compilation error,A ParseException is thrown
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Currency usd = Currency.getInstance(Locale.US);
+        Currency jpy = Currency.getInstance(""JPY"");
+        System.out.println(usd.getCurrencyCode() + "" "" + usd.getSymbol(Locale.US) + "" "" + usd.getDefaultFractionDigits() + "" "" + jpy.getDefaultFractionDigits());
+    }
+}
+
+What is the result?",USD $ 2 0,US $ 2 2,USD $ 2 2,USD dollar 2 0
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Currency c = Currency.getInstance(""ABC"");
+    }
+}
+
+What is the result?","An IllegalArgumentException is thrown, because ABC is not an ISO 4217 code",A Currency named ABC is created,Compilation error,c is null
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+        nf.setCurrency(Currency.getInstance(""EUR""));
+        System.out.println(nf.format(10).startsWith(""€"") + "" "" + nf.getCurrency().getCurrencyCode());
+    }
+}
+
+What is the result?","true EUR, because the US layout is kept but the euro symbol is used",false USD,false EUR,true USD
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat jp = NumberFormat.getCurrencyInstance(Locale.JAPAN);
+        System.out.println(jp.getMaximumFractionDigits() + "" "" + jp.getCurrency().getCurrencyCode());
+    }
+}
+
+What is the result?",0 JPY,2 JPY,0 YEN,2 USD
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat de = NumberFormat.getCurrencyInstance(Locale.GERMANY);
+        String s = de.format(1234.5);
+        System.out.println(s.startsWith(""1.234,50"") + "" "" + s.endsWith(""€"") + "" "" + (int) s.charAt(8));
+    }
+}
+
+What is the result?","true true 160, because the space before the euro sign is a no-break space (U+00A0)",true true 32,false true 160,true false 32
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(String.format(Locale.US, ""%,d %.1f %08.2f %+d"", 1234567, 2.25, 3.14159, 5));
+    }
+}
+
+What is the result?","1,234,567 2.3 00003.14 +5","1,234,567 2.2 00003.14 +5",1234567 2.3 3.14 5,"1,234,567 2.3 00003.142 +5"
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(String.format(Locale.GERMANY, ""%.2f"", 0.5) + "" "" + String.format(Locale.ROOT, ""%.2f"", 0.5));
+    }
+}
+
+What is the result?","0,50 0.50",0.50 0.50,"0,50 0,50","0.50 0,50"
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getInstance(Locale.US);
+        NumberFormat nn = NumberFormat.getNumberInstance(Locale.US);
+        System.out.println(nf.format(1234.5678) + "" "" + nn.format(1234.5678));
+    }
+}
+
+What is the result?","1,234.568 1,234.568","1,234.5678 1,234.568","1,234.57 1,234.568","1234.568 1,234.568"
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+        System.out.println(nf.format(new java.math.BigDecimal(""19.995"")) + "" "" + nf.format(new java.math.BigDecimal(""19.985"")));
+    }
+}
+
+What is the result?",$20.00 $19.98,$20.00 $19.99,$19.99 $19.98,$19.995 $19.985
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getNumberInstance(Locale.US);
+        nf.setParseIntegerOnly(true);
+        try {
+            System.out.println(nf.parse(""12.99""));
+        } catch (ParseException e) { System.out.println(""error""); }
+    }
+}
+
+What is the result?",12,12.99,13,error
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        NumberFormat nf = NumberFormat.getNumberInstance(Locale.US);
+        nf.setMinimumIntegerDigits(3);
+        System.out.println(nf.format(7) + "" "" + nf.format(0.5));
+    }
+}
+
+What is the result?",007 000.5,7 0.5,007 0.5,007 .5
+Which statement about getCurrencyInstance(locale) is true?,"The locale determines both the currency (from the country) and the layout, such as symbol position, separators and fraction digits",The locale only affects the decimal separator,It always formats in US dollars,It needs a Currency argument as well
+Why should money amounts usually be stored as BigDecimal rather than double before formatting?,"double cannot represent most decimal fractions exactly, so sums can be slightly off, while BigDecimal is exact",NumberFormat cannot format double values,double cannot hold negative values,BigDecimal is faster
+"Which statement about formatting with a Locale that has only a language, such as Locale.FRENCH, using getCurrencyInstance is true?","The currency cannot be determined from a language alone, so the generic currency sign or code XXX is used",It always uses euros,It throws an exception,It uses US dollars
+What does DecimalFormatSymbols provide?,"The locale-specific symbols used by DecimalFormat, such as the decimal separator, grouping separator, minus sign and percent sign",A list of available currencies,The rounding mode,The text of translated messages
+"In a DecimalFormat pattern such as ""#,##0.00;(#,##0.00)"", what does the part after the semicolon do?",It defines the subpattern for negative numbers,It defines the pattern for zero,It is a comment,It defines the parse pattern
+What does java.text.MessageFormat do?,It builds messages by inserting formatted arguments into a pattern with numbered placeholders such as {0} and {1},It translates messages into other languages,It formats only dates,It parses property files
+"Which locale does the static MessageFormat.format(pattern, args...) use?",The default FORMAT locale,Always Locale.US,Locale.ROOT,The locale encoded in the pattern
+How do you format a message for a specific locale with MessageFormat?,"Create new MessageFormat(pattern, locale) and call format(arguments)","Call MessageFormat.format(locale, pattern, args)",Pass the locale as argument {0},Set the locale on the String
+What is the form of a MessageFormat placeholder that specifies a format type and style?,"{index,type,style}, for example {0,number,currency} or {1,date,short}",{type:index:style},%index$type,${index.type.style}
+Which format types can appear in a MessageFormat placeholder?,"number, date, time and choice","string, int and double","currency, percent and text",Any class name
+How do you include a literal single quote (apostrophe) in a MessageFormat pattern?,"Write two single quotes, ''",Escape it as \',Write it once; it is printed as is,Use {'}
+How do you include a literal { character in a MessageFormat pattern?,"Put it in single quotes, as '{'",Escape it as \{,Double it as {{,It cannot be included
+Why is MessageFormat preferred over string concatenation for translatable messages?,"Translators can reorder the placeholders in each language's pattern without changing code, and arguments are formatted for the locale",It is faster than concatenation,It translates the arguments automatically,It checks the spelling of the message
+Which statement about MessageFormat placeholders and java.time objects such as LocalDate is true?,"The date and time format types expect java.util.Date; to show a LocalDate, format it first with DateTimeFormatter and pass the String","{0,date} formats any java.time object",LocalDate is converted to Date automatically,MessageFormat cannot format any dates
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""{0} has {1} items"", ""Ann"", 3);
+        System.out.println(s);
+    }
+}
+
+What is the result?",Ann has 3 items,{0} has {1} items,Ann has {1} items,Compilation error
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""{1} before {0}"", ""first"", ""second"");
+        System.out.println(s);
+    }
+}
+
+What is the result?",second before first,first before second,{1} before {0},An IllegalArgumentException is thrown
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""{0} and {0} again"", ""echo"");
+        System.out.println(s);
+    }
+}
+
+What is the result?",echo and echo again,echo and {0} again,An IllegalArgumentException is thrown,echo and again
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""{0} and {1}"", ""only one"");
+        System.out.println(s);
+    }
+}
+
+What is the result?",only one and {1},only one and null,An IllegalArgumentException is thrown,only one and
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""Just {0}"", ""a"", ""b"", ""c"");
+        System.out.println(s);
+    }
+}
+
+What is the result?","Just a, because extra arguments are ignored",Just a b c,An IllegalArgumentException is thrown,Just abc
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""Total: {0}"", 1234567);
+        System.out.println(s);
+    }
+}
+
+What is the result?","Total: 1,234,567, because numbers are formatted for the locale",Total: 1234567,Total: 1.234.567,Total: {0}
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""Year: {0}"", 2025);
+        System.out.println(s);
+    }
+}
+
+What is the result?","Year: 2,025",Year: 2025,Year: {0},An IllegalArgumentException is thrown
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""Year: {0,number,#}"", 2025);
+        System.out.println(s);
+    }
+}
+
+What is the result?",Year: 2025,"Year: 2,025",Year: #,An IllegalArgumentException is thrown
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""Year: {0}"", String.valueOf(2025));
+        System.out.println(s);
+    }
+}
+
+What is the result?","Year: 2025, because a String argument is inserted as is","Year: 2,025",Year: {0},An IllegalArgumentException is thrown
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""{0,number,integer} | {1,number,percent} | {2,number,currency}"", 7.6, 0.25, 3.5);
+        System.out.println(s);
+    }
+}
+
+What is the result?",8 | 25% | $3.50,7 | 25% | $3.50,7.6 | 0.25 | 3.5,8 | 0.25% | $3.5
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""{0,number,#.##}"", 3.14159);
+        System.out.println(s);
+    }
+}
+
+What is the result?",3.14,3.14159,3,#.##
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""It's {0}"", ""late"");
+        System.out.println(s);
+    }
+}
+
+What is the result?","Its {0}, because the single quote starts a quoted section",It's late,Its late,An IllegalArgumentException is thrown
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""It''s {0}"", ""late"");
+        System.out.println(s);
+    }
+}
+
+What is the result?",It's late,It''s late,Its late,Its {0}
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""Use '{0}' for {0}"", ""x"");
+        System.out.println(s);
+    }
+}
+
+What is the result?",Use {0} for x,Use 'x' for x,Use x for x,Use '{0}' for x
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""Hello {0"", ""x"");
+    }
+}
+
+What is the result?","An IllegalArgumentException is thrown, because the placeholder is not closed",Hello x,Hello {0,Compilation error
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""Hello {name}"", ""x"");
+    }
+}
+
+What is the result?","An IllegalArgumentException is thrown, because placeholders must be numbers",Hello x,Hello {name},Compilation error
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""{0,currency}"", 5);
+    }
+}
+
+What is the result?","An IllegalArgumentException is thrown, because currency is a style of the number type, not a type",$5.00,5,Compilation error
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        MessageFormat mf = new MessageFormat(""{0,number} / {1,number,#,##0.00}"", Locale.GERMANY);
+        System.out.println(mf.format(new Object[] { 1234.5, 9876.5 }));
+    }
+}
+
+What is the result?","1.234,5 / 9.876,50","1,234.5 / 9,876.50","1234,5 / 9876,50","1.234,5 / 9,876.50"
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        MessageFormat mf = new MessageFormat(""{0,number,currency}"", Locale.UK);
+        System.out.println(mf.format(new Object[] { 12.5 }).endsWith(""12.50"") + "" "" + mf.getLocale());
+    }
+}
+
+What is the result?",true en_GB,false en_GB,true en_US,false en_US
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String pattern = ""There {0,choice,0#are no files|1#is one file|1<are {0,number,integer} files}."";
+        System.out.println(MessageFormat.format(pattern, 0));
+        System.out.println(MessageFormat.format(pattern, 1));
+        System.out.println(MessageFormat.format(pattern, 1273));
+    }
+}
+
+What is the result?","There are no files. There is one file. There are 1,273 files.",There are no files. There is one file. There are 1273 files.,"There are 0 files. There are 1 files. There are 1,273 files.",An IllegalArgumentException is thrown
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String pattern = ""{0,choice,0#cold|15#mild|25#hot}"";
+        System.out.println(MessageFormat.format(pattern, 10) + "" "" + MessageFormat.format(pattern, 15) + "" "" + MessageFormat.format(pattern, 30) + "" "" + MessageFormat.format(pattern, -5));
+    }
+}
+
+What is the result?",cold mild hot cold,cold cold mild cold,cold mild hot An exception,mild mild hot cold
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        ChoiceFormat cf = new ChoiceFormat(new double[] { 0, 1, 2 }, new String[] { ""none"", ""one"", ""many"" });
+        System.out.println(cf.format(0) + "" "" + cf.format(1) + "" "" + cf.format(5) + "" "" + cf.format(1.5));
+    }
+}
+
+What is the result?",none one many one,none one many many,none one many An exception,none one none one
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        Date epoch = new Date(0L);
+        TimeZone.setDefault(TimeZone.getTimeZone(""UTC""));
+        System.out.println(new MessageFormat(""{0,date,yyyy-MM-dd}"", Locale.US).format(new Object[] { epoch }));
+    }
+}
+
+What is the result?",1970-01-01,1969-12-31,An IllegalArgumentException is thrown,"{0,date,yyyy-MM-dd}"
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        TimeZone.setDefault(TimeZone.getTimeZone(""UTC""));
+        System.out.println(MessageFormat.format(""{0,date,long}"", new Date(0L)));
+    }
+}
+
+What is the result?","January 1, 1970",1/1/70,"Jan 1, 1970",1970-01-01
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""{0,date,short}"", java.time.LocalDate.of(2025, 1, 5));
+    }
+}
+
+What is the result?","An IllegalArgumentException is thrown, because the date type needs a java.util.Date",1/5/25,2025-01-05,Compilation error
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        var d = java.time.LocalDate.of(2025, 1, 5);
+        var f = java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.LONG).withLocale(Locale.US);
+        System.out.println(MessageFormat.format(""Due on {0}"", f.format(d)));
+    }
+}
+
+What is the result?","Due on January 5, 2025",Due on 2025-01-05,Due on 1/5/25,An IllegalArgumentException is thrown
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        MessageFormat mf = new MessageFormat(""{0} is {1,number,integer} years old"");
+        try {
+            Object[] parts = mf.parse(""Ann is 30 years old"");
+            System.out.println(parts[0] + "" "" + parts[1].getClass().getSimpleName());
+        } catch (ParseException e) {
+            System.out.println(""error"");
+        }
+    }
+}
+
+What is the result?",Ann Long,Ann Integer,Ann String,error
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""{0}"", (Object) null);
+        System.out.println(s);
+    }
+}
+
+What is the result?",null,{0},An empty line,A NullPointerException is thrown
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = MessageFormat.format(""{0} {1}"", new Object[] { ""a"", ""b"" });
+        System.out.println(s);
+    }
+}
+
+What is the result?",a b,[Ljava.lang.Object;@<hash> {1},{0} {1},Compilation error
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = String.format(""%s has %d items"", ""Ann"", 3) + "" | "" + ""%s costs %.2f"".formatted(""pen"", 1.5);
+        System.out.println(s);
+    }
+}
+
+What is the result?",Ann has 3 items | pen costs 1.50,Ann has 3 items | pen costs 1.5,{0} has {1} items | pen costs 1.50,"Compilation error, because formatted is not a String method"
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = String.format(""%2$s %1$s"", ""world"", ""hello"");
+        System.out.println(s);
+    }
+}
+
+What is the result?",hello world,world hello,%2$s %1$s,An IllegalFormatException is thrown
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = String.format(""%d"", 3.5);
+    }
+}
+
+What is the result?",An IllegalFormatConversionException is thrown,3,4,Compilation error
+"Given:
+import java.text.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String s = String.format(""%s and %s"", ""one"");
+    }
+}
+
+What is the result?",A MissingFormatArgumentException is thrown,one and null,one and %s,Compilation error
+Which statement compares MessageFormat with String.format?,"MessageFormat uses {n} placeholders with format types and is designed for localized, translatable patterns; String.format uses % conversions such as %s and %.2f",They use the same placeholder syntax,String.format cannot use a Locale,MessageFormat cannot format numbers
+Which statement about storing MessageFormat patterns in resource bundles is true?,"Each locale's bundle can hold its own pattern, with placeholders in the order that suits the language, and the code passes the same arguments",Patterns must be hard-coded in Java source,Each placeholder must appear in the same order in every language,Resource bundles cannot hold patterns with braces
+Which methods create a DateTimeFormatter that uses a locale's own date conventions instead of a fixed pattern?,"DateTimeFormatter.ofLocalizedDate, ofLocalizedTime and ofLocalizedDateTime with a FormatStyle",DateTimeFormatter.ofPattern only,DateTimeFormatter.ISO_LOCAL_DATE,LocalDate.toString()
+"What are the four FormatStyle values, from shortest to longest?","SHORT, MEDIUM, LONG and FULL","TINY, SHORT, LONG and FULL","SHORT, NORMAL, LONG and VERBOSE","NUMERIC, TEXT, LONG and FULL"
+Which locale does DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM) use if withLocale is not called?,The default FORMAT locale,Locale.US,Locale.ROOT,The locale of the date object
+"Which locale does DateTimeFormatter.ofPattern(""MMMM d"") use for month names?","The default FORMAT locale, unless ofPattern(pattern, locale) or withLocale is used",Always English,Locale.ROOT,The locale of the operating system's calendar app
+Which statement about the predefined ISO formatters such as DateTimeFormatter.ISO_LOCAL_DATE is true?,They produce the same ISO 8601 output regardless of the locale,They follow the default locale,They use the US date order,They cannot parse text
+Why does formatting a LocalTime with ofLocalizedTime(FormatStyle.FULL) or LONG throw an exception in many locales?,"Those styles include a time-zone name, and a LocalTime has no zone",FULL style is not supported for times,LocalTime cannot be formatted,The default locale has no time format
+Which statement about DateTimeFormatter objects is true?,"They are immutable and thread-safe, and methods such as withLocale return a new formatter",They are mutable like SimpleDateFormat,withLocale changes the formatter in place,They must be created once per thread
+Which statement about java.text.SimpleDateFormat compared with DateTimeFormatter is true?,"SimpleDateFormat is mutable and not thread-safe, while DateTimeFormatter is immutable and thread-safe",Both are thread-safe,SimpleDateFormat works with LocalDate,DateTimeFormatter works only with java.util.Date
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        LocalDate d = LocalDate.of(2025, 1, 5);
+        for (FormatStyle s : FormatStyle.values()) {
+            System.out.println(DateTimeFormatter.ofLocalizedDate(s).withLocale(Locale.US).format(d));
+        }
+    }
+}
+
+What is the result?","Sunday, January 5, 2025 / January 5, 2025 / Jan 5, 2025 / 1/5/25, one per line","1/5/25 / Jan 5, 2025 / January 5, 2025 / Sunday, January 5, 2025, one per line",2025-01-05 four times,Compilation error
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        LocalDate d = LocalDate.of(2025, 1, 5);
+        System.out.println(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(Locale.US).format(d) + "" | ""
+            + DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(Locale.UK).format(d));
+    }
+}
+
+What is the result?",1/5/25 | 05/01/2025,1/5/25 | 1/5/25,05/01/2025 | 1/5/25,2025-01-05 | 2025-01-05
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        LocalDate d = LocalDate.of(2025, 1, 5);
+        System.out.println(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.GERMANY).format(d) + "" | ""
+            + DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(Locale.GERMANY).format(d));
+    }
+}
+
+What is the result?",05.01.2025 | 5. Januar 2025,"01.05.2025 | January 5, 2025",5.1.2025 | 5 Januar 2025,05/01/2025 | 5. Januar 2025
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        LocalDate d = LocalDate.of(2025, 1, 5);
+        System.out.println(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(Locale.GERMANY).format(d));
+    }
+}
+
+What is the result?","Sonntag, 5. Januar 2025","Sunday, January 5, 2025","So, 05.01.2025",5. Januar 2025
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        LocalDate d = LocalDate.of(2025, 1, 5);
+        System.out.println(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(Locale.FRANCE).format(d) + "" | ""
+            + DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.UK).format(d));
+    }
+}
+
+What is the result?",5 janvier 2025 | 5 Jan 2025,"janvier 5, 2025 | Jan 5, 2025",5 Janvier 2025 | 5 January 2025,05/01/2025 | 05/01/2025
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        LocalTime t = LocalTime.of(15, 30);
+        System.out.println(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(Locale.GERMANY).format(t) + "" | ""
+            + DateTimeFormatter.ofLocalizedTime(FormatStyle.MEDIUM).withLocale(Locale.GERMANY).format(t));
+    }
+}
+
+What is the result?",15:30 | 15:30:00,3:30 PM | 3:30:00 PM,15.30 | 15.30.00,15:30 | 15:30
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        LocalTime t = LocalTime.of(15, 30);
+        System.out.println(DateTimeFormatter.ofLocalizedTime(FormatStyle.FULL).withLocale(Locale.US).format(t));
+    }
+}
+
+What is the result?","A DateTimeException is thrown, because the FULL style needs a time zone",3:30:00 PM,3:30:00 PM Coordinated Universal Time,15:30
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        ZonedDateTime z = ZonedDateTime.of(2025, 1, 5, 15, 30, 0, 0, ZoneId.of(""Europe/Berlin""));
+        String s = DateTimeFormatter.ofLocalizedTime(FormatStyle.LONG).withLocale(Locale.GERMANY).format(z);
+        System.out.println(s);
+    }
+}
+
+What is the result?",15:30:00 MEZ,15:30:00 CET,A DateTimeException is thrown,15:30 Europe/Berlin
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        LocalDate d = LocalDate.of(2025, 1, 5);
+        System.out.println(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT).withLocale(Locale.US).format(d));
+    }
+}
+
+What is the result?","An UnsupportedTemporalTypeException is thrown, because a LocalDate has no time fields","1/5/25, 12:00 AM",1/5/25,Compilation error
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        LocalDateTime dt = LocalDateTime.of(2025, 1, 5, 15, 30);
+        System.out.println(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(Locale.GERMANY).format(dt));
+    }
+}
+
+What is the result?","05.01.2025, 15:30",05.01.2025 15:30:00,"5. Januar 2025, 15:30","Compilation error, because only one style can be given"
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        LocalDate d = LocalDate.of(2025, 1, 5);
+        System.out.println(DateTimeFormatter.ofPattern(""EEEE d MMMM yyyy"", Locale.FRANCE).format(d) + "" | ""
+            + DateTimeFormatter.ofPattern(""EEEE d MMMM yyyy"", Locale.GERMANY).format(d));
+    }
+}
+
+What is the result?",dimanche 5 janvier 2025 | Sonntag 5 Januar 2025,Sunday 5 January 2025 | Sunday 5 January 2025,Dimanche 5 Janvier 2025 | Sonntag 5 Januar 2025,dimanche 5 janvier 2025 | sonntag 5 januar 2025
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        Locale.setDefault(Locale.Category.FORMAT, Locale.GERMANY);
+        LocalDate d = LocalDate.of(2025, 1, 5);
+        System.out.println(DateTimeFormatter.ofPattern(""EEE, d MMM"").format(d));
+    }
+}
+
+What is the result?","So., 5 Jan., because the pattern uses the default FORMAT locale","Sun, 5 Jan","Sunday, 5 January","So, 5 Januar"
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        LocalTime t = LocalTime.of(15, 30);
+        System.out.println(DateTimeFormatter.ofPattern(""h:mm a"", Locale.US).format(t) + "" | "" + DateTimeFormatter.ofPattern(""HH:mm"", Locale.US).format(t));
+    }
+}
+
+What is the result?",3:30 PM | 15:30,15:30 PM | 15:30,3:30 PM | 03:30,3:30 pm | 15:30
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        LocalDate d = LocalDate.of(2025, 1, 5);
+        System.out.println(DateTimeFormatter.ISO_LOCAL_DATE.withLocale(Locale.GERMANY).format(d) + "" "" + d);
+    }
+}
+
+What is the result?",2025-01-05 2025-01-05,05.01.2025 2025-01-05,2025-01-05 05.01.2025,5. Januar 2025 2025-01-05
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        DateTimeFormatter f = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM);
+        DateTimeFormatter g = f.withLocale(Locale.GERMANY);
+        LocalDate d = LocalDate.of(2025, 1, 5);
+        System.out.println(f.format(d) + "" | "" + g.format(d) + "" | "" + (f == g));
+    }
+}
+
+What is the result?","Jan 5, 2025 | 05.01.2025 | false",05.01.2025 | 05.01.2025 | true,"Jan 5, 2025 | Jan 5, 2025 | false","Jan 5, 2025 | 05.01.2025 | true"
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        DateTimeFormatter f = DateTimeFormatter.ofPattern(""d MMMM yyyy"", Locale.GERMANY);
+        LocalDate d = LocalDate.parse(""5 Januar 2025"", f);
+        System.out.println(d);
+    }
+}
+
+What is the result?",2025-01-05,5 Januar 2025,A DateTimeParseException is thrown,2025-05-01
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        DateTimeFormatter f = DateTimeFormatter.ofPattern(""d MMMM yyyy"", Locale.GERMANY);
+        LocalDate d = LocalDate.parse(""5 January 2025"", f);
+    }
+}
+
+What is the result?","A DateTimeParseException is thrown, because the month name must be German",d is 2025-01-05,d is null,Compilation error
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        DateTimeFormatter f = DateTimeFormatter.ofPattern(""d MMM yyyy"", Locale.US);
+        LocalDate d = LocalDate.parse(""5 jan 2025"", f);
+    }
+}
+
+What is the result?","A DateTimeParseException is thrown, because parsing text is case-sensitive by default",d is 2025-01-05,d is null,Compilation error
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        DateTimeFormatter f = new DateTimeFormatterBuilder().parseCaseInsensitive().appendPattern(""d MMM yyyy"").toFormatter(Locale.US);
+        System.out.println(LocalDate.parse(""5 JAN 2025"", f));
+    }
+}
+
+What is the result?",2025-01-05,A DateTimeParseException is thrown,5 JAN 2025,Compilation error
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        DateTimeFormatter f = DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(Locale.US);
+        System.out.println(LocalDate.parse(""1/5/25"", f));
+    }
+}
+
+What is the result?",2025-01-05,2025-05-01,0025-01-05,A DateTimeParseException is thrown
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        DateTimeFormatter f = DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(Locale.UK);
+        System.out.println(LocalDate.parse(""05/01/2025"", f));
+    }
+}
+
+What is the result?",2025-01-05,2025-05-01,A DateTimeParseException is thrown,0025-01-05
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        System.out.println(DayOfWeek.MONDAY.getDisplayName(TextStyle.FULL, Locale.GERMANY) + "" ""
+            + DayOfWeek.MONDAY.getDisplayName(TextStyle.SHORT, Locale.US) + "" ""
+            + Month.MARCH.getDisplayName(TextStyle.FULL, Locale.FRANCE));
+    }
+}
+
+What is the result?",Montag Mon mars,Monday Mon March,Montag Mo Mars,MONDAY MON MARCH
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        System.out.println(Month.JANUARY.getDisplayName(TextStyle.NARROW, Locale.US) + Month.JUNE.getDisplayName(TextStyle.NARROW, Locale.US) + Month.JULY.getDisplayName(TextStyle.NARROW, Locale.US));
+    }
+}
+
+What is the result?",JJJ,JanJunJul,January June July,1 6 7
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        System.out.println(java.time.temporal.WeekFields.of(Locale.US).getFirstDayOfWeek() + "" ""
+            + java.time.temporal.WeekFields.of(Locale.GERMANY).getFirstDayOfWeek());
+    }
+}
+
+What is the result?",SUNDAY MONDAY,MONDAY MONDAY,SUNDAY SUNDAY,MONDAY SUNDAY
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        LocalDate d = LocalDate.of(2025, 1, 5);
+        int us = d.get(java.time.temporal.WeekFields.of(Locale.US).dayOfWeek());
+        int de = d.get(java.time.temporal.WeekFields.of(Locale.GERMANY).dayOfWeek());
+        System.out.println(us + "" "" + de);
+    }
+}
+
+What is the result?","1 7, because Sunday is the first day of the week in the US and the seventh in Germany",7 7,1 1,7 1
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        ZonedDateTime z = ZonedDateTime.of(2025, 7, 1, 12, 0, 0, 0, ZoneId.of(""America/New_York""));
+        System.out.println(DateTimeFormatter.ofPattern(""zzzz"", Locale.US).format(z) + "" | "" + DateTimeFormatter.ofPattern(""z"", Locale.US).format(z));
+    }
+}
+
+What is the result?",Eastern Daylight Time | EDT,Eastern Standard Time | EST,America/New_York | ET,EDT | Eastern Daylight Time
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        ZonedDateTime z = ZonedDateTime.of(2025, 1, 15, 12, 0, 0, 0, ZoneId.of(""Europe/Paris""));
+        System.out.println(DateTimeFormatter.ofPattern(""zzzz"", Locale.FRANCE).format(z) + "" | "" + DateTimeFormatter.ofPattern(""zzzz"", Locale.US).format(z));
+    }
+}
+
+What is the result?",heure normale d’Europe centrale | Central European Standard Time,Central European Standard Time | Central European Standard Time,CET | CET,Europe/Paris | Europe/Paris
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        LocalDate d = LocalDate.of(2025, 1, 5);
+        var legacy = java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG, Locale.GERMANY);
+        Date date = Date.from(d.atStartOfDay(ZoneId.systemDefault()).toInstant());
+        System.out.println(legacy.format(date));
+    }
+}
+
+What is the result?",5. Januar 2025,"January 5, 2025",05.01.2025,A ClassCastException is thrown
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        var legacy = new java.text.SimpleDateFormat(""EEEE"", Locale.FRANCE);
+        legacy.setTimeZone(TimeZone.getTimeZone(""UTC""));
+        System.out.println(legacy.format(new Date(0L)));
+    }
+}
+
+What is the result?",jeudi,Thursday,Jeudi,mercredi
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        DateTimeFormatter f = DateTimeFormatter.ofPattern(""dd.MM.yyyy"");
+        System.out.println(LocalDate.parse(""31.02.2025"", f));
+    }
+}
+
+What is the result?","2025-02-28, because the default SMART resolver adjusts an invalid day of month",A DateTimeParseException is thrown,2025-03-03,2025-02-31
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        DateTimeFormatter f = DateTimeFormatter.ofPattern(""dd.MM.uuuu"").withResolverStyle(ResolverStyle.STRICT);
+        System.out.println(LocalDate.parse(""31.02.2025"", f));
+    }
+}
+
+What is the result?",A DateTimeParseException is thrown,2025-02-28,2025-03-03,2025-02-31
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        LocalDate d = LocalDate.of(2025, 3, 9);
+        DateTimeFormatter f = DateTimeFormatter.ofPattern(""MMM d"", Locale.US);
+        DateTimeFormatter g = DateTimeFormatter.ofPattern(""MMM d"", Locale.GERMANY);
+        System.out.println(f.format(d) + "" | "" + g.format(d));
+    }
+}
+
+What is the result?",Mar 9 | März 9,Mar 9 | Mar 9,March 9 | März 9,Mar 9 | 9 März
+"Given:
+import java.time.*;
+import java.time.format.*;
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        LocalDate d = LocalDate.of(2025, 1, 5);
+        System.out.println(DateTimeFormatter.ofPattern(""'Week' w 'of' YYYY"", Locale.US).format(d) + "" | ""
+            + DateTimeFormatter.ofPattern(""'Week' w 'of' YYYY"", Locale.GERMANY).format(d));
+    }
+}
+
+What is the result?","Week 2 of 2025 | Week 1 of 2025, because week numbering depends on the locale",Week 1 of 2025 | Week 1 of 2025,Week 2 of 2025 | Week 2 of 2025,Week 1 of 2025 | Week 2 of 2025
+Which statement about the pattern letters M and L in DateTimeFormatter is true?,M is the month in the format (context) form and L is the stand-alone form; some languages use different words for each,M is minutes and L is months,They are identical in every locale,L means the last day of the month
+"Which pattern letter gives the localized day-of-week name, such as Monday or Montag?",E (for example EEEE for the full name),D,d,W
+Which statement about the 'a' pattern letter is true?,"It prints the localized AM/PM marker, for example AM or PM in English",It prints the year,It prints the time zone,It prints the abbreviated month
+Why might code that parses times formatted by an older JDK fail on JDK 20 or later with US English locale data?,"CLDR 42 changed the space before AM and PM to a narrow no-break space, so text with an ordinary space no longer matches the localized pattern",JDK 20 removed AM and PM markers,JDK 20 switched the US to a 24-hour clock,JDK 20 requires a time zone for all times
+Which statement about FormatStyle.SHORT dates in different locales is true?,"The order of day, month and year and the separators depend on the locale, so 1/5/25 in the US is 05/01/2025 in the UK",SHORT always prints yyyy-MM-dd,SHORT always uses the US order,SHORT dates cannot be parsed
+How do you get a formatter that uses German conventions from an existing formatter f?,"f.withLocale(Locale.GERMANY), which returns a new formatter",f.setLocale(Locale.GERMANY),"Locale.setFormatter(f, Locale.GERMANY)","new DateTimeFormatter(f, Locale.GERMANY)"
+Which statement about time-zone names printed with the pattern letter z is true?,"They are localized, so the same zone has different names in different locales, such as MEZ in German and CET in English",They are always the region ID such as Europe/Berlin,They are always the UTC offset,They are not affected by the locale
+Which class provides locale-specific week rules such as the first day of the week and the minimal days in the first week?,java.time.temporal.WeekFields,java.util.Locale,java.time.DayOfWeek,java.time.format.FormatStyle
+"What does TextStyle control in methods such as Month.getDisplayName(TextStyle, Locale)?","Whether the name is full, short or narrow (and the stand-alone variants), such as January, Jan or J",The case of the text,The font,The language of the name
