@@ -1,0 +1,6016 @@
+Question,Correct Answer,Wrong Answer 1,Wrong Answer 2,Wrong Answer 3
+"Given:
+final class AppConfig {
+    private static final AppConfig INSTANCE = new AppConfig();
+    private final Properties props = new Properties();
+
+    private AppConfig() { props.setProperty(""mode"", ""prod""); }
+
+    static AppConfig getInstance() { return INSTANCE; }
+
+    String get(String key) { return props.getProperty(key); }
+}
+
+Which design pattern does this code show?",Singleton,Multiton,Factory Method,Prototype
+"Given:
+class PrintSpooler {
+    private static PrintSpooler spooler;
+
+    private PrintSpooler() { }
+
+    static synchronized PrintSpooler getSpooler() {
+        if (spooler == null) {
+            spooler = new PrintSpooler();
+        }
+        return spooler;
+    }
+
+    void print(String doc) { System.out.println(""printing "" + doc); }
+}
+
+Which design pattern does this code show?",Singleton,Factory Method,Prototype,Flyweight
+"Given:
+class MetricsRegistry {
+    private static volatile MetricsRegistry registry;
+    private final Map<String, Long> counters = new ConcurrentHashMap<>();
+
+    private MetricsRegistry() { }
+
+    static MetricsRegistry get() {
+        MetricsRegistry r = registry;
+        if (r == null) {
+            synchronized (MetricsRegistry.class) {
+                r = registry;
+                if (r == null) {
+                    registry = r = new MetricsRegistry();
+                }
+            }
+        }
+        return r;
+    }
+
+    void increment(String name) { counters.merge(name, 1L, Long::sum); }
+}
+
+Which design pattern does this code show?",Singleton,Prototype,Flyweight,Object Pool
+"Given:
+class FontCatalog {
+    private FontCatalog() { System.out.println(""loading fonts""); }
+
+    private static class Holder {
+        static final FontCatalog CATALOG = new FontCatalog();
+    }
+
+    static FontCatalog catalog() { return Holder.CATALOG; }
+}
+
+Which design pattern does this code show?",Singleton,Flyweight,Object Pool,Builder
+"Given:
+enum IdGenerator {
+    INSTANCE;
+
+    private final AtomicLong next = new AtomicLong(1);
+
+    long nextId() { return next.getAndIncrement(); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        System.out.println(IdGenerator.INSTANCE.nextId());
+        System.out.println(IdGenerator.INSTANCE.nextId());
+    }
+}
+
+Which design pattern does this code show?",Singleton,Object Pool,Builder,Multiton
+"Given:
+class SessionClock implements Serializable {
+    public static final SessionClock CLOCK = new SessionClock();
+
+    private SessionClock() { }
+
+    long now() { return System.currentTimeMillis(); }
+
+    private Object readResolve() { return CLOCK; }
+}
+
+Which design pattern does this code show?",Singleton,Builder,Multiton,Factory Method
+"Given:
+class GameEngine {
+    private static GameEngine engine;
+
+    private GameEngine() {
+        if (engine != null) {
+            throw new IllegalStateException(""already created"");
+        }
+    }
+
+    static synchronized GameEngine engine() {
+        if (engine == null) engine = new GameEngine();
+        return engine;
+    }
+}
+
+Which design pattern does this code show?",Singleton,Multiton,Factory Method,Prototype
+"Given:
+class Settings {
+    private static final Settings CURRENT = new Settings();
+    private Settings() { }
+    static Settings current() { return CURRENT; }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Settings a = Settings.current();
+        Settings b = Settings.current();
+        System.out.println(a == b);
+    }
+}
+
+Which design pattern does the Settings class show?",Singleton,Factory Method,Prototype,Flyweight
+"Given:
+enum AuditTrail implements Consumer<String> {
+    LOG;
+
+    private final List<String> entries = Collections.synchronizedList(new ArrayList<>());
+
+    @Override
+    public void accept(String entry) { entries.add(entry); }
+
+    int size() { return entries.size(); }
+}
+
+Which design pattern does this code show?",Singleton,Prototype,Flyweight,Object Pool
+"Given:
+final class CurrencyTable {
+    private static final CurrencyTable TABLE;
+
+    static {
+        TABLE = new CurrencyTable();
+        TABLE.rates.put(""EUR"", 1.08);
+        TABLE.rates.put(""GBP"", 1.27);
+    }
+
+    private final Map<String, Double> rates = new HashMap<>();
+
+    private CurrencyTable() { }
+
+    static CurrencyTable table() { return TABLE; }
+
+    double rate(String code) { return rates.getOrDefault(code, 1.0); }
+}
+
+Which design pattern does this code show?",Singleton,Flyweight,Object Pool,Builder
+"Given:
+final class AppLogger {
+    private static AppLogger logger;
+    private final List<String> lines = new ArrayList<>();
+
+    private AppLogger() { }
+
+    static synchronized AppLogger logger() {
+        if (logger == null) logger = new AppLogger();
+        return logger;
+    }
+
+    void log(String msg) { lines.add(msg); }
+}
+
+class Checkout {
+    void pay() { AppLogger.logger().log(""paid""); }
+}
+
+class Refund {
+    void refund() { AppLogger.logger().log(""refunded""); }
+}
+
+Which design pattern does the AppLogger class show?",Singleton,Object Pool,Builder,Multiton
+"Given:
+class ClusterNode {
+    private static final AtomicReference<ClusterNode> LEADER = new AtomicReference<>();
+    private ClusterNode() { }
+
+    static ClusterNode leader() {
+        ClusterNode current = LEADER.get();
+        if (current != null) return current;
+        LEADER.compareAndSet(null, new ClusterNode());
+        return LEADER.get();
+    }
+}
+
+Which design pattern does this code show?",Singleton,Builder,Multiton,Factory Method
+"Given:
+class PrinterQueue {
+    private static PrinterQueue queue;
+    private final Deque<String> jobs = new ArrayDeque<>();
+
+    protected PrinterQueue() { }
+
+    public static PrinterQueue getQueue() {
+        if (queue == null) {
+            queue = new PrinterQueue();
+        }
+        return queue;
+    }
+
+    public void add(String job) { jobs.add(job); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        PrinterQueue.getQueue().add(""report.pdf"");
+        PrinterQueue.getQueue().add(""memo.txt"");
+    }
+}
+
+Which design pattern does this code show?",Singleton,Multiton,Factory Method,Prototype
+"Given:
+interface Button { void paint(); }
+class WinButton implements Button { public void paint() { System.out.println(""[Win]""); } }
+class HtmlButton implements Button { public void paint() { System.out.println(""<button>""); } }
+
+abstract class Dialog {
+    protected abstract Button createButton();
+
+    void render() {
+        Button ok = createButton();
+        ok.paint();
+    }
+}
+
+class WindowsDialog extends Dialog {
+    protected Button createButton() { return new WinButton(); }
+}
+
+class WebDialog extends Dialog {
+    protected Button createButton() { return new HtmlButton(); }
+}
+
+Which design pattern does this code show?",Factory Method,Abstract Factory,Builder,Prototype
+"Given:
+interface Transport { void deliver(String cargo); }
+class Truck implements Transport { public void deliver(String c) { System.out.println(""road: "" + c); } }
+class Ship implements Transport { public void deliver(String c) { System.out.println(""sea: "" + c); } }
+
+abstract class Logistics {
+    abstract Transport newTransport();
+
+    void planDelivery(String cargo) {
+        newTransport().deliver(cargo);
+    }
+}
+
+class RoadLogistics extends Logistics { Transport newTransport() { return new Truck(); } }
+class SeaLogistics extends Logistics { Transport newTransport() { return new Ship(); } }
+
+Which design pattern does this code show?",Factory Method,Builder,Prototype,Singleton
+"Given:
+interface Document { void open(); }
+class Drawing implements Document { public void open() { System.out.println(""canvas""); } }
+class Sheet implements Document { public void open() { System.out.println(""grid""); } }
+
+interface Application {
+    Document newDocument();
+
+    default Document openNew() {
+        Document d = newDocument();
+        d.open();
+        return d;
+    }
+}
+
+class DrawApp implements Application { public Document newDocument() { return new Drawing(); } }
+class SheetApp implements Application { public Document newDocument() { return new Sheet(); } }
+
+Which design pattern does this code show?",Factory Method,Prototype,Singleton,Strategy
+"Given:
+interface Meal { void prepare(); }
+class Burger implements Meal { public void prepare() { System.out.println(""grill""); } }
+class Ramen implements Meal { public void prepare() { System.out.println(""boil""); } }
+
+abstract class Restaurant {
+    protected abstract Meal createMeal();
+
+    Meal order() {
+        Meal meal = createMeal();
+        meal.prepare();
+        return meal;
+    }
+}
+
+class Diner extends Restaurant { protected Meal createMeal() { return new Burger(); } }
+class NoodleBar extends Restaurant { protected Meal createMeal() { return new Ramen(); } }
+
+Which design pattern does this code show?",Factory Method,Singleton,Strategy,Abstract Factory
+"Given:
+interface Channel { void deliver(String msg); }
+class EmailChannel implements Channel { public void deliver(String m) { System.out.println(""mail "" + m); } }
+class SmsChannel implements Channel { public void deliver(String m) { System.out.println(""sms "" + m); } }
+
+abstract class NotificationService {
+    protected abstract Channel createChannel();
+
+    void send(String message) {
+        createChannel().deliver(message);
+    }
+}
+
+class EmailService extends NotificationService {
+    @Override protected Channel createChannel() { return new EmailChannel(); }
+}
+class SmsService extends NotificationService {
+    @Override protected Channel createChannel() { return new SmsChannel(); }
+}
+
+Which design pattern does this code show?",Factory Method,Strategy,Abstract Factory,Builder
+"Given:
+interface Enemy { int health(); }
+record Goblin() implements Enemy { public int health() { return 30; } }
+record Dragon() implements Enemy { public int health() { return 500; } }
+
+abstract class Level {
+    abstract Enemy spawnEnemy();
+
+    List<Enemy> wave(int size) {
+        List<Enemy> list = new ArrayList<>();
+        for (int i = 0; i < size; i++) list.add(spawnEnemy());
+        return list;
+    }
+}
+
+class ForestLevel extends Level { Enemy spawnEnemy() { return new Goblin(); } }
+class VolcanoLevel extends Level { Enemy spawnEnemy() { return new Dragon(); } }
+
+Which design pattern does this code show?",Factory Method,Abstract Factory,Builder,Prototype
+"Given:
+interface ReportFormat { String render(List<String> rows); }
+class CsvFormat implements ReportFormat {
+    public String render(List<String> rows) { return String.join("","", rows); }
+}
+class TextFormat implements ReportFormat {
+    public String render(List<String> rows) { return String.join(""\n"", rows); }
+}
+
+abstract class ReportExporter {
+    protected abstract ReportFormat createFormat();
+
+    String export(List<String> rows) {
+        return createFormat().render(rows);
+    }
+}
+
+class CsvExporter extends ReportExporter { protected ReportFormat createFormat() { return new CsvFormat(); } }
+class TextExporter extends ReportExporter { protected ReportFormat createFormat() { return new TextFormat(); } }
+
+Which design pattern does this code show?",Factory Method,Builder,Prototype,Singleton
+"Given:
+interface Connection { void send(byte[] data); }
+class TcpConnection implements Connection { public void send(byte[] d) { } }
+class InMemoryConnection implements Connection { public void send(byte[] d) { } }
+
+abstract class Client {
+    private Connection connection;
+
+    protected abstract Connection openConnection();
+
+    void publish(String text) {
+        if (connection == null) connection = openConnection();
+        connection.send(text.getBytes());
+    }
+}
+
+class NetworkClient extends Client { protected Connection openConnection() { return new TcpConnection(); } }
+class TestClient extends Client { protected Connection openConnection() { return new InMemoryConnection(); } }
+
+Which design pattern does this code show?",Factory Method,Prototype,Singleton,Strategy
+"Given:
+interface Piece { char symbol(); }
+record Pawn() implements Piece { public char symbol() { return 'P'; } }
+record Checker() implements Piece { public char symbol() { return 'o'; } }
+
+abstract class BoardGame {
+    abstract Piece makePiece();
+
+    Piece[] setupRow(int width) {
+        Piece[] row = new Piece[width];
+        Arrays.setAll(row, i -> makePiece());
+        return row;
+    }
+}
+
+class Chess extends BoardGame { Piece makePiece() { return new Pawn(); } }
+class Draughts extends BoardGame { Piece makePiece() { return new Checker(); } }
+
+Which design pattern does this code show?",Factory Method,Singleton,Strategy,Abstract Factory
+"Given:
+interface Parser { Map<String, String> parse(String text); }
+class JsonParser implements Parser { public Map<String, String> parse(String t) { return Map.of(""type"", ""json""); } }
+class YamlParser implements Parser { public Map<String, String> parse(String t) { return Map.of(""type"", ""yaml""); } }
+
+abstract class ConfigLoader {
+    protected abstract Parser createParser();
+
+    Map<String, String> load(String text) {
+        Parser parser = createParser();
+        return parser.parse(text.strip());
+    }
+}
+
+class JsonConfigLoader extends ConfigLoader { protected Parser createParser() { return new JsonParser(); } }
+class YamlConfigLoader extends ConfigLoader { protected Parser createParser() { return new YamlParser(); } }
+
+Which design pattern does this code show?",Factory Method,Strategy,Abstract Factory,Builder
+"Given:
+interface Button { void paint(); }
+interface Checkbox { void toggle(); }
+
+interface WidgetKit {
+    Button createButton();
+    Checkbox createCheckbox();
+}
+
+class MacButton implements Button { public void paint() { } }
+class MacCheckbox implements Checkbox { public void toggle() { } }
+class WinButton implements Button { public void paint() { } }
+class WinCheckbox implements Checkbox { public void toggle() { } }
+
+class MacKit implements WidgetKit {
+    public Button createButton() { return new MacButton(); }
+    public Checkbox createCheckbox() { return new MacCheckbox(); }
+}
+
+class WinKit implements WidgetKit {
+    public Button createButton() { return new WinButton(); }
+    public Checkbox createCheckbox() { return new WinCheckbox(); }
+}
+
+Which design pattern does this code show?",Abstract Factory,Factory Method,Builder,Prototype
+"Given:
+interface Chair { int legs(); }
+interface Sofa { int seats(); }
+interface Table { String shape(); }
+
+interface FurnitureMaker {
+    Chair chair();
+    Sofa sofa();
+    Table table();
+}
+
+class ModernMaker implements FurnitureMaker {
+    public Chair chair() { return () -> 4; }
+    public Sofa sofa() { return () -> 3; }
+    public Table table() { return () -> ""glass oval""; }
+}
+
+class RusticMaker implements FurnitureMaker {
+    public Chair chair() { return () -> 3; }
+    public Sofa sofa() { return () -> 2; }
+    public Table table() { return () -> ""oak rectangle""; }
+}
+
+Which design pattern does this code show?",Abstract Factory,Builder,Prototype,Bridge
+"Given:
+record Palette(String background, String text) { }
+record Typeface(String family, int size) { }
+
+interface Theme {
+    Palette palette();
+    Typeface typeface();
+}
+
+class DarkTheme implements Theme {
+    public Palette palette() { return new Palette(""#111"", ""#eee""); }
+    public Typeface typeface() { return new Typeface(""Mono"", 13); }
+}
+
+class LightTheme implements Theme {
+    public Palette palette() { return new Palette(""#fff"", ""#222""); }
+    public Typeface typeface() { return new Typeface(""Serif"", 14); }
+}
+
+class Screen {
+    Screen(Theme theme) {
+        System.out.println(theme.palette() + "" "" + theme.typeface());
+    }
+}
+
+Which design pattern does this code show?",Abstract Factory,Prototype,Bridge,Facade
+"Given:
+interface DbConnection { void open(); }
+interface DbCommand { void run(String sql); }
+
+interface DatabaseProvider {
+    DbConnection connection();
+    DbCommand command();
+}
+
+class PgConnection implements DbConnection { public void open() { } }
+class PgCommand implements DbCommand { public void run(String sql) { } }
+class LiteConnection implements DbConnection { public void open() { } }
+class LiteCommand implements DbCommand { public void run(String sql) { } }
+
+class PgProvider implements DatabaseProvider {
+    public DbConnection connection() { return new PgConnection(); }
+    public DbCommand command() { return new PgCommand(); }
+}
+
+class LiteProvider implements DatabaseProvider {
+    public DbConnection connection() { return new LiteConnection(); }
+    public DbCommand command() { return new LiteCommand(); }
+}
+
+Which design pattern does this code show?",Abstract Factory,Bridge,Facade,Factory Method
+"Given:
+interface BlobStore { void put(String key, byte[] data); }
+interface MessageQueue { void send(String msg); }
+
+interface InfrastructureFactory {
+    BlobStore blobStore();
+    MessageQueue queue();
+}
+
+class HostedFactory implements InfrastructureFactory {
+    public BlobStore blobStore() { return (k, d) -> System.out.println(""hosted put "" + k); }
+    public MessageQueue queue() { return m -> System.out.println(""hosted send "" + m); }
+}
+
+class LocalFactory implements InfrastructureFactory {
+    public BlobStore blobStore() { return (k, d) -> System.out.println(""disk put "" + k); }
+    public MessageQueue queue() { return m -> System.out.println(""memory send "" + m); }
+}
+
+class UploadService {
+    private final BlobStore store;
+    private final MessageQueue queue;
+
+    UploadService(InfrastructureFactory f) {
+        store = f.blobStore();
+        queue = f.queue();
+    }
+}
+
+Which design pattern does this code show?",Abstract Factory,Facade,Factory Method,Builder
+"Given:
+interface Engine { int horsepower(); }
+interface Tires { String compound(); }
+
+sealed interface PartsSupplier permits SportParts, EconomyParts {
+    Engine engine();
+    Tires tires();
+}
+
+final class SportParts implements PartsSupplier {
+    public Engine engine() { return () -> 450; }
+    public Tires tires() { return () -> ""soft""; }
+}
+
+final class EconomyParts implements PartsSupplier {
+    public Engine engine() { return () -> 110; }
+    public Tires tires() { return () -> ""hard""; }
+}
+
+record Car(Engine engine, Tires tires) {
+    static Car assemble(PartsSupplier s) { return new Car(s.engine(), s.tires()); }
+}
+
+Which design pattern does this code show?",Abstract Factory,Factory Method,Builder,Prototype
+"Given:
+interface Gateway { boolean charge(long cents); }
+interface ReceiptPrinter { String receipt(long cents); }
+
+interface PaymentKit {
+    Gateway gateway();
+    ReceiptPrinter printer();
+}
+
+class UsPaymentKit implements PaymentKit {
+    public Gateway gateway() { return cents -> cents > 0; }
+    public ReceiptPrinter printer() { return cents -> ""$"" + cents / 100.0; }
+}
+
+class EuPaymentKit implements PaymentKit {
+    public Gateway gateway() { return cents -> cents > 0; }
+    public ReceiptPrinter printer() { return cents -> cents / 100.0 + "" EUR""; }
+}
+
+class Till {
+    private final PaymentKit kit;
+    Till(PaymentKit kit) { this.kit = kit; }
+
+    String checkout(long cents) {
+        return kit.gateway().charge(cents) ? kit.printer().receipt(cents) : ""declined"";
+    }
+}
+
+Which design pattern does this code show?",Abstract Factory,Builder,Prototype,Bridge
+"Given:
+interface Scrollbar { }
+interface Window { }
+
+interface LookAndFeel {
+    Scrollbar createScrollbar();
+    Window createWindow();
+}
+
+class MotifScrollbar implements Scrollbar { }
+class MotifWindow implements Window { }
+class FlatScrollbar implements Scrollbar { }
+class FlatWindow implements Window { }
+
+class MotifLook implements LookAndFeel {
+    public Scrollbar createScrollbar() { return new MotifScrollbar(); }
+    public Window createWindow() { return new MotifWindow(); }
+}
+
+class FlatLook implements LookAndFeel {
+    public Scrollbar createScrollbar() { return new FlatScrollbar(); }
+    public Window createWindow() { return new FlatWindow(); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        LookAndFeel look = args.length > 0 ? new MotifLook() : new FlatLook();
+        Window w = look.createWindow();
+        Scrollbar s = look.createScrollbar();
+    }
+}
+
+Which design pattern does the LookAndFeel interface and its implementations show?",Abstract Factory,Prototype,Bridge,Facade
+"Given:
+interface Soldier { int attack(); }
+interface Building { int defense(); }
+
+interface Faction {
+    Soldier trainSoldier();
+    Building buildBarracks();
+}
+
+class Elves implements Faction {
+    public Soldier trainSoldier() { return () -> 7; }
+    public Building buildBarracks() { return () -> 4; }
+}
+
+class Orcs implements Faction {
+    public Soldier trainSoldier() { return () -> 9; }
+    public Building buildBarracks() { return () -> 6; }
+}
+
+class Player {
+    private final List<Soldier> army = new ArrayList<>();
+    private final Faction faction;
+
+    Player(Faction faction) { this.faction = faction; }
+
+    void recruit() { army.add(faction.trainSoldier()); }
+}
+
+Which design pattern does this code show?",Abstract Factory,Bridge,Facade,Factory Method
+"Given:
+class Pizza {
+    private final String size;
+    private final boolean cheese;
+    private final List<String> toppings;
+
+    private Pizza(Maker m) {
+        size = m.size;
+        cheese = m.cheese;
+        toppings = List.copyOf(m.toppings);
+    }
+
+    static class Maker {
+        private String size = ""medium"";
+        private boolean cheese;
+        private final List<String> toppings = new ArrayList<>();
+
+        Maker size(String s) { size = s; return this; }
+        Maker cheese() { cheese = true; return this; }
+        Maker topping(String t) { toppings.add(t); return this; }
+        Pizza make() { return new Pizza(this); }
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Pizza p = new Pizza.Maker().size(""large"").cheese().topping(""olives"").make();
+    }
+}
+
+Which design pattern does this code show?",Builder,Factory Method,Abstract Factory,Prototype
+"Given:
+record Request(String method, String url, Map<String, String> headers, String body) { }
+
+class RequestComposer {
+    private String method = ""GET"";
+    private String url;
+    private final Map<String, String> headers = new LinkedHashMap<>();
+    private String body = """";
+
+    RequestComposer url(String url) { this.url = url; return this; }
+    RequestComposer post(String body) { method = ""POST""; this.body = body; return this; }
+    RequestComposer header(String k, String v) { headers.put(k, v); return this; }
+
+    Request build() {
+        if (url == null) throw new IllegalStateException(""url required"");
+        return new Request(method, url, Map.copyOf(headers), body);
+    }
+}
+
+Which design pattern does this code show?",Builder,Abstract Factory,Prototype,Decorator
+"Given:
+final class Account {
+    private final String owner;
+    private final String iban;
+    private final long overdraft;
+    private final boolean paperless;
+
+    private Account(Spec s) {
+        owner = s.owner; iban = s.iban; overdraft = s.overdraft; paperless = s.paperless;
+    }
+
+    static final class Spec {
+        private final String owner;
+        private final String iban;
+        private long overdraft;
+        private boolean paperless;
+
+        Spec(String owner, String iban) { this.owner = owner; this.iban = iban; }
+
+        Spec overdraft(long limit) { overdraft = limit; return this; }
+        Spec paperless(boolean p) { paperless = p; return this; }
+
+        Account open() {
+            if (overdraft < 0) throw new IllegalArgumentException();
+            return new Account(this);
+        }
+    }
+}
+
+Which design pattern does this code show?",Builder,Prototype,Decorator,Facade
+"Given:
+record User(String name, String email, int age) {
+    static Draft draft() { return new Draft(); }
+
+    static final class Draft {
+        private String name, email;
+        private int age;
+
+        Draft name(String n) { name = n; return this; }
+        Draft email(String e) { email = e; return this; }
+        Draft age(int a) { age = a; return this; }
+
+        User finish() { return new User(name, email, age); }
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        User u = User.draft().name(""Ana"").email(""ana@example.com"").age(31).finish();
+    }
+}
+
+Which design pattern does this code show?",Builder,Decorator,Facade,Factory Method
+"Given:
+class Meal {
+    final List<String> items = new ArrayList<>();
+}
+
+interface MealAssembler {
+    void addMain();
+    void addSide();
+    void addDrink();
+    Meal result();
+}
+
+class KidsMealAssembler implements MealAssembler {
+    private final Meal meal = new Meal();
+    public void addMain() { meal.items.add(""mini burger""); }
+    public void addSide() { meal.items.add(""apple slices""); }
+    public void addDrink() { meal.items.add(""milk""); }
+    public Meal result() { return meal; }
+}
+
+class Kitchen {
+    Meal prepare(MealAssembler a) {
+        a.addMain();
+        a.addSide();
+        a.addDrink();
+        return a.result();
+    }
+}
+
+Which design pattern does this code show?",Builder,Facade,Factory Method,Abstract Factory
+"Given:
+record Email(String to, String subject, String body) { }
+
+class EmailSpec {
+    String to, subject, body = """";
+    EmailSpec to(String t) { to = t; return this; }
+    EmailSpec subject(String s) { subject = s; return this; }
+    EmailSpec body(String b) { body = b; return this; }
+}
+
+class Mailer {
+    static Email compose(Consumer<EmailSpec> steps) {
+        EmailSpec spec = new EmailSpec();
+        steps.accept(spec);
+        return new Email(spec.to, spec.subject, spec.body);
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Email e = Mailer.compose(s -> s.to(""team@example.com"").subject(""Release"").body(""Shipped""));
+    }
+}
+
+Which design pattern does this code show?",Builder,Factory Method,Abstract Factory,Prototype
+"Given:
+record Person(String first, String last, int age) { }
+
+interface FirstStep { LastStep first(String first); }
+interface LastStep { AgeStep last(String last); }
+interface AgeStep { FinalStep age(int age); }
+interface FinalStep { Person create(); }
+
+class PersonSteps implements FirstStep, LastStep, AgeStep, FinalStep {
+    private String first, last;
+    private int age;
+
+    static FirstStep start() { return new PersonSteps(); }
+
+    public LastStep first(String f) { first = f; return this; }
+    public AgeStep last(String l) { last = l; return this; }
+    public FinalStep age(int a) { age = a; return this; }
+    public Person create() { return new Person(first, last, age); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Person p = PersonSteps.start().first(""Kim"").last(""Lee"").age(40).create();
+    }
+}
+
+Which design pattern does this code show?",Builder,Abstract Factory,Prototype,Decorator
+"Given:
+class SqlQuery {
+    private final List<String> columns = new ArrayList<>();
+    private String table;
+    private final List<String> conditions = new ArrayList<>();
+
+    SqlQuery select(String... cols) { columns.addAll(List.of(cols)); return this; }
+    SqlQuery from(String t) { table = t; return this; }
+    SqlQuery where(String c) { conditions.add(c); return this; }
+
+    String toSql() {
+        String sql = ""SELECT "" + String.join("", "", columns) + "" FROM "" + table;
+        return conditions.isEmpty() ? sql : sql + "" WHERE "" + String.join("" AND "", conditions);
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        String q = new SqlQuery().select(""id"", ""name"").from(""users"").where(""age > 18"").toSql();
+    }
+}
+
+Which design pattern does this code show?",Builder,Prototype,Decorator,Facade
+"Given:
+class House {
+    int walls; boolean roof; int windows; boolean garage;
+}
+
+class HouseConstructor {
+    private final House house = new House();
+
+    HouseConstructor walls(int n) { house.walls = n; return this; }
+    HouseConstructor roof() { house.roof = true; return this; }
+    HouseConstructor windows(int n) { house.windows = n; return this; }
+    HouseConstructor garage() { house.garage = true; return this; }
+    House get() { return house; }
+}
+
+class Architect {
+    House cottage() {
+        return new HouseConstructor().walls(4).roof().windows(6).get();
+    }
+
+    House villa() {
+        return new HouseConstructor().walls(12).roof().windows(20).garage().get();
+    }
+}
+
+Which design pattern does this code show?",Builder,Decorator,Facade,Factory Method
+"Given:
+final class ServerConfig {
+    private final int port;
+    private final int threads;
+    private final boolean tls;
+
+    private ServerConfig(int port, int threads, boolean tls) {
+        this.port = port; this.threads = threads; this.tls = tls;
+    }
+
+    static Options options() { return new Options(); }
+
+    static final class Options {
+        private int port = 8080;
+        private int threads = Runtime.getRuntime().availableProcessors();
+        private boolean tls;
+
+        Options port(int p) { port = p; return this; }
+        Options threads(int t) { threads = t; return this; }
+        Options tls() { tls = true; return this; }
+
+        ServerConfig toConfig() {
+            if (port < 1 || port > 65535) throw new IllegalArgumentException(""port"");
+            return new ServerConfig(port, threads, tls);
+        }
+    }
+}
+
+Which design pattern does this code show?",Builder,Facade,Factory Method,Abstract Factory
+"Given:
+abstract class Shape implements Cloneable {
+    int x, y;
+    String color;
+
+    @Override
+    public Shape clone() {
+        try {
+            return (Shape) super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
+        }
+    }
+}
+
+class Circle extends Shape { int radius; }
+
+class Test {
+    public static void main(String[] args) {
+        Circle template = new Circle();
+        template.radius = 10;
+        template.color = ""red"";
+        Shape copy = template.clone();
+        copy.x = 50;
+    }
+}
+
+Which design pattern does this code show?",Prototype,Factory Method,Singleton,Builder
+"Given:
+class Document {
+    String title;
+    List<String> sections;
+
+    Document(String title, List<String> sections) {
+        this.title = title;
+        this.sections = new ArrayList<>(sections);
+    }
+
+    Document(Document other) {
+        this(other.title, other.sections);
+    }
+}
+
+class TemplateLibrary {
+    private final Map<String, Document> templates = new HashMap<>();
+
+    TemplateLibrary() {
+        templates.put(""invoice"", new Document(""Invoice"", List.of(""Header"", ""Lines"", ""Total"")));
+        templates.put(""letter"", new Document(""Letter"", List.of(""Greeting"", ""Body"", ""Signature"")));
+    }
+
+    Document newFrom(String key) {
+        return new Document(templates.get(key));
+    }
+}
+
+Which design pattern does this code show?",Prototype,Singleton,Builder,Flyweight
+"Given:
+interface Copyable<T> { T copy(); }
+
+class Monster implements Copyable<Monster> {
+    String kind; int hp; int speed;
+
+    Monster(String kind, int hp, int speed) { this.kind = kind; this.hp = hp; this.speed = speed; }
+
+    public Monster copy() { return new Monster(kind, hp, speed); }
+}
+
+class Spawner {
+    private final Monster original;
+
+    Spawner(Monster original) { this.original = original; }
+
+    Monster spawn() { return original.copy(); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Spawner bats = new Spawner(new Monster(""bat"", 5, 9));
+        Monster a = bats.spawn(), b = bats.spawn();
+    }
+}
+
+Which design pattern does this code show?",Prototype,Builder,Flyweight,Memento
+"Given:
+class Sheep implements Cloneable {
+    String name;
+    List<String> tags = new ArrayList<>();
+
+    Sheep(String name) { this.name = name; }
+
+    @Override
+    protected Sheep clone() throws CloneNotSupportedException {
+        Sheep s = (Sheep) super.clone();
+        s.tags = new ArrayList<>(tags);
+        return s;
+    }
+}
+
+class Test {
+    public static void main(String[] args) throws CloneNotSupportedException {
+        Sheep dolly = new Sheep(""Dolly"");
+        dolly.tags.add(""white"");
+        Sheep twin = dolly.clone();
+        twin.tags.add(""copy"");
+    }
+}
+
+Which design pattern does this code show?",Prototype,Flyweight,Memento,Factory Method
+"Given:
+class Cell {
+    String format;
+    String value;
+    Cell(String format, String value) { this.format = format; this.value = value; }
+    Cell duplicate() { return new Cell(format, value); }
+}
+
+class CellStyles {
+    private static final Map<String, Cell> REGISTRY = Map.of(
+        ""currency"", new Cell(""$#,##0.00"", """"),
+        ""percent"", new Cell(""0.0%"", """"),
+        ""date"", new Cell(""yyyy-MM-dd"", """"));
+
+    static Cell create(String style, String value) {
+        Cell cell = REGISTRY.get(style).duplicate();
+        cell.value = value;
+        return cell;
+    }
+}
+
+Which design pattern does this code show?",Prototype,Memento,Factory Method,Singleton
+"Given:
+class Graphic {
+    String icon; int width, height;
+    Graphic(String icon, int w, int h) { this.icon = icon; width = w; height = h; }
+    Graphic replicate() { return new Graphic(icon, width, height); }
+}
+
+class Toolbox {
+    private final List<Graphic> palette = List.of(
+        new Graphic(""note"", 16, 16),
+        new Graphic(""rest"", 16, 8));
+
+    Graphic drag(int index) {
+        return palette.get(index).replicate();
+    }
+}
+
+Which design pattern does this code show?",Prototype,Factory Method,Singleton,Builder
+"Given:
+class Configuration implements Cloneable {
+    Map<String, String> values = new HashMap<>();
+
+    @Override
+    public Configuration clone() {
+        try {
+            Configuration c = (Configuration) super.clone();
+            c.values = new HashMap<>(values);
+            return c;
+        } catch (CloneNotSupportedException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+}
+
+class Environments {
+    static Configuration base() {
+        Configuration c = new Configuration();
+        c.values.put(""timeout"", ""30"");
+        c.values.put(""retries"", ""3"");
+        return c;
+    }
+
+    static Configuration staging() {
+        Configuration c = base().clone();
+        c.values.put(""host"", ""staging.local"");
+        return c;
+    }
+}
+
+Which design pattern does this code show?",Prototype,Singleton,Builder,Flyweight
+"Given:
+abstract class Vehicle {
+    String model; int seats;
+
+    Vehicle(String model, int seats) { this.model = model; this.seats = seats; }
+
+    abstract Vehicle cloneVehicle();
+}
+
+class Bus extends Vehicle {
+    String route;
+    Bus(String model, int seats, String route) { super(model, seats); this.route = route; }
+    Bus cloneVehicle() { return new Bus(model, seats, route); }
+}
+
+class Fleet {
+    List<Vehicle> expand(Vehicle sample, int count) {
+        List<Vehicle> list = new ArrayList<>();
+        for (int i = 0; i < count; i++) list.add(sample.cloneVehicle());
+        return list;
+    }
+}
+
+Which design pattern does this code show?",Prototype,Builder,Flyweight,Memento
+"Given:
+interface MediaPlayer { void play(String file); }
+
+class LegacyVideoLib {
+    void startStream(String path, int bufferKb) { System.out.println(""streaming "" + path); }
+}
+
+class VideoPlayer implements MediaPlayer {
+    private final LegacyVideoLib lib = new LegacyVideoLib();
+
+    @Override
+    public void play(String file) {
+        lib.startStream(file, 512);
+    }
+}
+
+Which design pattern does this code show?",Adapter,Decorator,Proxy,Facade
+"Given:
+interface CelsiusSensor { double celsius(); }
+
+class ImportedThermometer {
+    double readFahrenheit() { return 98.6; }
+}
+
+class ThermometerWrapper implements CelsiusSensor {
+    private final ImportedThermometer device;
+
+    ThermometerWrapper(ImportedThermometer device) { this.device = device; }
+
+    public double celsius() {
+        return (device.readFahrenheit() - 32) * 5 / 9;
+    }
+}
+
+Which design pattern does this code show?",Adapter,Proxy,Facade,Bridge
+"Given:
+class OldRectangle {
+    void draw(int x1, int y1, int x2, int y2) { System.out.println(""rect corners""); }
+}
+
+interface Shape { void draw(int x, int y, int width, int height); }
+
+class RectangleShape implements Shape {
+    private final OldRectangle old = new OldRectangle();
+
+    public void draw(int x, int y, int width, int height) {
+        old.draw(x, y, x + width, y + height);
+    }
+}
+
+Which design pattern does this code show?",Adapter,Facade,Bridge,Decorator
+"Given:
+class EnumerationIterator<T> implements Iterator<T> {
+    private final Enumeration<T> source;
+
+    EnumerationIterator(Enumeration<T> source) { this.source = source; }
+
+    public boolean hasNext() { return source.hasMoreElements(); }
+    public T next() { return source.nextElement(); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Vector<String> v = new Vector<>(List.of(""a"", ""b""));
+        Iterator<String> it = new EnumerationIterator<>(v.elements());
+        while (it.hasNext()) System.out.println(it.next());
+    }
+}
+
+Which design pattern does the EnumerationIterator class show?",Adapter,Bridge,Decorator,Proxy
+"Given:
+record RoundPeg(double radius) { }
+
+record SquarePeg(double width) { }
+
+class RoundHole {
+    private final double radius;
+    RoundHole(double radius) { this.radius = radius; }
+    boolean fits(RoundPeg peg) { return peg.radius() <= radius; }
+}
+
+class SquarePegFitter {
+    static RoundPeg asRound(SquarePeg square) {
+        return new RoundPeg(square.width() * Math.sqrt(2) / 2);
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        RoundHole hole = new RoundHole(5);
+        System.out.println(hole.fits(SquarePegFitter.asRound(new SquarePeg(7))));
+    }
+}
+
+Which design pattern does this code show?",Adapter,Decorator,Proxy,Facade
+"Given:
+interface PaymentProcessor { boolean pay(long amountCents); }
+
+class ExternalGateway {
+    String charge(double dollars, String currency) { return dollars > 0 ? ""OK"" : ""FAIL""; }
+}
+
+class GatewayConnector implements PaymentProcessor {
+    private final ExternalGateway gateway;
+
+    GatewayConnector(ExternalGateway gateway) { this.gateway = gateway; }
+
+    @Override
+    public boolean pay(long amountCents) {
+        return ""OK"".equals(gateway.charge(amountCents / 100.0, ""USD""));
+    }
+}
+
+Which design pattern does this code show?",Adapter,Proxy,Facade,Bridge
+"Given:
+interface JsonService { String fetchJson(String id); }
+
+class XmlCustomerService {
+    String fetchXml(String id) { return ""<customer id='"" + id + ""'/>""; }
+}
+
+class CustomerJsonService extends XmlCustomerService implements JsonService {
+    public String fetchJson(String id) {
+        String xml = fetchXml(id);
+        return ""{\""xml\"":\"""" + xml.replace(""\"""", ""'"") + ""\""}"";
+    }
+}
+
+Which design pattern does this code show?",Adapter,Facade,Bridge,Decorator
+"Given:
+interface Logger { void log(String message); }
+
+class Service {
+    private final Logger logger;
+    Service(Logger logger) { this.logger = logger; }
+    void run() { logger.log(""running""); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Consumer<String> console = System.out::println;
+        Logger asLogger = console::accept;
+        new Service(asLogger).run();
+    }
+}
+
+Which design pattern does the asLogger variable show?",Adapter,Bridge,Decorator,Proxy
+"Given:
+interface EuSocket { int volts230(); }
+
+class UsCharger {
+    int volts110() { return 110; }
+}
+
+class TravelPlug implements EuSocket {
+    private final UsCharger charger;
+    TravelPlug(UsCharger charger) { this.charger = charger; }
+
+    public int volts230() {
+        return charger.volts110() * 2 + 10;
+    }
+}
+
+Which design pattern does this code show?",Adapter,Decorator,Proxy,Facade
+"Given:
+class ArrayView extends AbstractList<String> {
+    private final String[] array;
+
+    ArrayView(String[] array) { this.array = array; }
+
+    @Override public String get(int index) { return array[index]; }
+    @Override public int size() { return array.length; }
+    @Override public String set(int index, String value) {
+        String old = array[index];
+        array[index] = value;
+        return old;
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        List<String> list = new ArrayView(new String[] { ""x"", ""y"", ""z"" });
+        Collections.reverse(list);
+    }
+}
+
+Which design pattern does this code show?",Adapter,Proxy,Facade,Bridge
+"Given:
+interface Renderer {
+    void renderCircle(double r);
+    void renderSquare(double side);
+}
+class VectorRenderer implements Renderer {
+    public void renderCircle(double r) { System.out.println(""vector circle "" + r); }
+    public void renderSquare(double s) { System.out.println(""vector square "" + s); }
+}
+class RasterRenderer implements Renderer {
+    public void renderCircle(double r) { System.out.println(""pixels circle "" + r); }
+    public void renderSquare(double s) { System.out.println(""pixels square "" + s); }
+}
+
+abstract class Shape {
+    protected final Renderer renderer;
+    Shape(Renderer renderer) { this.renderer = renderer; }
+    abstract void draw();
+}
+class Circle extends Shape {
+    Circle(Renderer r) { super(r); }
+    void draw() { renderer.renderCircle(5); }
+}
+class Square extends Shape {
+    Square(Renderer r) { super(r); }
+    void draw() { renderer.renderSquare(3); }
+}
+
+Which design pattern does this code show?",Bridge,Adapter,Decorator,Composite
+"Given:
+interface Device {
+    boolean isOn();
+    void power(boolean on);
+    int volume();
+    void volume(int v);
+}
+class Tv implements Device {
+    boolean on; int vol;
+    public boolean isOn() { return on; }
+    public void power(boolean o) { on = o; }
+    public int volume() { return vol; }
+    public void volume(int v) { vol = v; }
+}
+class Radio implements Device {
+    boolean on; int vol;
+    public boolean isOn() { return on; }
+    public void power(boolean o) { on = o; }
+    public int volume() { return vol; }
+    public void volume(int v) { vol = v; }
+}
+
+class Remote {
+    protected final Device device;
+    Remote(Device device) { this.device = device; }
+    void togglePower() { device.power(!device.isOn()); }
+    void louder() { device.volume(device.volume() + 1); }
+}
+class AdvancedRemote extends Remote {
+    AdvancedRemote(Device d) { super(d); }
+    void mute() { device.volume(0); }
+}
+
+Which design pattern does this code show?",Bridge,Decorator,Composite,Facade
+"Given:
+interface Sender { void transmit(String text); }
+class EmailSender implements Sender { public void transmit(String t) { System.out.println(""email: "" + t); } }
+class PagerSender implements Sender { public void transmit(String t) { System.out.println(""pager: "" + t); } }
+
+abstract class Alert {
+    protected final Sender sender;
+    Alert(Sender sender) { this.sender = sender; }
+    abstract void raise(String text);
+}
+class RoutineAlert extends Alert {
+    RoutineAlert(Sender s) { super(s); }
+    void raise(String text) { sender.transmit(text); }
+}
+class CriticalAlert extends Alert {
+    CriticalAlert(Sender s) { super(s); }
+    void raise(String text) {
+        for (int i = 0; i < 3; i++) sender.transmit(""!!! "" + text);
+    }
+}
+
+Which design pattern does this code show?",Bridge,Composite,Facade,Proxy
+"Given:
+interface WindowSystem {
+    void drawFrame(int w, int h);
+    void drawTitle(String t);
+}
+class X11System implements WindowSystem {
+    public void drawFrame(int w, int h) { }
+    public void drawTitle(String t) { }
+}
+class CocoaSystem implements WindowSystem {
+    public void drawFrame(int w, int h) { }
+    public void drawTitle(String t) { }
+}
+
+abstract class AppWindow {
+    private final WindowSystem system;
+    AppWindow(WindowSystem system) { this.system = system; }
+    protected void frame(int w, int h) { system.drawFrame(w, h); }
+    protected void title(String t) { system.drawTitle(t); }
+    abstract void show();
+}
+class DialogWindow extends AppWindow {
+    DialogWindow(WindowSystem s) { super(s); }
+    void show() { frame(300, 120); title(""Confirm""); }
+}
+class MainWindow extends AppWindow {
+    MainWindow(WindowSystem s) { super(s); }
+    void show() { frame(1200, 800); title(""Editor""); }
+}
+
+Which design pattern does this code show?",Bridge,Facade,Proxy,Adapter
+"Given:
+interface OutputFormat {
+    String heading(String text);
+    String row(List<String> cells);
+}
+class CsvOutput implements OutputFormat {
+    public String heading(String t) { return ""# "" + t; }
+    public String row(List<String> c) { return String.join("","", c); }
+}
+class HtmlOutput implements OutputFormat {
+    public String heading(String t) { return ""<h1>"" + t + ""</h1>""; }
+    public String row(List<String> c) { return ""<tr><td>"" + String.join(""</td><td>"", c) + ""</td></tr>""; }
+}
+
+abstract class Report {
+    protected final OutputFormat format;
+    Report(OutputFormat format) { this.format = format; }
+    abstract String produce();
+}
+class SummaryReport extends Report {
+    SummaryReport(OutputFormat f) { super(f); }
+    String produce() { return format.heading(""Summary"") + format.row(List.of(""total"", ""42"")); }
+}
+class AuditReport extends Report {
+    AuditReport(OutputFormat f) { super(f); }
+    String produce() { return format.heading(""Audit"") + format.row(List.of(""user"", ""action"", ""time"")); }
+}
+
+Which design pattern does this code show?",Bridge,Proxy,Adapter,Decorator
+"Given:
+interface DrawingApi { void circle(double x, double y, double r); }
+class SvgApi implements DrawingApi {
+    public void circle(double x, double y, double r) { System.out.printf(""<circle cx='%s'/>%n"", x); }
+}
+class CanvasApi implements DrawingApi {
+    public void circle(double x, double y, double r) { System.out.printf(""ctx.arc(%s)%n"", x); }
+}
+
+abstract class Figure {
+    protected final DrawingApi api;
+    protected Figure(DrawingApi api) { this.api = api; }
+    abstract void draw();
+    abstract void resize(double factor);
+}
+class CircleFigure extends Figure {
+    private double x, y, r;
+    CircleFigure(double x, double y, double r, DrawingApi api) { super(api); this.x = x; this.y = y; this.r = r; }
+    void draw() { api.circle(x, y, r); }
+    void resize(double f) { r *= f; }
+}
+
+Which design pattern does this code show?",Bridge,Adapter,Decorator,Composite
+"Given:
+interface AudioOutput { void emit(String sound); }
+class Speaker implements AudioOutput { public void emit(String s) { System.out.println(""room: "" + s); } }
+class Headphones implements AudioOutput { public void emit(String s) { System.out.println(""ears: "" + s); } }
+
+class MusicPlayer {
+    protected AudioOutput output;
+    MusicPlayer(AudioOutput output) { this.output = output; }
+    void play(String song) { output.emit(song); }
+    void switchOutput(AudioOutput o) { output = o; }
+}
+class PremiumPlayer extends MusicPlayer {
+    PremiumPlayer(AudioOutput o) { super(o); }
+    @Override void play(String song) { output.emit(song + "" (lossless)""); }
+    void playPlaylist(List<String> songs) { songs.forEach(this::play); }
+}
+
+Which design pattern does this code show?",Bridge,Decorator,Composite,Facade
+"Given:
+interface PaymentRail { boolean move(long cents, String to); }
+class CardRail implements PaymentRail { public boolean move(long c, String to) { return true; } }
+class BankTransferRail implements PaymentRail { public boolean move(long c, String to) { return c < 1_000_000; } }
+
+abstract class Payment {
+    protected final PaymentRail rail;
+    Payment(PaymentRail rail) { this.rail = rail; }
+    abstract boolean execute(String to);
+}
+class OneTimePayment extends Payment {
+    private final long cents;
+    OneTimePayment(PaymentRail r, long cents) { super(r); this.cents = cents; }
+    boolean execute(String to) { return rail.move(cents, to); }
+}
+class InstallmentPayment extends Payment {
+    private final long cents; private final int parts;
+    InstallmentPayment(PaymentRail r, long cents, int parts) { super(r); this.cents = cents; this.parts = parts; }
+    boolean execute(String to) {
+        boolean ok = true;
+        for (int i = 0; i < parts; i++) ok &= rail.move(cents / parts, to);
+        return ok;
+    }
+}
+
+Which design pattern does this code show?",Bridge,Composite,Facade,Proxy
+"Given:
+interface Node { long size(); }
+
+record FileNode(String name, long bytes) implements Node {
+    public long size() { return bytes; }
+}
+
+record Folder(String name, List<Node> children) implements Node {
+    public long size() {
+        long total = 0;
+        for (Node n : children) total += n.size();
+        return total;
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Node root = new Folder(""root"", List.of(
+            new FileNode(""a.txt"", 10),
+            new Folder(""img"", List.of(new FileNode(""b.png"", 200)))));
+        System.out.println(root.size());
+    }
+}
+
+Which design pattern does this code show?",Composite,Decorator,Chain of Responsibility,Iterator
+"Given:
+interface Graphic { void draw(); }
+
+class Dot implements Graphic {
+    public void draw() { System.out.println("".""); }
+}
+
+class Line implements Graphic {
+    public void draw() { System.out.println(""-""); }
+}
+
+class Group implements Graphic {
+    private final List<Graphic> items = new ArrayList<>();
+    Group add(Graphic g) { items.add(g); return this; }
+    public void draw() { items.forEach(Graphic::draw); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Graphic picture = new Group().add(new Dot()).add(new Group().add(new Line()).add(new Dot()));
+        picture.draw();
+    }
+}
+
+Which design pattern does this code show?",Composite,Chain of Responsibility,Iterator,Visitor
+"Given:
+abstract class Staff {
+    abstract double salaryCost();
+}
+
+class Engineer extends Staff {
+    private final double salary;
+    Engineer(double salary) { this.salary = salary; }
+    double salaryCost() { return salary; }
+}
+
+class Manager extends Staff {
+    private final double salary;
+    private final List<Staff> reports = new ArrayList<>();
+    Manager(double salary) { this.salary = salary; }
+    void addReport(Staff s) { reports.add(s); }
+    double salaryCost() {
+        return salary + reports.stream().mapToDouble(Staff::salaryCost).sum();
+    }
+}
+
+Which design pattern does this code show?",Composite,Iterator,Visitor,Flyweight
+"Given:
+abstract class MenuComponent {
+    abstract void print(String indent);
+}
+
+class MenuItem extends MenuComponent {
+    private final String name; private final double price;
+    MenuItem(String name, double price) { this.name = name; this.price = price; }
+    void print(String indent) { System.out.println(indent + name + "" "" + price); }
+}
+
+class Menu extends MenuComponent {
+    private final String title;
+    private final List<MenuComponent> entries = new ArrayList<>();
+    Menu(String title) { this.title = title; }
+    Menu add(MenuComponent c) { entries.add(c); return this; }
+    void print(String indent) {
+        System.out.println(indent + title);
+        for (MenuComponent c : entries) c.print(indent + ""  "");
+    }
+}
+
+Which design pattern does this code show?",Composite,Visitor,Flyweight,Decorator
+"Given:
+sealed interface Tree permits Leaf, Branch {
+    int count();
+}
+
+record Leaf(String value) implements Tree {
+    public int count() { return 1; }
+}
+
+record Branch(List<Tree> kids) implements Tree {
+    public int count() { return kids.stream().mapToInt(Tree::count).sum(); }
+}
+
+Which design pattern does this code show?",Composite,Flyweight,Decorator,Chain of Responsibility
+"Given:
+interface Item { double price(); }
+
+record Product(String name, double price) implements Item { }
+
+class Box implements Item {
+    private final List<Item> contents = new ArrayList<>();
+    private final double packaging;
+    Box(double packaging, Item... items) { this.packaging = packaging; contents.addAll(List.of(items)); }
+    public double price() {
+        return packaging + contents.stream().mapToDouble(Item::price).sum();
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Item order = new Box(1.0, new Product(""phone"", 300), new Box(0.5, new Product(""charger"", 20)));
+        System.out.println(order.price());
+    }
+}
+
+Which design pattern does this code show?",Composite,Decorator,Chain of Responsibility,Iterator
+"Given:
+abstract class Component {
+    abstract void layout(int width);
+}
+
+class Label extends Component {
+    void layout(int width) { System.out.println(""label "" + width); }
+}
+
+class TextBox extends Component {
+    void layout(int width) { System.out.println(""textbox "" + width); }
+}
+
+class Panel extends Component {
+    private final List<Component> children = new ArrayList<>();
+    void add(Component c) { children.add(c); }
+    void layout(int width) {
+        int each = children.isEmpty() ? width : width / children.size();
+        for (Component c : children) c.layout(each);
+    }
+}
+
+Which design pattern does this code show?",Composite,Chain of Responsibility,Iterator,Visitor
+"Given:
+interface OrgUnit {
+    String name();
+    int headcount();
+}
+
+record Team(String name, int members) implements OrgUnit {
+    public int headcount() { return members; }
+}
+
+record Division(String name, List<OrgUnit> units) implements OrgUnit {
+    public int headcount() {
+        int sum = 0;
+        for (OrgUnit u : units) sum += u.headcount();
+        return sum;
+    }
+}
+
+Which design pattern does this code show?",Composite,Iterator,Visitor,Flyweight
+"Given:
+abstract class Work {
+    abstract int estimateHours();
+}
+
+class Task extends Work {
+    private final int hours;
+    Task(int hours) { this.hours = hours; }
+    int estimateHours() { return hours; }
+}
+
+class Milestone extends Work {
+    private final List<Work> parts = new ArrayList<>();
+    Milestone with(Work w) { parts.add(w); return this; }
+    int estimateHours() {
+        return parts.stream().mapToInt(Work::estimateHours).sum();
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Work release = new Milestone()
+            .with(new Task(8))
+            .with(new Milestone().with(new Task(3)).with(new Task(5)));
+        System.out.println(release.estimateHours());
+    }
+}
+
+Which design pattern does this code show?",Composite,Visitor,Flyweight,Decorator
+"Given:
+interface Coffee { double cost(); String description(); }
+
+class Espresso implements Coffee {
+    public double cost() { return 2.0; }
+    public String description() { return ""espresso""; }
+}
+
+abstract class CoffeeExtra implements Coffee {
+    protected final Coffee base;
+    CoffeeExtra(Coffee base) { this.base = base; }
+}
+
+class Milk extends CoffeeExtra {
+    Milk(Coffee c) { super(c); }
+    public double cost() { return base.cost() + 0.5; }
+    public String description() { return base.description() + "", milk""; }
+}
+
+class Caramel extends CoffeeExtra {
+    Caramel(Coffee c) { super(c); }
+    public double cost() { return base.cost() + 0.7; }
+    public String description() { return base.description() + "", caramel""; }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Coffee c = new Caramel(new Milk(new Milk(new Espresso())));
+        System.out.println(c.description() + "" "" + c.cost());
+    }
+}
+
+Which design pattern does this code show?",Decorator,Proxy,Adapter,Composite
+"Given:
+interface DataSource {
+    void write(String data);
+    String read();
+}
+
+class MemorySource implements DataSource {
+    private String stored = """";
+    public void write(String d) { stored = d; }
+    public String read() { return stored; }
+}
+
+class ReversingSource implements DataSource {
+    private final DataSource inner;
+    ReversingSource(DataSource inner) { this.inner = inner; }
+    public void write(String d) { inner.write(new StringBuilder(d).reverse().toString()); }
+    public String read() { return new StringBuilder(inner.read()).reverse().toString(); }
+}
+
+class Base64Source implements DataSource {
+    private final DataSource inner;
+    Base64Source(DataSource inner) { this.inner = inner; }
+    public void write(String d) { inner.write(Base64.getEncoder().encodeToString(d.getBytes())); }
+    public String read() { return new String(Base64.getDecoder().decode(inner.read())); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        DataSource ds = new Base64Source(new ReversingSource(new MemorySource()));
+        ds.write(""secret"");
+    }
+}
+
+Which design pattern does this code show?",Decorator,Adapter,Composite,Chain of Responsibility
+"Given:
+interface Text { String render(); }
+
+record Plain(String value) implements Text {
+    public String render() { return value; }
+}
+
+record Bold(Text inner) implements Text {
+    public String render() { return ""<b>"" + inner.render() + ""</b>""; }
+}
+
+record Italic(Text inner) implements Text {
+    public String render() { return ""<i>"" + inner.render() + ""</i>""; }
+}
+
+class Test {
+    public static void main(String[] args) {
+        System.out.println(new Bold(new Italic(new Plain(""hello""))).render());
+    }
+}
+
+Which design pattern does this code show?",Decorator,Composite,Chain of Responsibility,Facade
+"Given:
+interface Notifier { void send(String msg); }
+
+class EmailNotifier implements Notifier {
+    public void send(String msg) { System.out.println(""email: "" + msg); }
+}
+
+class SmsNotifier implements Notifier {
+    private final Notifier wrapped;
+    SmsNotifier(Notifier wrapped) { this.wrapped = wrapped; }
+    public void send(String msg) {
+        wrapped.send(msg);
+        System.out.println(""sms: "" + msg);
+    }
+}
+
+class ChatNotifier implements Notifier {
+    private final Notifier wrapped;
+    ChatNotifier(Notifier wrapped) { this.wrapped = wrapped; }
+    public void send(String msg) {
+        wrapped.send(msg);
+        System.out.println(""chat: "" + msg);
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Notifier n = new ChatNotifier(new SmsNotifier(new EmailNotifier()));
+        n.send(""server down"");
+    }
+}
+
+Which design pattern does this code show?",Decorator,Chain of Responsibility,Facade,Proxy
+"Given:
+class Test {
+    public static void main(String[] args) throws IOException {
+        try (BufferedReader in = new BufferedReader(
+                 new InputStreamReader(
+                     new ByteArrayInputStream(""line one\nline two"".getBytes())))) {
+            System.out.println(in.readLine());
+        }
+    }
+}
+
+Which design pattern do the nested java.io classes in this code show?",Decorator,Facade,Proxy,Adapter
+"Given:
+interface Service { String call(String input); }
+
+class RealService implements Service {
+    public String call(String input) { return input.toUpperCase(); }
+}
+
+class TimedService implements Service {
+    private final Service next;
+    TimedService(Service next) { this.next = next; }
+    public String call(String input) {
+        long start = System.nanoTime();
+        try { return next.call(input); }
+        finally { System.out.println(""took "" + (System.nanoTime() - start) + ""ns""); }
+    }
+}
+
+class RetryingService implements Service {
+    private final Service next;
+    RetryingService(Service next) { this.next = next; }
+    public String call(String input) {
+        try { return next.call(input); }
+        catch (RuntimeException e) { return next.call(input); }
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Service s = new TimedService(new RetryingService(new RealService()));
+        System.out.println(s.call(""ping""));
+    }
+}
+
+Which design pattern does this code show?",Decorator,Adapter,Composite,Facade
+"Given:
+interface Pizza { int price(); List<String> toppings(); }
+
+class PlainPizza implements Pizza {
+    public int price() { return 800; }
+    public List<String> toppings() { return new ArrayList<>(); }
+}
+
+class WithTopping implements Pizza {
+    private final Pizza pizza; private final String topping; private final int extra;
+    WithTopping(Pizza pizza, String topping, int extra) {
+        this.pizza = pizza; this.topping = topping; this.extra = extra;
+    }
+    public int price() { return pizza.price() + extra; }
+    public List<String> toppings() {
+        List<String> t = pizza.toppings();
+        t.add(topping);
+        return t;
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Pizza p = new WithTopping(new WithTopping(new PlainPizza(), ""ham"", 150), ""basil"", 50);
+    }
+}
+
+Which design pattern does this code show?",Decorator,Proxy,Adapter,Composite
+"Given:
+interface Window { void draw(); }
+
+class SimpleWindow implements Window {
+    public void draw() { System.out.println(""window""); }
+}
+
+abstract class WindowAddon implements Window {
+    protected final Window window;
+    WindowAddon(Window window) { this.window = window; }
+    public void draw() { window.draw(); }
+}
+
+class Scrollbars extends WindowAddon {
+    Scrollbars(Window w) { super(w); }
+    public void draw() { super.draw(); System.out.println(""+ scrollbars""); }
+}
+
+class Border extends WindowAddon {
+    Border(Window w) { super(w); }
+    public void draw() { super.draw(); System.out.println(""+ border""); }
+}
+
+Which design pattern does this code show?",Decorator,Adapter,Composite,Chain of Responsibility
+"Given:
+interface Weapon { int damage(); }
+
+record Sword() implements Weapon {
+    public int damage() { return 10; }
+}
+
+record Flaming(Weapon base) implements Weapon {
+    public int damage() { return base.damage() + 5; }
+}
+
+record Sharpened(Weapon base) implements Weapon {
+    public int damage() { return base.damage() * 2; }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Weapon w = new Flaming(new Sharpened(new Sword()));
+        System.out.println(w.damage());
+    }
+}
+
+Which design pattern does this code show?",Decorator,Composite,Chain of Responsibility,Facade
+"Given:
+interface Greeter { String greet(String name); }
+
+class Test {
+    static Greeter shouting(Greeter g) { return n -> g.greet(n).toUpperCase(); }
+    static Greeter excited(Greeter g) { return n -> g.greet(n) + ""!!!""; }
+
+    public static void main(String[] args) {
+        Greeter basic = n -> ""hello "" + n;
+        Greeter fancy = excited(shouting(basic));
+        System.out.println(fancy.greet(""sam""));
+    }
+}
+
+Which design pattern does this code show?",Decorator,Chain of Responsibility,Facade,Proxy
+"Given:
+interface Car { int price(); String features(); }
+
+class BaseCar implements Car {
+    public int price() { return 20000; }
+    public String features() { return ""base""; }
+}
+
+class Sunroof implements Car {
+    private final Car car;
+    Sunroof(Car car) { this.car = car; }
+    public int price() { return car.price() + 1200; }
+    public String features() { return car.features() + "" + sunroof""; }
+}
+
+class HeatedSeats implements Car {
+    private final Car car;
+    HeatedSeats(Car car) { this.car = car; }
+    public int price() { return car.price() + 600; }
+    public String features() { return car.features() + "" + heated seats""; }
+}
+
+Which design pattern does this code show?",Decorator,Facade,Proxy,Adapter
+"Given:
+class CountingInputStream extends FilterInputStream {
+    private long count;
+
+    CountingInputStream(InputStream in) { super(in); }
+
+    @Override
+    public int read() throws IOException {
+        int b = super.read();
+        if (b != -1) count++;
+        return b;
+    }
+
+    long count() { return count; }
+}
+
+class Test {
+    public static void main(String[] args) throws IOException {
+        var in = new CountingInputStream(new BufferedInputStream(new ByteArrayInputStream(new byte[42])));
+        while (in.read() != -1) { }
+        System.out.println(in.count());
+    }
+}
+
+Which design pattern does the CountingInputStream class show?",Decorator,Proxy,Adapter,Composite
+"Given:
+class Amplifier { void on() { } void volume(int v) { } }
+class Projector { void on() { } void wideScreen() { } }
+class Lights { void dim(int level) { } }
+class Player { void play(String movie) { } }
+
+class HomeTheater {
+    private final Amplifier amp = new Amplifier();
+    private final Projector projector = new Projector();
+    private final Lights lights = new Lights();
+    private final Player player = new Player();
+
+    void watchMovie(String movie) {
+        lights.dim(10);
+        projector.on();
+        projector.wideScreen();
+        amp.on();
+        amp.volume(5);
+        player.play(movie);
+    }
+}
+
+Which design pattern does this code show?",Facade,Adapter,Mediator,Proxy
+"Given:
+class Cpu { void freeze() { } void jump(long address) { } void execute() { } }
+class Memory { void load(long position, byte[] data) { } }
+class Disk { byte[] read(long lba, int size) { return new byte[size]; } }
+
+class Computer {
+    private final Cpu cpu = new Cpu();
+    private final Memory memory = new Memory();
+    private final Disk disk = new Disk();
+
+    void start() {
+        cpu.freeze();
+        memory.load(0x00, disk.read(100, 1024));
+        cpu.jump(0x00);
+        cpu.execute();
+    }
+}
+
+Which design pattern does this code show?",Facade,Mediator,Proxy,Decorator
+"Given:
+class Inventory { boolean reserve(String sku, int qty) { return true; } }
+class Billing { String charge(String customer, double amount) { return ""TX-1""; } }
+class Shipping { String schedule(String customer, String sku) { return ""TRACK-9""; } }
+class Mailer { void confirm(String customer, String tracking) { } }
+
+class OrderDesk {
+    private final Inventory inventory = new Inventory();
+    private final Billing billing = new Billing();
+    private final Shipping shipping = new Shipping();
+    private final Mailer mailer = new Mailer();
+
+    String placeOrder(String customer, String sku, int qty, double amount) {
+        if (!inventory.reserve(sku, qty)) return ""out of stock"";
+        billing.charge(customer, amount);
+        String tracking = shipping.schedule(customer, sku);
+        mailer.confirm(customer, tracking);
+        return tracking;
+    }
+}
+
+Which design pattern does this code show?",Facade,Proxy,Decorator,Bridge
+"Given:
+class CodecFinder { String find(String file) { return ""h264""; } }
+class FrameDecoder { byte[] decode(String file, String codec) { return new byte[0]; } }
+class AudioMixer { byte[] fix(byte[] data) { return data; } }
+class FrameEncoder { String encode(byte[] data, String format) { return ""out."" + format; } }
+
+class VideoConverter {
+    String convert(String file, String format) {
+        String codec = new CodecFinder().find(file);
+        byte[] frames = new FrameDecoder().decode(file, codec);
+        byte[] mixed = new AudioMixer().fix(frames);
+        return new FrameEncoder().encode(mixed, format);
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        System.out.println(new VideoConverter().convert(""clip.ogg"", ""mp4""));
+    }
+}
+
+Which design pattern does this code show?",Facade,Decorator,Bridge,Adapter
+"Given:
+class CardReader { boolean valid(String card) { return card.length() == 16; } }
+class PinChecker { boolean matches(String card, int pin) { return pin == 1234; } }
+class Ledger { long balance(String card) { return 50_000; } void debit(String card, long cents) { } }
+class CashDispenser { void dispense(long cents) { } }
+
+class Atm {
+    private final CardReader reader = new CardReader();
+    private final PinChecker pins = new PinChecker();
+    private final Ledger ledger = new Ledger();
+    private final CashDispenser cash = new CashDispenser();
+
+    boolean withdraw(String card, int pin, long cents) {
+        if (!reader.valid(card) || !pins.matches(card, pin)) return false;
+        if (ledger.balance(card) < cents) return false;
+        ledger.debit(card, cents);
+        cash.dispense(cents);
+        return true;
+    }
+}
+
+Which design pattern does the Atm class show?",Facade,Bridge,Adapter,Mediator
+"Given:
+class FlightSystem { String book(String from, String to) { return ""FL-7""; } }
+class HotelSystem { String reserve(String city, int nights) { return ""HT-3""; } }
+class CarRentalSystem { String rent(String city, int days) { return ""CR-5""; } }
+
+record Trip(String flight, String hotel, String car) { }
+
+class TravelAgent {
+    private final FlightSystem flights = new FlightSystem();
+    private final HotelSystem hotels = new HotelSystem();
+    private final CarRentalSystem cars = new CarRentalSystem();
+
+    Trip bookVacation(String from, String to, int nights) {
+        return new Trip(flights.book(from, to), hotels.reserve(to, nights), cars.rent(to, nights));
+    }
+}
+
+Which design pattern does this code show?",Facade,Adapter,Mediator,Proxy
+"Given:
+class Lexer { List<String> tokens(String src) { return List.of(src.split(""\\s+"")); } }
+class SyntaxParser { Object tree(List<String> tokens) { return tokens; } }
+class TypeChecker { void check(Object tree) { } }
+class CodeGenerator { byte[] emit(Object tree) { return new byte[0]; } }
+
+class Compiler {
+    byte[] compile(String source) {
+        List<String> tokens = new Lexer().tokens(source);
+        Object tree = new SyntaxParser().tree(tokens);
+        new TypeChecker().check(tree);
+        return new CodeGenerator().emit(tree);
+    }
+}
+
+Which design pattern does the Compiler class show?",Facade,Mediator,Proxy,Decorator
+"Given:
+class LightBank { void allOff() { } }
+class Thermostat { void set(int degrees) { } }
+class DoorLocks { void lockAll() { } }
+class AlarmPanel { void arm(String mode) { } }
+
+class SmartHome {
+    private final LightBank lights = new LightBank();
+    private final Thermostat thermostat = new Thermostat();
+    private final DoorLocks locks = new DoorLocks();
+    private final AlarmPanel alarm = new AlarmPanel();
+
+    void goodNight() {
+        lights.allOff();
+        thermostat.set(18);
+        locks.lockAll();
+        alarm.arm(""night"");
+    }
+}
+
+Which design pattern does this code show?",Facade,Proxy,Decorator,Bridge
+"Given:
+class SalesLoader { List<Double> load(String quarter) { return List.of(10.0, 20.0); } }
+class Statistics { double total(List<Double> xs) { return xs.stream().mapToDouble(d -> d).sum(); } }
+class ChartMaker { String bar(List<Double> xs) { return ""#"".repeat(xs.size()); } }
+class PdfWriter { void write(String name, String content) { } }
+
+class QuarterlyReport {
+    void publish(String quarter) {
+        List<Double> sales = new SalesLoader().load(quarter);
+        double total = new Statistics().total(sales);
+        String chart = new ChartMaker().bar(sales);
+        new PdfWriter().write(""report-"" + quarter + "".pdf"", chart + "" total="" + total);
+    }
+}
+
+Which design pattern does this code show?",Facade,Decorator,Bridge,Adapter
+"Given:
+record TreeType(String species, String color, String texture) {
+    void draw(int x, int y) { System.out.println(species + "" at "" + x + "","" + y); }
+}
+
+class TreeTypes {
+    private static final Map<String, TreeType> cache = new HashMap<>();
+
+    static TreeType of(String species, String color, String texture) {
+        return cache.computeIfAbsent(species + color + texture, k -> new TreeType(species, color, texture));
+    }
+}
+
+record Tree(int x, int y, TreeType type) {
+    void draw() { type.draw(x, y); }
+}
+
+class Forest {
+    private final List<Tree> trees = new ArrayList<>();
+    void plant(int x, int y, String species) {
+        trees.add(new Tree(x, y, TreeTypes.of(species, ""green"", species + "".png"")));
+    }
+}
+
+Which design pattern does this code show?",Flyweight,Singleton,Prototype,Object Pool
+"Given:
+final class Glyph {
+    private final char symbol;
+    private final String font;
+    Glyph(char symbol, String font) { this.symbol = symbol; this.font = font; }
+    void draw(int row, int column) { System.out.println(symbol + ""@"" + row + "":"" + column); }
+}
+
+class GlyphFactory {
+    private final Map<Character, Glyph> glyphs = new HashMap<>();
+    Glyph get(char c) { return glyphs.computeIfAbsent(c, ch -> new Glyph(ch, ""Serif"")); }
+}
+
+class Page {
+    private final GlyphFactory factory = new GlyphFactory();
+    void type(String text, int row) {
+        for (int col = 0; col < text.length(); col++) {
+            factory.get(text.charAt(col)).draw(row, col);
+        }
+    }
+}
+
+Which design pattern does this code show?",Flyweight,Prototype,Object Pool,Proxy
+"Given:
+record ParticleSprite(String image, int size) { }
+
+class SpriteCache {
+    private static final Map<String, ParticleSprite> SPRITES = new ConcurrentHashMap<>();
+    static ParticleSprite sprite(String image) {
+        return SPRITES.computeIfAbsent(image, img -> new ParticleSprite(img, 32));
+    }
+}
+
+class Particle {
+    double x, y, dx, dy;
+    final ParticleSprite sprite;
+    Particle(double x, double y, String image) {
+        this.x = x; this.y = y;
+        this.sprite = SpriteCache.sprite(image);
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        List<Particle> smoke = new ArrayList<>();
+        for (int i = 0; i < 100_000; i++) smoke.add(new Particle(i, i, ""smoke.png""));
+    }
+}
+
+Which design pattern does this code show?",Flyweight,Object Pool,Proxy,Composite
+"Given:
+class Test {
+    public static void main(String[] args) {
+        Integer a = Integer.valueOf(100);
+        Integer b = Integer.valueOf(100);
+        Boolean t1 = Boolean.valueOf(""true"");
+        Boolean t2 = Boolean.valueOf(true);
+        System.out.println((a == b) + "" "" + (t1 == t2));
+    }
+}
+
+Which design pattern explains why both comparisons print true?",Flyweight,Proxy,Composite,Singleton
+"Given:
+enum PieceKind { KING, QUEEN, ROOK, BISHOP, KNIGHT, PAWN }
+
+record PieceImage(PieceKind kind, boolean white, String imageFile) { }
+
+class PieceImages {
+    private static final Map<String, PieceImage> IMAGES = new HashMap<>();
+    static PieceImage get(PieceKind kind, boolean white) {
+        return IMAGES.computeIfAbsent(kind + "":"" + white,
+            k -> new PieceImage(kind, white, k.toLowerCase() + "".svg""));
+    }
+}
+
+record Placement(PieceImage image, int file, int rank) { }
+
+class Board {
+    final List<Placement> pieces = new ArrayList<>();
+    void setupPawns() {
+        for (int f = 0; f < 8; f++) {
+            pieces.add(new Placement(PieceImages.get(PieceKind.PAWN, true), f, 1));
+            pieces.add(new Placement(PieceImages.get(PieceKind.PAWN, false), f, 6));
+        }
+    }
+}
+
+Which design pattern does this code show?",Flyweight,Composite,Singleton,Prototype
+"Given:
+record FileIcon(String extension, byte[] pixels) {
+    void paint(String fileName, int row) { System.out.println(row + "": ["" + extension + ""] "" + fileName); }
+}
+
+class IconRegistry {
+    private final Map<String, FileIcon> icons = new HashMap<>();
+    FileIcon iconFor(String fileName) {
+        String ext = fileName.substring(fileName.lastIndexOf('.') + 1);
+        return icons.computeIfAbsent(ext, e -> new FileIcon(e, new byte[64 * 64 * 4]));
+    }
+}
+
+class FileList {
+    private final IconRegistry registry = new IconRegistry();
+    void show(List<String> files) {
+        for (int i = 0; i < files.size(); i++) registry.iconFor(files.get(i)).paint(files.get(i), i);
+    }
+}
+
+Which design pattern does this code show?",Flyweight,Singleton,Prototype,Object Pool
+"Given:
+record BulletModel(String mesh, int damage, double mass) { }
+
+class Bullet {
+    double x, y, vx, vy;
+    final BulletModel model;
+    Bullet(BulletModel model, double x, double y, double vx, double vy) {
+        this.model = model; this.x = x; this.y = y; this.vx = vx; this.vy = vy;
+    }
+}
+
+class Armory {
+    private static final Map<String, BulletModel> MODELS = Map.of(
+        ""rifle"", new BulletModel(""rifle.obj"", 30, 0.01),
+        ""pistol"", new BulletModel(""pistol.obj"", 15, 0.008));
+
+    static Bullet fire(String weapon, double x, double y) {
+        return new Bullet(MODELS.get(weapon), x, y, 900, 0);
+    }
+}
+
+Which design pattern does this code show?",Flyweight,Prototype,Object Pool,Proxy
+"Given:
+final class TextStyle {
+    private static final Map<String, TextStyle> STYLES = new HashMap<>();
+    final String font; final int size; final boolean bold;
+
+    private TextStyle(String font, int size, boolean bold) {
+        this.font = font; this.size = size; this.bold = bold;
+    }
+
+    static TextStyle of(String font, int size, boolean bold) {
+        return STYLES.computeIfAbsent(font + ""|"" + size + ""|"" + bold, k -> new TextStyle(font, size, bold));
+    }
+}
+
+record StyledChar(char c, TextStyle style) { }
+
+class Paragraph {
+    List<StyledChar> chars = new ArrayList<>();
+    void append(String text, TextStyle style) {
+        for (char c : text.toCharArray()) chars.add(new StyledChar(c, style));
+    }
+}
+
+Which design pattern does this code show?",Flyweight,Object Pool,Proxy,Composite
+"Given:
+interface Image { void display(); }
+
+class HighResImage implements Image {
+    private final String file;
+    HighResImage(String file) {
+        this.file = file;
+        System.out.println(""loading "" + file + "" from disk"");
+    }
+    public void display() { System.out.println(""showing "" + file); }
+}
+
+class LazyImage implements Image {
+    private final String file;
+    private HighResImage real;
+    LazyImage(String file) { this.file = file; }
+
+    public void display() {
+        if (real == null) real = new HighResImage(file);
+        real.display();
+    }
+}
+
+Which design pattern does this code show?",Proxy,Decorator,Adapter,Facade
+"Given:
+interface Documents { String read(String id); void delete(String id); }
+
+class DocumentStore implements Documents {
+    public String read(String id) { return ""doc "" + id; }
+    public void delete(String id) { System.out.println(""deleted "" + id); }
+}
+
+class GuardedDocuments implements Documents {
+    private final Documents store = new DocumentStore();
+    private final String role;
+    GuardedDocuments(String role) { this.role = role; }
+
+    public String read(String id) { return store.read(id); }
+
+    public void delete(String id) {
+        if (!""admin"".equals(role)) throw new SecurityException(""admins only"");
+        store.delete(id);
+    }
+}
+
+Which design pattern does this code show?",Proxy,Adapter,Facade,Bridge
+"Given:
+interface AccountService { long balance(String accountId); }
+
+interface Transport { String send(String message); }
+
+class AccountServiceStub implements AccountService {
+    private final Transport transport;
+    AccountServiceStub(Transport transport) { this.transport = transport; }
+
+    public long balance(String accountId) {
+        String reply = transport.send(""CALL balance "" + accountId);
+        return Long.parseLong(reply.trim());
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Transport fakeNetwork = msg -> ""1500"";
+        AccountService service = new AccountServiceStub(fakeNetwork);
+        System.out.println(service.balance(""ACC-1""));
+    }
+}
+
+Which design pattern does the AccountServiceStub class show?",Proxy,Facade,Bridge,Decorator
+"Given:
+interface Settings { String get(String key); void set(String key, String value); }
+
+class MapSettings implements Settings {
+    private final Map<String, String> map = new HashMap<>();
+    public String get(String k) { return map.get(k); }
+    public void set(String k, String v) { map.put(k, v); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Settings real = new MapSettings();
+        Settings readOnly = (Settings) java.lang.reflect.Proxy.newProxyInstance(
+            Settings.class.getClassLoader(),
+            new Class<?>[] { Settings.class },
+            (proxy, method, methodArgs) -> {
+                if (method.getName().startsWith(""set"")) {
+                    throw new UnsupportedOperationException(""read-only"");
+                }
+                return method.invoke(real, methodArgs);
+            });
+        System.out.println(readOnly.get(""theme""));
+    }
+}
+
+Which design pattern does the readOnly object show?",Proxy,Bridge,Decorator,Adapter
+"Given:
+interface Database { List<String> query(String sql); }
+
+class RealDatabase implements Database {
+    RealDatabase() { System.out.println(""opening expensive connection""); }
+    public List<String> query(String sql) { return List.of(""row1"", ""row2""); }
+}
+
+class OnDemandDatabase implements Database {
+    private RealDatabase db;
+
+    public synchronized List<String> query(String sql) {
+        if (db == null) db = new RealDatabase();
+        return db.query(sql);
+    }
+}
+
+Which design pattern does this code show?",Proxy,Decorator,Adapter,Facade
+"Given:
+interface WeatherApi { String forecast(String city); }
+
+class RemoteWeatherApi implements WeatherApi {
+    public String forecast(String city) { return city + "": sunny""; }
+}
+
+class QuotaWeatherApi implements WeatherApi {
+    private final WeatherApi target = new RemoteWeatherApi();
+    private final int limit;
+    private int calls;
+
+    QuotaWeatherApi(int limit) { this.limit = limit; }
+
+    public String forecast(String city) {
+        if (++calls > limit) throw new IllegalStateException(""quota exceeded"");
+        return target.forecast(city);
+    }
+}
+
+Which design pattern does this code show?",Proxy,Adapter,Facade,Bridge
+"Given:
+interface Internet { void connect(String host); }
+
+class RealInternet implements Internet {
+    public void connect(String host) { System.out.println(""connected to "" + host); }
+}
+
+class OfficeInternet implements Internet {
+    private static final Set<String> BLOCKED = Set.of(""games.example"", ""videos.example"");
+    private final Internet internet = new RealInternet();
+
+    public void connect(String host) {
+        if (BLOCKED.contains(host)) {
+            System.out.println(""access denied: "" + host);
+            return;
+        }
+        internet.connect(host);
+    }
+}
+
+Which design pattern does this code show?",Proxy,Facade,Bridge,Decorator
+"Given:
+interface Report { String content(); }
+
+class AnnualReport implements Report {
+    private final String content;
+    AnnualReport(int year) {
+        System.out.println(""crunching numbers for "" + year);
+        content = ""Report "" + year;
+    }
+    public String content() { return content; }
+}
+
+class ReportPlaceholder implements Report {
+    private final int year;
+    private Report report;
+    ReportPlaceholder(int year) { this.year = year; }
+
+    public String content() {
+        if (report == null) report = new AnnualReport(year);
+        return report.content();
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        List<Report> archive = new ArrayList<>();
+        for (int y = 2000; y < 2026; y++) archive.add(new ReportPlaceholder(y));
+        System.out.println(archive.get(25).content());
+    }
+}
+
+Which design pattern does this code show?",Proxy,Bridge,Decorator,Adapter
+"Given:
+interface FileReaderService { String read(String path) throws IOException; }
+
+class DiskReader implements FileReaderService {
+    public String read(String path) throws IOException {
+        try (var in = new FileInputStream(path)) { return new String(in.readAllBytes()); }
+    }
+}
+
+class SandboxedReader implements FileReaderService {
+    private final FileReaderService disk = new DiskReader();
+    private final String allowedRoot;
+    SandboxedReader(String allowedRoot) { this.allowedRoot = allowedRoot; }
+
+    public String read(String path) throws IOException {
+        if (!new File(path).getCanonicalPath().startsWith(allowedRoot)) {
+            throw new SecurityException(""outside sandbox: "" + path);
+        }
+        return disk.read(path);
+    }
+}
+
+Which design pattern does this code show?",Proxy,Decorator,Adapter,Facade
+"Given:
+interface VideoSite { String download(String id); }
+
+class SlowVideoSite implements VideoSite {
+    public String download(String id) {
+        System.out.println(""downloading "" + id + "" over the network"");
+        return ""video-bytes-"" + id;
+    }
+}
+
+class CachedVideoSite implements VideoSite {
+    private final VideoSite site = new SlowVideoSite();
+    private final Map<String, String> cache = new HashMap<>();
+
+    public String download(String id) {
+        return cache.computeIfAbsent(id, site::download);
+    }
+}
+
+Which design pattern does this code show?",Proxy,Adapter,Facade,Bridge
+"Given:
+abstract class SupportHandler {
+    private SupportHandler next;
+
+    SupportHandler then(SupportHandler next) { this.next = next; return next; }
+
+    void handle(int severity, String issue) {
+        if (canHandle(severity)) {
+            System.out.println(getClass().getSimpleName() + "" handles "" + issue);
+        } else if (next != null) {
+            next.handle(severity, issue);
+        } else {
+            System.out.println(""unhandled: "" + issue);
+        }
+    }
+
+    abstract boolean canHandle(int severity);
+}
+
+class HelpDesk extends SupportHandler { boolean canHandle(int s) { return s <= 1; } }
+class Engineer extends SupportHandler { boolean canHandle(int s) { return s <= 3; } }
+class Director extends SupportHandler { boolean canHandle(int s) { return s <= 5; } }
+
+class Test {
+    public static void main(String[] args) {
+        SupportHandler first = new HelpDesk();
+        first.then(new Engineer()).then(new Director());
+        first.handle(3, ""database slow"");
+    }
+}
+
+Which design pattern does this code show?",Chain of Responsibility,Decorator,Command,Composite
+"Given:
+abstract class LogHandler {
+    static final int INFO = 1, WARN = 2, ERROR = 3;
+    protected final int level;
+    protected LogHandler next;
+
+    LogHandler(int level, LogHandler next) { this.level = level; this.next = next; }
+
+    void log(int severity, String msg) {
+        if (severity >= level) write(msg);
+        if (next != null) next.log(severity, msg);
+    }
+
+    abstract void write(String msg);
+}
+
+class ConsoleLog extends LogHandler {
+    ConsoleLog(LogHandler next) { super(INFO, next); }
+    void write(String m) { System.out.println(""console: "" + m); }
+}
+
+class PagerLog extends LogHandler {
+    PagerLog(LogHandler next) { super(ERROR, next); }
+    void write(String m) { System.out.println(""page on-call: "" + m); }
+}
+
+Which design pattern does this code show?",Chain of Responsibility,Command,Composite,Observer
+"Given:
+abstract class Approver {
+    protected Approver successor;
+    void setSuccessor(Approver s) { successor = s; }
+    abstract String approve(double amount);
+}
+
+class TeamLead extends Approver {
+    String approve(double amount) {
+        return amount <= 1_000 ? ""team lead"" : successor.approve(amount);
+    }
+}
+
+class Manager extends Approver {
+    String approve(double amount) {
+        return amount <= 10_000 ? ""manager"" : successor.approve(amount);
+    }
+}
+
+class Cfo extends Approver {
+    String approve(double amount) {
+        return amount <= 100_000 ? ""CFO"" : ""board vote required"";
+    }
+}
+
+Which design pattern does this code show?",Chain of Responsibility,Composite,Observer,Mediator
+"Given:
+abstract class Check {
+    private Check next;
+
+    static Check link(Check first, Check... rest) {
+        Check head = first;
+        for (Check c : rest) { head.next = c; head = c; }
+        return first;
+    }
+
+    abstract boolean check(String user, String password);
+
+    protected boolean checkNext(String user, String password) {
+        return next == null || next.check(user, password);
+    }
+}
+
+class UserExists extends Check {
+    boolean check(String u, String p) { return !u.isBlank() && checkNext(u, p); }
+}
+
+class PasswordStrong extends Check {
+    boolean check(String u, String p) { return p.length() >= 12 && checkNext(u, p); }
+}
+
+class NotLockedOut extends Check {
+    boolean check(String u, String p) { return !u.equals(""mallory"") && checkNext(u, p); }
+}
+
+Which design pattern does this code show?",Chain of Responsibility,Observer,Mediator,Decorator
+"Given:
+interface Filter { void apply(String request, FilterChain chain); }
+
+class FilterChain {
+    private final List<Filter> filters;
+    private int position;
+    FilterChain(List<Filter> filters) { this.filters = filters; }
+
+    void proceed(String request) {
+        if (position < filters.size()) {
+            filters.get(position++).apply(request, this);
+        } else {
+            System.out.println(""serving "" + request);
+        }
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Filter auth = (r, c) -> { if (r.contains(""token"")) c.proceed(r); else System.out.println(""401""); };
+        Filter gzip = (r, c) -> { System.out.println(""compressing""); c.proceed(r); };
+        new FilterChain(List.of(auth, gzip)).proceed(""/home?token=abc"");
+    }
+}
+
+Which design pattern does this code show?",Chain of Responsibility,Mediator,Decorator,Command
+"Given:
+abstract class ErrorHandler {
+    private final ErrorHandler next;
+    ErrorHandler(ErrorHandler next) { this.next = next; }
+
+    final void handle(Exception e) {
+        if (!tryHandle(e)) {
+            if (next != null) next.handle(e);
+            else System.out.println(""crash: "" + e);
+        }
+    }
+
+    protected abstract boolean tryHandle(Exception e);
+}
+
+class RetryOnTimeout extends ErrorHandler {
+    RetryOnTimeout(ErrorHandler n) { super(n); }
+    protected boolean tryHandle(Exception e) { return e instanceof TimeoutException; }
+}
+
+class ReportIo extends ErrorHandler {
+    ReportIo(ErrorHandler n) { super(n); }
+    protected boolean tryHandle(Exception e) { return e instanceof IOException; }
+}
+
+Which design pattern does this code show?",Chain of Responsibility,Decorator,Command,Composite
+"Given:
+abstract class NoteDispenser {
+    private final int note;
+    private final NoteDispenser next;
+
+    NoteDispenser(int note, NoteDispenser next) { this.note = note; this.next = next; }
+
+    void dispense(int amount) {
+        int count = amount / note;
+        if (count > 0) System.out.println(count + "" x "" + note);
+        int rest = amount % note;
+        if (rest > 0 && next != null) next.dispense(rest);
+    }
+}
+
+class Fifties extends NoteDispenser { Fifties(NoteDispenser n) { super(50, n); } }
+class Twenties extends NoteDispenser { Twenties(NoteDispenser n) { super(20, n); } }
+class Tens extends NoteDispenser { Tens() { super(10, null); } }
+
+class Test {
+    public static void main(String[] args) {
+        new Fifties(new Twenties(new Tens())).dispense(180);
+    }
+}
+
+Which design pattern does this code show?",Chain of Responsibility,Command,Composite,Observer
+"Given:
+class Widget {
+    private final Widget parent;
+    private final String helpText;
+
+    Widget(Widget parent, String helpText) { this.parent = parent; this.helpText = helpText; }
+
+    void showHelp() {
+        if (helpText != null) {
+            System.out.println(helpText);
+        } else if (parent != null) {
+            parent.showHelp();
+        } else {
+            System.out.println(""no help available"");
+        }
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Widget dialog = new Widget(null, ""Print dialog help"");
+        Widget panel = new Widget(dialog, null);
+        Widget okButton = new Widget(panel, null);
+        okButton.showHelp();
+    }
+}
+
+Which design pattern does this code show?",Chain of Responsibility,Composite,Observer,Mediator
+"Given:
+record Request(String path) { }
+record Response(int status, String body) { }
+
+class Router {
+    private final List<Function<Request, Optional<Response>>> handlers = new ArrayList<>();
+
+    Router on(Function<Request, Optional<Response>> handler) { handlers.add(handler); return this; }
+
+    Response route(Request r) {
+        for (var h : handlers) {
+            Optional<Response> res = h.apply(r);
+            if (res.isPresent()) return res.get();
+        }
+        return new Response(404, ""not found"");
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Router router = new Router()
+            .on(r -> r.path().equals(""/"") ? Optional.of(new Response(200, ""home"")) : Optional.empty())
+            .on(r -> r.path().startsWith(""/api"") ? Optional.of(new Response(200, ""api"")) : Optional.empty());
+        System.out.println(router.route(new Request(""/api/users"")).body());
+    }
+}
+
+Which design pattern does this code show?",Chain of Responsibility,Observer,Mediator,Decorator
+"Given:
+interface RemoteAction { void execute(); }
+
+class Light {
+    void on() { System.out.println(""light on""); }
+    void off() { System.out.println(""light off""); }
+}
+
+class LightOn implements RemoteAction {
+    private final Light light;
+    LightOn(Light light) { this.light = light; }
+    public void execute() { light.on(); }
+}
+
+class LightOff implements RemoteAction {
+    private final Light light;
+    LightOff(Light light) { this.light = light; }
+    public void execute() { light.off(); }
+}
+
+class RemoteControl {
+    private final RemoteAction[] slots = new RemoteAction[4];
+    void setSlot(int i, RemoteAction c) { slots[i] = c; }
+    void press(int i) { slots[i].execute(); }
+}
+
+Which design pattern does this code show?",Command,Strategy,Memento,Observer
+"Given:
+interface Edit {
+    void apply(StringBuilder doc);
+    void revert(StringBuilder doc);
+}
+
+record Insert(int pos, String text) implements Edit {
+    public void apply(StringBuilder d) { d.insert(pos, text); }
+    public void revert(StringBuilder d) { d.delete(pos, pos + text.length()); }
+}
+
+class Editor {
+    private final StringBuilder doc = new StringBuilder();
+    private final Deque<Edit> history = new ArrayDeque<>();
+
+    void perform(Edit e) { e.apply(doc); history.push(e); }
+    void undo() { if (!history.isEmpty()) history.pop().revert(doc); }
+}
+
+Which design pattern does this code show?",Command,Memento,Observer,Chain of Responsibility
+"Given:
+interface Action { void run(); }
+
+class Macro implements Action {
+    private final List<Action> steps = new ArrayList<>();
+    Macro add(Action a) { steps.add(a); return this; }
+    public void run() { steps.forEach(Action::run); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Action openFile = () -> System.out.println(""open"");
+        Action format = () -> System.out.println(""format"");
+        Action save = () -> System.out.println(""save"");
+        Action cleanUp = new Macro().add(openFile).add(format).add(save);
+        cleanUp.run();
+    }
+}
+
+Which design pattern does this code show?",Command,Observer,Chain of Responsibility,Template Method
+"Given:
+class BankAccount {
+    long balance;
+}
+
+interface Transaction {
+    void execute();
+    void undo();
+}
+
+class Deposit implements Transaction {
+    private final BankAccount account; private final long amount;
+    Deposit(BankAccount a, long amount) { account = a; this.amount = amount; }
+    public void execute() { account.balance += amount; }
+    public void undo() { account.balance -= amount; }
+}
+
+class Withdrawal implements Transaction {
+    private final BankAccount account; private final long amount;
+    Withdrawal(BankAccount a, long amount) { account = a; this.amount = amount; }
+    public void execute() { account.balance -= amount; }
+    public void undo() { account.balance += amount; }
+}
+
+class Teller {
+    private final List<Transaction> log = new ArrayList<>();
+    void submit(Transaction t) { t.execute(); log.add(t); }
+    void rollbackAll() {
+        for (int i = log.size() - 1; i >= 0; i--) log.get(i).undo();
+        log.clear();
+    }
+}
+
+Which design pattern does this code show?",Command,Chain of Responsibility,Template Method,Strategy
+"Given:
+class MenuButton {
+    private final String label;
+    private Runnable onClick = () -> { };
+
+    MenuButton(String label) { this.label = label; }
+    void setOnClick(Runnable action) { onClick = action; }
+    void click() { onClick.run(); }
+}
+
+class Clipboard {
+    void copy() { System.out.println(""copied""); }
+    void paste() { System.out.println(""pasted""); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Clipboard clip = new Clipboard();
+        MenuButton copy = new MenuButton(""Copy"");
+        MenuButton paste = new MenuButton(""Paste"");
+        copy.setOnClick(clip::copy);
+        paste.setOnClick(clip::paste);
+        copy.click();
+    }
+}
+
+Which design pattern does this code show?",Command,Template Method,Strategy,Memento
+"Given:
+interface Job { void perform(); }
+
+record SendInvoice(String customer) implements Job {
+    public void perform() { System.out.println(""invoice to "" + customer); }
+}
+
+record ResizeImage(String file, int width) implements Job {
+    public void perform() { System.out.println(""resize "" + file + "" to "" + width); }
+}
+
+class Scheduler {
+    private final Map<Long, List<Job>> agenda = new TreeMap<>();
+
+    void at(long time, Job job) { agenda.computeIfAbsent(time, t -> new ArrayList<>()).add(job); }
+
+    void runUntil(long now) {
+        var it = agenda.entrySet().iterator();
+        while (it.hasNext()) {
+            var e = it.next();
+            if (e.getKey() > now) break;
+            e.getValue().forEach(Job::perform);
+            it.remove();
+        }
+    }
+}
+
+Which design pattern does this code show?",Command,Strategy,Memento,Observer
+"Given:
+interface CalcOperation {
+    double apply(double current);
+    double reverse(double current);
+}
+
+record AddOp(double n) implements CalcOperation {
+    public double apply(double c) { return c + n; }
+    public double reverse(double c) { return c - n; }
+}
+
+record MultiplyOp(double n) implements CalcOperation {
+    public double apply(double c) { return c * n; }
+    public double reverse(double c) { return c / n; }
+}
+
+class Calculator {
+    private double value;
+    private final Deque<CalcOperation> done = new ArrayDeque<>();
+    private final Deque<CalcOperation> undone = new ArrayDeque<>();
+
+    void compute(CalcOperation op) { value = op.apply(value); done.push(op); undone.clear(); }
+    void undo() { CalcOperation op = done.pop(); value = op.reverse(value); undone.push(op); }
+    void redo() { CalcOperation op = undone.pop(); value = op.apply(value); done.push(op); }
+}
+
+Which design pattern does this code show?",Command,Memento,Observer,Chain of Responsibility
+"Given:
+class Canvas { final List<String> shapes = new ArrayList<>(); }
+
+interface CanvasAction {
+    void doIt(Canvas c);
+    void undoIt(Canvas c);
+}
+
+record AddShape(String shape) implements CanvasAction {
+    public void doIt(Canvas c) { c.shapes.add(shape); }
+    public void undoIt(Canvas c) { c.shapes.remove(c.shapes.size() - 1); }
+}
+
+class DrawingApp {
+    private final Canvas canvas = new Canvas();
+    private final Deque<CanvasAction> undoStack = new ArrayDeque<>();
+    private final Deque<CanvasAction> redoStack = new ArrayDeque<>();
+
+    void act(CanvasAction a) { a.doIt(canvas); undoStack.push(a); redoStack.clear(); }
+    void undo() { CanvasAction a = undoStack.pop(); a.undoIt(canvas); redoStack.push(a); }
+    void redo() { CanvasAction a = redoStack.pop(); a.doIt(canvas); undoStack.push(a); }
+}
+
+Which design pattern does this code show?",Command,Observer,Chain of Responsibility,Template Method
+"Given:
+interface GameAction { void executeOn(Hero hero); }
+
+class Hero {
+    void jump() { System.out.println(""jump""); }
+    void fire() { System.out.println(""fire""); }
+}
+
+class JumpAction implements GameAction { public void executeOn(Hero h) { h.jump(); } }
+class FireAction implements GameAction { public void executeOn(Hero h) { h.fire(); } }
+
+class InputHandler {
+    private final Map<Character, GameAction> bindings = new HashMap<>();
+    private final List<GameAction> replay = new ArrayList<>();
+
+    InputHandler() {
+        bindings.put(' ', new JumpAction());
+        bindings.put('f', new FireAction());
+    }
+
+    void press(char key, Hero hero) {
+        GameAction a = bindings.get(key);
+        if (a != null) { a.executeOn(hero); replay.add(a); }
+    }
+
+    void rebind(char key, GameAction a) { bindings.put(key, a); }
+}
+
+Which design pattern does this code show?",Command,Chain of Responsibility,Template Method,Strategy
+"Given:
+interface Order { void execute(); }
+
+class Stock {
+    void buy(int qty) { System.out.println(""bought "" + qty); }
+    void sell(int qty) { System.out.println(""sold "" + qty); }
+}
+
+record BuyOrder(Stock stock, int qty) implements Order {
+    public void execute() { stock.buy(qty); }
+}
+
+record SellOrder(Stock stock, int qty) implements Order {
+    public void execute() { stock.sell(qty); }
+}
+
+class Broker {
+    private final List<Order> pending = new ArrayList<>();
+    void take(Order o) { pending.add(o); }
+    void marketOpens() {
+        pending.forEach(Order::execute);
+        pending.clear();
+    }
+}
+
+Which design pattern does this code show?",Command,Template Method,Strategy,Memento
+"Given:
+interface Expression { int interpret(); }
+
+record Number(int value) implements Expression {
+    public int interpret() { return value; }
+}
+
+record Plus(Expression left, Expression right) implements Expression {
+    public int interpret() { return left.interpret() + right.interpret(); }
+}
+
+record Minus(Expression left, Expression right) implements Expression {
+    public int interpret() { return left.interpret() - right.interpret(); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Expression e = new Minus(new Plus(new Number(7), new Number(5)), new Number(2));
+        System.out.println(e.interpret());
+    }
+}
+
+Which design pattern does this code show?",Interpreter,Visitor,Command,Iterator
+"Given:
+interface BoolExp { boolean evaluate(Map<String, Boolean> context); }
+
+record Var(String name) implements BoolExp {
+    public boolean evaluate(Map<String, Boolean> ctx) { return ctx.getOrDefault(name, false); }
+}
+
+record And(BoolExp a, BoolExp b) implements BoolExp {
+    public boolean evaluate(Map<String, Boolean> ctx) { return a.evaluate(ctx) && b.evaluate(ctx); }
+}
+
+record Or(BoolExp a, BoolExp b) implements BoolExp {
+    public boolean evaluate(Map<String, Boolean> ctx) { return a.evaluate(ctx) || b.evaluate(ctx); }
+}
+
+record Not(BoolExp e) implements BoolExp {
+    public boolean evaluate(Map<String, Boolean> ctx) { return !e.evaluate(ctx); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        BoolExp rule = new And(new Var(""admin""), new Not(new Var(""suspended"")));
+        System.out.println(rule.evaluate(Map.of(""admin"", true)));
+    }
+}
+
+Which design pattern does this code show?",Interpreter,Command,Iterator,Strategy
+"Given:
+interface Rule { boolean matches(String sentence); }
+
+record Contains(String word) implements Rule {
+    public boolean matches(String s) { return s.contains(word); }
+}
+
+record Either(Rule first, Rule second) implements Rule {
+    public boolean matches(String s) { return first.matches(s) || second.matches(s); }
+}
+
+record Both(Rule first, Rule second) implements Rule {
+    public boolean matches(String s) { return first.matches(s) && second.matches(s); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Rule isMarriedWoman = new Both(new Contains(""Julie""), new Contains(""married""));
+        Rule isMale = new Either(new Contains(""Robert""), new Contains(""John""));
+        System.out.println(isMale.matches(""John is here"") + "" "" + isMarriedWoman.matches(""Julie is married""));
+    }
+}
+
+Which design pattern does this code show?",Interpreter,Iterator,Strategy,Builder
+"Given:
+sealed interface Expr permits Num, Add, Mul, Neg { }
+record Num(double v) implements Expr { }
+record Add(Expr l, Expr r) implements Expr { }
+record Mul(Expr l, Expr r) implements Expr { }
+record Neg(Expr e) implements Expr { }
+
+class Evaluator {
+    static double eval(Expr e) {
+        return switch (e) {
+            case Num n -> n.v();
+            case Add(Expr l, Expr r) -> eval(l) + eval(r);
+            case Mul(Expr l, Expr r) -> eval(l) * eval(r);
+            case Neg(Expr inner) -> -eval(inner);
+        };
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        System.out.println(Evaluator.eval(new Add(new Num(2), new Mul(new Num(3), new Neg(new Num(4))))));
+    }
+}
+
+Which design pattern does this code show?",Interpreter,Strategy,Builder,Visitor
+"Given:
+interface Token { void interpret(Deque<Integer> stack); }
+
+class Test {
+    static Token parse(String word) {
+        return switch (word) {
+            case ""+"" -> s -> s.push(s.pop() + s.pop());
+            case ""*"" -> s -> s.push(s.pop() * s.pop());
+            default -> s -> s.push(Integer.parseInt(word));
+        };
+    }
+
+    public static void main(String[] args) {
+        Deque<Integer> stack = new ArrayDeque<>();
+        for (String w : ""3 4 + 5 *"".split("" "")) parse(w).interpret(stack);
+        System.out.println(stack.pop());
+    }
+}
+
+Which design pattern does this code show?",Interpreter,Visitor,Iterator,Memento
+"Given:
+interface Term { double value(Map<String, Double> vars); }
+
+record Const(double c) implements Term {
+    public double value(Map<String, Double> vars) { return c; }
+}
+
+record Variable(String name) implements Term {
+    public double value(Map<String, Double> vars) {
+        Double v = vars.get(name);
+        if (v == null) throw new IllegalArgumentException(""unbound "" + name);
+        return v;
+    }
+}
+
+record Times(Term left, Term right) implements Term {
+    public double value(Map<String, Double> vars) { return left.value(vars) * right.value(vars); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Term area = new Times(new Const(3.14159), new Times(new Variable(""r""), new Variable(""r"")));
+        System.out.println(area.value(Map.of(""r"", 2.0)));
+    }
+}
+
+Which design pattern does this code show?",Interpreter,Builder,Visitor,Command
+"Given:
+interface Pattern { Set<Integer> match(String text, int start); }
+
+record Literal(String s) implements Pattern {
+    public Set<Integer> match(String text, int start) {
+        return text.startsWith(s, start) ? Set.of(start + s.length()) : Set.of();
+    }
+}
+
+record Sequence(Pattern a, Pattern b) implements Pattern {
+    public Set<Integer> match(String text, int start) {
+        Set<Integer> out = new HashSet<>();
+        for (int mid : a.match(text, start)) out.addAll(b.match(text, mid));
+        return out;
+    }
+}
+
+record Alternation(Pattern a, Pattern b) implements Pattern {
+    public Set<Integer> match(String text, int start) {
+        Set<Integer> out = new HashSet<>(a.match(text, start));
+        out.addAll(b.match(text, start));
+        return out;
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Pattern p = new Sequence(new Alternation(new Literal(""cat""), new Literal(""dog"")), new Literal(""s""));
+        System.out.println(p.match(""dogs"", 0).contains(4));
+    }
+}
+
+Which design pattern does this code show?",Interpreter,Visitor,Command,Iterator
+"Given:
+class BookShelf {
+    private final String[] books;
+    BookShelf(String... books) { this.books = books; }
+
+    ShelfWalker walker() { return new ShelfWalker(); }
+
+    class ShelfWalker {
+        private int index;
+        boolean hasNext() { return index < books.length; }
+        String next() { return books[index++]; }
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        BookShelf shelf = new BookShelf(""Dune"", ""Emma"", ""Ulysses"");
+        BookShelf.ShelfWalker w = shelf.walker();
+        while (w.hasNext()) System.out.println(w.next());
+    }
+}
+
+Which design pattern does this code show?",Iterator,Visitor,Composite,Observer
+"Given:
+record Range(int from, int to) implements Iterable<Integer> {
+    public Iterator<Integer> iterator() {
+        return new Iterator<>() {
+            private int current = from;
+            public boolean hasNext() { return current < to; }
+            public Integer next() {
+                if (!hasNext()) throw new NoSuchElementException();
+                return current++;
+            }
+        };
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        for (int i : new Range(3, 6)) System.out.println(i);
+    }
+}
+
+Which design pattern does this code show?",Iterator,Composite,Observer,Memento
+"Given:
+class BinaryTree {
+    record Node(int value, Node left, Node right) { }
+
+    private final Node root;
+    BinaryTree(Node root) { this.root = root; }
+
+    Iterator<Integer> inOrder() {
+        Deque<Node> stack = new ArrayDeque<>();
+        for (Node n = root; n != null; n = n.left()) stack.push(n);
+        return new Iterator<>() {
+            public boolean hasNext() { return !stack.isEmpty(); }
+            public Integer next() {
+                Node n = stack.pop();
+                for (Node c = n.right(); c != null; c = c.left()) stack.push(c);
+                return n.value();
+            }
+        };
+    }
+}
+
+Which design pattern does this code show?",Iterator,Observer,Memento,Visitor
+"Given:
+interface ChannelCursor {
+    boolean hasNext();
+    String next();
+}
+
+class ChannelList {
+    private final List<String> channels = List.of(""News"", ""Sports"", ""Movies"", ""Kids"");
+
+    ChannelCursor favorites(Set<String> favs) {
+        return new ChannelCursor() {
+            private int i = advance(0);
+            private int advance(int from) {
+                while (from < channels.size() && !favs.contains(channels.get(from))) from++;
+                return from;
+            }
+            public boolean hasNext() { return i < channels.size(); }
+            public String next() { String c = channels.get(i); i = advance(i + 1); return c; }
+        };
+    }
+}
+
+Which design pattern does this code show?",Iterator,Memento,Visitor,Composite
+"Given:
+class Fibonacci implements Iterator<Long> {
+    private long a = 0, b = 1;
+
+    public boolean hasNext() { return true; }
+
+    public Long next() {
+        long result = a;
+        long next = a + b;
+        a = b;
+        b = next;
+        return result;
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Fibonacci fib = new Fibonacci();
+        for (int i = 0; i < 10; i++) System.out.print(fib.next() + "" "");
+    }
+}
+
+Which design pattern does this code show?",Iterator,Visitor,Composite,Observer
+"Given:
+class ReverseArray<T> implements Iterable<T> {
+    private final T[] items;
+
+    @SafeVarargs
+    ReverseArray(T... items) { this.items = items; }
+
+    public Iterator<T> iterator() {
+        return new Iterator<T>() {
+            int i = items.length - 1;
+            public boolean hasNext() { return i >= 0; }
+            public T next() { return items[i--]; }
+        };
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        for (String s : new ReverseArray<>(""a"", ""b"", ""c"")) System.out.print(s);
+    }
+}
+
+Which design pattern does this code show?",Iterator,Composite,Observer,Memento
+"Given:
+class EvenOnly implements Iterator<Integer> {
+    private final Iterator<Integer> source;
+    private Integer pending;
+
+    EvenOnly(Iterator<Integer> source) { this.source = source; advance(); }
+
+    private void advance() {
+        pending = null;
+        while (source.hasNext()) {
+            int n = source.next();
+            if (n % 2 == 0) { pending = n; break; }
+        }
+    }
+
+    public boolean hasNext() { return pending != null; }
+
+    public Integer next() {
+        if (pending == null) throw new NoSuchElementException();
+        int n = pending;
+        advance();
+        return n;
+    }
+}
+
+Which design pattern does this code show?",Iterator,Observer,Memento,Visitor
+"Given:
+class PagedResults implements Iterator<String> {
+    private final IntFunction<List<String>> fetchPage;
+    private List<String> page = List.of();
+    private int pageNo, index;
+    private boolean exhausted;
+
+    PagedResults(IntFunction<List<String>> fetchPage) { this.fetchPage = fetchPage; }
+
+    public boolean hasNext() {
+        if (index < page.size()) return true;
+        if (exhausted) return false;
+        page = fetchPage.apply(pageNo++);
+        index = 0;
+        exhausted = page.isEmpty();
+        return !exhausted;
+    }
+
+    public String next() {
+        if (!hasNext()) throw new NoSuchElementException();
+        return page.get(index++);
+    }
+}
+
+Which design pattern does this code show?",Iterator,Memento,Visitor,Composite
+"Given:
+class ChatRoom {
+    private final List<Member> members = new ArrayList<>();
+
+    void join(Member m) { members.add(m); }
+
+    void broadcast(Member from, String text) {
+        for (Member m : members) {
+            if (m != from) m.receive(from.name + "": "" + text);
+        }
+    }
+}
+
+class Member {
+    final String name;
+    private final ChatRoom room;
+
+    Member(String name, ChatRoom room) { this.name = name; this.room = room; room.join(this); }
+
+    void say(String text) { room.broadcast(this, text); }
+    void receive(String line) { System.out.println(name + "" sees "" + line); }
+}
+
+Which design pattern does this code show?",Mediator,Observer,Facade,Chain of Responsibility
+"Given:
+class ControlTower {
+    private boolean runwayFree = true;
+    private final Deque<Aircraft> waiting = new ArrayDeque<>();
+
+    synchronized void requestLanding(Aircraft a) {
+        if (runwayFree) { runwayFree = false; a.land(); }
+        else { waiting.add(a); a.hold(); }
+    }
+
+    synchronized void runwayCleared() {
+        Aircraft next = waiting.poll();
+        if (next == null) runwayFree = true; else next.land();
+    }
+}
+
+class Aircraft {
+    private final String id;
+    private final ControlTower tower;
+    Aircraft(String id, ControlTower tower) { this.id = id; this.tower = tower; }
+    void approach() { tower.requestLanding(this); }
+    void land() { System.out.println(id + "" landing""); }
+    void hold() { System.out.println(id + "" holding""); }
+}
+
+Which design pattern does this code show?",Mediator,Facade,Chain of Responsibility,Command
+"Given:
+interface FormDirector { void changed(Object field); }
+
+class CheckBox {
+    boolean checked;
+    private final FormDirector director;
+    CheckBox(FormDirector d) { director = d; }
+    void toggle() { checked = !checked; director.changed(this); }
+}
+
+class TextBox {
+    String text = """"; boolean enabled;
+    private final FormDirector director;
+    TextBox(FormDirector d) { director = d; }
+    void type(String t) { text = t; director.changed(this); }
+}
+
+class SubmitButton { boolean enabled; }
+
+class SignupForm implements FormDirector {
+    final CheckBox hasCompany = new CheckBox(this);
+    final TextBox companyName = new TextBox(this);
+    final SubmitButton submit = new SubmitButton();
+
+    public void changed(Object field) {
+        companyName.enabled = hasCompany.checked;
+        submit.enabled = !hasCompany.checked || !companyName.text.isBlank();
+    }
+}
+
+Which design pattern does this code show?",Mediator,Chain of Responsibility,Command,Observer
+"Given:
+class AuctionHouse {
+    private final List<Bidder> bidders = new ArrayList<>();
+    private int highest;
+    private Bidder leader;
+
+    void register(Bidder b) { bidders.add(b); }
+
+    void placeBid(Bidder b, int amount) {
+        if (amount <= highest) { b.rejected(amount); return; }
+        highest = amount;
+        leader = b;
+        for (Bidder other : bidders) if (other != b) other.outbid(amount);
+    }
+}
+
+class Bidder {
+    private final String name;
+    private final AuctionHouse house;
+    Bidder(String name, AuctionHouse house) { this.name = name; this.house = house; house.register(this); }
+    void bid(int amount) { house.placeBid(this, amount); }
+    void outbid(int amount) { System.out.println(name + "" was outbid: "" + amount); }
+    void rejected(int amount) { System.out.println(name + "" bid too low: "" + amount); }
+}
+
+Which design pattern does this code show?",Mediator,Command,Observer,Facade
+"Given:
+class Hub {
+    Alarm alarm; CoffeeMaker coffee; Blinds blinds;
+
+    void event(Object source, String what) {
+        if (source == alarm && what.equals(""ring"")) {
+            coffee.brew();
+            blinds.open();
+        } else if (source == coffee && what.equals(""done"")) {
+            alarm.snoozeOff();
+        }
+    }
+}
+
+class Alarm {
+    private final Hub hub;
+    Alarm(Hub hub) { this.hub = hub; hub.alarm = this; }
+    void ring() { hub.event(this, ""ring""); }
+    void snoozeOff() { System.out.println(""snooze disabled""); }
+}
+
+class CoffeeMaker {
+    private final Hub hub;
+    CoffeeMaker(Hub hub) { this.hub = hub; hub.coffee = this; }
+    void brew() { System.out.println(""brewing""); hub.event(this, ""done""); }
+}
+
+class Blinds {
+    Blinds(Hub hub) { hub.blinds = this; }
+    void open() { System.out.println(""blinds up""); }
+}
+
+Which design pattern does this code show?",Mediator,Observer,Facade,Chain of Responsibility
+"Given:
+class Intersection {
+    private final List<Signal> signals = new ArrayList<>();
+
+    void attach(Signal s) { signals.add(s); }
+
+    void requestGreen(Signal requester) {
+        for (Signal s : signals) {
+            if (s != requester) s.set(""RED"");
+        }
+        requester.set(""GREEN"");
+    }
+}
+
+class Signal {
+    private final String road;
+    private final Intersection intersection;
+    private String color = ""RED"";
+
+    Signal(String road, Intersection i) { this.road = road; intersection = i; i.attach(this); }
+
+    void carWaiting() { intersection.requestGreen(this); }
+    void set(String c) { color = c; System.out.println(road + "" "" + c); }
+}
+
+Which design pattern does this code show?",Mediator,Facade,Chain of Responsibility,Command
+"Given:
+interface Coordinator { void notify(Component sender, String event); }
+
+abstract class Component {
+    protected Coordinator coordinator;
+    void setCoordinator(Coordinator c) { coordinator = c; }
+}
+
+class SearchBox extends Component {
+    String query = """";
+    void typed(String q) { query = q; coordinator.notify(this, ""typed""); }
+}
+
+class ResultList extends Component {
+    void show(String q) { System.out.println(""results for "" + q); }
+}
+
+class ClearButton extends Component {
+    boolean visible;
+    void click() { coordinator.notify(this, ""clear""); }
+}
+
+class SearchScreen implements Coordinator {
+    final SearchBox box = new SearchBox();
+    final ResultList results = new ResultList();
+    final ClearButton clear = new ClearButton();
+
+    SearchScreen() { box.setCoordinator(this); results.setCoordinator(this); clear.setCoordinator(this); }
+
+    public void notify(Component sender, String event) {
+        if (sender == box) { results.show(box.query); clear.visible = !box.query.isEmpty(); }
+        if (sender == clear) { box.query = """"; clear.visible = false; }
+    }
+}
+
+Which design pattern does this code show?",Mediator,Chain of Responsibility,Command,Observer
+"Given:
+class Dispatcher {
+    private final Map<String, Taxi> freeTaxis = new LinkedHashMap<>();
+
+    void available(Taxi t) { freeTaxis.put(t.id, t); }
+
+    void rideRequested(Passenger p, String pickup) {
+        Iterator<Taxi> it = freeTaxis.values().iterator();
+        if (!it.hasNext()) { p.noTaxi(); return; }
+        Taxi t = it.next();
+        it.remove();
+        t.pickUp(p.name, pickup);
+        p.assigned(t.id);
+    }
+}
+
+class Taxi {
+    final String id; private final Dispatcher dispatcher;
+    Taxi(String id, Dispatcher d) { this.id = id; dispatcher = d; d.available(this); }
+    void pickUp(String who, String where) { System.out.println(id + "" -> "" + who + "" at "" + where); }
+    void dropOff() { dispatcher.available(this); }
+}
+
+class Passenger {
+    final String name; private final Dispatcher dispatcher;
+    Passenger(String name, Dispatcher d) { this.name = name; dispatcher = d; }
+    void call(String where) { dispatcher.rideRequested(this, where); }
+    void assigned(String taxiId) { System.out.println(name + "" gets "" + taxiId); }
+    void noTaxi() { System.out.println(name + "" must wait""); }
+}
+
+Which design pattern does this code show?",Mediator,Command,Observer,Facade
+"Given:
+class TextEditor {
+    private String text = """";
+    private int cursor;
+
+    void type(String s) { text = text.substring(0, cursor) + s + text.substring(cursor); cursor += s.length(); }
+
+    Snapshot save() { return new Snapshot(text, cursor); }
+
+    void restore(Snapshot s) { text = s.text(); cursor = s.cursor(); }
+
+    record Snapshot(String text, int cursor) { }
+}
+
+class History {
+    private final Deque<TextEditor.Snapshot> states = new ArrayDeque<>();
+    void push(TextEditor.Snapshot s) { states.push(s); }
+    TextEditor.Snapshot pop() { return states.pop(); }
+}
+
+Which design pattern does this code show?",Memento,Prototype,Command,State
+"Given:
+class Game {
+    private int level, health, score;
+
+    void play() { level++; health -= 10; score += 250; }
+
+    Checkpoint checkpoint() { return new Checkpoint(level, health, score); }
+
+    void loadCheckpoint(Checkpoint c) { level = c.level(); health = c.health(); score = c.score(); }
+}
+
+record Checkpoint(int level, int health, int score) { }
+
+class SaveSlots {
+    private final Map<Integer, Checkpoint> slots = new HashMap<>();
+    void store(int slot, Checkpoint c) { slots.put(slot, c); }
+    Checkpoint load(int slot) { return slots.get(slot); }
+}
+
+Which design pattern does this code show?",Memento,Command,State,Iterator
+"Given:
+class Counter {
+    private int value;
+
+    void increment() { value++; }
+
+    Object capture() { return new Token(value); }
+
+    void rollback(Object token) { value = ((Token) token).value; }
+
+    private static final class Token {
+        private final int value;
+        private Token(int value) { this.value = value; }
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Counter c = new Counter();
+        c.increment();
+        Object saved = c.capture();
+        c.increment();
+        c.rollback(saved);
+    }
+}
+
+Which design pattern does this code show?",Memento,State,Iterator,Prototype
+"Given:
+class Canvas {
+    private int[][] pixels = new int[4][4];
+
+    void paint(int x, int y, int color) { pixels[y][x] = color; }
+
+    int[][] exportState() {
+        int[][] copy = new int[pixels.length][];
+        for (int i = 0; i < pixels.length; i++) copy[i] = pixels[i].clone();
+        return copy;
+    }
+
+    void importState(int[][] state) { pixels = state; }
+}
+
+class UndoManager {
+    private final Deque<int[][]> snapshots = new ArrayDeque<>();
+    private final Canvas canvas;
+    UndoManager(Canvas canvas) { this.canvas = canvas; }
+
+    void beforeChange() { snapshots.push(canvas.exportState()); }
+    void undo() { if (!snapshots.isEmpty()) canvas.importState(snapshots.pop()); }
+}
+
+Which design pattern does this code show?",Memento,Iterator,Prototype,Command
+"Given:
+class Account {
+    private long balance;
+    private final List<String> entries = new ArrayList<>();
+
+    void post(String entry, long amount) { entries.add(entry); balance += amount; }
+
+    Savepoint savepoint() { return new Savepoint(balance, List.copyOf(entries)); }
+
+    void rollbackTo(Savepoint sp) {
+        balance = sp.balance();
+        entries.clear();
+        entries.addAll(sp.entries());
+    }
+
+    record Savepoint(long balance, List<String> entries) { }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Account acc = new Account();
+        Account.Savepoint sp = acc.savepoint();
+        try {
+            acc.post(""fee"", -500);
+            throw new IllegalStateException(""transfer failed"");
+        } catch (IllegalStateException e) {
+            acc.rollbackTo(sp);
+        }
+    }
+}
+
+Which design pattern does this code show?",Memento,Prototype,Command,State
+"Given:
+class ProfileForm {
+    String name = """", email = """", phone = """";
+
+    FormState snapshot() { return new FormState(name, email, phone); }
+
+    void reset(FormState s) { name = s.name(); email = s.email(); phone = s.phone(); }
+}
+
+record FormState(String name, String email, String phone) { }
+
+class EditDialog {
+    private final ProfileForm form;
+    private FormState onOpen;
+
+    EditDialog(ProfileForm form) { this.form = form; }
+
+    void open() { onOpen = form.snapshot(); }
+    void cancel() { form.reset(onOpen); }
+    void ok() { onOpen = null; }
+}
+
+Which design pattern does this code show?",Memento,Command,State,Iterator
+"Given:
+class InputField {
+    private String value = """";
+    private final Deque<String> past = new ArrayDeque<>();
+
+    void set(String v) {
+        past.push(value);
+        value = v;
+    }
+
+    void undo() {
+        if (!past.isEmpty()) value = past.pop();
+    }
+
+    String value() { return value; }
+}
+
+class Test {
+    public static void main(String[] args) {
+        InputField f = new InputField();
+        f.set(""hel"");
+        f.set(""hello"");
+        f.undo();
+        System.out.println(f.value());
+    }
+}
+
+Which design pattern does this code show?",Memento,Prototype,Iterator,State
+"Given:
+class Robot {
+    private int x, y;
+    private String facing = ""N"";
+
+    void move(int dx, int dy) { x += dx; y += dy; }
+    void turn(String dir) { facing = dir; }
+
+    Position mark() { return new Position(x, y, facing); }
+    void returnTo(Position p) { x = p.x(); y = p.y(); facing = p.facing(); }
+
+    record Position(int x, int y, String facing) { }
+}
+
+class Explorer {
+    void explore(Robot r) {
+        Robot.Position home = r.mark();
+        r.move(5, 3);
+        r.turn(""E"");
+        r.returnTo(home);
+    }
+}
+
+Which design pattern does this code show?",Memento,State,Iterator,Prototype
+"Given:
+interface Display { void update(double temperature, double humidity); }
+
+class WeatherStation {
+    private final List<Display> displays = new ArrayList<>();
+    private double temperature, humidity;
+
+    void register(Display d) { displays.add(d); }
+    void unregister(Display d) { displays.remove(d); }
+
+    void measurementsChanged(double t, double h) {
+        temperature = t;
+        humidity = h;
+        for (Display d : displays) d.update(temperature, humidity);
+    }
+}
+
+class PhoneDisplay implements Display {
+    public void update(double t, double h) { System.out.println(""phone: "" + t + ""C""); }
+}
+
+Which design pattern does this code show?",Observer,Mediator,Chain of Responsibility,Command
+"Given:
+class EventManager {
+    private final Map<String, List<Consumer<String>>> listeners = new HashMap<>();
+
+    void subscribe(String eventType, Consumer<String> listener) {
+        listeners.computeIfAbsent(eventType, k -> new ArrayList<>()).add(listener);
+    }
+
+    void unsubscribe(String eventType, Consumer<String> listener) {
+        listeners.getOrDefault(eventType, new ArrayList<>()).remove(listener);
+    }
+
+    void notifyAll(String eventType, String data) {
+        listeners.getOrDefault(eventType, List.of()).forEach(l -> l.accept(data));
+    }
+}
+
+class FileEditor {
+    final EventManager events = new EventManager();
+    void save(String file) { events.notifyAll(""save"", file); }
+}
+
+Which design pattern does this code show?",Observer,Chain of Responsibility,Command,Strategy
+"Given:
+import java.beans.*;
+
+class Employee {
+    private final PropertyChangeSupport support = new PropertyChangeSupport(this);
+    private String title = ""Developer"";
+
+    void addListener(PropertyChangeListener l) { support.addPropertyChangeListener(l); }
+
+    void setTitle(String newTitle) {
+        String old = title;
+        title = newTitle;
+        support.firePropertyChange(""title"", old, newTitle);
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Employee e = new Employee();
+        e.addListener(evt -> System.out.println(evt.getOldValue() + "" -> "" + evt.getNewValue()));
+        e.setTitle(""Architect"");
+    }
+}
+
+Which design pattern does this code show?",Observer,Command,Strategy,Visitor
+"Given:
+class Ticker {
+    private final String symbol;
+    private final List<DoubleConsumer> watchers = new CopyOnWriteArrayList<>();
+    private double price;
+
+    Ticker(String symbol) { this.symbol = symbol; }
+
+    void watch(DoubleConsumer w) { watchers.add(w); }
+
+    void tick(double newPrice) {
+        price = newPrice;
+        watchers.forEach(w -> w.accept(price));
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Ticker acme = new Ticker(""ACME"");
+        acme.watch(p -> System.out.println(""chart "" + p));
+        acme.watch(p -> { if (p > 100) System.out.println(""sell alert""); });
+        acme.tick(101.5);
+    }
+}
+
+Which design pattern does this code show?",Observer,Strategy,Visitor,Mediator
+"Given:
+interface ClickListener { void clicked(int x, int y); }
+
+class ImageButton {
+    private final List<ClickListener> listeners = new ArrayList<>();
+
+    void addClickListener(ClickListener l) { listeners.add(l); }
+    void removeClickListener(ClickListener l) { listeners.remove(l); }
+
+    void mousePressed(int x, int y) {
+        for (ClickListener l : List.copyOf(listeners)) l.clicked(x, y);
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        ImageButton b = new ImageButton();
+        b.addClickListener((x, y) -> System.out.println(""analytics "" + x + "","" + y));
+        b.addClickListener((x, y) -> System.out.println(""open dialog""));
+        b.mousePressed(10, 20);
+    }
+}
+
+Which design pattern does this code show?",Observer,Visitor,Mediator,Chain of Responsibility
+"Given:
+interface Subscriber { void receive(String issue); }
+
+class Newsletter {
+    private final Set<Subscriber> subscribers = new LinkedHashSet<>();
+
+    void subscribe(Subscriber s) { subscribers.add(s); }
+    void unsubscribe(Subscriber s) { subscribers.remove(s); }
+
+    void publish(String issue) {
+        subscribers.forEach(s -> s.receive(issue));
+    }
+}
+
+record Reader(String email) implements Subscriber {
+    public void receive(String issue) { System.out.println(email + "" got "" + issue); }
+}
+
+Which design pattern does this code show?",Observer,Mediator,Chain of Responsibility,Command
+"Given:
+interface TemperatureListener { void onReading(double celsius); }
+
+class Sensor {
+    private final List<TemperatureListener> listeners = new ArrayList<>();
+    void attach(TemperatureListener l) { listeners.add(l); }
+    void read(double c) { listeners.forEach(l -> l.onReading(c)); }
+}
+
+class Thermostat implements TemperatureListener {
+    public void onReading(double c) { System.out.println(c < 19 ? ""heat on"" : ""heat off""); }
+}
+
+class DataLogger implements TemperatureListener {
+    final List<Double> readings = new ArrayList<>();
+    public void onReading(double c) { readings.add(c); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Sensor s = new Sensor();
+        s.attach(new Thermostat());
+        s.attach(new DataLogger());
+        s.read(17.5);
+    }
+}
+
+Which design pattern does this code show?",Observer,Chain of Responsibility,Command,Strategy
+"Given:
+class Signal<T> {
+    private final List<Consumer<? super T>> handlers = new CopyOnWriteArrayList<>();
+
+    Runnable connect(Consumer<? super T> handler) {
+        handlers.add(handler);
+        return () -> handlers.remove(handler);
+    }
+
+    void emit(T value) { handlers.forEach(h -> h.accept(value)); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Signal<String> userLoggedIn = new Signal<>();
+        Runnable disconnect = userLoggedIn.connect(u -> System.out.println(""welcome "" + u));
+        userLoggedIn.emit(""ana"");
+        disconnect.run();
+        userLoggedIn.emit(""bo"");
+    }
+}
+
+Which design pattern does this code show?",Observer,Command,Strategy,Visitor
+"Given:
+record GameEvent(String type, int value) { }
+
+interface GameListener { void on(GameEvent e); }
+
+class Achievements implements GameListener {
+    private int kills;
+    public void on(GameEvent e) {
+        if (e.type().equals(""kill"") && ++kills == 100) System.out.println(""Achievement: Centurion"");
+    }
+}
+
+class SoundEffects implements GameListener {
+    public void on(GameEvent e) { if (e.type().equals(""kill"")) System.out.println(""*boom*""); }
+}
+
+class GameWorld {
+    private final List<GameListener> listeners = new ArrayList<>();
+    void addListener(GameListener l) { listeners.add(l); }
+    void enemyKilled() { GameEvent e = new GameEvent(""kill"", 1); listeners.forEach(l -> l.on(e)); }
+}
+
+Which design pattern does this code show?",Observer,Strategy,Visitor,Mediator
+"Given:
+class TodoModel {
+    private final List<String> items = new ArrayList<>();
+    private final List<Runnable> changeListeners = new ArrayList<>();
+
+    void onChange(Runnable r) { changeListeners.add(r); }
+
+    void add(String item) {
+        items.add(item);
+        changeListeners.forEach(Runnable::run);
+    }
+
+    List<String> items() { return List.copyOf(items); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        TodoModel model = new TodoModel();
+        model.onChange(() -> System.out.println(""list view: "" + model.items()));
+        model.onChange(() -> System.out.println(""badge: "" + model.items().size()));
+        model.add(""buy milk"");
+    }
+}
+
+Which design pattern does this code show?",Observer,Visitor,Mediator,Chain of Responsibility
+"Given:
+interface StockAlert { void lowStock(String sku, int remaining); }
+
+class Warehouse {
+    private final Map<String, Integer> stock = new HashMap<>();
+    private final List<StockAlert> alerts = new ArrayList<>();
+
+    void addAlert(StockAlert a) { alerts.add(a); }
+
+    void ship(String sku, int qty) {
+        int left = stock.merge(sku, -qty, Integer::sum);
+        if (left < 5) {
+            for (StockAlert a : alerts) a.lowStock(sku, left);
+        }
+    }
+}
+
+class PurchasingDept implements StockAlert {
+    public void lowStock(String sku, int r) { System.out.println(""reorder "" + sku); }
+}
+
+Which design pattern does this code show?",Observer,Mediator,Chain of Responsibility,Command
+"Given:
+interface LightPhase { LightPhase next(); String color(); }
+
+class Red implements LightPhase {
+    public LightPhase next() { return new Green(); }
+    public String color() { return ""RED""; }
+}
+class Green implements LightPhase {
+    public LightPhase next() { return new Yellow(); }
+    public String color() { return ""GREEN""; }
+}
+class Yellow implements LightPhase {
+    public LightPhase next() { return new Red(); }
+    public String color() { return ""YELLOW""; }
+}
+
+class TrafficLight {
+    private LightPhase state = new Red();
+    void timerExpired() { state = state.next(); }
+    String show() { return state.color(); }
+}
+
+Which design pattern does this code show?",State,Strategy,Command,Memento
+"Given:
+interface MachineMode {
+    void insertCoin(VendingMachine m);
+    void pressButton(VendingMachine m);
+}
+
+class Idle implements MachineMode {
+    public void insertCoin(VendingMachine m) { m.setState(new Paid()); }
+    public void pressButton(VendingMachine m) { System.out.println(""insert a coin first""); }
+}
+
+class Paid implements MachineMode {
+    public void insertCoin(VendingMachine m) { System.out.println(""already paid""); }
+    public void pressButton(VendingMachine m) {
+        System.out.println(""dispensing"");
+        m.setState(new Idle());
+    }
+}
+
+class VendingMachine {
+    private MachineMode state = new Idle();
+    void setState(MachineMode s) { state = s; }
+    void insertCoin() { state.insertCoin(this); }
+    void pressButton() { state.pressButton(this); }
+}
+
+Which design pattern does this code show?",State,Command,Memento,Template Method
+"Given:
+class Article {
+    private Stage stage = new Draft();
+
+    void publish(String role) { stage = stage.publish(role); }
+    String status() { return stage.getClass().getSimpleName(); }
+
+    interface Stage { Stage publish(String role); }
+
+    static class Draft implements Stage {
+        public Stage publish(String role) { return new Review(); }
+    }
+
+    static class Review implements Stage {
+        public Stage publish(String role) {
+            return role.equals(""editor"") ? new Published() : this;
+        }
+    }
+
+    static class Published implements Stage {
+        public Stage publish(String role) { return this; }
+    }
+}
+
+Which design pattern does this code show?",State,Memento,Template Method,Strategy
+"Given:
+abstract class ConnectionPhase {
+    void open(TcpConnection c) { throw new IllegalStateException(getClass().getSimpleName()); }
+    void close(TcpConnection c) { throw new IllegalStateException(getClass().getSimpleName()); }
+    void send(TcpConnection c, String data) { throw new IllegalStateException(getClass().getSimpleName()); }
+}
+
+class Closed extends ConnectionPhase {
+    void open(TcpConnection c) { c.change(new Established()); }
+}
+
+class Established extends ConnectionPhase {
+    void send(TcpConnection c, String data) { System.out.println(""sent "" + data); }
+    void close(TcpConnection c) { c.change(new Closed()); }
+}
+
+class TcpConnection {
+    private ConnectionPhase state = new Closed();
+    void change(ConnectionPhase s) { state = s; }
+    void open() { state.open(this); }
+    void send(String d) { state.send(this, d); }
+    void close() { state.close(this); }
+}
+
+Which design pattern does this code show?",State,Template Method,Strategy,Command
+"Given:
+class AudioPlayer {
+    private Mode mode = Mode.STOPPED;
+
+    enum Mode {
+        STOPPED { Mode playPressed() { System.out.println(""start""); return PLAYING; } },
+        PLAYING { Mode playPressed() { System.out.println(""pause""); return PAUSED; } },
+        PAUSED  { Mode playPressed() { System.out.println(""resume""); return PLAYING; } };
+
+        abstract Mode playPressed();
+    }
+
+    void pressPlay() { mode = mode.playPressed(); }
+}
+
+Which design pattern does this code show?",State,Strategy,Command,Memento
+"Given:
+sealed interface OrderStatus permits New, Paid, Shipped, Delivered {
+    default OrderStatus pay() { throw new IllegalStateException(""cannot pay in "" + this); }
+    default OrderStatus ship() { throw new IllegalStateException(""cannot ship in "" + this); }
+    default OrderStatus deliver() { throw new IllegalStateException(""cannot deliver in "" + this); }
+}
+
+record New() implements OrderStatus { public OrderStatus pay() { return new Paid(); } }
+record Paid() implements OrderStatus { public OrderStatus ship() { return new Shipped(); } }
+record Shipped() implements OrderStatus { public OrderStatus deliver() { return new Delivered(); } }
+record Delivered() implements OrderStatus { }
+
+class Order {
+    private OrderStatus status = new New();
+    void pay() { status = status.pay(); }
+    void ship() { status = status.ship(); }
+    void deliver() { status = status.deliver(); }
+}
+
+Which design pattern does this code show?",State,Command,Memento,Template Method
+"Given:
+class Phone {
+    private Screen screen = new LockedScreen();
+
+    void pressHome() { screen = screen.home(); }
+    void enterPin(String pin) { screen = screen.pin(pin); }
+
+    interface Screen {
+        Screen home();
+        Screen pin(String pin);
+    }
+
+    static class LockedScreen implements Screen {
+        public Screen home() { System.out.println(""show keypad""); return this; }
+        public Screen pin(String p) { return p.equals(""0000"") ? new HomeScreen() : this; }
+    }
+
+    static class HomeScreen implements Screen {
+        public Screen home() { System.out.println(""show apps""); return this; }
+        public Screen pin(String p) { return this; }
+    }
+}
+
+Which design pattern does this code show?",State,Memento,Template Method,Strategy
+"Given:
+class Turnstile {
+    enum Phase { LOCKED, UNLOCKED }
+
+    private interface Behavior {
+        Phase coin();
+        Phase push();
+    }
+
+    private static final Map<Phase, Behavior> BEHAVIOR = Map.of(
+        Phase.LOCKED, new Behavior() {
+            public Phase coin() { System.out.println(""unlock""); return Phase.UNLOCKED; }
+            public Phase push() { System.out.println(""alarm""); return Phase.LOCKED; }
+        },
+        Phase.UNLOCKED, new Behavior() {
+            public Phase coin() { System.out.println(""thank you""); return Phase.UNLOCKED; }
+            public Phase push() { System.out.println(""lock""); return Phase.LOCKED; }
+        });
+
+    private Phase phase = Phase.LOCKED;
+
+    void coin() { phase = BEHAVIOR.get(phase).coin(); }
+    void push() { phase = BEHAVIOR.get(phase).push(); }
+}
+
+Which design pattern does this code show?",State,Template Method,Strategy,Command
+"Given:
+class Character {
+    private Condition condition = new Healthy();
+    int hp = 100;
+
+    void takeTurn() { condition = condition.turn(this); }
+    void poisoned() { condition = new Poisoned(3); }
+
+    interface Condition { Condition turn(Character c); }
+
+    static class Healthy implements Condition {
+        public Condition turn(Character c) { c.hp = Math.min(100, c.hp + 2); return this; }
+    }
+
+    record Poisoned(int turnsLeft) implements Condition {
+        public Condition turn(Character c) {
+            c.hp -= 10;
+            return turnsLeft > 1 ? new Poisoned(turnsLeft - 1) : new Healthy();
+        }
+    }
+}
+
+Which design pattern does this code show?",State,Strategy,Command,Memento
+"Given:
+interface RoutePlanner { List<String> route(String from, String to); }
+
+class DrivingRoute implements RoutePlanner {
+    public List<String> route(String a, String b) { return List.of(a, ""highway"", b); }
+}
+
+class WalkingRoute implements RoutePlanner {
+    public List<String> route(String a, String b) { return List.of(a, ""park path"", b); }
+}
+
+class Navigator {
+    private RoutePlanner strategy;
+    void setStrategy(RoutePlanner s) { strategy = s; }
+    List<String> navigate(String from, String to) { return strategy.route(from, to); }
+}
+
+Which design pattern does this code show?",Strategy,State,Template Method,Command
+"Given:
+interface PaymentMethod { void pay(long cents); }
+
+class CardPayment implements PaymentMethod {
+    private final String number;
+    CardPayment(String number) { this.number = number; }
+    public void pay(long cents) { System.out.println(""card "" + number.substring(12) + "" charged "" + cents); }
+}
+
+class WalletPayment implements PaymentMethod {
+    private final String email;
+    WalletPayment(String email) { this.email = email; }
+    public void pay(long cents) { System.out.println(""wallet "" + email + "" charged "" + cents); }
+}
+
+class ShoppingCart {
+    private long total = 4599;
+    void checkout(PaymentMethod method) { method.pay(total); }
+}
+
+Which design pattern does this code show?",Strategy,Template Method,Command,Visitor
+"Given:
+record Employee(String name, int age, double salary) { }
+
+class Test {
+    public static void main(String[] args) {
+        List<Employee> staff = new ArrayList<>(List.of(
+            new Employee(""Zoe"", 29, 82_000), new Employee(""Ali"", 41, 95_000)));
+
+        Comparator<Employee> byName = Comparator.comparing(Employee::name);
+        Comparator<Employee> bySalaryDesc = Comparator.comparingDouble(Employee::salary).reversed();
+
+        staff.sort(args.length > 0 ? bySalaryDesc : byName);
+    }
+}
+
+Which design pattern does passing a Comparator to staff.sort show?",Strategy,Command,Visitor,Decorator
+"Given:
+interface Compressor { byte[] compress(byte[] data); }
+
+class NoCompression implements Compressor { public byte[] compress(byte[] d) { return d; } }
+
+class RunLength implements Compressor {
+    public byte[] compress(byte[] d) {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        for (int i = 0; i < d.length; ) {
+            int j = i;
+            while (j < d.length && d[j] == d[i] && j - i < 255) j++;
+            out.write(j - i);
+            out.write(d[i]);
+            i = j;
+        }
+        return out.toByteArray();
+    }
+}
+
+class Archiver {
+    private final Compressor compressor;
+    Archiver(Compressor compressor) { this.compressor = compressor; }
+    byte[] archive(byte[] data) { return compressor.compress(data); }
+}
+
+Which design pattern does this code show?",Strategy,Visitor,Decorator,State
+"Given:
+interface Discount { double apply(double price); }
+
+class Checkout {
+    private Discount discount = price -> price;
+
+    void setDiscount(Discount d) { discount = d; }
+
+    double total(List<Double> prices) {
+        return prices.stream().mapToDouble(discount::apply).sum();
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Checkout c = new Checkout();
+        c.setDiscount(p -> p * 0.9);
+        System.out.println(c.total(List.of(10.0, 20.0)));
+        c.setDiscount(p -> Math.max(0, p - 5));
+        System.out.println(c.total(List.of(10.0, 20.0)));
+    }
+}
+
+Which design pattern does this code show?",Strategy,Decorator,State,Template Method
+"Given:
+class Calculator {
+    private static final Map<String, IntBinaryOperator> OPERATIONS = Map.of(
+        ""+"", (a, b) -> a + b,
+        ""-"", (a, b) -> a - b,
+        ""*"", (a, b) -> a * b,
+        ""max"", Math::max);
+
+    static int calculate(int a, String op, int b) {
+        IntBinaryOperator algorithm = OPERATIONS.get(op);
+        if (algorithm == null) throw new IllegalArgumentException(op);
+        return algorithm.applyAsInt(a, b);
+    }
+}
+
+Which design pattern does this code show?",Strategy,State,Template Method,Command
+"Given:
+interface PasswordPolicy { boolean accepts(String password); }
+
+class LengthPolicy implements PasswordPolicy {
+    public boolean accepts(String p) { return p.length() >= 8; }
+}
+
+class StrictPolicy implements PasswordPolicy {
+    public boolean accepts(String p) {
+        return p.length() >= 14 && p.chars().anyMatch(Character::isDigit)
+            && p.chars().anyMatch(Character::isUpperCase);
+    }
+}
+
+class SignupService {
+    private final PasswordPolicy policy;
+    SignupService(PasswordPolicy policy) { this.policy = policy; }
+
+    String register(String user, String password) {
+        return policy.accepts(password) ? ""created "" + user : ""weak password"";
+    }
+}
+
+Which design pattern does this code show?",Strategy,Template Method,Command,Visitor
+"Given:
+interface TaxRule { double tax(double amount); }
+
+class FlatTax implements TaxRule {
+    private final double rate;
+    FlatTax(double rate) { this.rate = rate; }
+    public double tax(double amount) { return amount * rate; }
+}
+
+class BracketTax implements TaxRule {
+    public double tax(double amount) {
+        return amount <= 10_000 ? 0 : (amount - 10_000) * 0.25;
+    }
+}
+
+class Invoice {
+    private final double net;
+    private final TaxRule rule;
+    Invoice(double net, TaxRule rule) { this.net = net; this.rule = rule; }
+    double gross() { return net + rule.tax(net); }
+}
+
+Which design pattern does this code show?",Strategy,Command,Visitor,Decorator
+"Given:
+enum Shipping implements ToDoubleFunction<Double> {
+    STANDARD { public double applyAsDouble(Double kg) { return 4.99 + kg * 0.5; } },
+    EXPRESS  { public double applyAsDouble(Double kg) { return 14.99 + kg * 1.2; } },
+    PICKUP   { public double applyAsDouble(Double kg) { return 0; } };
+}
+
+class Parcel {
+    private final double kg;
+    Parcel(double kg) { this.kg = kg; }
+
+    double shippingCost(Shipping method) {
+        return method.applyAsDouble(kg);
+    }
+}
+
+Which design pattern does this code show?",Strategy,Visitor,Decorator,State
+"Given:
+interface CaseStyle { String convert(String words); }
+
+class Test {
+    static final CaseStyle SNAKE = w -> w.toLowerCase().replace(' ', '_');
+    static final CaseStyle KEBAB = w -> w.toLowerCase().replace(' ', '-');
+    static final CaseStyle SHOUT = w -> w.toUpperCase().replace(' ', '_');
+
+    static String identifier(String words, CaseStyle style) {
+        return style.convert(words.strip());
+    }
+
+    public static void main(String[] args) {
+        System.out.println(identifier(""max retry count"", SNAKE));
+        System.out.println(identifier(""max retry count"", SHOUT));
+    }
+}
+
+Which design pattern does this code show?",Strategy,Decorator,State,Template Method
+"Given:
+interface PathFinder { List<Integer> find(int[][] graph, int start, int goal); }
+
+class BreadthFirst implements PathFinder {
+    public List<Integer> find(int[][] g, int s, int t) { return List.of(s, t); }
+}
+
+class Greedy implements PathFinder {
+    public List<Integer> find(int[][] g, int s, int t) { return List.of(s, t); }
+}
+
+class Unit {
+    private PathFinder pathFinder = new BreadthFirst();
+
+    void useFastPathing(boolean fast) {
+        pathFinder = fast ? new Greedy() : new BreadthFirst();
+    }
+
+    List<Integer> moveTo(int[][] map, int from, int to) {
+        return pathFinder.find(map, from, to);
+    }
+}
+
+Which design pattern does this code show?",Strategy,State,Template Method,Command
+"Given:
+interface Backoff { long delayMillis(int attempt); }
+
+class FixedBackoff implements Backoff {
+    public long delayMillis(int attempt) { return 500; }
+}
+
+class ExponentialBackoff implements Backoff {
+    public long delayMillis(int attempt) { return 100L << Math.min(attempt, 10); }
+}
+
+class Retrier {
+    private final Backoff backoff;
+    Retrier(Backoff backoff) { this.backoff = backoff; }
+
+    <T> T call(Callable<T> task, int maxAttempts) throws Exception {
+        for (int attempt = 1; ; attempt++) {
+            try {
+                return task.call();
+            } catch (Exception e) {
+                if (attempt == maxAttempts) throw e;
+                Thread.sleep(backoff.delayMillis(attempt));
+            }
+        }
+    }
+}
+
+Which design pattern does this code show?",Strategy,Template Method,Command,Visitor
+"Given:
+abstract class DataMiner {
+    public final void mine(String path) {
+        String raw = open(path);
+        List<String> records = extract(raw);
+        analyze(records);
+        close();
+    }
+
+    protected abstract String open(String path);
+    protected abstract List<String> extract(String raw);
+
+    protected void analyze(List<String> records) { System.out.println(records.size() + "" records""); }
+    protected void close() { }
+}
+
+class CsvMiner extends DataMiner {
+    protected String open(String p) { return ""a,b\nc,d""; }
+    protected List<String> extract(String raw) { return List.of(raw.split(""\n"")); }
+}
+
+class LogMiner extends DataMiner {
+    protected String open(String p) { return ""INFO x\nWARN y""; }
+    protected List<String> extract(String raw) { return raw.lines().filter(l -> l.startsWith(""WARN"")).toList(); }
+}
+
+Which design pattern does this code show?",Template Method,Strategy,Factory Method,Builder
+"Given:
+abstract class HotDrink {
+    final void prepare() {
+        boilWater();
+        brew();
+        pour();
+        if (wantsExtras()) addExtras();
+    }
+
+    private void boilWater() { System.out.println(""boiling""); }
+    private void pour() { System.out.println(""pouring""); }
+
+    protected abstract void brew();
+    protected abstract void addExtras();
+    protected boolean wantsExtras() { return true; }
+}
+
+class Tea extends HotDrink {
+    protected void brew() { System.out.println(""steeping tea""); }
+    protected void addExtras() { System.out.println(""lemon""); }
+}
+
+class BlackCoffee extends HotDrink {
+    protected void brew() { System.out.println(""dripping coffee""); }
+    protected void addExtras() { }
+    @Override protected boolean wantsExtras() { return false; }
+}
+
+Which design pattern does this code show?",Template Method,Factory Method,Builder,Command
+"Given:
+abstract class Match {
+    abstract void initialize();
+    abstract void takeTurn(int player);
+    abstract boolean over();
+    abstract void announceWinner();
+
+    public final void play(int players) {
+        initialize();
+        int current = 0;
+        while (!over()) {
+            takeTurn(current);
+            current = (current + 1) % players;
+        }
+        announceWinner();
+    }
+}
+
+class Monopoly extends Match {
+    int turns;
+    void initialize() { turns = 0; }
+    void takeTurn(int p) { turns++; }
+    boolean over() { return turns > 20; }
+    void announceWinner() { System.out.println(""bank wins""); }
+}
+
+Which design pattern does this code show?",Template Method,Builder,Command,Visitor
+"Given:
+abstract class ReportPage {
+    final String render() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(header()).append('\n');
+        sb.append(body()).append('\n');
+        if (includeFooter()) sb.append(footer());
+        return sb.toString();
+    }
+
+    protected String header() { return ""=== ACME Corp ===""; }
+    protected abstract String body();
+    protected String footer() { return ""--- confidential ---""; }
+    protected boolean includeFooter() { return true; }
+}
+
+class SalesPage extends ReportPage {
+    protected String body() { return ""Sales up 12%""; }
+}
+
+class PublicPage extends ReportPage {
+    protected String body() { return ""Press release""; }
+    @Override protected boolean includeFooter() { return false; }
+}
+
+Which design pattern does this code show?",Template Method,Command,Visitor,Strategy
+"Given:
+abstract class BuildPipeline {
+    public final boolean run() {
+        checkout();
+        if (!compile()) return false;
+        if (!test()) return false;
+        packageArtifact();
+        afterSuccess();
+        return true;
+    }
+
+    private void checkout() { System.out.println(""git checkout""); }
+    protected abstract boolean compile();
+    protected abstract boolean test();
+    protected abstract void packageArtifact();
+    protected void afterSuccess() { }
+}
+
+class MavenPipeline extends BuildPipeline {
+    protected boolean compile() { return true; }
+    protected boolean test() { return true; }
+    protected void packageArtifact() { System.out.println(""app.jar""); }
+    @Override protected void afterSuccess() { System.out.println(""notify team""); }
+}
+
+Which design pattern does this code show?",Template Method,Visitor,Strategy,Factory Method
+"Given:
+abstract class LoginFlow {
+    public final boolean login(String user, String secret) {
+        if (!validateInput(user, secret)) return false;
+        boolean ok = authenticate(user, secret);
+        audit(user, ok);
+        return ok;
+    }
+
+    protected boolean validateInput(String user, String secret) {
+        return user != null && !user.isBlank() && secret != null;
+    }
+
+    protected abstract boolean authenticate(String user, String secret);
+
+    protected void audit(String user, boolean ok) { System.out.println(user + "" login "" + ok); }
+}
+
+class PasswordLogin extends LoginFlow {
+    protected boolean authenticate(String u, String s) { return s.equals(""hunter2""); }
+}
+
+class TokenLogin extends LoginFlow {
+    protected boolean authenticate(String u, String s) { return s.startsWith(""tok_""); }
+}
+
+Which design pattern does this code show?",Template Method,Strategy,Factory Method,Builder
+"Given:
+abstract class OrderProcessor {
+    public final void process(String orderId) {
+        validate(orderId);
+        long total = calculateTotal(orderId);
+        charge(orderId, total);
+        fulfil(orderId);
+    }
+
+    private void validate(String id) { if (id.isBlank()) throw new IllegalArgumentException(); }
+    protected abstract long calculateTotal(String id);
+    protected void charge(String id, long total) { System.out.println(""charging "" + total); }
+    protected abstract void fulfil(String id);
+}
+
+class DigitalOrder extends OrderProcessor {
+    protected long calculateTotal(String id) { return 999; }
+    protected void fulfil(String id) { System.out.println(""emailing download link""); }
+}
+
+class PhysicalOrder extends OrderProcessor {
+    protected long calculateTotal(String id) { return 2_499 + 599; }
+    protected void fulfil(String id) { System.out.println(""printing shipping label""); }
+}
+
+Which design pattern does this code show?",Template Method,Factory Method,Builder,Command
+"Given:
+abstract class Recipe {
+    final List<String> cook() {
+        List<String> steps = new ArrayList<>();
+        steps.add(""wash hands"");
+        steps.addAll(gatherIngredients());
+        steps.add(mainStep());
+        steps.add(""serve on "" + plate());
+        return steps;
+    }
+
+    abstract List<String> gatherIngredients();
+    abstract String mainStep();
+    String plate() { return ""white plate""; }
+}
+
+class Omelette extends Recipe {
+    List<String> gatherIngredients() { return List.of(""eggs"", ""butter""); }
+    String mainStep() { return ""fold in pan""; }
+}
+
+class Soup extends Recipe {
+    List<String> gatherIngredients() { return List.of(""stock"", ""vegetables""); }
+    String mainStep() { return ""simmer 30 min""; }
+    @Override String plate() { return ""bowl""; }
+}
+
+Which design pattern does this code show?",Template Method,Builder,Command,Visitor
+"Given:
+abstract class Exporter<T> {
+    public final void export(List<T> rows, PrintStream out) {
+        out.println(header());
+        for (T row : rows) out.println(formatRow(row));
+        String f = footer(rows.size());
+        if (f != null) out.println(f);
+    }
+
+    protected abstract String header();
+    protected abstract String formatRow(T row);
+    protected String footer(int count) { return null; }
+}
+
+class CsvExporter extends Exporter<Map<String, Object>> {
+    protected String header() { return ""id,name""; }
+    protected String formatRow(Map<String, Object> r) { return r.get(""id"") + "","" + r.get(""name""); }
+}
+
+class TableExporter extends Exporter<Map<String, Object>> {
+    protected String header() { return ""| id | name |""; }
+    protected String formatRow(Map<String, Object> r) { return ""| "" + r.get(""id"") + "" | "" + r.get(""name"") + "" |""; }
+    @Override protected String footer(int count) { return count + "" rows""; }
+}
+
+Which design pattern does this code show?",Template Method,Command,Visitor,Strategy
+"Given:
+interface ShapeOperation<R> {
+    R visitCircle(Circle c);
+    R visitRect(Rect r);
+}
+
+interface Shape { <R> R accept(ShapeOperation<R> v); }
+
+record Circle(double r) implements Shape {
+    public <R> R accept(ShapeOperation<R> v) { return v.visitCircle(this); }
+}
+
+record Rect(double w, double h) implements Shape {
+    public <R> R accept(ShapeOperation<R> v) { return v.visitRect(this); }
+}
+
+class AreaCalculator implements ShapeOperation<Double> {
+    public Double visitCircle(Circle c) { return Math.PI * c.r() * c.r(); }
+    public Double visitRect(Rect r) { return r.w() * r.h(); }
+}
+
+class SvgExporter implements ShapeOperation<String> {
+    public String visitCircle(Circle c) { return ""<circle r='"" + c.r() + ""'/>""; }
+    public String visitRect(Rect r) { return ""<rect w='"" + r.w() + ""'/>""; }
+}
+
+Which design pattern does this code show?",Visitor,Iterator,Strategy,Observer
+"Given:
+interface Part { void accept(PartInspector v); }
+
+interface PartInspector {
+    void visit(Cpu cpu);
+    void visit(Ram ram);
+    void visit(Ssd ssd);
+}
+
+record Cpu(int cores) implements Part { public void accept(PartInspector v) { v.visit(this); } }
+record Ram(int gb) implements Part { public void accept(PartInspector v) { v.visit(this); } }
+record Ssd(int tb) implements Part { public void accept(PartInspector v) { v.visit(this); } }
+
+class PriceTally implements PartInspector {
+    double total;
+    public void visit(Cpu c) { total += 40 * c.cores(); }
+    public void visit(Ram r) { total += 3.5 * r.gb(); }
+    public void visit(Ssd s) { total += 70 * s.tb(); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        List<Part> build = List.of(new Cpu(8), new Ram(32), new Ssd(2));
+        PriceTally price = new PriceTally();
+        build.forEach(p -> p.accept(price));
+        System.out.println(price.total);
+    }
+}
+
+Which design pattern does this code show?",Visitor,Strategy,Observer,Command
+"Given:
+interface NodeHandler<R> {
+    R visitLiteral(Literal n);
+    R visitBinary(Binary n);
+}
+
+abstract class AstNode { abstract <R> R accept(NodeHandler<R> v); }
+
+class Literal extends AstNode {
+    final int value;
+    Literal(int value) { this.value = value; }
+    <R> R accept(NodeHandler<R> v) { return v.visitLiteral(this); }
+}
+
+class Binary extends AstNode {
+    final char op; final AstNode left, right;
+    Binary(char op, AstNode l, AstNode r) { this.op = op; left = l; right = r; }
+    <R> R accept(NodeHandler<R> v) { return v.visitBinary(this); }
+}
+
+class Printer implements NodeHandler<String> {
+    public String visitLiteral(Literal n) { return String.valueOf(n.value); }
+    public String visitBinary(Binary n) {
+        return ""("" + n.left.accept(this) + "" "" + n.op + "" "" + n.right.accept(this) + "")"";
+    }
+}
+
+Which design pattern does this code show?",Visitor,Observer,Command,Template Method
+"Given:
+interface Client { void accept(InsuranceAgent agent); }
+
+record Bank(String name) implements Client { public void accept(InsuranceAgent a) { a.offer(this); } }
+record Restaurant(String name) implements Client { public void accept(InsuranceAgent a) { a.offer(this); } }
+record Factory(String name) implements Client { public void accept(InsuranceAgent a) { a.offer(this); } }
+
+interface InsuranceAgent {
+    void offer(Bank b);
+    void offer(Restaurant r);
+    void offer(Factory f);
+}
+
+class MailingAgent implements InsuranceAgent {
+    public void offer(Bank b) { System.out.println(b.name() + "": theft insurance""); }
+    public void offer(Restaurant r) { System.out.println(r.name() + "": fire insurance""); }
+    public void offer(Factory f) { System.out.println(f.name() + "": equipment insurance""); }
+}
+
+Which design pattern does this code show?",Visitor,Command,Template Method,Iterator
+"Given:
+interface FsEntry { void accept(FsAction v); }
+
+interface FsAction {
+    void visitFile(DiskFile f);
+    void visitDir(DiskDir d);
+}
+
+record DiskFile(String name, long size) implements FsEntry {
+    public void accept(FsAction v) { v.visitFile(this); }
+}
+
+record DiskDir(String name, List<FsEntry> entries) implements FsEntry {
+    public void accept(FsAction v) {
+        v.visitDir(this);
+        entries.forEach(e -> e.accept(v));
+    }
+}
+
+class SizeCounter implements FsAction {
+    long bytes;
+    public void visitFile(DiskFile f) { bytes += f.size(); }
+    public void visitDir(DiskDir d) { }
+}
+
+class JavaFileFinder implements FsAction {
+    final List<String> found = new ArrayList<>();
+    public void visitFile(DiskFile f) { if (f.name().endsWith("".java"")) found.add(f.name()); }
+    public void visitDir(DiskDir d) { }
+}
+
+Which design pattern does this code show?",Visitor,Template Method,Iterator,Strategy
+"Given:
+interface CartItem { int accept(CartPricing visitor); }
+
+record Book(int price, String isbn) implements CartItem {
+    public int accept(CartPricing v) { return v.visit(this); }
+}
+
+record Fruit(int pricePerKg, int weightKg, String name) implements CartItem {
+    public int accept(CartPricing v) { return v.visit(this); }
+}
+
+interface CartPricing {
+    int visit(Book book);
+    int visit(Fruit fruit);
+}
+
+class CheckoutPricing implements CartPricing {
+    public int visit(Book b) { return b.price() > 50 ? b.price() - 5 : b.price(); }
+    public int visit(Fruit f) { return f.pricePerKg() * f.weightKg(); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        CartItem[] items = { new Book(60, ""123""), new Fruit(4, 2, ""apple"") };
+        CartPricing cv = new CheckoutPricing();
+        int sum = 0;
+        for (CartItem i : items) sum += i.accept(cv);
+        System.out.println(sum);
+    }
+}
+
+Which design pattern does this code show?",Visitor,Iterator,Strategy,Observer
+"Given:
+interface StaffMember { void accept(HrOperation op); }
+
+record Salaried(String name, double annual) implements StaffMember {
+    public void accept(HrOperation op) { op.forSalaried(this); }
+}
+
+record Hourly(String name, double rate, int hours) implements StaffMember {
+    public void accept(HrOperation op) { op.forHourly(this); }
+}
+
+interface HrOperation {
+    void forSalaried(Salaried s);
+    void forHourly(Hourly h);
+}
+
+class Payroll implements HrOperation {
+    double total;
+    public void forSalaried(Salaried s) { total += s.annual() / 12; }
+    public void forHourly(Hourly h) { total += h.rate() * h.hours(); }
+}
+
+class VacationReport implements HrOperation {
+    public void forSalaried(Salaried s) { System.out.println(s.name() + "": 25 days""); }
+    public void forHourly(Hourly h) { System.out.println(h.name() + "": "" + h.hours() / 40 + "" days""); }
+}
+
+Which design pattern does this code show?",Visitor,Strategy,Observer,Command
+"Given:
+abstract class Animal { abstract void accept(Keeper k); }
+
+class Lion extends Animal { void accept(Keeper k) { k.visitLion(this); } }
+class Penguin extends Animal { void accept(Keeper k) { k.visitPenguin(this); } }
+class Snake extends Animal { void accept(Keeper k) { k.visitSnake(this); } }
+
+interface Keeper {
+    void visitLion(Lion l);
+    void visitPenguin(Penguin p);
+    void visitSnake(Snake s);
+}
+
+class Feeder implements Keeper {
+    public void visitLion(Lion l) { System.out.println(""5 kg meat""); }
+    public void visitPenguin(Penguin p) { System.out.println(""fish""); }
+    public void visitSnake(Snake s) { System.out.println(""one mouse""); }
+}
+
+class Vet implements Keeper {
+    public void visitLion(Lion l) { System.out.println(""check teeth""); }
+    public void visitPenguin(Penguin p) { System.out.println(""check feathers""); }
+    public void visitSnake(Snake s) { System.out.println(""check scales""); }
+}
+
+class Zoo {
+    final List<Animal> animals = List.of(new Lion(), new Penguin(), new Snake());
+    void dailyRound(Keeper k) { animals.forEach(a -> a.accept(k)); }
+}
+
+Which design pattern does this code show?",Visitor,Observer,Command,Template Method
+"Given:
+interface Logger { void log(String msg); }
+
+class ConsoleLogger implements Logger {
+    public void log(String msg) { System.out.println(msg); }
+}
+
+class SilentLogger implements Logger {
+    public void log(String msg) { }
+}
+
+class PaymentService {
+    private final Logger logger;
+    PaymentService(Logger logger) { this.logger = logger; }
+
+    void pay(long cents) {
+        logger.log(""paying "" + cents);
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Logger logger = args.length > 0 ? new ConsoleLogger() : new SilentLogger();
+        new PaymentService(logger).pay(500);
+    }
+}
+
+Which design pattern does the SilentLogger class show?",Null Object,Proxy,Decorator,Adapter
+"Given:
+abstract class Customer {
+    abstract String name();
+    abstract boolean isNil();
+}
+
+class RealCustomer extends Customer {
+    private final String name;
+    RealCustomer(String name) { this.name = name; }
+    String name() { return name; }
+    boolean isNil() { return false; }
+}
+
+class MissingCustomer extends Customer {
+    String name() { return ""Not available in database""; }
+    boolean isNil() { return true; }
+}
+
+class CustomerDirectory {
+    private static final List<String> NAMES = List.of(""Rob"", ""Joe"", ""Julie"");
+
+    static Customer find(String name) {
+        return NAMES.contains(name) ? new RealCustomer(name) : new MissingCustomer();
+    }
+}
+
+Which design pattern does this code show?",Null Object,Decorator,Adapter,Template Method
+"Given:
+interface Animal { String sound(); }
+
+record Dog() implements Animal { public String sound() { return ""woof""; } }
+record Cat() implements Animal { public String sound() { return ""meow""; } }
+record NoAnimal() implements Animal { public String sound() { return """"; } }
+
+class Shelter {
+    private final Map<String, Animal> pens = Map.of(""A1"", new Dog(), ""A2"", new Cat());
+
+    Animal inPen(String pen) {
+        return pens.getOrDefault(pen, new NoAnimal());
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        System.out.println(new Shelter().inPen(""Z9"").sound().length());
+    }
+}
+
+Which design pattern does the NoAnimal record show?",Null Object,Adapter,Template Method,Facade
+"Given:
+interface User {
+    String displayName();
+    boolean canEdit();
+}
+
+record Member(String displayName) implements User {
+    public boolean canEdit() { return true; }
+}
+
+final class Guest implements User {
+    public String displayName() { return ""Guest""; }
+    public boolean canEdit() { return false; }
+}
+
+class Session {
+    private User user = new Guest();
+
+    void login(String name) { user = new Member(name); }
+    void logout() { user = new Guest(); }
+
+    String banner() { return ""Hello, "" + user.displayName() + (user.canEdit() ? "" (editor)"" : """"); }
+}
+
+Which design pattern does the Guest class show?",Null Object,Template Method,Facade,Proxy
+"Given:
+abstract class TreeNode {
+    abstract int size();
+    abstract int sum();
+}
+
+class EmptyNode extends TreeNode {
+    int size() { return 0; }
+    int sum() { return 0; }
+}
+
+class ValueNode extends TreeNode {
+    final int value;
+    final TreeNode left, right;
+    ValueNode(int value, TreeNode left, TreeNode right) { this.value = value; this.left = left; this.right = right; }
+    int size() { return 1 + left.size() + right.size(); }
+    int sum() { return value + left.sum() + right.sum(); }
+}
+
+class Test {
+    public static void main(String[] args) {
+        TreeNode none = new EmptyNode();
+        TreeNode tree = new ValueNode(5, new ValueNode(3, none, none), none);
+        System.out.println(tree.size() + "" "" + tree.sum());
+    }
+}
+
+Which design pattern does the EmptyNode class show?",Null Object,Facade,Proxy,Decorator
+"Given:
+interface ProgressListener {
+    void progress(int percent);
+    void done();
+}
+
+class Downloader {
+    private final ProgressListener listener;
+
+    Downloader() { this(new ProgressListener() {
+        public void progress(int percent) { }
+        public void done() { }
+    }); }
+
+    Downloader(ProgressListener listener) { this.listener = listener; }
+
+    void download(String url) {
+        for (int p = 0; p <= 100; p += 25) listener.progress(p);
+        listener.done();
+    }
+}
+
+Which design pattern does the anonymous ProgressListener in the no-argument constructor show?",Null Object,Proxy,Decorator,Adapter
+"Given:
+class DbConnection {
+    void query(String sql) { }
+}
+
+class ConnectionPool {
+    private final Deque<DbConnection> idle = new ArrayDeque<>();
+    private final Set<DbConnection> inUse = new HashSet<>();
+    private final int max;
+
+    ConnectionPool(int max) { this.max = max; }
+
+    synchronized DbConnection acquire() {
+        DbConnection c = idle.poll();
+        if (c == null) {
+            if (inUse.size() >= max) throw new IllegalStateException(""pool exhausted"");
+            c = new DbConnection();
+        }
+        inUse.add(c);
+        return c;
+    }
+
+    synchronized void release(DbConnection c) {
+        if (inUse.remove(c)) idle.push(c);
+    }
+}
+
+Which design pattern does this code show?",Object Pool,Flyweight,Singleton,Prototype
+"Given:
+class Bullet {
+    double x, y;
+    boolean active;
+    void fire(double x, double y) { this.x = x; this.y = y; active = true; }
+}
+
+class BulletBank {
+    private final Bullet[] bullets = new Bullet[64];
+
+    BulletBank() { for (int i = 0; i < bullets.length; i++) bullets[i] = new Bullet(); }
+
+    Bullet take() {
+        for (Bullet b : bullets) {
+            if (!b.active) return b;
+        }
+        return null;
+    }
+
+    void giveBack(Bullet b) { b.active = false; }
+}
+
+Which design pattern does this code show?",Object Pool,Singleton,Prototype,Factory Method
+"Given:
+class Pool<T> {
+    private final BlockingQueue<T> available;
+    private final Consumer<T> reset;
+
+    Pool(int size, Supplier<T> factory, Consumer<T> reset) {
+        available = new ArrayBlockingQueue<>(size);
+        this.reset = reset;
+        for (int i = 0; i < size; i++) available.add(factory.get());
+    }
+
+    T borrow() throws InterruptedException { return available.take(); }
+
+    void giveBack(T item) {
+        reset.accept(item);
+        available.offer(item);
+    }
+}
+
+class Test {
+    public static void main(String[] args) throws InterruptedException {
+        Pool<StringBuilder> builders = new Pool<>(4, StringBuilder::new, sb -> sb.setLength(0));
+        StringBuilder sb = builders.borrow();
+        sb.append(""report"");
+        builders.giveBack(sb);
+    }
+}
+
+Which design pattern does this code show?",Object Pool,Prototype,Factory Method,Flyweight
+"Given:
+class BufferRecycler {
+    private static final int SIZE = 64 * 1024;
+    private final ConcurrentLinkedQueue<byte[]> free = new ConcurrentLinkedQueue<>();
+
+    byte[] obtain() {
+        byte[] b = free.poll();
+        return b != null ? b : new byte[SIZE];
+    }
+
+    void recycle(byte[] buffer) {
+        if (buffer.length == SIZE) {
+            Arrays.fill(buffer, (byte) 0);
+            free.offer(buffer);
+        }
+    }
+}
+
+class Copier {
+    private final BufferRecycler recycler = new BufferRecycler();
+
+    void copy(InputStream in, OutputStream out) throws IOException {
+        byte[] buf = recycler.obtain();
+        try {
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+        } finally {
+            recycler.recycle(buf);
+        }
+    }
+}
+
+Which design pattern does this code show?",Object Pool,Factory Method,Flyweight,Singleton
+"Given:
+class ExpensiveParser {
+    ExpensiveParser() { System.out.println(""loading grammar tables""); }
+    String parse(String s) { return s.trim(); }
+}
+
+class ParserLease implements AutoCloseable {
+    private static final BlockingQueue<ExpensiveParser> SPARE = new LinkedBlockingQueue<>();
+    static { for (int i = 0; i < 3; i++) SPARE.add(new ExpensiveParser()); }
+
+    final ExpensiveParser parser;
+
+    ParserLease() throws InterruptedException { parser = SPARE.take(); }
+
+    @Override public void close() { SPARE.add(parser); }
+}
+
+class Test {
+    public static void main(String[] args) throws InterruptedException {
+        try (ParserLease lease = new ParserLease()) {
+            System.out.println(lease.parser.parse(""  x = 1 ""));
+        }
+    }
+}
+
+Which design pattern does this code show?",Object Pool,Flyweight,Singleton,Prototype
+"Given:
+interface PaymentGateway { boolean charge(long cents); }
+interface Mailer { void send(String to, String body); }
+
+class OrderService {
+    private final PaymentGateway gateway;
+    private final Mailer mailer;
+
+    OrderService(PaymentGateway gateway, Mailer mailer) {
+        this.gateway = gateway;
+        this.mailer = mailer;
+    }
+
+    void place(String email, long cents) {
+        if (gateway.charge(cents)) mailer.send(email, ""thanks!"");
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        PaymentGateway gw = cents -> true;
+        Mailer mail = (to, body) -> System.out.println(to + "": "" + body);
+        new OrderService(gw, mail).place(""a@example.com"", 1999);
+    }
+}
+
+Which design pattern does this code show?",Dependency Injection,Service Locator,Singleton,Factory Method
+"Given:
+interface SpellChecker { boolean ok(String word); }
+
+class TextEditor {
+    private SpellChecker checker;
+
+    void setSpellChecker(SpellChecker checker) { this.checker = checker; }
+
+    long countErrors(String text) {
+        return Arrays.stream(text.split(""\\s+"")).filter(w -> !checker.ok(w)).count();
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        TextEditor editor = new TextEditor();
+        editor.setSpellChecker(w -> !w.equals(""teh""));
+        System.out.println(editor.countErrors(""teh cat sat""));
+    }
+}
+
+Which design pattern does this code show?",Dependency Injection,Singleton,Factory Method,Facade
+"Given:
+class ReportService {
+    private final java.time.Clock clock;
+
+    ReportService(java.time.Clock clock) { this.clock = clock; }
+
+    String title() {
+        return ""Daily report "" + java.time.LocalDate.now(clock);
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        var fixed = java.time.Clock.fixed(java.time.Instant.parse(""2025-01-05T10:00:00Z""), java.time.ZoneOffset.UTC);
+        System.out.println(new ReportService(fixed).title());
+    }
+}
+
+Which design pattern lets the test control the date seen by ReportService?",Dependency Injection,Factory Method,Facade,Proxy
+"Given:
+interface MailerAware { void useMailer(Consumer<String> mailer); }
+
+class Newsletter implements MailerAware {
+    private Consumer<String> mailer;
+    public void useMailer(Consumer<String> mailer) { this.mailer = mailer; }
+    void publish(String issue) { mailer.accept(issue); }
+}
+
+class Assembler {
+    static void wire(Object target) {
+        if (target instanceof MailerAware m) {
+            m.useMailer(msg -> System.out.println(""SMTP: "" + msg));
+        }
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        Newsletter n = new Newsletter();
+        Assembler.wire(n);
+        n.publish(""Issue #1"");
+    }
+}
+
+Which design pattern does this code show?",Dependency Injection,Facade,Proxy,Service Locator
+"Given:
+interface UserRepo { String find(int id); }
+class InMemoryUserRepo implements UserRepo { public String find(int id) { return ""user"" + id; } }
+
+class UserService {
+    private final UserRepo repo;
+    UserService(UserRepo repo) { this.repo = repo; }
+    String greet(int id) { return ""Hi "" + repo.find(id); }
+}
+
+class UserController {
+    private final UserService service;
+    UserController(UserService service) { this.service = service; }
+    void get(int id) { System.out.println(service.greet(id)); }
+}
+
+class Main {
+    public static void main(String[] args) {
+        UserRepo repo = new InMemoryUserRepo();
+        UserService service = new UserService(repo);
+        UserController controller = new UserController(service);
+        controller.get(7);
+    }
+}
+
+Which design pattern does the way Main creates and connects the objects show?",Dependency Injection,Proxy,Service Locator,Singleton
+"Given:
+interface TaxCalculator { long tax(long cents); }
+interface Inventory { boolean reserve(String sku); }
+
+record Checkout(TaxCalculator taxes, Inventory inventory) {
+    long total(String sku, long cents) {
+        if (!inventory.reserve(sku)) throw new IllegalStateException(""sold out"");
+        return cents + taxes.tax(cents);
+    }
+}
+
+class CheckoutTest {
+    public static void main(String[] args) {
+        Checkout checkout = new Checkout(cents -> cents / 10, sku -> true);
+        System.out.println(checkout.total(""SKU-1"", 1000));
+    }
+}
+
+Which design pattern does this code show?",Dependency Injection,Service Locator,Singleton,Factory Method
+"Given:
+class Test {
+    public static void main(String[] args) {
+        BlockingQueue<String> orders = new LinkedBlockingQueue<>(10);
+
+        Thread kitchen = new Thread(() -> {
+            try {
+                while (true) System.out.println(""cooking "" + orders.take());
+            } catch (InterruptedException e) { }
+        });
+
+        Thread waiter = new Thread(() -> {
+            try {
+                for (String dish : List.of(""soup"", ""steak"", ""cake"")) orders.put(dish);
+            } catch (InterruptedException e) { }
+        });
+
+        kitchen.setDaemon(true);
+        kitchen.start();
+        waiter.start();
+    }
+}
+
+Which design pattern does this code show?",Producer-Consumer,Observer,Mediator,Command
+"Given:
+class BoundedBuffer {
+    private final int[] items = new int[5];
+    private int count, putIndex, takeIndex;
+
+    synchronized void put(int x) throws InterruptedException {
+        while (count == items.length) wait();
+        items[putIndex] = x;
+        putIndex = (putIndex + 1) % items.length;
+        count++;
+        notifyAll();
+    }
+
+    synchronized int take() throws InterruptedException {
+        while (count == 0) wait();
+        int x = items[takeIndex];
+        takeIndex = (takeIndex + 1) % items.length;
+        count--;
+        notifyAll();
+        return x;
+    }
+}
+
+Which design pattern does this code show?",Producer-Consumer,Mediator,Command,Object Pool
+"Given:
+class Test {
+    private static final String DONE = ""<<done>>"";
+
+    public static void main(String[] args) throws InterruptedException {
+        BlockingQueue<String> lines = new ArrayBlockingQueue<>(100);
+
+        Thread reader = Thread.ofPlatform().start(() -> {
+            try {
+                for (int i = 0; i < 1000; i++) lines.put(""line "" + i);
+                lines.put(DONE);
+            } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+        });
+
+        Thread indexer = Thread.ofPlatform().start(() -> {
+            try {
+                for (String l = lines.take(); !l.equals(DONE); l = lines.take()) {
+                    if (l.endsWith(""0"")) System.out.println(""indexed "" + l);
+                }
+            } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+        });
+
+        reader.join();
+        indexer.join();
+    }
+}
+
+Which design pattern does this code show?",Producer-Consumer,Command,Object Pool,Iterator
+"Given:
+class Test {
+    public static void main(String[] args) throws Exception {
+        BlockingQueue<Integer> readings = new LinkedBlockingQueue<>();
+        ExecutorService sensors = Executors.newFixedThreadPool(3);
+
+        for (int s = 0; s < 3; s++) {
+            int sensorId = s;
+            sensors.submit(() -> {
+                for (int i = 0; i < 5; i++) readings.add(sensorId * 100 + i);
+                return null;
+            });
+        }
+
+        sensors.shutdown();
+        sensors.awaitTermination(1, TimeUnit.MINUTES);
+
+        long total = 0;
+        Integer r;
+        while ((r = readings.poll()) != null) total += r;
+        System.out.println(total);
+    }
+}
+
+Which design pattern does this code show?",Producer-Consumer,Object Pool,Iterator,Observer
+"Given:
+class Test {
+    public static void main(String[] args) {
+        SynchronousQueue<byte[]> handoff = new SynchronousQueue<>();
+
+        Thread camera = new Thread(() -> {
+            try {
+                for (int frame = 0; frame < 30; frame++) handoff.put(new byte[1024]);
+            } catch (InterruptedException e) { }
+        });
+
+        Thread encoder = new Thread(() -> {
+            try {
+                for (int frame = 0; frame < 30; frame++) {
+                    byte[] data = handoff.take();
+                    System.out.println(""encoded frame of "" + data.length + "" bytes"");
+                }
+            } catch (InterruptedException e) { }
+        });
+
+        camera.start();
+        encoder.start();
+    }
+}
+
+Which design pattern does this code show?",Producer-Consumer,Iterator,Observer,Mediator
+"Given:
+record User(int id, String name) { }
+
+interface UserDao {
+    Optional<User> findById(int id);
+    List<User> findAll();
+    void save(User u);
+    void delete(int id);
+}
+
+class InMemoryUserDao implements UserDao {
+    private final Map<Integer, User> table = new ConcurrentHashMap<>();
+    public Optional<User> findById(int id) { return Optional.ofNullable(table.get(id)); }
+    public List<User> findAll() { return List.copyOf(table.values()); }
+    public void save(User u) { table.put(u.id(), u); }
+    public void delete(int id) { table.remove(id); }
+}
+
+class UserService {
+    private final UserDao dao;
+    UserService(UserDao dao) { this.dao = dao; }
+    String nameOf(int id) { return dao.findById(id).map(User::name).orElse(""unknown""); }
+}
+
+Which design pattern do the UserDao interface and InMemoryUserDao class show?",Data Access Object (DAO),Data Transfer Object (DTO),Service Locator,Command
+"Given:
+record Product(String sku, String title, long priceCents) { }
+
+interface ProductStore {
+    Product load(String sku);
+    void insert(Product p);
+    void updatePrice(String sku, long priceCents);
+}
+
+class SqlProductStore implements ProductStore {
+    private final List<String> executed = new ArrayList<>();
+
+    public Product load(String sku) {
+        executed.add(""SELECT sku, title, price FROM product WHERE sku = '"" + sku + ""'"");
+        return new Product(sku, ""stub"", 0);
+    }
+
+    public void insert(Product p) {
+        executed.add(""INSERT INTO product VALUES ('"" + p.sku() + ""', '"" + p.title() + ""', "" + p.priceCents() + "")"");
+    }
+
+    public void updatePrice(String sku, long cents) {
+        executed.add(""UPDATE product SET price = "" + cents + "" WHERE sku = '"" + sku + ""'"");
+    }
+}
+
+Which design pattern does this code show?",Data Access Object (DAO),Service Locator,Command,Memento
+"Given:
+interface CrudDao<T, ID> {
+    Optional<T> get(ID id);
+    List<T> getAll();
+    T create(T entity);
+    void update(T entity);
+    void remove(ID id);
+}
+
+record Invoice(long id, String customer, long cents) { }
+
+class InvoiceDao implements CrudDao<Invoice, Long> {
+    private final Map<Long, Invoice> rows = new TreeMap<>();
+    public Optional<Invoice> get(Long id) { return Optional.ofNullable(rows.get(id)); }
+    public List<Invoice> getAll() { return new ArrayList<>(rows.values()); }
+    public Invoice create(Invoice i) { rows.put(i.id(), i); return i; }
+    public void update(Invoice i) { rows.replace(i.id(), i); }
+    public void remove(Long id) { rows.remove(id); }
+}
+
+Which design pattern does this code show?",Data Access Object (DAO),Command,Memento,Builder
+"Given:
+record Order(long id, String customerId, long totalCents) { }
+
+interface OrderDao {
+    List<Order> findByCustomer(String customerId);
+    long sumForCustomer(String customerId);
+    void store(Order order);
+}
+
+class FileOrderDao implements OrderDao {
+    private final List<Order> cache = new ArrayList<>();
+
+    public List<Order> findByCustomer(String c) {
+        return cache.stream().filter(o -> o.customerId().equals(c)).toList();
+    }
+
+    public long sumForCustomer(String c) {
+        return findByCustomer(c).stream().mapToLong(Order::totalCents).sum();
+    }
+
+    public void store(Order o) { cache.add(o); }
+}
+
+class LoyaltyService {
+    private final OrderDao orders;
+    LoyaltyService(OrderDao orders) { this.orders = orders; }
+    boolean isGold(String customerId) { return orders.sumForCustomer(customerId) > 100_000; }
+}
+
+Which design pattern does this code show?",Data Access Object (DAO),Memento,Builder,Data Transfer Object (DTO)
+"Given:
+class Employee {
+    int id; String name; String dept;
+    Employee(int id, String name, String dept) { this.id = id; this.name = name; this.dept = dept; }
+}
+
+interface EmployeeDao {
+    Employee read(int id);
+    List<Employee> readByDepartment(String dept);
+    void write(Employee e);
+    void erase(int id);
+}
+
+class CsvEmployeeDao implements EmployeeDao {
+    private final Map<Integer, String> lines = new HashMap<>();
+
+    public Employee read(int id) {
+        String[] f = lines.get(id).split("","");
+        return new Employee(Integer.parseInt(f[0]), f[1], f[2]);
+    }
+    public List<Employee> readByDepartment(String dept) {
+        return lines.keySet().stream().map(this::read).filter(e -> e.dept.equals(dept)).toList();
+    }
+    public void write(Employee e) { lines.put(e.id, e.id + "","" + e.name + "","" + e.dept); }
+    public void erase(int id) { lines.remove(id); }
+}
+
+Which design pattern does this code show?",Data Access Object (DAO),Builder,Data Transfer Object (DTO),Service Locator
+"Given:
+class Student {
+    private String name;
+    private String rollNo;
+    String getName() { return name; }
+    void setName(String n) { name = n; }
+    String getRollNo() { return rollNo; }
+    void setRollNo(String r) { rollNo = r; }
+}
+
+class StudentView {
+    void printDetails(String name, String rollNo) {
+        System.out.println(""Student: "" + name + "" ("" + rollNo + "")"");
+    }
+}
+
+class StudentController {
+    private final Student model;
+    private final StudentView view;
+
+    StudentController(Student model, StudentView view) { this.model = model; this.view = view; }
+
+    void setStudentName(String name) { model.setName(name); }
+    void updateView() { view.printDetails(model.getName(), model.getRollNo()); }
+}
+
+Which design pattern does this code show?",Model-View-Controller (MVC),Bridge,Template Method,Chain of Responsibility
+"Given:
+class CounterModel {
+    private int count;
+    int count() { return count; }
+    void add(int n) { count += n; }
+}
+
+class CounterView {
+    void render(int count) { System.out.println(""[ "" + count + "" ]""); }
+}
+
+class CounterController {
+    private final CounterModel model;
+    private final CounterView view;
+
+    CounterController(CounterModel m, CounterView v) { model = m; view = v; }
+
+    void handleInput(String key) {
+        switch (key) {
+            case ""+"" -> model.add(1);
+            case ""-"" -> model.add(-1);
+            default -> { return; }
+        }
+        view.render(model.count());
+    }
+}
+
+Which design pattern does this code show?",Model-View-Controller (MVC),Template Method,Chain of Responsibility,Builder
+"Given:
+record Todo(String text, boolean done) { }
+
+class TodoList {
+    private final List<Todo> todos = new ArrayList<>();
+    void add(String text) { todos.add(new Todo(text, false)); }
+    void complete(int i) { todos.set(i, new Todo(todos.get(i).text(), true)); }
+    List<Todo> all() { return List.copyOf(todos); }
+}
+
+class TodoScreen {
+    void show(List<Todo> todos) {
+        for (int i = 0; i < todos.size(); i++) {
+            System.out.println(i + (todos.get(i).done() ? "" [x] "" : "" [ ] "") + todos.get(i).text());
+        }
+    }
+}
+
+class TodoInputHandler {
+    private final TodoList list;
+    private final TodoScreen screen;
+    TodoInputHandler(TodoList list, TodoScreen screen) { this.list = list; this.screen = screen; }
+
+    void onCommand(String line) {
+        if (line.startsWith(""add "")) list.add(line.substring(4));
+        else if (line.startsWith(""done "")) list.complete(Integer.parseInt(line.substring(5)));
+        screen.show(list.all());
+    }
+}
+
+Which design pattern does this code show?",Model-View-Controller (MVC),Chain of Responsibility,Builder,Bridge
+"Given:
+class Temperature {
+    private double celsius;
+    double celsius() { return celsius; }
+    double fahrenheit() { return celsius * 9 / 5 + 32; }
+    void setCelsius(double c) { celsius = c; }
+}
+
+class TemperatureDisplay {
+    void show(double c, double f) { System.out.printf(""%.1f C = %.1f F%n"", c, f); }
+}
+
+class TemperatureInput {
+    private final Temperature temperature;
+    private final TemperatureDisplay display;
+
+    TemperatureInput(Temperature t, TemperatureDisplay d) { temperature = t; display = d; }
+
+    void userTyped(String text) {
+        try {
+            temperature.setCelsius(Double.parseDouble(text));
+        } catch (NumberFormatException e) {
+            return;
+        }
+        display.show(temperature.celsius(), temperature.fahrenheit());
+    }
+}
+
+Which design pattern do the Temperature, TemperatureDisplay and TemperatureInput classes show together?",Model-View-Controller (MVC),Builder,Bridge,Template Method
+"Given:
+final class DataSourceConfig {
+    private static final Map<String, DataSourceConfig> INSTANCES = new ConcurrentHashMap<>();
+    private final String name;
+
+    private DataSourceConfig(String name) { this.name = name; }
+
+    static DataSourceConfig getInstance(String name) {
+        return INSTANCES.computeIfAbsent(name, DataSourceConfig::new);
+    }
+}
+
+class Test {
+    public static void main(String[] args) {
+        System.out.println(DataSourceConfig.getInstance(""orders"") == DataSourceConfig.getInstance(""orders""));
+        System.out.println(DataSourceConfig.getInstance(""orders"") == DataSourceConfig.getInstance(""users""));
+    }
+}
+
+Which design pattern does this code show?",Multiton,Singleton,Prototype,Builder
+"Given:
+final class FloorPrinter {
+    private static final Map<Integer, FloorPrinter> BY_FLOOR = new HashMap<>();
+    private final int floor;
+    private final Deque<String> queue = new ArrayDeque<>();
+
+    private FloorPrinter(int floor) { this.floor = floor; }
+
+    static synchronized FloorPrinter forFloor(int floor) {
+        if (floor < 1 || floor > 5) throw new IllegalArgumentException(""no printer on floor "" + floor);
+        return BY_FLOOR.computeIfAbsent(floor, FloorPrinter::new);
+    }
+
+    void print(String doc) { queue.add(doc); }
+}
+
+Which design pattern does this code show?",Multiton,Prototype,Builder,Memento
+"Given:
+final class CategoryLog {
+    private static final ConcurrentMap<String, CategoryLog> LOGS = new ConcurrentHashMap<>();
+    private final String category;
+
+    private CategoryLog(String category) { this.category = category; }
+
+    static CategoryLog forCategory(String category) {
+        return LOGS.computeIfAbsent(category, CategoryLog::new);
+    }
+
+    void info(String msg) { System.out.println(""["" + category + ""] "" + msg); }
+}
+
+class Billing { private static final CategoryLog LOG = CategoryLog.forCategory(""billing""); }
+class Invoices { private static final CategoryLog LOG = CategoryLog.forCategory(""billing""); }
+
+Which design pattern does this code show?",Multiton,Builder,Memento,Singleton
+"Given:
+enum Region { EU, US, APAC }
+
+final class RegionGateway {
+    private static final Map<Region, RegionGateway> GATEWAYS = new EnumMap<>(Region.class);
+
+    static {
+        for (Region r : Region.values()) GATEWAYS.put(r, new RegionGateway(r));
+    }
+
+    private final Region region;
+
+    private RegionGateway(Region region) { this.region = region; }
+
+    static RegionGateway of(Region region) { return GATEWAYS.get(region); }
+
+    String endpoint() { return ""https://"" + region.name().toLowerCase() + "".api.example.com""; }
+}
+
+Which design pattern does this code show?",Multiton,Memento,Singleton,Prototype
